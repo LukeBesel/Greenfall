@@ -593,7 +593,7 @@ func _clear_slot(i: int) -> void:
 	_slot[i] = _empty()
 
 
-## Apart from Sunbaked, the deck is local until Glim downloads the collection.
+## Apart from the first CD, the deck is local until Glim downloads the collection.
 func _radio_falloff() -> float:
 	if radio == Tunes.first_cd_id() or (Tunes.glim_music() and (radio != Tunes.radio_disc() or Tunes.can_play_anywhere(radio))):
 		return 1.0

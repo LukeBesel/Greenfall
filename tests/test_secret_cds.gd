@@ -1,5 +1,5 @@
 extends GutTest
-## The curiosity itself stays local. An earned disc can wait for Sunbaked
+## The curiosity itself stays local. An earned disc can wait for the first CD
 ## or for a missing audio file, then joins the collection exactly once.
 
 class Yard extends Node:
@@ -66,15 +66,15 @@ func test_work_wakes_the_jukebox_but_only_a_thump_earns_the_disc() -> void:
 	assert_false(Tunes.secret_earned("harbor_lights"))
 	eggs._use(box)
 	assert_true(Tunes.secret_earned("harbor_lights"))
-	assert_false(eggs._jukebox_on, "no music before Sunbaked")
+	assert_false(eggs._jukebox_on, "no music before the first CD")
 	assert_false(Tunes.is_found("harbor_lights"), "the curiosity can be solved early")
 	assert_eq(Tunes.st()["found"], [])
-	assert_string_contains(Tunes.secret_hint("harbor_lights"), "Sunbaked")
+	assert_string_contains(Tunes.secret_hint("harbor_lights"), "Dune Caravan")
 	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
 	Tunes.adopt_old_save()
 	assert_false(Tunes.first_cd_found())
 	assert_true(Tunes.find_first_cd())
-	assert_eq(Tunes.st()["found"], ["sunbaked", "morning_shift", "harbor_lights"], "first play stays with Sunbaked")
+	assert_eq(Tunes.st()["found"], ["dune_caravan", "morning_shift", "harbor_lights"], "first play stays with the first CD")
 	assert_has(Tunes.shuffle_pool(), "harbor_lights")
 	assert_eq(Tunes.secret_hint("harbor_lights"), "")
 	Tunes.adopt_old_save()

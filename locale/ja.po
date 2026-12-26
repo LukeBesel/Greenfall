@@ -735,15 +735,15 @@ msgstr "ウサギ"
 msgid "Red fox"
 msgstr "アカギツネ"
 
-#: planet/cd_finds.gd:496
+#: planet/cd_finds.gd:500
 msgid "A scratched CD lay under the trash."
 msgstr "ゴミの下に、傷のついたCDがあった。"
 
-#: planet/cd_finds.gd:496
+#: planet/cd_finds.gd:500
 msgid "An old CD lay under the trash."
 msgstr "ゴミの下に、古いCDがあった。"
 
-#: planet/cd_finds.gd:605
+#: planet/cd_finds.gd:609
 msgid "Your CD case is full."
 msgstr "CDケースがいっぱいだ。"
 
@@ -844,7 +844,7 @@ msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  いのち"
 
 #: planet/orbit_layers.gd:324 planet/sites/orbit_sites.gd:516 robots/sphere/command_overlay.gd:292
-#: robots/sphere/command_overlay.gd:373 story/treasures.gd:263 ui/bench_bots.gd:237
+#: robots/sphere/command_overlay.gd:373 story/treasures.gd:270 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
 msgstr "基地 %d"
@@ -8892,15 +8892,15 @@ msgstr "%sの掃除が終わった。ロボットたちが待つ場所：%s。"
 msgid "%s is finished. The crew is waiting near the pad."
 msgstr "%sの掃除が終わった。ロボットたちが着陸パッドのそばで待っている。"
 
-#: story/treasures.gd:374 tools/walk_treasures.gd:179
+#: story/treasures.gd:381 tools/walk_treasures.gd:179
 msgid "E   Pick up the CD"
 msgstr "E   CDを拾う"
 
-#: story/treasures.gd:375
+#: story/treasures.gd:382
 msgid "E   Pick up the %s"
 msgstr "E   %sを拾う"
 
-#: story/treasures.gd:530 systems/collection.gd:56 tools/walk_treasures.gd:111
+#: story/treasures.gd:537 systems/collection.gd:56 tools/walk_treasures.gd:111
 msgid "New for your Collection: %s. See it in the Codex ({open_juno})."
 msgstr "コレクションに追加：%s。図鑑（{open_juno}）で見られる。"
 
@@ -10473,8 +10473,8 @@ msgid "Grand Regatta"
 msgstr "グランドレガッタ"
 
 #: systems/tunes.gd:393
-msgid "To get this CD, first find Sunbaked by the landing pad."
-msgstr "このCDを手に入れるには、まず着陸パッドのそばで「日焼けの午後」を見つけよう。"
+msgid "To get this CD, first find %s by the landing pad."
+msgstr "このCDを手に入れるには、まず着陸パッドのそばで「%s」を見つけよう。"
 
 #: systems/tunes.gd:397
 msgid "Thump the jukebox again."
@@ -10508,7 +10508,7 @@ msgstr "CDプレーヤーのそばで%sを押そう。Junoの「ミュージッ�
 msgid "Press %s to play it anywhere."
 msgstr "%sを押せばどこでもこの曲を聴けるよ。"
 
-#: systems/tunes.gd:471 systems/tunes.gd:776
+#: systems/tunes.gd:471 systems/tunes.gd:786
 msgid "New CD: %s by %s"
 msgstr "新しいCD：%s（%s）"
 
@@ -10524,23 +10524,23 @@ msgstr "%s"
 msgid "by %s, from %s"
 msgstr "%s（%s出身）"
 
-#: systems/tunes.gd:778
+#: systems/tunes.gd:788
 msgid "New CD found, playing now!"
 msgstr "新しいCDを発見、再生中！"
 
-#: systems/tunes.gd:778
+#: systems/tunes.gd:788
 msgid "%s by %s"
 msgstr "%s（%s）"
 
-#: systems/tunes.gd:780
+#: systems/tunes.gd:790
 msgid "A song from three hundred years ago! Juno can play your CDs."
 msgstr "300年前の歌だ！JunoがCDを再生してくれるよ。"
 
-#: systems/tunes.gd:781
+#: systems/tunes.gd:791
 msgid "A song from three hundred years ago!"
 msgstr "300年前の歌だ！"
 
-#: systems/tunes.gd:782
+#: systems/tunes.gd:792
 msgid "Replay or switch songs"
 msgstr "もう一度聴く・曲を変える"
 
@@ -45597,6 +45597,9 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "To get this CD, first find Sunbaked by the landing pad."
+#~ msgstr "このCDを手に入れるには、まず着陸パッドのそばで「日焼けの午後」を見つけよう。"
 
 #~ msgid "Clean 20% of Tidewell"
 #~ msgstr "Tidewellの20%をきれいにする"

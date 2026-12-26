@@ -735,15 +735,15 @@ msgstr "Coelho"
 msgid "Red fox"
 msgstr "Raposa-vermelha"
 
-#: planet/cd_finds.gd:496
+#: planet/cd_finds.gd:500
 msgid "A scratched CD lay under the trash."
 msgstr "Havia um CD arranhado debaixo do lixo."
 
-#: planet/cd_finds.gd:496
+#: planet/cd_finds.gd:500
 msgid "An old CD lay under the trash."
 msgstr "Havia um CD antigo debaixo do lixo."
 
-#: planet/cd_finds.gd:605
+#: planet/cd_finds.gd:609
 msgid "Your CD case is full."
 msgstr "Seu estojo de CDs está cheio."
 
@@ -844,7 +844,7 @@ msgid "LIGHT  WATER  LIFE"
 msgstr "LUZ  ÁGUA  VIDA"
 
 #: planet/orbit_layers.gd:324 planet/sites/orbit_sites.gd:516 robots/sphere/command_overlay.gd:292
-#: robots/sphere/command_overlay.gd:373 story/treasures.gd:263 ui/bench_bots.gd:237
+#: robots/sphere/command_overlay.gd:373 story/treasures.gd:270 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
 msgstr "Base %d"
@@ -8901,15 +8901,15 @@ msgstr "%s: tudo pronto. Os robôs esperam por você aqui: %s."
 msgid "%s is finished. The crew is waiting near the pad."
 msgstr "%s: tudo pronto. Os robôs esperam por você perto da plataforma."
 
-#: story/treasures.gd:374 tools/walk_treasures.gd:179
+#: story/treasures.gd:381 tools/walk_treasures.gd:179
 msgid "E   Pick up the CD"
 msgstr "E   Pegar o CD"
 
-#: story/treasures.gd:375
+#: story/treasures.gd:382
 msgid "E   Pick up the %s"
 msgstr "E   Pegar: %s"
 
-#: story/treasures.gd:530 systems/collection.gd:56 tools/walk_treasures.gd:111
+#: story/treasures.gd:537 systems/collection.gd:56 tools/walk_treasures.gd:111
 msgid "New for your Collection: %s. See it in the Codex ({open_juno})."
 msgstr "Novo na sua coleção: %s. Veja no Códice ({open_juno})."
 
@@ -10499,8 +10499,8 @@ msgid "Grand Regatta"
 msgstr "Grande regata"
 
 #: systems/tunes.gd:393
-msgid "To get this CD, first find Sunbaked by the landing pad."
-msgstr "Para ganhar este CD, encontre primeiro \"Torrado de sol\" perto da plataforma de pouso."
+msgid "To get this CD, first find %s by the landing pad."
+msgstr "Para ganhar este CD, encontre primeiro \"%s\" perto da plataforma de pouso."
 
 #: systems/tunes.gd:397
 msgid "Thump the jukebox again."
@@ -10534,7 +10534,7 @@ msgstr "Aperte %s junto ao CD player. Com a melhoria Música do Juno, você pode
 msgid "Press %s to play it anywhere."
 msgstr "Aperte %s para ouvir essa faixa onde quiser."
 
-#: systems/tunes.gd:471 systems/tunes.gd:776
+#: systems/tunes.gd:471 systems/tunes.gd:786
 msgid "New CD: %s by %s"
 msgstr "Novo CD: %s de %s"
 
@@ -10550,23 +10550,23 @@ msgstr "de %s"
 msgid "by %s, from %s"
 msgstr "de %s, de %s"
 
-#: systems/tunes.gd:778
+#: systems/tunes.gd:788
 msgid "New CD found, playing now!"
 msgstr "Novo CD encontrado, tocando agora!"
 
-#: systems/tunes.gd:778
+#: systems/tunes.gd:788
 msgid "%s by %s"
 msgstr "%s de %s"
 
-#: systems/tunes.gd:780
+#: systems/tunes.gd:790
 msgid "A song from three hundred years ago! Juno can play your CDs."
 msgstr "Uma música de trezentos anos atrás! O Juno toca seus CDs."
 
-#: systems/tunes.gd:781
+#: systems/tunes.gd:791
 msgid "A song from three hundred years ago!"
 msgstr "Uma música de trezentos anos atrás!"
 
-#: systems/tunes.gd:782
+#: systems/tunes.gd:792
 msgid "Replay or switch songs"
 msgstr "Repetir ou trocar de música"
 
@@ -45631,6 +45631,9 @@ msgstr "Acho que aquela flor acabou de olhar para você."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Então vou ficar bem retinho."
+
+#~ msgid "To get this CD, first find Sunbaked by the landing pad."
+#~ msgstr "Para ganhar este CD, encontre primeiro \"Torrado de sol\" perto da plataforma de pouso."
 
 #~ msgid "Clean 20% of Tidewell"
 #~ msgstr "Limpe 20% de Tidewell"

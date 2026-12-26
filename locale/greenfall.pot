@@ -734,15 +734,15 @@ msgstr ""
 msgid "Red fox"
 msgstr ""
 
-#: planet/cd_finds.gd:496
+#: planet/cd_finds.gd:500
 msgid "A scratched CD lay under the trash."
 msgstr ""
 
-#: planet/cd_finds.gd:496
+#: planet/cd_finds.gd:500
 msgid "An old CD lay under the trash."
 msgstr ""
 
-#: planet/cd_finds.gd:605
+#: planet/cd_finds.gd:609
 msgid "Your CD case is full."
 msgstr ""
 
@@ -843,7 +843,7 @@ msgid "LIGHT  WATER  LIFE"
 msgstr ""
 
 #: planet/orbit_layers.gd:324 planet/sites/orbit_sites.gd:516 robots/sphere/command_overlay.gd:292
-#: robots/sphere/command_overlay.gd:373 story/treasures.gd:263 ui/bench_bots.gd:237
+#: robots/sphere/command_overlay.gd:373 story/treasures.gd:270 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
 msgstr ""
@@ -8476,15 +8476,15 @@ msgstr ""
 msgid "%s is finished. The crew is waiting near the pad."
 msgstr ""
 
-#: story/treasures.gd:374 tools/walk_treasures.gd:179
+#: story/treasures.gd:381 tools/walk_treasures.gd:179
 msgid "E   Pick up the CD"
 msgstr ""
 
-#: story/treasures.gd:375
+#: story/treasures.gd:382
 msgid "E   Pick up the %s"
 msgstr ""
 
-#: story/treasures.gd:530 systems/collection.gd:56 tools/walk_treasures.gd:111
+#: story/treasures.gd:537 systems/collection.gd:56 tools/walk_treasures.gd:111
 msgid "New for your Collection: %s. See it in the Codex ({open_juno})."
 msgstr ""
 
@@ -10074,7 +10074,7 @@ msgid "Grand Regatta"
 msgstr ""
 
 #: systems/tunes.gd:393
-msgid "To get this CD, first find Sunbaked by the landing pad."
+msgid "To get this CD, first find %s by the landing pad."
 msgstr ""
 
 #: systems/tunes.gd:397
@@ -10109,7 +10109,7 @@ msgstr ""
 msgid "Press %s to play it anywhere."
 msgstr ""
 
-#: systems/tunes.gd:471 systems/tunes.gd:776
+#: systems/tunes.gd:471 systems/tunes.gd:786
 msgid "New CD: %s by %s"
 msgstr ""
 
@@ -10125,23 +10125,23 @@ msgstr ""
 msgid "by %s, from %s"
 msgstr ""
 
-#: systems/tunes.gd:778
+#: systems/tunes.gd:788
 msgid "New CD found, playing now!"
 msgstr ""
 
-#: systems/tunes.gd:778
+#: systems/tunes.gd:788
 msgid "%s by %s"
 msgstr ""
 
-#: systems/tunes.gd:780
+#: systems/tunes.gd:790
 msgid "A song from three hundred years ago! Juno can play your CDs."
 msgstr ""
 
-#: systems/tunes.gd:781
+#: systems/tunes.gd:791
 msgid "A song from three hundred years ago!"
 msgstr ""
 
-#: systems/tunes.gd:782
+#: systems/tunes.gd:792
 msgid "Replay or switch songs"
 msgstr ""
 

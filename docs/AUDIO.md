@@ -51,7 +51,7 @@ player. See [DECISIONS.md](DECISIONS.md) for how the planet audio was designed.
   to sparse piano and fading at the landing. The title may shuffle the other recordings too.
 - **World and radio.** Clean Sweep and Morning Shift are Verdance tracks. Sunbaked, Dune Caravan
   and Strip Mine Shuffle are Ochre tracks available in the current shuffle. Finding the first
-  Sunbaked CD starts the world playlist. The background leaves space between songs. The radio can
+  CD, Dune Caravan, starts the world playlist. The background leaves space between songs. The radio can
   shuffle, repeat one song or stop. Selecting the song already playing preserves its position.
   A repeat fades at the seam without playing two copies together.
 - **Music direction.** The [existing Suno prompts](music/suno_prompts.json) specify plucky, bright

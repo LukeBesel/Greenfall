@@ -10,10 +10,10 @@ extends RefCounted
 ##      no CD lies there yet;
 ##   2. quit and Continue: still no song, and the minutes until the CD (first_cd.after_s) run on;
 ##   3. once they are over, the next trash Lumi scoops (move key, scoop held) has the CD under it and
-##      it flies to him: Sunbaked is the playing song at once, it is in the collection, and the
+##      it flies to him: Dune Caravan is the playing song at once, it is in the collection, and the
 ##      message names the radio key;
-##   4. the radio key opens the radio; Stop stops the song; picking Sunbaked plays it again;
-##   5. kill and Continue: the CD stays found, the radio is still on Sunbaked and it plays;
+##   4. the radio key opens the radio; Stop stops the song; picking Dune Caravan plays it again;
+##   5. kill and Continue: the CD stays found, the radio is still on Dune Caravan and it plays;
 ##   7. the first base upgrade stands the radio beside the workbench, and it plays there;
 ##   6. "Random songs": a song comes up by itself once the wait is over, never the one just heard.
 ## --walk-radio-old: instead of 2-7, a save from before 24 Dec, whose CD lies in a hex by the bin: it
@@ -49,7 +49,7 @@ static func run_dev(p_so: SliceOrbit) -> void:
 		await tree.create_timer(0.25).timeout
 	await tree.create_timer(1.0).timeout
 	var song: String = Tunes.first_cd_id()
-	_check(song == "sunbaked", "the first CD is Sunbaked and its file is there (%s)" % song)
+	_check(song == "dune_caravan", "the first CD is Dune Caravan and its file is there (%s)" % song)
 
 	# 1. Before the CD.
 	_check(not (await _disc(2)).is_finite() and CdFinds.first_s() > 0.0, "no CD lies there yet (%.0f s of play)" % CdFinds.first_s())
@@ -86,8 +86,8 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	_check(Tunes.first_cd_found(), "scooping trash turns the CD up, and it flies to him")
 	await _shot("cd_flying")
 	await _shot("cd_card")
-	_check(Tunes.now_playing() == song, "Sunbaked is the playing song at once (playing: '%s')" % Tunes.now_playing())
-	_check(Tunes.is_found(song) and song in Tunes.found(), "Sunbaked is in the collection")
+	_check(Tunes.now_playing() == song, "Dune Caravan is the playing song at once (playing: '%s')" % Tunes.now_playing())
+	_check(Tunes.is_found(song) and song in Tunes.found(), "Dune Caravan is in the collection")
 	var key: String = Settings.glyph(JunoHub.ACTION)
 	var cdf: Node = WalkHome.w.find_child("CdFinds", true, false)
 	var said: String = str(cdf.get("first_card_text"))
@@ -106,14 +106,14 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	_check(Tunes.now_playing() == "", "stopped stays stopped: no song comes by itself")
 	await _radio_pick(song)
 	await tree.create_timer(0.5).timeout
-	_check(Tunes.radio_mode() == song and Tunes.now_playing() == song, "picking Sunbaked on the radio plays it (mode %s, playing '%s')" % [Tunes.radio_mode(), Tunes.now_playing()])
+	_check(Tunes.radio_mode() == song and Tunes.now_playing() == song, "picking Dune Caravan on the radio plays it (mode %s, playing '%s')" % [Tunes.radio_mode(), Tunes.now_playing()])
 
 	# 5. Kill and Continue.
-	if not await WalkHome._reload("radio on Sunbaked", func() -> Dictionary: return _state()):
+	if not await WalkHome._reload("radio on Dune Caravan", func() -> Dictionary: return _state()):
 		return
 	await tree.create_timer(2.0).timeout
 	_check(Tunes.first_cd_found() and Tunes.is_found(song), "after Continue the CD stays found")
-	_check(Radio.playing() == song and Tunes.now_playing() == song, "after Continue the radio is still on Sunbaked and it plays (radio %s, playing '%s')" % [Radio.playing(), Tunes.now_playing()])
+	_check(Radio.playing() == song and Tunes.now_playing() == song, "after Continue the radio is still on Dune Caravan and it plays (radio %s, playing '%s')" % [Radio.playing(), Tunes.now_playing()])
 	_check(not (await _disc(1)).is_finite(), "after Continue no second CD lies there")
 
 	# 6. Back to random songs.
@@ -144,7 +144,7 @@ static func _old_spot() -> Vector3:
 
 
 static func _old_save(song: String) -> void:
-	CdFinds.pending()[CdFinds.FIRST_KEY + song] = {"hub": 0, "hex": OLD_HEX, "planet": "verdance", "first": true}
+	CdFinds.pending()[CdFinds.FIRST_KEY + "sunbaked"] = {"hub": 0, "hex": OLD_HEX, "planet": "verdance", "first": true}
 	Tunes.st().erase("first_s")
 	if not await WalkHome._reload("an earlier save, its CD by the bin", func() -> Dictionary: return _state()):
 		return
@@ -163,7 +163,7 @@ static func _old_save(song: String) -> void:
 	else:
 		await _drive_in(spot)
 		_check(Tunes.first_cd_found(), "driving into the CD picks it up")
-	_check(Tunes.now_playing() == song, "and Sunbaked plays ('%s')" % Tunes.now_playing())
+	_check(Tunes.now_playing() == song, "and Dune Caravan plays ('%s')" % Tunes.now_playing())
 	_check(cdf.get_node_or_null("FirstCdCard") != null and ("Juno" in cdf.first_card_text) == Glim.is_found(), "and the card shows, with Juno once he is found")
 	_check(not (await _disc(1)).is_finite() and not CdFinds.pending().keys().any(func(k: Variant) -> bool: return str(k).begins_with(CdFinds.FIRST_KEY)), "no CD is left behind")
 	_done()

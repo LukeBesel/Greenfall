@@ -165,11 +165,18 @@ static func cds(pid: String) -> Array[Dictionary]:
 	var sites: Array = planet_cfg(pid).get("cd_sites", [])
 	if sites.is_empty():
 		return out
-	var first: String = str(Tunes.cfg().get("first_cd", {}).get("song", ""))
+	var first: String = Tunes.first_cd_song()
+	var swap: String = str(Tunes.first_cd_cfg().get("old_song", ""))  # takes the base the first CD left empty
+	if swap == first or Tunes.found_on(swap) != Tunes.found_on(first) or not Tunes.has_file(swap):
+		swap = ""
 	var bonus: String = str(Tunes.cfg().get("first_cd", {}).get("bonus_track", ""))  # owned with the first CD: no base of its own
 	var i: int = 0
 	for s: Dictionary in Tunes.songs():
 		var sid: String = str(s["id"])
+		if swap != "" and sid in [first, swap]:
+			if sid == swap:
+				continue
+			sid = swap
 		if s.has("secret") or str(s.get("unlock", "cd")) != "cd" or Tunes.found_on(sid) != pid or sid == first or sid == bonus or not Tunes.has_file(sid):
 			continue
 		out.append({"id": "cd:" + sid, "cd": sid, "kind": "cd", "reveal": "clean", "site": int(sites[i]),
