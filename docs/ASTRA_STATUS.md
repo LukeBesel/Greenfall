@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 15:56 UTC
+26 December 2026 · 16:02 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -194,7 +194,7 @@ G181 covers both Parts balances on the survey and the flight card in #619. X07 i
 | G207 · return-finds-verdance | `team/astra-return-finds-verdance` | claimed | — | None, starting at `2a07d36d5` | Old saves keep their ids and spots; does not count against 100% of a finished save; reachable at Lumi's height; the Museum has a free place | None |
 | G208 · return-finds-ochre-tidewell | `team/astra-return-finds-ochre-tidewell` | claimed | — | None, starting at `2a07d36d5` | As above | None |
 | G209 · return-finds-rime | `team/astra-return-finds-rime` | claimed | — | None, starting at `2b18a3d71` | As above | None |
-| G202 · rime-leads-late | `team/astra-rime-leads-late` | claimed | — | None, starting at `a760f6878` | As above; Frost Flags only when the course is clear | None |
+| G202 · rime-leads-late | `team/astra-rime-leads-late` · [9effedfdd](https://github.com/LukeBesel/Greenfall/commit/9effedfdd32784680a1c2a4a2a6bd6d99c701a3c) | CODE READY | [#640](https://github.com/LukeBesel/Greenfall/pull/640) | Two readers. Across G201 and G202, 33 unique windows, 40/40 chapter steps excluded. 78 non-empty translated entries for this set. New checks for four finds, diary and foot race. | Godot, actual placement, quit/load and travel, High/Low screens not run. | Apply after #637. Only the last commit adds the late data and tests. |
 | X09 · return-find-reader | `team/astra-return-find-reader` | claimed | — | None, starting at `2a07d36d5` | Check old save slots and CD positions, live revealed glints after the story, achieved Museum progress and a return after loading. | None |
 | G203 · rime-pipe-walk | `team/astra-rime-pipe-walk` | claimed | — | None, starting at `9effedfdd` | Rules without the world; leave after two checks and come back; load; the rack already collected; never blocks the flight | None |
 
