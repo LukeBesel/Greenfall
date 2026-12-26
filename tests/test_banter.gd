@@ -8,6 +8,19 @@ const TAGS: Array[String] = ["juno", "idle", "walking", "full", "music", "night"
 
 const LATER: Array[String] = ["ochre", "tidewell", "rime", "anvil"]
 
+const PLACES: Dictionary = {
+	"near_verdance_7": "Gantry Crane",
+	"near_verdance_5": "Last Bus",
+	"near_ochre_7": "Sun-Glass Flats",
+	"near_ochre_5": "Haul Truck OH-7",
+	"near_tidewell_5": "Bell Buoy",
+	"near_tidewell_7": "Old Ferry Dock",
+	"near_rime_5": "The Borehole",
+	"near_rime_14": "Weather Hut",
+	"near_anvil_11": "Great Funnel",
+	"near_anvil_14": "Flue Bridge",
+}
+
 var _saved: Dictionary
 var _planet: String
 
@@ -70,7 +83,7 @@ func test_the_lines_are_well_formed() -> void:
 		var when: Array = m.get("when", [])
 		for t: String in when:
 			t = t.trim_prefix("!")
-			assert_true(t in TAGS or (t.begins_with("egg_") and t.trim_prefix("egg_") in eggs), "%s: tag %s" % [m["id"], t])
+			assert_true(t in TAGS or t in PLACES or (t.begins_with("egg_") and t.trim_prefix("egg_") in eggs), "%s: tag %s" % [m["id"], t])
 		assert_between((m["beats"] as Array).size(), 1, 5, m["id"])
 		for b: Dictionary in m["beats"]:
 			var who: String = b.keys()[0]
@@ -202,6 +215,65 @@ func test_old_save_gets_reactions_then_old_chats_then_the_four_here() -> void:
 		var again: Dictionary = b.pick(true)
 		assert_false(again.is_empty())
 		assert_false(again.has("planet") or again.get("react", false))
+
+
+func test_each_place_has_one_chat_that_names_the_actual_hub_or_landmark() -> void:
+	var found: Array = []
+	for m: Dictionary in Banter.moments():
+		for tag: String in m.get("when", []):
+			if not tag.begins_with("near_"):
+				continue
+			assert_false(tag in found, tag)
+			found.append(tag)
+			if not PLACES.has(tag):
+				fail_test(tag)
+				continue
+			var parts: PackedStringArray = tag.split("_")
+			var hub: Dictionary = HubPlan.entry(parts[1], int(parts[2]))
+			var landmark: Dictionary = hub.get("landmark", {})
+			assert_true(PLACES[tag] in [hub.get("name"), landmark.get("name")], tag)
+			assert_eq(m["id"], tag.replace("near_", "place_"))
+			assert_eq(m["when"], ["juno", tag])
+			assert_true(m.get("react", false), tag)
+			var named: bool = false
+			var voices: Dictionary = {}
+			for line: Dictionary in m["beats"]:
+				for who: String in line:
+					voices[who] = true
+					if str(line[who]).contains(str(PLACES[tag])):
+						named = true
+			assert_true(named, tag)
+			assert_true(voices.has("lumi") and voices.has("juno"), tag)
+	assert_eq(found.size(), 10)
+
+
+func test_places_require_the_exact_tag_and_juno_and_survive_a_repeat_cycle() -> void:
+	var b := _new()
+	Banter.st()["heard"] = 1
+	for tag: String in PLACES:
+		var id: String = tag.replace("near_", "place_")
+		var m: Dictionary = Banter._by_id(id)
+		assert_false(m.is_empty(), id)
+		if m.is_empty():
+			return
+		b.on = [tag]
+		assert_false(b.fits(m), "no Juno")
+		for other: String in PLACES:
+			b.on = ["juno", other]
+			assert_eq(b.fits(m), other == tag, tag)
+		b.on = ["juno", tag]
+		assert_eq(b.pick(false).get("id", ""), id)
+		_heard(b, m)
+		assert_eq(b.pick(false), {}, id)
+	GameState.from_dict(JSON.parse_string(JSON.stringify(GameState.to_dict())))
+	for old: Dictionary in Banter.moments():
+		if not old.get("react", false):
+			Banter.mark_seen(old["id"])
+	assert_eq(b.pick(true), {}, "the repeatable chats reset")
+	for tag: String in PLACES:
+		b.on = ["juno", tag]
+		assert_has(Banter.st()["seen"], tag.replace("near_", "place_"))
+		assert_eq(b.pick(false), {}, tag)
 
 
 func test_what_just_happened_goes_first() -> void:

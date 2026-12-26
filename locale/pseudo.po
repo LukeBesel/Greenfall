@@ -18862,6 +18862,90 @@ msgstr "[Ŵĥàţ àbôûţ ţĥé éçĥô? ~~~~]"
 msgid "We get along."
 msgstr "[Ŵé ĝéţ àļôñĝ. ~~]"
 
+#: data/banter.json:moments[place_verdance_7].beats[0].lumi
+msgid "How did they get the cab up on the Gantry Crane?"
+msgstr "[Ĥôŵ ðîð ţĥéý ĝéţ ţĥé çàb ûþ ôñ ţĥé Ĝàñţŕý Çŕàñé? ~~~~~~~~~~~~~~]"
+
+#: data/banter.json:moments[place_verdance_7].beats[1].juno
+msgid "With a slightly taller crane."
+msgstr "[Ŵîţĥ à šļîĝĥţļý ţàļļéŕ çŕàñé. ~~~~~~~]"
+
+#: data/banter.json:moments[place_verdance_5].beats[0].lumi
+msgid "Can we still catch the Last Bus?"
+msgstr "[Çàñ ŵé šţîļļ çàţçĥ ţĥé Ļàšţ Bûš? ~~~~~~~~]"
+
+#: data/banter.json:moments[place_verdance_5].beats[1].juno
+msgid "We've got time for a nap."
+msgstr "[Ŵé'vé ĝôţ ţîmé ƒôŕ à ñàþ. ~~~~~~]"
+
+#: data/banter.json:moments[place_ochre_7].beats[0].juno
+msgid "The Sun-Glass Flats used to be sand."
+msgstr "[Ţĥé Šûñ-Ĝļàšš Fļàţš ûšéð ţô bé šàñð. ~~~~~~~~~~]"
+
+#: data/banter.json:moments[place_ochre_7].beats[1].lumi
+msgid "Someone left both suns on."
+msgstr "[Šôméôñé ļéƒţ bôţĥ šûñš ôñ. ~~~~~~]"
+
+#: data/banter.json:moments[place_ochre_5].beats[0].lumi
+msgid "How do you change a tyre on Haul Truck OH-7?"
+msgstr "[Ĥôŵ ðô ýôû çĥàñĝé à ţýŕé ôñ Ĥàûļ Ţŕûçķ ÔĤ-7? ~~~~~~~~~~~~]"
+
+#: data/banter.json:moments[place_ochre_5].beats[1].juno
+msgid "I'd change trucks."
+msgstr "[Î'ð çĥàñĝé ţŕûçķš. ~~~]"
+
+#: data/banter.json:moments[place_tidewell_5].beats[0].lumi
+msgid "Who gets the night shift at the Bell Buoy?"
+msgstr "[Ŵĥô ĝéţš ţĥé ñîĝĥţ šĥîƒţ àţ ţĥé Béļļ Bûôý? ~~~~~~~~~~~~]"
+
+#: data/banter.json:moments[place_tidewell_5].beats[1].juno
+msgid "The sea does."
+msgstr "[Ţĥé šéà ðôéš. ~~]"
+
+#: data/banter.json:moments[place_tidewell_7].beats[0].juno
+msgid "Two tickets from Old Ferry Dock, please."
+msgstr "[Ţŵô ţîçķéţš ƒŕôm Ôļð Féŕŕý Ðôçķ, þļéàšé. ~~~~~~~~~~~]"
+
+#: data/banter.json:moments[place_tidewell_7].beats[1].lumi
+msgid "You go free. You're luggage."
+msgstr "[Ýôû ĝô ƒŕéé. Ýôû'ŕé ļûĝĝàĝé. ~~~~~~~]"
+
+#: data/banter.json:moments[place_rime_5].beats[0].lumi
+msgid "The Borehole just swallowed a bolt."
+msgstr "[Ţĥé Bôŕéĥôļé ĵûšţ šŵàļļôŵéð à bôļţ. ~~~~~~~~~]"
+
+#: data/banter.json:moments[place_rime_5].beats[1].juno
+msgid "How deep is it?"
+msgstr "[Ĥôŵ ðééþ îš îţ? ~~]"
+
+#: data/banter.json:moments[place_rime_5].beats[2].lumi
+msgid "I'm still listening."
+msgstr "[Î'm šţîļļ ļîšţéñîñĝ. ~~~~]"
+
+#: data/banter.json:moments[place_rime_14].beats[0].juno
+msgid "The Weather Hut kept a log. Cold. Cold. Cold."
+msgstr "[Ţĥé Ŵéàţĥéŕ Ĥûţ ķéþţ à ļôĝ. Çôļð. Çôļð. Çôļð. ~~~~~~~~~~~~~]"
+
+#: data/banter.json:moments[place_rime_14].beats[1].lumi
+msgid "They could've used a stamp."
+msgstr "[Ţĥéý çôûļð'vé ûšéð à šţàmþ. ~~~~~~]"
+
+#: data/banter.json:moments[place_anvil_11].beats[0].lumi
+msgid "The Great Funnel would make a good hat."
+msgstr "[Ţĥé Ĝŕéàţ Fûññéļ ŵôûļð màķé à ĝôôð ĥàţ. ~~~~~~~~~~~]"
+
+#: data/banter.json:moments[place_anvil_11].beats[1].juno
+msgid "Until it rains."
+msgstr "[Ûñţîļ îţ ŕàîñš. ~~]"
+
+#: data/banter.json:moments[place_anvil_14].beats[0].lumi
+msgid "Why build the Flue Bridge so high up?"
+msgstr "[Ŵĥý bûîļð ţĥé Fļûé Bŕîðĝé šô ĥîĝĥ ûþ? ~~~~~~~~~~]"
+
+#: data/banter.json:moments[place_anvil_14].beats[1].juno
+msgid "The chimneys wanted to hold hands."
+msgstr "[Ţĥé çĥîmñéýš ŵàñţéð ţô ĥôļð ĥàñðš. ~~~~~~~~~]"
+
 #: data/bloom.json:milestones[first_meadow].desc
 msgid "25 Thriving hexes anywhere on Verdance."
 msgstr "[25 Ţĥŕîvîñĝ ĥéxéš àñýŵĥéŕé ôñ Véŕðàñçé. ~~~~~~~~~~~]"

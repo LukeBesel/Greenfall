@@ -18865,6 +18865,90 @@ msgstr "Und das Echo?"
 msgid "We get along."
 msgstr "Wir verstehen uns gut."
 
+#: data/banter.json:moments[place_verdance_7].beats[0].lumi
+msgid "How did they get the cab up on the Gantry Crane?"
+msgstr "Wie haben sie die Kabine auf den Portalkran gehievt?"
+
+#: data/banter.json:moments[place_verdance_7].beats[1].juno
+msgid "With a slightly taller crane."
+msgstr "Mit einem etwas höheren Kran."
+
+#: data/banter.json:moments[place_verdance_5].beats[0].lumi
+msgid "Can we still catch the Last Bus?"
+msgstr "Kriegen wir den letzten Bus noch?"
+
+#: data/banter.json:moments[place_verdance_5].beats[1].juno
+msgid "We've got time for a nap."
+msgstr "Zeit für ein Nickerchen haben wir noch."
+
+#: data/banter.json:moments[place_ochre_7].beats[0].juno
+msgid "The Sun-Glass Flats used to be sand."
+msgstr "Die Sonnenglasebene war mal Sand."
+
+#: data/banter.json:moments[place_ochre_7].beats[1].lumi
+msgid "Someone left both suns on."
+msgstr "Da hat jemand beide Sonnen angelassen."
+
+#: data/banter.json:moments[place_ochre_5].beats[0].lumi
+msgid "How do you change a tyre on Haul Truck OH-7?"
+msgstr "Wie wechselt man am Muldenkipper OH-7 einen Reifen?"
+
+#: data/banter.json:moments[place_ochre_5].beats[1].juno
+msgid "I'd change trucks."
+msgstr "Ich würde den Muldenkipper wechseln."
+
+#: data/banter.json:moments[place_tidewell_5].beats[0].lumi
+msgid "Who gets the night shift at the Bell Buoy?"
+msgstr "Wer hat an der Glockentonne Nachtschicht?"
+
+#: data/banter.json:moments[place_tidewell_5].beats[1].juno
+msgid "The sea does."
+msgstr "Das Meer."
+
+#: data/banter.json:moments[place_tidewell_7].beats[0].juno
+msgid "Two tickets from Old Ferry Dock, please."
+msgstr "Zwei Fahrkarten vom Alten Fähranleger, bitte."
+
+#: data/banter.json:moments[place_tidewell_7].beats[1].lumi
+msgid "You go free. You're luggage."
+msgstr "Du fährst umsonst. Du bist Gepäck."
+
+#: data/banter.json:moments[place_rime_5].beats[0].lumi
+msgid "The Borehole just swallowed a bolt."
+msgstr "Das Bohrloch hat gerade eine Schraube verschluckt."
+
+#: data/banter.json:moments[place_rime_5].beats[1].juno
+msgid "How deep is it?"
+msgstr "Wie tief ist es?"
+
+#: data/banter.json:moments[place_rime_5].beats[2].lumi
+msgid "I'm still listening."
+msgstr "Ich lausche noch."
+
+#: data/banter.json:moments[place_rime_14].beats[0].juno
+msgid "The Weather Hut kept a log. Cold. Cold. Cold."
+msgstr "Im Buch der Wetterhütte steht immer nur kalt, kalt, kalt."
+
+#: data/banter.json:moments[place_rime_14].beats[1].lumi
+msgid "They could've used a stamp."
+msgstr "Ein Stempel hätte es auch getan."
+
+#: data/banter.json:moments[place_anvil_11].beats[0].lumi
+msgid "The Great Funnel would make a good hat."
+msgstr "Der Große Trichter gäbe einen guten Hut ab."
+
+#: data/banter.json:moments[place_anvil_11].beats[1].juno
+msgid "Until it rains."
+msgstr "Bis es regnet."
+
+#: data/banter.json:moments[place_anvil_14].beats[0].lumi
+msgid "Why build the Flue Bridge so high up?"
+msgstr "Warum ist die Schornsteinbrücke so weit oben?"
+
+#: data/banter.json:moments[place_anvil_14].beats[1].juno
+msgid "The chimneys wanted to hold hands."
+msgstr "Die Schornsteine wollten Händchen halten."
+
 #: data/bloom.json:milestones[first_meadow].desc
 msgid "25 Thriving hexes anywhere on Verdance."
 msgstr "25 blühende Hexfelder irgendwo auf Verdance."

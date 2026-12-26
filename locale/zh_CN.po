@@ -18831,6 +18831,90 @@ msgstr "那回声呢？"
 msgid "We get along."
 msgstr "我俩挺合得来。"
 
+#: data/banter.json:moments[place_verdance_7].beats[0].lumi
+msgid "How did they get the cab up on the Gantry Crane?"
+msgstr "龙门吊的驾驶室是怎么装上去的？"
+
+#: data/banter.json:moments[place_verdance_7].beats[1].juno
+msgid "With a slightly taller crane."
+msgstr "用一台稍微高一点的吊车。"
+
+#: data/banter.json:moments[place_verdance_5].beats[0].lumi
+msgid "Can we still catch the Last Bus?"
+msgstr "我们还赶得上末班车吗？"
+
+#: data/banter.json:moments[place_verdance_5].beats[1].juno
+msgid "We've got time for a nap."
+msgstr "先睡一觉都来得及。"
+
+#: data/banter.json:moments[place_ochre_7].beats[0].juno
+msgid "The Sun-Glass Flats used to be sand."
+msgstr "日光玻璃平原以前全是沙子。"
+
+#: data/banter.json:moments[place_ochre_7].beats[1].lumi
+msgid "Someone left both suns on."
+msgstr "有人忘了关那两个太阳。"
+
+#: data/banter.json:moments[place_ochre_5].beats[0].lumi
+msgid "How do you change a tyre on Haul Truck OH-7?"
+msgstr "矿用卡车 OH-7 的轮胎怎么换？"
+
+#: data/banter.json:moments[place_ochre_5].beats[1].juno
+msgid "I'd change trucks."
+msgstr "要是我，直接换车。"
+
+#: data/banter.json:moments[place_tidewell_5].beats[0].lumi
+msgid "Who gets the night shift at the Bell Buoy?"
+msgstr "钟浮标那边谁值夜班？"
+
+#: data/banter.json:moments[place_tidewell_5].beats[1].juno
+msgid "The sea does."
+msgstr "大海。"
+
+#: data/banter.json:moments[place_tidewell_7].beats[0].juno
+msgid "Two tickets from Old Ferry Dock, please."
+msgstr "两张从旧渡口出发的票，谢谢。"
+
+#: data/banter.json:moments[place_tidewell_7].beats[1].lumi
+msgid "You go free. You're luggage."
+msgstr "你是行李，免票。"
+
+#: data/banter.json:moments[place_rime_5].beats[0].lumi
+msgid "The Borehole just swallowed a bolt."
+msgstr "钻井刚吞了一颗螺丝。"
+
+#: data/banter.json:moments[place_rime_5].beats[1].juno
+msgid "How deep is it?"
+msgstr "有多深？"
+
+#: data/banter.json:moments[place_rime_5].beats[2].lumi
+msgid "I'm still listening."
+msgstr "还在听呢。"
+
+#: data/banter.json:moments[place_rime_14].beats[0].juno
+msgid "The Weather Hut kept a log. Cold. Cold. Cold."
+msgstr "气象小屋有本日志。冷。冷。冷。"
+
+#: data/banter.json:moments[place_rime_14].beats[1].lumi
+msgid "They could've used a stamp."
+msgstr "刻个章就行了。"
+
+#: data/banter.json:moments[place_anvil_11].beats[0].lumi
+msgid "The Great Funnel would make a good hat."
+msgstr "大漏斗倒是顶好帽子。"
+
+#: data/banter.json:moments[place_anvil_11].beats[1].juno
+msgid "Until it rains."
+msgstr "下雨就知道了。"
+
+#: data/banter.json:moments[place_anvil_14].beats[0].lumi
+msgid "Why build the Flue Bridge so high up?"
+msgstr "烟囱桥为什么架得那么高？"
+
+#: data/banter.json:moments[place_anvil_14].beats[1].juno
+msgid "The chimneys wanted to hold hands."
+msgstr "两根烟囱想牵手。"
+
 #: data/bloom.json:milestones[first_meadow].desc
 msgid "25 Thriving hexes anywhere on Verdance."
 msgstr "Verdance 上任意地方的 25 个繁茂六角格。"
