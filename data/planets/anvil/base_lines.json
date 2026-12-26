@@ -26,7 +26,7 @@
   "wake": "The valves are open, so let's wake the Pump House. Mind your feet, it may splash."
  },
  "6": {
-  "bin": "A harbour with no water in it. At least the trash bin won't float away.",
+  "bin": "A canal with no water in it. At least the trash bin won't float away.",
   "clear": "Clear the hexes round the Ship Loader. The barges will wait, they have no choice.",
   "wake": "The barges are tied up with new rope. Let's wake the Ship Loader!"
  },
@@ -41,14 +41,14 @@
   "wake": "The Smelter Frame is ready. A hall with no roof gets all the sun."
  },
  "9": {
-  "bin": "I can't see the top of it from here. I can see a spot for the trash bin.",
+  "bin": "I think this chimney holds up the sky. Trash bin first, just in case.",
   "clear": "Clear the hexes round the Foundry Tower. We only do the bottom, it's very tall.",
-  "wake": "The logbooks have gone up, so let's wake the Foundry Tower. After you, Lumi."
+  "wake": "The Foundry Tower is ready. After you, Lumi, I'm still looking up."
  },
  "10": {
   "bin": "There are wagons parked on that hill. Let's build the trash bin to one side.",
   "clear": "Clear the hexes round the Signal Box. It needs a good view of that hill.",
-  "wake": "The points are set, so let's wake the Signal Box. Then we get off the track."
+  "wake": "That was the last lever, so let's wake the Signal Box. Then we get off the track."
  },
  "11": {
   "bin": "The funnels look up, and we look down. Trash bin first.",
@@ -68,7 +68,7 @@
  "14": {
   "bin": "Two chimneys, and a gap where they held hands. Trash bin first.",
   "clear": "Clear the hexes round the Flue Bridge. One chimney can't reach the other on its own.",
-  "wake": "We have every beam, so let's wake the Flue Bridge. They've missed each other."
+  "wake": "Let's wake the Flue Bridge. Those two chimneys have missed each other."
  },
  "15": {
   "bin": "Steel ribbon everywhere, like after a birthday. Trash bin first.",
@@ -76,13 +76,13 @@
   "wake": "The Looping Tower is ready. One last ribbon, and then it can rest."
  },
  "16": {
-  "bin": "Black glass, and it shines. There are two of you now! Trash bin first.",
+  "bin": "Look, there's a Lumi in the black glass. Now there are two of you! Trash bin first.",
   "clear": "Clear the hexes round the Glass Face. It's sharp, so let the scoop do the work.",
   "wake": "The pots have their water, so let's wake the Glass Face. Smile, it'll smile back."
  },
  "17": {
   "bin": "Eight beds for eight engines, and nobody tidied up. Trash bin first.",
-  "clear": "Clear the hexes round the Roundhouse. These wheel tracks look new, don't they?",
+  "clear": "Clear the hexes round the Roundhouse. An engine needs plenty of room to turn.",
   "wake": "The wheels are oiled. Let's wake the Roundhouse and give everyone a turn."
  },
  "18": {

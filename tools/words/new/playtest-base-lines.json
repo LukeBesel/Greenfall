@@ -111,13 +111,13 @@
   "pt_BR": "Limpe os hexágonos em volta do Caminhão de mineração OH-7. Há pegadas bem pequenas perto do para-choque dele.",
   "zh_CN": "清理矿用卡车 OH-7 周围的六角格。他的保险杠旁边有很小很小的脚印。"
  },
- "Let's wake Haul Truck OH-7. Gently, he still thinks he's on shift.": {
-  "de": "Wecken wir Muldenkipper OH-7. Aber sanft, er glaubt, er hat noch Schicht.",
-  "es": "Despertemos al Camión minero OH-7. Con cuidado, aún cree que está de turno.",
-  "fr": "Réveillons le Camion minier OH-7. Doucement, il se croit encore en service.",
-  "ja": "鉱山ダンプOH-7を起こそう。そっとね。まだ仕事中のつもりなんだ。",
-  "pt_BR": "Vamos acordar o Caminhão de mineração OH-7. Com jeitinho, ele ainda acha que está no turno.",
-  "zh_CN": "唤醒矿用卡车 OH-7 吧。轻一点，他还以为自己在上班呢。"
+ "Let's wake Haul Truck OH-7. That was a very long lunch break.": {
+  "de": "Wecken wir Muldenkipper OH-7. Das war eine sehr lange Mittagspause.",
+  "es": "Despertemos al Camión minero OH-7. Ha sido una pausa para comer muy larga.",
+  "fr": "Réveillons le Camion minier OH-7. Quelle longue pause déjeuner !",
+  "ja": "鉱山ダンプOH-7を起こそう。ずいぶん長いお昼休みだったね。",
+  "pt_BR": "Vamos acordar o Caminhão de mineração OH-7. Foi um intervalo de almoço bem comprido.",
+  "zh_CN": "唤醒矿用卡车 OH-7 吧。这个午休可真长。"
  },
  "Even the sand is black here, and soon I will be too. Trash bin first.": {
   "de": "Hier ist sogar der Sand schwarz, und ich bin es auch bald. Erst die Mülltonne.",
@@ -551,13 +551,13 @@
   "pt_BR": "As válvulas estão abertas, então vamos acordar a Casa de bombas. Cuidado com os pés, pode respingar.",
   "zh_CN": "阀门都开了，唤醒水泵房吧。小心脚下，可能会溅水。"
  },
- "A harbour with no water in it. At least the trash bin won't float away.": {
-  "de": "Ein Hafen ohne Wasser. Wenigstens schwimmt uns die Mülltonne nicht weg.",
-  "es": "Un puerto sin agua. Al menos el contenedor no se irá flotando.",
-  "fr": "Un port sans eau. Au moins, la poubelle ne partira pas à la dérive.",
-  "ja": "水のない港か。でも、ゴミ箱が流されなくてすむね。",
-  "pt_BR": "Um porto sem água. Pelo menos a lixeira não vai sair boiando.",
-  "zh_CN": "一个没有水的港口。至少垃圾桶不会漂走。"
+ "A canal with no water in it. At least the trash bin won't float away.": {
+  "de": "Ein Kanal ohne Wasser. Wenigstens schwimmt uns die Mülltonne nicht weg.",
+  "es": "Un canal sin agua. Al menos el contenedor no se irá flotando.",
+  "fr": "Un canal sans eau. Au moins, la poubelle ne partira pas à la dérive.",
+  "ja": "水のない運河か。でも、ゴミ箱が流されなくてすむね。",
+  "pt_BR": "Um canal sem água. Pelo menos a lixeira não vai sair boiando.",
+  "zh_CN": "一条没有水的运河。至少垃圾桶不会漂走。"
  },
  "Clear the hexes round the Ship Loader. The barges will wait, they have no choice.": {
   "de": "Räum die Hexfelder um den Schiffsbelader. Die Kähne warten, sie haben keine Wahl.",
@@ -592,9 +592,9 @@
   "zh_CN": "清理熔岩锻炉周围的六角格。脚底发热的话，就别停下来。"
  },
  "The gates are shut, so let's wake the Lava Forge. Then it can slow down at last.": {
-  "de": "Die Tore sind zu, also wecken wir die Lavaschmiede. Dann kann sie es endlich langsamer angehen.",
+  "de": "Die Schieber sind zu, also wecken wir die Lavaschmiede. Dann kann sie es endlich langsamer angehen.",
   "es": "Las compuertas están cerradas: despertemos la Forja de lava. Así por fin podrá ir más despacio.",
-  "fr": "Les portes sont fermées, alors réveillons la Forge de lave. Elle pourra enfin ralentir.",
+  "fr": "Les vannes sont fermées, alors réveillons la Forge de lave. Elle pourra enfin ralentir.",
   "ja": "ゲートは閉まった。溶岩フォージを起こそう。これでやっと、ゆっくりできるね。",
   "pt_BR": "As comportas estão fechadas, então vamos acordar a Forja de lava. Aí ela enfim pode ir mais devagar.",
   "zh_CN": "闸门都关上了，唤醒熔岩锻炉吧。它终于可以慢下来了。"
@@ -623,13 +623,13 @@
   "pt_BR": "A Estrutura da fundição está pronta. Um galpão sem telhado recebe todo o sol.",
   "zh_CN": "冶炼厂框架准备好了。没有屋顶的大厅，能晒到所有的太阳。"
  },
- "I can't see the top of it from here. I can see a spot for the trash bin.": {
-  "de": "Die Spitze sehe ich von hier nicht. Aber einen Platz für die Mülltonne sehe ich.",
-  "es": "Desde aquí no veo la punta. Pero sí veo un sitio para el contenedor.",
-  "fr": "D'ici, je n'en vois pas le sommet. Mais je vois une place pour la poubelle.",
-  "ja": "ここからじゃ、てっぺんが見えないよ。ゴミ箱の場所なら見えるけどね。",
-  "pt_BR": "Daqui não vejo o topo. Mas vejo um lugar para a lixeira.",
-  "zh_CN": "从这里看不到塔顶。不过我看到了一个放垃圾桶的好地方。"
+ "I think this chimney holds up the sky. Trash bin first, just in case.": {
+  "de": "Ich glaube, dieser Schornstein hält den Himmel hoch. Erst die Mülltonne, sicher ist sicher.",
+  "es": "Creo que esta chimenea sostiene el cielo. Primero el contenedor, por si acaso.",
+  "fr": "Je crois que cette cheminée porte le ciel. D'abord la poubelle, au cas où.",
+  "ja": "この煙突が、空を支えてるんじゃないかな。念のため、まずゴミ箱。",
+  "pt_BR": "Acho que esta chaminé segura o céu. Primeiro a lixeira, só por garantia.",
+  "zh_CN": "我看是这座烟囱撑着天空。先建垃圾桶，以防万一。"
  },
  "Clear the hexes round the Foundry Tower. We only do the bottom, it's very tall.": {
   "de": "Räum die Hexfelder um den Gießereiturm. Nur unten, er ist sehr hoch.",
@@ -639,21 +639,21 @@
   "pt_BR": "Limpe os hexágonos em volta da Torre da fundição. Só a parte de baixo, ela é muito alta.",
   "zh_CN": "清理铸造塔周围的六角格。只清下面就好，它太高了。"
  },
- "The logbooks have gone up, so let's wake the Foundry Tower. After you, Lumi.": {
-  "de": "Die Bücher sind oben, also wecken wir den Gießereiturm. Nach dir, Lumi.",
-  "es": "Los libros ya están arriba, así que despertemos la Torre de la fundición. Tú primero, Lumi.",
-  "fr": "Les registres sont en haut, alors réveillons la Tour de la fonderie. Après toi, Lumi.",
-  "ja": "帳簿は上に届いた。鋳造タワーを起こそう。お先にどうぞ、Lumi。",
-  "pt_BR": "Os livros já subiram, então vamos acordar a Torre da fundição. Você primeiro, Lumi.",
-  "zh_CN": "账簿都送上去了，唤醒铸造塔吧。你先请，Lumi。"
+ "The Foundry Tower is ready. After you, Lumi, I'm still looking up.": {
+  "de": "Der Gießereiturm ist bereit. Nach dir, Lumi, ich schaue noch nach oben.",
+  "es": "La Torre de la fundición está lista. Tú primero, Lumi, yo sigo mirando hacia arriba.",
+  "fr": "La Tour de la fonderie est prête. Après toi, Lumi, je regarde encore en l'air.",
+  "ja": "鋳造タワーは準備できたよ。お先にどうぞ、Lumi。ぼくはまだ見上げてるから。",
+  "pt_BR": "A Torre da fundição está pronta. Você primeiro, Lumi, eu ainda estou olhando para cima.",
+  "zh_CN": "铸造塔准备好了。你先请，Lumi，我还在抬头看呢。"
  },
  "There are wagons parked on that hill. Let's build the trash bin to one side.": {
-  "de": "Auf dem Hügel da stehen Waggons. Bauen wir die Mülltonne lieber etwas daneben.",
+  "de": "Auf dem Hügel da stehen Wagen. Bauen wir die Mülltonne lieber etwas daneben.",
   "es": "Hay vagones aparcados en esa cuesta. Montemos el contenedor un poco a un lado.",
   "fr": "Il y a des wagons garés sur cette pente. Construisons la poubelle un peu sur le côté.",
   "ja": "あの坂に貨車が止まってる。ゴミ箱は、ちょっと横に建てよう。",
   "pt_BR": "Há vagões parados naquela ladeira. Vamos montar a lixeira um pouco para o lado.",
-  "zh_CN": "那个坡上停着车厢。我们把垃圾桶建在旁边一点吧。"
+  "zh_CN": "那个坡上停着货车。我们把垃圾桶建在旁边一点吧。"
  },
  "Clear the hexes round the Signal Box. It needs a good view of that hill.": {
   "de": "Räum die Hexfelder um das Stellwerk. Es braucht einen guten Blick auf den Hügel.",
@@ -663,13 +663,13 @@
   "pt_BR": "Limpe os hexágonos em volta da Cabine de sinalização. Ela precisa ver bem aquela ladeira.",
   "zh_CN": "清理信号楼周围的六角格。它得把那个坡看得清清楚楚。"
  },
- "The points are set, so let's wake the Signal Box. Then we get off the track.": {
-  "de": "Die Weichen sind gestellt, also wecken wir das Stellwerk. Und dann runter vom Gleis.",
-  "es": "Las agujas están puestas: despertemos la Caseta de señales. Y luego, fuera de la vía.",
-  "fr": "Les aiguillages sont en place, alors réveillons le Poste d'aiguillage. Ensuite, on quitte la voie.",
-  "ja": "ポイントは切りかえた。信号扱い所を起こそう。そのあとは、線路から離れようね。",
-  "pt_BR": "As agulhas estão no lugar, então vamos acordar a Cabine de sinalização. Depois a gente sai do trilho.",
-  "zh_CN": "道岔都扳好了，唤醒信号楼吧。然后我们就离开轨道。"
+ "That was the last lever, so let's wake the Signal Box. Then we get off the track.": {
+  "de": "Das war der letzte Hebel, also wecken wir das Stellwerk. Und dann runter vom Gleis.",
+  "es": "Era la última palanca: despertemos la Caseta de señales. Y luego, fuera de la vía.",
+  "fr": "C'était le dernier levier, alors réveillons le Poste d'aiguillage. Ensuite, on quitte la voie.",
+  "ja": "レバーはこれで最後。信号扱い所を起こそう。そのあとは、線路から離れようね。",
+  "pt_BR": "Era a última alavanca, então vamos acordar a Cabine de sinalização. Depois a gente sai do trilho.",
+  "zh_CN": "拉杆都扳过了，唤醒信号楼吧。然后我们就离开轨道。"
  },
  "The funnels look up, and we look down. Trash bin first.": {
   "de": "Die Trichter schauen nach oben, und wir schauen nach unten. Erst die Mülltonne.",
@@ -759,13 +759,13 @@
   "pt_BR": "Limpe os hexágonos em volta da Ponte das chaminés. Sozinha, uma não alcança a outra.",
   "zh_CN": "清理烟囱桥周围的六角格。一座烟囱自己可够不着另一座。"
  },
- "We have every beam, so let's wake the Flue Bridge. They've missed each other.": {
-  "de": "Wir haben alle Träger, also wecken wir die Schornsteinbrücke. Die zwei haben sich vermisst.",
-  "es": "Ya tenemos todas las vigas: despertemos el Puente de las chimeneas. Se han echado de menos.",
-  "fr": "On a toutes les poutres, alors réveillons le Pont des cheminées. Elles se sont manqué.",
-  "ja": "はりは全部そろった。煙突の橋を起こそう。ふたりとも、さみしかったと思うよ。",
-  "pt_BR": "Temos todas as vigas, então vamos acordar a Ponte das chaminés. Elas sentiram saudade uma da outra.",
-  "zh_CN": "钢梁都齐了，唤醒烟囱桥吧。它们一定很想念对方。"
+ "Let's wake the Flue Bridge. Those two chimneys have missed each other.": {
+  "de": "Wecken wir die Schornsteinbrücke. Die zwei Schornsteine haben sich vermisst.",
+  "es": "Despertemos el Puente de las chimeneas. Las dos se han echado de menos.",
+  "fr": "Réveillons le Pont des cheminées. Ces deux-là se sont manqué.",
+  "ja": "煙突の橋を起こそう。ふたりとも、さみしかったと思うよ。",
+  "pt_BR": "Vamos acordar a Ponte das chaminés. As duas sentiram saudade uma da outra.",
+  "zh_CN": "唤醒烟囱桥吧。两座烟囱一定很想念对方。"
  },
  "Steel ribbon everywhere, like after a birthday. Trash bin first.": {
   "de": "Überall Stahlband, wie nach einem Geburtstag. Erst die Mülltonne.",
@@ -791,13 +791,13 @@
   "pt_BR": "A Torre de laços está pronta. Uma última fita, e depois ela pode descansar.",
   "zh_CN": "活套塔准备好了。最后一条钢带，然后它就能休息了。"
  },
- "Black glass, and it shines. There are two of you now! Trash bin first.": {
-  "de": "Schwarzes Glas, und es glänzt. Jetzt gibt es dich zweimal! Erst die Mülltonne.",
-  "es": "Vidrio negro, y brilla. ¡Ahora hay dos como tú! Primero el contenedor.",
-  "fr": "Du verre noir, et il brille. Maintenant, il y a deux Lumi ! D'abord la poubelle.",
-  "ja": "黒いガラスがぴかぴかだ。きみがふたりいるよ！まずゴミ箱。",
-  "pt_BR": "Vidro preto, e ele brilha. Agora existem dois de você! Primeiro a lixeira.",
-  "zh_CN": "黑色的玻璃，亮闪闪的。现在有两个你了！先建垃圾桶。"
+ "Look, there's a Lumi in the black glass. Now there are two of you! Trash bin first.": {
+  "de": "Schau, im schwarzen Glas ist ein Lumi. Jetzt gibt es dich zweimal! Erst die Mülltonne.",
+  "es": "Mira, hay un Lumi en el vidrio negro. ¡Ahora hay dos como tú! Primero el contenedor.",
+  "fr": "Regarde, il y a un Lumi dans le verre noir. Vous êtes deux, maintenant ! D'abord la poubelle.",
+  "ja": "見て、黒いガラスの中にLumiがいる。きみがふたりいるよ！まずゴミ箱。",
+  "pt_BR": "Olhe, tem um Lumi no vidro preto. Agora existem dois de você! Primeiro a lixeira.",
+  "zh_CN": "看，黑玻璃里有个 Lumi。现在有两个你了！先建垃圾桶。"
  },
  "Clear the hexes round the Glass Face. It's sharp, so let the scoop do the work.": {
   "de": "Räum die Hexfelder um die Glaswand. Sie ist scharf, also lass die Schaufel arbeiten.",
@@ -823,13 +823,13 @@
   "pt_BR": "Oito camas para oito locomotivas, e ninguém arrumou nada. Primeiro a lixeira.",
   "zh_CN": "八台机车，八张床，却没有人收拾。先建垃圾桶。"
  },
- "Clear the hexes round the Roundhouse. These wheel tracks look new, don't they?": {
-  "de": "Räum die Hexfelder um den Ringlokschuppen. Diese Radspuren sehen neu aus, oder?",
-  "es": "Limpia los hexágonos del Depósito circular. Estas huellas de ruedas parecen nuevas, ¿no?",
-  "fr": "Nettoie les hexagones autour de la Rotonde. Ces traces de roues ont l'air neuves, non ?",
-  "ja": "扇形車庫の周りのヘックスを片づけよう。この車輪のあと、新しいと思わない？",
-  "pt_BR": "Limpe os hexágonos em volta da Rotunda. Estas marcas de rodas parecem novas, não parecem?",
-  "zh_CN": "清理机车库周围的六角格。这些车轮印看起来很新，对吧？"
+ "Clear the hexes round the Roundhouse. An engine needs plenty of room to turn.": {
+  "de": "Räum die Hexfelder um den Ringlokschuppen. Eine Lok braucht viel Platz zum Drehen.",
+  "es": "Limpia los hexágonos del Depósito circular. Una locomotora necesita mucho sitio para girar.",
+  "fr": "Nettoie les hexagones autour de la Rotonde. Une locomotive a besoin de place pour tourner.",
+  "ja": "扇形車庫の周りのヘックスを片づけよう。機関車が回るには、広い場所がいるからね。",
+  "pt_BR": "Limpe os hexágonos em volta da Rotunda. Uma locomotiva precisa de bastante espaço para girar.",
+  "zh_CN": "清理机车库周围的六角格。机车转身需要很大的地方。"
  },
  "The wheels are oiled. Let's wake the Roundhouse and give everyone a turn.": {
   "de": "Die Räder sind geölt. Wecken wir den Ringlokschuppen, dann darf sich jede mal drehen.",
