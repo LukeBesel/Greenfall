@@ -290,17 +290,21 @@ void fragment() {
 	}
 	float flat_ = 1.0 - smoothstep(0.25, 0.6, slope);
 	if (restore > 0.001) {
-		float lg = lum(two_scale(tex_g, p, 0.25), OUTPUT_IS_SRGB);
+		float lg = sides(tex_g, nrm_b, q, qx, qy, tw, 0.42, OUTPUT_IS_SRGB).w;
 		// Preserve texture through the lichen and break up large red patches
 		// with the same fine leaf detail that drives the meadow.
-		float cover = clamp(0.42 + lg * 1.25, 0.42, 1.1);
+		float cover = clamp(0.12 + lg * 1.9, 0.2, 1.25);
+		// Mats of small leaves with ragged edges, not a wash of colour: the tallest leaves reach out first.
+		float tuft = (lg - 0.4) * 1.5 + (n3 - 0.5) * 0.9;
+		// It takes hold in the rough of a face first and leaves its bare stone to be seen.
+		float hold = mix(smoothstep(0.62, 0.3, lb), 1.0, flat_) * smoothstep(0.12, 0.34, lg + (n3 - 0.5) * 0.5);
 		float lich = (1.0 - smoothstep(0.42, 0.62, n3 * 0.6 + n2 * 0.6 - restore * 0.6)) * smoothstep(0.0, 0.3, restore);
-		alb = mix(alb, seen(lichen_col, OUTPUT_IS_SRGB) * (0.35 + 0.42 * n3) * cover, lich * 0.74 * mix(0.55, 1.0, flat_));
+		alb = mix(alb, seen(lichen_col, OUTPUT_IS_SRGB) * (0.35 + 0.42 * n3) * cover, smoothstep(0.5, 0.75, lich * hold * mix(0.5, 1.0, smoothstep(0.2, 0.7, restore)) + tuft) * step(0.03, lich) * 0.85 * mix(0.75, 1.0, flat_));
 		float red = (1.0 - smoothstep(0.36, 0.68, n2 + slope * 0.9 - restore * 0.32 + (n1 - 0.5) * 0.4)) * smoothstep(0.15, 0.55, restore) * flat_;
-		alb = mix(alb, mix(seen(redleaf_col, OUTPUT_IS_SRGB), rock_col, 0.38) * cover, red * 0.57);
+		alb = mix(alb, mix(redleaf_col, vec3(0.42, 0.27, 0.13), 0.68) * 0.85 * cover, smoothstep(0.55, 0.8, red * 0.85 + tuft) * step(0.03, red) * 0.9);
 		float dry = (1.0 - n2) * 0.8 + slope * 0.9 + (n1 - 0.5) * 0.6 + (n3 - 0.5) * 0.25;
 		float green = (1.0 - smoothstep(0.24, 0.55, dry - restore * 0.16)) * smoothstep(0.36, 0.9, restore) * flat_;
-		alb = mix(alb, mix(seen(green_col, OUTPUT_IS_SRGB), rock_col, 0.24) * cover * (0.38 + 0.48 * lg) * mix(0.8, 1.2, n3), green * 0.86);
+		alb = mix(alb, mix(seen(green_col, OUTPUT_IS_SRGB), rock_col, 0.24) * cover * (0.38 + 0.48 * lg) * mix(0.8, 1.2, n3), smoothstep(0.38, 0.62, green + tuft) * step(0.03, green) * 0.9);
 		rough = mix(rough, 0.82, max(red, green));
 	}
 	alb *= mix(0.84, 1.06, n1);
