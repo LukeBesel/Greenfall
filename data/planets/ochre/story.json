@@ -36,7 +36,9 @@
     "ochre_base4": "The mirrors have light to spare. Give the depot a roof that makes power.",
     "ochre_sifters5": "The stack is lit, and the dunes round it are loose. Five Sifters could keep up.",
     "ochre_sifters8": "At the spring he wrote: fill every bottle. The dune road is next. Send more Sifters ahead.",
-    "ochre_base5": "That is the high side lit. The long roads need more power than the depot has now.",
+    "ochre_base5": "That is the high side lit. The long roads need more power than the depot has now."
+  },
+  "ways": {
     "ochre_sam_1": "Look for a glint near the depot. Sam left his lunch tin there.",
     "ochre_sam_2": "Sam left his shift tally at the Fallen Wheel. Clear its hex.",
     "ochre_hex20": "The hexes your crew clears count too.",

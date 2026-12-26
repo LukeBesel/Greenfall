@@ -35,7 +35,9 @@
     "rime_research8": "Five drips, and one is off the beat. Let's finish eight projects.",
     "rime_telescope": "Nothing drips up there, as far as I know. The Telescope will tell us.",
     "rime_plow5": "I lost count of the drips. It's a lake now. Five plows will mind it.",
-    "rime_exit": "The whole moon drips in time, Lumi. Ten percent, and we can fly.",
+    "rime_exit": "The whole moon drips in time, Lumi. Ten percent, and we can fly."
+  },
+  "ways": {
     "rime_ice": "Press {cube} to make a bale. Take it to the scale by the bin.",
     "rime_heater": "Choose the Heater under Upgrades at the workbench.",
     "rime_cd": "Clear the hex first. When the CD shines, press {interact} by it.",

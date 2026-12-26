@@ -67,7 +67,7 @@ JSON_RULES: dict[str, dict] = {
     # [v7arc] the story spine: shown fields only (from / answers / question are builder notes)
     "story_arc.json": {"keys": {"reason", "arrive", "half", "leave", "meter", "home_line", "next", "gives_text",
                                 "gave_text", "full", "why", "answer", "answer_toast", "lamps", "load_42", "letter", "three_quarters", "finish", "finish_toast",
-                                "light", "lake_voice", "hall", "tracks"}, "maps": {"juno"}},  # maps: {id: line}
+                                "light", "lake_voice", "hall", "tracks"}, "maps": {"juno", "ways"}},  # maps: {id: line}
     "shards.json": {"keys": COMMON_KEYS | {"kind"}},
     "events.json": {"keys": COMMON_KEYS, "pools": {"wren"}},
     "town_evenings.json": {"keys": {"juno", "half", "caption", "prompt"}},  # the finished towns' parties

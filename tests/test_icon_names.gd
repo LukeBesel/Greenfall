@@ -5,7 +5,7 @@ extends GutTest
 const DATA_SETS := {
 	"achievements.json": "research", "codex.json": "research", "cradle.json": "research",
 	"research.json": "research", "upgrades.json": "ui", "glim.json": "ui",
-	"currencies.json": "hud", "machine_art.json": "sign",
+	"currencies.json": "money", "machine_art.json": "sign",
 }
 
 var _sets: Dictionary
@@ -20,6 +20,7 @@ func before_all() -> void:
 	for item: Dictionary in LumiStyle.options("chest"):
 		emblems.append(str(item["id"]))
 	_sets["chest"] = emblems
+	_sets["money"] = CurrencyIcon.ART.keys()  # each planet's money has a picture of its own
 	_sets["step"] = StepIcons.OWN + StepIcons.RESEARCH + _sets["hud"]
 
 

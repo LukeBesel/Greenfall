@@ -227,7 +227,7 @@ func test_dredger_job_opens_the_bay_purchase_first_then_the_real_robot_without_a
 	assert_eq(obj.step_target(obj.current()).pos, yard.bench_pos())
 	assert_eq(obj.step_price(), BenchTiers.next_cost())
 	var juno := preload("res://systems/glim/glim_guide.gd").new()
-	assert_eq(juno.task_cue(obj.current(), obj.step_target(obj.current()), obj).text, tr("Use the Bot Bay. Build it under Base at the workbench if needed."))
+	assert_eq(juno.task_cue(obj.current(), obj.step_target(obj.current()), obj).text, tr("At the workbench, choose Bot Bay under Base."))
 	assert_true(BenchTiers.buy(yard))
 	obj._catch_up()
 	assert_eq(obj.step, saved_step, "a Bay is not a Dredger")

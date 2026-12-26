@@ -921,7 +921,7 @@ msgstr "Há peças do foguete nas duas margens. Comece deste lado do Wend."
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "Atravesse a ponte, Lumi. A equipe pode trazer os fardos de volta."
 
-#: planet/bellford/bellford.gd:361 story/objectives.gd:2924 systems/glim/glim_guide.gd:574
+#: planet/bellford/bellford.gd:361 story/objectives.gd:2924 systems/glim/glim_guide.gd:577
 msgid "Let your crew lift heavy trash or buy Lift Strength II at the workbench."
 msgstr "Deixe a equipe erguer o lixo pesado ou compre Força de elevação II na bancada."
 
@@ -5274,7 +5274,7 @@ msgstr "Lá está ela de novo. Está puxando alguma coisa."
 msgid "It is tired. It hardly comes up any more."
 msgstr "Ela está cansada. Quase não sobe mais."
 
-#: planet/planets/tidewell/song_run.gd:628 data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_song_boat].hint
+#: planet/planets/tidewell/song_run.gd:628 data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_song_boat].hint
 msgid "Take the wheel of the mail boat."
 msgstr "Assuma o leme do barco do correio."
 
@@ -5323,7 +5323,7 @@ msgstr "Ela está lá sozinha. Volte para perto dela."
 msgid "It breathes. Stay close."
 msgstr "Ela está respirando. Fique por perto."
 
-#: planet/planets/tidewell/song_run.gd:651 data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_song_breath].hint
+#: planet/planets/tidewell/song_run.gd:651 data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_song_breath].hint
 msgid "Trash is drifting toward the whale. Catch it with the bow."
 msgstr "O lixo está indo na direção da baleia. Pegue-o com a proa."
 
@@ -5347,7 +5347,7 @@ msgstr "Ela não consegue ouvir onde você está. Volte para perto dela."
 msgid "It won't swim through trash. Clear the way with the bow."
 msgstr "Ela não nada no meio do lixo. Abra caminho com a proa."
 
-#: planet/planets/tidewell/song_run.gd:665 planet/planets/tidewell/song_run.gd:673 data/story_arc.json:planets.tidewell.juno
+#: planet/planets/tidewell/song_run.gd:665 planet/planets/tidewell/song_run.gd:673 data/story_arc.json:planets.tidewell.ways
 #: data/planets/tidewell/route.json:objectives[tw_song_deep].hint
 msgid "Sail slowly ahead. It follows the boat."
 msgstr "Navegue devagar na frente. Ela segue o barco."
@@ -5368,7 +5368,7 @@ msgstr "Deve ser por ali. Aponte a proa para o marcador."
 msgid "Something calls back. Turn the bow until the dial is full."
 msgstr "Algo está respondendo. Gire a proa até o mostrador ficar cheio."
 
-#: planet/planets/tidewell/song_run.gd:672 data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_song_bells].hint
+#: planet/planets/tidewell/song_run.gd:672 data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_song_bells].hint
 msgid "The bell frightens it. Tie the clapper."
 msgstr "O sino assusta a baleia. Amarre o badalo."
 
@@ -8530,11 +8530,11 @@ msgstr " m/s"
 msgid "Bales carried"
 msgstr "Fardos por viagem"
 
-#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:1016 data/robots.json:types[scoopie].upgrades[1].name
+#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:1020 data/robots.json:types[scoopie].upgrades[1].name
 msgid "Pick-up speed"
 msgstr "Velocidade de coleta"
 
-#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:1033
+#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:1037
 msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "Experimente \"%s\" na Baia de robôs. Todos os Scoopies vão ficar mais rápidos."
 
@@ -8579,7 +8579,7 @@ msgstr "Outros planetas"
 msgid "Back to %s"
 msgstr "Voltar para %s"
 
-#: story/objectives.gd:617 systems/glim/glim_guide.gd:205
+#: story/objectives.gd:617 systems/glim/glim_guide.gd:208
 msgid "We could fly to %s and start a crew there."
 msgstr "A gente podia voar até %s e montar uma equipe lá."
 
@@ -8626,7 +8626,7 @@ msgid "Find Parts in trash to build the Bot Bay."
 msgstr "Encontre peças no lixo para construir a Baia de robôs."
 
 #: story/objectives.gd:821 story/objectives.gd:1109 story/objectives.gd:1860
-#: systems/glim/glim_guide.gd:273
+#: systems/glim/glim_guide.gd:276
 msgid "Carry bales to the scale by the bin for %s."
 msgstr "Leve fardos à balança da lixeira para ganhar %s."
 
@@ -8634,8 +8634,8 @@ msgstr "Leve fardos à balança da lixeira para ganhar %s."
 msgid "Fly to %s. Open Upgrades at the workbench."
 msgstr "Voe para %s. Abra Melhorias na bancada."
 
-#: story/objectives.gd:874 systems/glim/glim_guide.gd:484 systems/glim/glim_guide.gd:808
-#: systems/glim/glim_guide.gd:1005
+#: story/objectives.gd:874 systems/glim/glim_guide.gd:487 systems/glim/glim_guide.gd:812
+#: systems/glim/glim_guide.gd:1009
 msgid "Add a Haul Bug here to carry the crew’s bales to the bin."
 msgstr "Construa um Haul Bug aqui para levar os fardos da equipe até a lixeira."
 
@@ -8686,7 +8686,7 @@ msgstr "faltam %s"
 
 #: story/objectives.gd:1108 story/objectives.gd:1169 story/objectives.gd:1206
 #: story/objectives.gd:1862 story/objectives.gd:4421 story/survey_route.gd:299
-#: systems/glim/glim_guide.gd:274 ui/objective_card.gd:565
+#: systems/glim/glim_guide.gd:277 ui/objective_card.gd:565
 msgid "Carry bales to the scale by the bin for cubes."
 msgstr "Leve fardos à balança da lixeira para ganhar cubos."
 
@@ -8709,7 +8709,7 @@ msgstr "Limpe novos hexágonos para ter peças. Queime fardos para ter cubos."
 
 #: story/objectives.gd:1145 story/objectives.gd:1148 story/objectives.gd:1153
 #: story/objectives.gd:1171 story/objectives.gd:1210 story/objectives.gd:1296
-#: story/objectives.gd:4327 story/survey_route.gd:318 systems/glim/glim_guide.gd:258
+#: story/objectives.gd:4327 story/survey_route.gd:318 systems/glim/glim_guide.gd:261
 #: ui/objective_card.gd:467
 msgid "Clean new hexes for Parts."
 msgstr "Limpe novos hexágonos para obter peças."
@@ -8727,7 +8727,7 @@ msgstr "Já dá para construir um segundo Scoopie na Baia de robôs."
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:1208 story/objectives.gd:4325 systems/glim/glim_guide.gd:256
+#: story/objectives.gd:1208 story/objectives.gd:4325 systems/glim/glim_guide.gd:259
 msgid "Scoop up scrap metal for Parts."
 msgstr "Recolha lixo de metal para obter peças."
 
@@ -8767,7 +8767,7 @@ msgstr "Queime fardos cheios para pagar o propulsor Orbital."
 msgid "Build the Request Board at the workbench to earn cubes."
 msgstr "Monte o Quadro de pedidos na bancada para ganhar cubos."
 
-#: story/objectives.gd:1339 systems/glim/glim_guide.gd:839
+#: story/objectives.gd:1339 systems/glim/glim_guide.gd:843
 msgid "Upgrade %s at the workbench while your crew cleans."
 msgstr "Melhore \"%s\" na bancada enquanto sua equipe limpa."
 
@@ -8788,7 +8788,7 @@ msgid "Release %s"
 msgstr "Liberar %s"
 
 #: story/objectives.gd:1842 story/survey_route.gd:316 story/survey_route.gd:323
-#: systems/glim/glim_guide.gd:776 ui/system_map.gd:945
+#: systems/glim/glim_guide.gd:780 ui/system_map.gd:945
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "Próxima parada, %s. Escolha o destino no foguete."
 
@@ -10947,260 +10947,260 @@ msgstr "Só sobraram pedaços grandes."
 msgid "Juno is still scanning. Try again in a moment."
 msgstr "O Juno ainda está escaneando. Tente de novo em instantes."
 
-#: systems/glim/glim_guide.gd:105 systems/glim/glim_guide.gd:188
+#: systems/glim/glim_guide.gd:105 systems/glim/glim_guide.gd:191
 msgid "Let's fly back to the workbench at home."
 msgstr "Vamos voar de volta à bancada de casa."
 
-#: systems/glim/glim_guide.gd:161
+#: systems/glim/glim_guide.gd:164
 msgid "Lumi! Follow my light. For music, open %s."
 msgstr "Lumi! Siga minha luz. Para ouvir música, abra %s."
 
-#: systems/glim/glim_guide.gd:182
+#: systems/glim/glim_guide.gd:185
 msgid "I'll lead you to the scale. Bring that bale!"
 msgstr "Levo você até a balança. Traga esse fardo!"
 
-#: systems/glim/glim_guide.gd:184
+#: systems/glim/glim_guide.gd:187
 msgid "Full chest? Let's empty it at the bin."
 msgstr "Baú cheio? Vamos esvaziá-lo na lixeira."
 
-#: systems/glim/glim_guide.gd:194
+#: systems/glim/glim_guide.gd:197
 msgid "Your builder is ready. Start it at the Bot Bay."
 msgstr "Seu Fabricador está pronto. Ligue-o na Baia de robôs."
 
-#: systems/glim/glim_guide.gd:199
+#: systems/glim/glim_guide.gd:202
 msgid "Some robots have nothing left to do. Switch on the free Crew shuttle at the Bot Bay. It takes them where there is work."
 msgstr "Alguns robôs já não têm o que fazer. Ligue o transporte gratuito na Baia de robôs. Ele os leva para onde há trabalho."
 
-#: systems/glim/glim_guide.gd:215
+#: systems/glim/glim_guide.gd:218
 msgid "Press %s and choose Scan. I'll light up what's left. My upgrades are there too."
 msgstr "Aperte %s e escolha Varredura. Eu ilumino o que falta. Minhas melhorias também ficam lá."
 
-#: systems/glim/glim_guide.gd:221
+#: systems/glim/glim_guide.gd:224
 msgid "Press %s and choose Robots. Pick a dirty hex to send Scoopie there first."
 msgstr "Aperte %s e escolha Robôs. Escolha um hexágono sujo para o Scoopie começar por lá."
 
-#: systems/glim/glim_guide.gd:240
+#: systems/glim/glim_guide.gd:243
 msgid "Press %s and choose Scan. Diamonds mark metal for Parts."
 msgstr "Aperte %s e escolha Varredura. Os losangos marcam metal que rende peças."
 
-#: systems/glim/glim_guide.gd:253
+#: systems/glim/glim_guide.gd:256
 msgid "Save Parts for the Workshop. Your bales will be worth more."
 msgstr "Guarde peças para a Oficina. Seus fardos vão valer mais."
 
-#: systems/glim/glim_guide.gd:270
+#: systems/glim/glim_guide.gd:273
 msgid "Press bales. Your Haul Bug burns them for %s."
 msgstr "Prense fardos. Seu Haul Bug os queima em troca de %s."
 
-#: systems/glim/glim_guide.gd:271
+#: systems/glim/glim_guide.gd:274
 msgid "Press bales. Your Haul Bug burns them for cubes."
 msgstr "Prense fardos. Seu Haul Bug os queima em troca de cubos."
 
-#: systems/glim/glim_guide.gd:277
+#: systems/glim/glim_guide.gd:280
 msgid "We can afford the Depot at the home workbench. Bales are worth more with it."
 msgstr "Já podemos pagar o Depósito na bancada de casa. Com ele, os fardos valem mais."
 
-#: systems/glim/glim_guide.gd:285
+#: systems/glim/glim_guide.gd:288
 msgid "Want a robot that builds robots? Look under Base."
 msgstr "Quer um robô que constrói robôs? Veja em Base."
 
-#: systems/glim/glim_guide.gd:528
+#: systems/glim/glim_guide.gd:531
 msgid "Until we have a Haul Bug, press [%s] by a bale and carry it to the scale."
 msgstr "Até termos um Haul Bug, aperte [%s] ao lado do fardo e leve-o até a balança."
 
-#: systems/glim/glim_guide.gd:541
+#: systems/glim/glim_guide.gd:544
 msgid "Press [%s] to pick up Scoopie's bale. Take it to the scale to reach %d burned!"
 msgstr "Aperte [%s] para pegar o fardo do Scoopie. Leve-o à balança para chegar a %d queimados!"
 
-#: systems/glim/glim_guide.gd:543
+#: systems/glim/glim_guide.gd:546
 msgid "Scoopie made a bale! Press [%s] beside it and take it to the scale."
 msgstr "O Scoopie fez um fardo! Aperte [%s] ao lado do fardo e leve-o até a balança."
 
-#: systems/glim/glim_guide.gd:549
+#: systems/glim/glim_guide.gd:552
 msgid "This way to %s. I'll stay close."
 msgstr "Próxima parada: %s. Fico por perto."
 
-#: systems/glim/glim_guide.gd:558
+#: systems/glim/glim_guide.gd:561
 msgid "This way to %s. Double-tap [%s] to boost."
 msgstr "Próxima parada: %s. Aperte [%s] duas vezes para acelerar."
 
-#: systems/glim/glim_guide.gd:561
+#: systems/glim/glim_guide.gd:564
 msgid "This way to %s. Click and hold [%s] to boost."
 msgstr "Próxima parada: %s. Aperte e segure [%s] para acelerar."
 
-#: systems/glim/glim_guide.gd:562
+#: systems/glim/glim_guide.gd:565
 msgid "This way to %s. Hold [%s] to boost."
 msgstr "Próxima parada: %s. Segure [%s] para acelerar."
 
-#: systems/glim/glim_guide.gd:571 data/story_arc.json:planets.ochre.juno data/story_arc.json:planets.tidewell.juno
-#: data/story_arc.json:planets.rime.juno data/story_arc.json:planets.anvil.juno
+#: systems/glim/glim_guide.gd:574 data/story_arc.json:planets.ochre.ways data/story_arc.json:planets.tidewell.ways
+#: data/story_arc.json:planets.rime.ways data/story_arc.json:planets.anvil.ways
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "Mais cidades precisam de suprimentos. Vamos melhorar o foguete na bancada."
 
-#: systems/glim/glim_guide.gd:576 ui/list_detail.gd:1045
+#: systems/glim/glim_guide.gd:579 ui/list_detail.gd:1045
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "Com Tamanho da pá II, você pega até três pedaços de uma vez."
 
-#: systems/glim/glim_guide.gd:583
+#: systems/glim/glim_guide.gd:586
 msgid "Follow my light to the east bank."
 msgstr "Siga a minha luz até a margem leste."
 
-#: systems/glim/glim_guide.gd:585
+#: systems/glim/glim_guide.gd:588
 msgid "Help the crew clear the east bank for rocket parts."
 msgstr "Ajude a equipe a limpar a margem leste para achar peças do foguete."
 
-#: systems/glim/glim_guide.gd:587
+#: systems/glim/glim_guide.gd:590
 msgid "Repair this outpost for %s to shorten the drive."
 msgstr "Conserte este posto por %s para encurtar o trajeto."
 
-#: systems/glim/glim_guide.gd:589
+#: systems/glim/glim_guide.gd:592
 msgid "Clear this bank for rocket parts. I'll light the way."
 msgstr "Limpe esta margem para encontrar peças do foguete. Vou iluminar o caminho."
 
-#: systems/glim/glim_guide.gd:602
+#: systems/glim/glim_guide.gd:605
 msgid "Pick %s at the rocket. I'm riding inside this time!"
 msgstr "Escolha %s no foguete. Desta vez eu vou lá dentro!"
 
-#: systems/glim/glim_guide.gd:622
+#: systems/glim/glim_guide.gd:625
 msgid "Keep cleaning or fly to {base}. Wake it to earn {reward}."
 msgstr "Continue limpando ou voe até {base}. Acorde a base para ganhar {reward}."
 
-#: systems/glim/glim_guide.gd:636
+#: systems/glim/glim_guide.gd:639
 msgid "I flew down every street, Lumi. They're clear in all ten towns!"
 msgstr "Voei por todas as ruas, Lumi. As dez cidades estão limpas!"
 
-#: systems/glim/glim_guide.gd:638
+#: systems/glim/glim_guide.gd:641
 msgid "All ten towns are clear, Lumi! Ochre's drill gets us past 68%."
 msgstr "As dez cidades estão limpas, Lumi! Com a broca de Ochre, vamos passar de 68%."
 
-#: systems/glim/glim_guide.gd:678
+#: systems/glim/glim_guide.gd:681
 msgid "Let's build a Bot Bay at the workbench. I could use a hand."
 msgstr "Vamos construir uma Baia de robôs na bancada. Uma ajudinha cairia bem."
 
-#: systems/glim/glim_guide.gd:680
+#: systems/glim/glim_guide.gd:683
 msgid "The Bot Bay is ready. Let's make our first robot!"
 msgstr "A Baia de robôs está pronta. Vamos fazer nosso primeiro robô!"
 
-#: systems/glim/glim_guide.gd:682
+#: systems/glim/glim_guide.gd:685
 msgid "Look at it go! Let's clear three hexes together."
 msgstr "Olha como ele trabalha! Vamos limpar três hexágonos juntos."
 
-#: systems/glim/glim_guide.gd:682
+#: systems/glim/glim_guide.gd:685
 msgid "Let's clear three hexes. Scoopie's work counts too."
 msgstr "Vamos limpar três hexágonos. Os que o Scoopie limpar também contam."
 
-#: systems/glim/glim_guide.gd:687
+#: systems/glim/glim_guide.gd:690
 msgid "Haul the crew’s bales while they clear the next hex."
 msgstr "Leve os fardos enquanto a equipe limpa o próximo hexágono."
 
-#: systems/glim/glim_guide.gd:689 data/objectives.json:objectives[hex10].lines
+#: systems/glim/glim_guide.gd:692 data/objectives.json:objectives[hex10].lines
 msgid "Let's clear five hexes. I'll count the crew's, too."
 msgstr "Vamos limpar cinco hexágonos. Vou contar os da equipe também."
 
-#: systems/glim/glim_guide.gd:699
+#: systems/glim/glim_guide.gd:702
 msgid "Your tools came along. Burn bales at the scale for %d%% more %s."
 msgstr "Suas ferramentas vieram junto. Queime fardos na balança para ganhar %d%% mais %s."
 
-#: systems/glim/glim_guide.gd:701
+#: systems/glim/glim_guide.gd:704
 msgid "Your tools came along, Lumi. Burn bales at the scale for %s."
 msgstr "Suas ferramentas vieram junto, Lumi. Queime fardos na balança para ganhar %s."
 
-#: systems/glim/glim_guide.gd:703
+#: systems/glim/glim_guide.gd:706
 msgid "Three hexes, Lumi. Let's see where those tracks go."
 msgstr "Três hexágonos, Lumi. Vamos ver aonde essas marcas levam."
 
-#: systems/glim/glim_guide.gd:706
+#: systems/glim/glim_guide.gd:709
 msgid "We found the coil! Build the rocket on Garden Row's pad."
 msgstr "Achamos a bobina! Construa o foguete na plataforma da Rua dos Jardins."
 
-#: systems/glim/glim_guide.gd:708
+#: systems/glim/glim_guide.gd:711
 msgid "Build our rocket on the marked pad at Garden Row."
 msgstr "Construa nosso foguete na plataforma marcada da Rua dos Jardins."
 
-#: systems/glim/glim_guide.gd:758
+#: systems/glim/glim_guide.gd:762
 msgid "Press bales. What our Haul Bug burns will help fund %s."
 msgstr "Prense fardos. O que nosso Haul Bug queimar vai ajudar a pagar %s."
 
-#: systems/glim/glim_guide.gd:762 systems/glim/glim_guide.gd:834
+#: systems/glim/glim_guide.gd:766 systems/glim/glim_guide.gd:838
 msgid "For %s, a Bot Bay and Haul Bug can burn our bales here."
 msgstr "Com %s, uma Baia de robôs e um Haul Bug podem queimar nossos fardos aqui."
 
-#: systems/glim/glim_guide.gd:763
+#: systems/glim/glim_guide.gd:767
 msgid "Bales pay more! Clean the marked hex and burn bales at the scale to fund %s."
 msgstr "Os fardos rendem mais! Limpe o hexágono marcado e queime fardos na balança para pagar %s."
 
-#: systems/glim/glim_guide.gd:771
+#: systems/glim/glim_guide.gd:775
 msgid "Pick %s at the rocket. We need that star chart."
 msgstr "Escolha %s no foguete. Precisamos daquele mapa estelar."
 
-#: systems/glim/glim_guide.gd:773
+#: systems/glim/glim_guide.gd:777
 msgid "Fly to %s. The Big Wheel has a fuel cell."
 msgstr "Voe até %s. A Roda-gigante tem uma célula de combustível."
 
-#: systems/glim/glim_guide.gd:775
+#: systems/glim/glim_guide.gd:779
 msgid "Fly to %s for the thrusters. Let's beat gravity!"
 msgstr "Voe até %s para buscar os propulsores. Vamos vencer a gravidade!"
 
-#: systems/glim/glim_guide.gd:820
+#: systems/glim/glim_guide.gd:824
 msgid "Help the crew clear the yard for the crane."
 msgstr "Ajude a equipe a limpar o pátio para o guindaste."
 
-#: systems/glim/glim_guide.gd:822
+#: systems/glim/glim_guide.gd:826
 msgid "Help the crew clear the streets below the mast."
 msgstr "Ajude a equipe a limpar as ruas ao pé do mastro."
 
-#: systems/glim/glim_guide.gd:824
+#: systems/glim/glim_guide.gd:828
 msgid "Let's help the crew. I want to see that wheel turn!"
 msgstr "Vamos ajudar a equipe. Quero ver essa roda girar!"
 
-#: systems/glim/glim_guide.gd:826
+#: systems/glim/glim_guide.gd:830
 msgid "Six crews! Let's clear the last hexes for the thrusters."
 msgstr "Seis equipes! Vamos limpar os últimos hexágonos e pegar os propulsores."
 
-#: systems/glim/glim_guide.gd:835
+#: systems/glim/glim_guide.gd:839
 msgid "Clear the hexes around the %s."
 msgstr "Limpe tudo em volta deste lugar: %s."
 
-#: systems/glim/glim_guide.gd:837
+#: systems/glim/glim_guide.gd:841
 msgid "The crew can help us clear the rest of this patch."
 msgstr "A equipe pode ajudar a limpar o resto desta área."
 
-#: systems/glim/glim_guide.gd:841
+#: systems/glim/glim_guide.gd:845
 msgid "I see Garden Row's Windpump! Clear one hex for our crew."
 msgstr "Olha a bomba de vento da Rua dos Jardins! Limpe um hexágono para a equipe."
 
-#: systems/glim/glim_guide.gd:843
+#: systems/glim/glim_guide.gd:847
 msgid "I'm still with you, Lumi. Clear one hex for our repair crew."
 msgstr "Ainda estou aqui, Lumi. Limpe um hexágono para a equipe de reparos."
 
-#: systems/glim/glim_guide.gd:845
+#: systems/glim/glim_guide.gd:849
 msgid "Let's clear a spot for our crew at %s."
 msgstr "Vamos abrir espaço para a equipe em %s."
 
-#: systems/glim/glim_guide.gd:851
+#: systems/glim/glim_guide.gd:855
 msgid "Let's clear the marked hex so we can repair the outpost."
 msgstr "Vamos limpar o hexágono marcado para poder consertar o posto."
 
-#: systems/glim/glim_guide.gd:853
+#: systems/glim/glim_guide.gd:857
 msgid "This outpost needs repairs. Follow me!"
 msgstr "Este posto precisa de conserto. Venha comigo!"
 
-#: systems/glim/glim_guide.gd:855
+#: systems/glim/glim_guide.gd:859
 msgid "Nothing is set up here. Let's build the trash bin first."
 msgstr "Não tem nada montado aqui. Vamos começar pela lixeira."
 
-#: systems/glim/glim_guide.gd:856
+#: systems/glim/glim_guide.gd:860
 msgid "I've marked a spot for the %s."
 msgstr "Marquei um lugar para construir: %s."
 
-#: systems/glim/glim_guide.gd:860
+#: systems/glim/glim_guide.gd:864
 msgid "Wake the crane. Let's get those plates on our rocket."
 msgstr "Desperte o guindaste. Vamos pôr essas placas no foguete."
 
-#: systems/glim/glim_guide.gd:865
+#: systems/glim/glim_guide.gd:869
 msgid "Wake the Windpump and every bale makes %s× as much!"
 msgstr "Desperte a bomba de vento e cada fardo vai render %s× o valor atual!"
 
-#: systems/glim/glim_guide.gd:867
+#: systems/glim/glim_guide.gd:871
 msgid "Time to wake the %s. Right this way!"
 msgstr "Por aqui! Está na hora de despertar: %s."
 
@@ -18744,7 +18744,7 @@ msgstr "Construa um na Baia de robôs em Ochre."
 msgid "A sifter on four soft, fat tyres. Its drum turns and turns, the sand falls through, and the trash stays behind."
 msgstr "Uma peneira sobre quatro pneus macios e gordos. O tambor gira e gira, a areia cai e o lixo fica para trás."
 
-#: data/codex.json:robots.dredger.hint data/story_arc.json:planets.tidewell.juno
+#: data/codex.json:robots.dredger.hint data/story_arc.json:planets.tidewell.ways
 msgid "Build one at the Bot Bay on Tidewell."
 msgstr "Construa um na Baia de robôs em Tidewell."
 
@@ -23888,7 +23888,7 @@ msgstr "Um segundo Scoopie pode limpar outro hexágono ao mesmo tempo."
 msgid "Back to the Bot Bay. Let's give our cleaner a partner."
 msgstr "Vamos voltar à Baia de robôs e dar um parceiro ao nosso limpador."
 
-#: data/objectives.json:objectives[hex10].desc data/story_arc.json:planets.ochre.juno data/planets/anvil/route.json:objectives[anvil_hex10].desc
+#: data/objectives.json:objectives[hex10].desc data/story_arc.json:planets.ochre.ways data/planets/anvil/route.json:objectives[anvil_hex10].desc
 msgid "The hexes your crew clears count too."
 msgstr "Os hexágonos que sua equipe limpa também contam."
 
@@ -30605,106 +30605,106 @@ msgstr "Na nascente ele escreveu: encha todas as garrafas. Agora vem a estrada d
 msgid "That is the high side lit. The long roads need more power than the depot has now."
 msgstr "O lado alto está iluminado. As estradas longas precisam de mais energia do que o depósito tem agora."
 
-#: data/story_arc.json:planets.ochre.juno
+#: data/story_arc.json:planets.ochre.ways
 msgid "Look for a glint near the depot. Sam left his lunch tin there."
 msgstr "Procure um brilho perto do depósito. Sam deixou a marmita lá."
 
-#: data/story_arc.json:planets.ochre.juno
+#: data/story_arc.json:planets.ochre.ways
 msgid "Sam left his shift tally at the Fallen Wheel. Clear its hex."
 msgstr "A plaqueta de turno de Sam está na Roda Caída. Limpe o hexágono dela."
 
-#: data/story_arc.json:planets.ochre.juno
+#: data/story_arc.json:planets.ochre.ways
 msgid "Clear the marked ground at Spring Terraces for Sam's goggles."
 msgstr "Limpe o local marcado nos Terraços da nascente para achar os óculos de Sam."
 
-#: data/story_arc.json:planets.ochre.juno data/story_arc.json:planets.tidewell.juno data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.ochre.ways data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways
 #: data/planets/anvil/route.json:objectives[anvil_hex60].desc data/planets/anvil/route.json:objectives[anvil_trail].hint data/planets/ochre/route.json:objectives[ochre_green].hint
 #: data/planets/ochre/route.json:objectives[ochre_charge].hint data/planets/rime/route.json:objectives[rime_pipes].hint data/planets/tidewell/route.json:objectives[tw_pct15].hint
 msgid "Clean marked hexes near any base. Every crew helps."
 msgstr "Limpe os hexágonos marcados perto de qualquer base. Todas as equipes ajudam."
 
-#: data/story_arc.json:planets.ochre.juno data/story_arc.json:planets.tidewell.juno data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.ochre.ways data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways
 #: data/planets/anvil/route.json:objectives[anvil_hex60].hint data/planets/ochre/route.json:objectives[ochre_seed].hint data/planets/ochre/route.json:objectives[ochre_power].hint
 #: data/planets/rime/route.json:objectives[rime_pct10].hint data/planets/tidewell/route.json:objectives[tw_pct10].hint data/planets/tidewell/route.json:goals[tw_pct30].desc
 #: data/planets/tidewell/route.json:goals[tw_pct30].why
 msgid "Clear marked hexes near any base. Robots at every base help too."
 msgstr "Limpe hexágonos marcados perto de qualquer base. Os robôs de todas as bases também ajudam."
 
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_lamp_1].hint
+#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_lamp_1].hint
 msgid "Walk up to the dark lamp where the road leaves the depot."
 msgstr "Aproxime-se do lampião apagado na saída do depósito."
 
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_road_glass].hint data/planets/ochre/route.json:objectives[ochre_road_slag].hint
+#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_road_glass].hint data/planets/ochre/route.json:objectives[ochre_road_slag].hint
 #: data/planets/ochre/route.json:objectives[ochre_road_bench].hint data/planets/ochre/route.json:objectives[ochre_road_truck].hint data/planets/ochre/route.json:objectives[ochre_road_far_half].hint
 msgid "Walk past each dark lamp. If it's buried, clear its hex."
 msgstr "Passe junto a cada lampião apagado. Se estiver soterrado, limpe o hexágono."
 
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_camps_two].hint
+#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_camps_two].hint
 msgid "At the marked camp, fix what B shift left. Its lantern will glow."
 msgstr "Conserte o que o turno B deixou no acampamento marcado. A lanterna acenderá."
 
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_road_spring].hint data/planets/ochre/route.json:objectives[ochre_road_wheel].hint
+#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_road_spring].hint data/planets/ochre/route.json:objectives[ochre_road_wheel].hint
 #: data/planets/ochre/route.json:objectives[ochre_road_truck_half].hint data/planets/ochre/route.json:objectives[ochre_road_far].hint data/planets/ochre/route.json:objectives[ochre_road_last].hint
 msgid "Follow the marker to the next dark lamp. Clear any trash there."
 msgstr "Siga a marca até o próximo lampião apagado e tire o lixo de lá."
 
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_gates].hint
+#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_gates].hint
 msgid "At Spring Terraces, shut gates to gardens that are already green."
 msgstr "Nos Terraços da nascente, feche as comportas dos jardins que já estão verdes."
 
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_bells].hint
+#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_bells].hint
 msgid "Put sand in the furnace. Use {interact} there with empty hands."
 msgstr "Ponha areia no forno. De mãos vazias, aperte {interact} ali."
 
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_camps].hint
+#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_camps].hint
 msgid "Look for a camp with an unlit lantern. Follow the marker there."
 msgstr "Procure um acampamento com a lanterna apagada. Siga a marca até lá."
 
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_organ].hint
+#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_organ].hint
 msgid "At Bench Cut, watch which pipes glow. Play them in that order."
 msgstr "No Corte em degraus, veja quais tubos se acendem. Toque-os nessa ordem."
 
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_drawings].hint
+#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_drawings].hint
 msgid "Walk up to the drawings on the depot pad. No need to build."
 msgstr "Vá até os desenhos na plataforma do depósito. Não precisa construir nada."
 
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_photos].hint
+#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_photos].hint
 msgid "Open the tin by the diner. Follow the marker to Sam's camera."
 msgstr "Abra a lata ao lado da lanchonete. Siga a marca até a câmera de Sam."
 
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_mirrors].hint
+#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_mirrors].hint
 msgid "In Mirror Field, press {interact} to turn the mirror the beam hits."
 msgstr "No Campo de Espelhos, aperte {interact} para girar o espelho que recebe o feixe."
 
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_switch].hint
+#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_switch].hint
 msgid "Back to the depot. The switch is on the signal tower."
 msgstr "Volte ao depósito. O interruptor fica na torre de sinal."
 
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_haul_call].hint
+#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_haul_call].hint
 msgid "Go to the cab of OH-7 at the truck stop to answer him."
 msgstr "Vá até a cabine do OH-7 na parada de caminhões para responder."
 
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_load_glass].hint
+#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_load_glass].hint
 msgid "Follow the marker to the next crate beside OH-3. Load it there."
 msgstr "Siga a marca até a próxima caixa ao lado do OH-3 e ponha a caixa no caminhão."
 
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_haul_spring].hint data/planets/ochre/route.json:objectives[ochre_haul_mirror].hint
+#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_haul_spring].hint data/planets/ochre/route.json:objectives[ochre_haul_mirror].hint
 msgid "Stay near OH-3, clear of his wheels. Put fallen crates back."
 msgstr "Fique perto do OH-3, longe das rodas. Recoloque as caixas que caírem."
 
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_load_green].hint
+#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_load_green].hint
 msgid "Load the pots beside OH-3. The marker points to the next one."
 msgstr "Carregue os vasos ao lado do OH-3. A marca indica o próximo."
 
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_haul_flats].hint data/planets/ochre/route.json:objectives[ochre_haul_home].hint
+#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_haul_flats].hint data/planets/ochre/route.json:objectives[ochre_haul_home].hint
 msgid "Use {interact} at stones and gates ahead of OH-3. Stay close."
 msgstr "Aperte {interact} nas pedras e nos portões à frente do OH-3. Fique por perto."
 
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_garden].hint
+#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_garden].hint
 msgid "Follow the marker to each empty bed by OH-7 and plant there."
 msgstr "Siga a marca até cada canteiro vazio perto do OH-7 e plante ali."
 
-#: data/story_arc.json:planets.ochre.juno data/story_arc.json:planets.tidewell.juno data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.ochre.ways data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways
 #: data/planets/anvil/route.json:objectives[anvil_count].hint data/planets/ochre/route.json:objectives[ochre_exit].hint data/planets/rime/route.json:objectives[rime_pct9].hint
 #: data/planets/rime/route.json:objectives[rime_exit].hint data/planets/tidewell/route.json:objectives[tw_hex50].hint data/planets/tidewell/route.json:objectives[tw_pct20].hint
 #: data/planets/tidewell/route.json:objectives[tw_pct25].hint data/planets/tidewell/route.json:goals[tw_sea20].desc data/planets/tidewell/route.json:goals[tw_sea20].why
@@ -30855,229 +30855,229 @@ msgstr "Limpe um pouco perto da plataforma, Lumi. Depois a gente escuta."
 msgid "This radio only plays the harbour's old call. A tower would let WREN through."
 msgstr "Este rádio só repete o velho chamado do porto. Com uma torre, o WREN conseguiria falar conosco."
 
-#: data/story_arc.json:planets.tidewell.juno data/story_arc.json:planets.rime.juno data/planets/rime/route.json:objectives[rime_ice].hint
-#: data/planets/tidewell/route.json:objectives[tw_salt].hint
-msgid "Press {cube} to make a bale. Take it to the scale by the bin."
-msgstr "Aperte {cube} para fazer um fardo. Leve-o à balança ao lado da lixeira."
-
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger].lines
 msgid "A Dredger lifts trash out of the water and leaves bales on the shore."
 msgstr "Um Dredger tira o lixo da água e deixa os fardos na margem."
-
-#: data/story_arc.json:planets.tidewell.juno data/story_arc.json:planets.rime.juno data/planets/anvil/route.json:objectives[anvil_stamp].hint
-#: data/planets/anvil/route.json:objectives[anvil_roll].hint data/planets/anvil/route.json:objectives[anvil_edwin].hint data/planets/anvil/route.json:objectives[anvil_disc].hint
-#: data/planets/ochre/route.json:objectives[ochre_sam_1].hint data/planets/ochre/route.json:objectives[ochre_sam_2].hint data/planets/ochre/route.json:objectives[ochre_sam_3].hint
-msgid "Clear the marked hex. Press {interact} at the glint."
-msgstr "Limpe o hexágono marcado. Aperte {interact} onde vir um brilho."
-
-#: data/story_arc.json:planets.tidewell.juno
-msgid "Clear the marked hex at North Quay. Ruth kept her oil can there."
-msgstr "Limpe o hexágono marcado no Cais Norte. Ruth guardava a lata de óleo ali."
 
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_haulbug].lines
 msgid "The salt pans had carts for this once. A Haul Bug will do nicely."
 msgstr "Antigamente as salinas tinham carroças para isso. Um Haul Bug vai servir muito bem."
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/anvil/route.json:objectives[anvil_hex30].hint data/planets/ochre/route.json:objectives[ochre_hex20].hint
-#: data/planets/tidewell/route.json:objectives[tw_hex25].hint data/planets/tidewell/route.json:objectives[tw_hex100].hint data/planets/tidewell/route.json:objectives[tw_pct10].desc
-msgid "Clear the marked hex. Robots at every base help too."
-msgstr "Limpe o hexágono marcado. Os robôs de todas as bases também ajudam."
-
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_base3].lines
 msgid "The pans can power more robots if you build the base up."
 msgstr "Com uma base maior, as salinas podem fornecer energia para mais robôs."
-
-#: data/story_arc.json:planets.tidewell.juno data/story_arc.json:planets.rime.juno data/planets/anvil/route.json:objectives[anvil_tower2].hint
-#: data/planets/anvil/route.json:objectives[anvil_tower3].hint data/planets/rime/route.json:objectives[rime_tower4].hint data/planets/tidewell/route.json:objectives[tw_tower2].hint
-#: data/planets/tidewell/route.json:objectives[tw_tower3].hint
-msgid "Choose the signal tower under Upgrades at the workbench."
-msgstr "Escolha a torre de sinal em Melhorias na bancada."
-
-#: data/story_arc.json:planets.tidewell.juno
-msgid "Clear the marked hex at Corran Rig for Ruth's headset."
-msgstr "Limpe o hexágono marcado na Plataforma de Corran para achar o fone de Ruth."
-
-#: data/story_arc.json:planets.tidewell.juno data/planets/rime/route.json:objectives[rime_research3].hint data/planets/tidewell/route.json:objectives[tw_research3].hint
-msgid "Open Research at the workbench. No tab? Add the desk in Upgrades."
-msgstr "Abra Pesquisa na bancada. Se a aba não aparecer, adicione a mesa em Melhorias."
-
-#: data/story_arc.json:planets.tidewell.juno data/story_arc.json:planets.rime.juno
-msgid "Clear the hex first. When the CD shines, press {interact} by it."
-msgstr "Limpe o hexágono. Quando o CD brilhar, aperte {interact} perto dele."
-
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_mail_boat].hint
-msgid "Press {interact} by the mail boat off Saltpan Landing."
-msgstr "Aperte {interact} junto ao barco do correio em frente ao Pouso das Salinas."
-
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_mail_reef].hint data/planets/tidewell/route.json:objectives[tw_mail_quay].hint
-#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].hint data/planets/tidewell/route.json:objectives[tw_mail_barge].hint data/planets/tidewell/route.json:objectives[tw_mail_hill].hint
-#: data/planets/tidewell/route.json:objectives[tw_mail_bell].hint data/planets/tidewell/route.json:objectives[tw_mail_home].hint
-msgid "Stay aboard. Press {interact} at each mark, then at the letter box."
-msgstr "Fique a bordo. Aperte {interact} em cada marca e depois na caixa de correio."
 
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger_3].lines
 msgid "Three Dredgers can work the deep channel between the islands."
 msgstr "Três Dredgers dão conta do canal fundo entre as ilhas."
 
-#: data/story_arc.json:planets.tidewell.juno
-msgid "Watch for lunch boxes between the bells on the way to North Quay."
-msgstr "Procure marmitas entre os sinos a caminho do Cais Norte."
-
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_crew15].lines
 msgid "Four hundred people used to work this harbour. Fifteen robots and you will have to do."
 msgstr "Quatrocentas pessoas trabalhavam neste porto. Vamos ter que nos virar com quinze robôs e você."
-
-#: data/story_arc.json:planets.tidewell.juno
-msgid "Pull in the floating seats before you post the letter at the dock."
-msgstr "Recolha os assentos que boiam antes de postar a carta no cais."
-
-#: data/story_arc.json:planets.tidewell.juno
-msgid "Light the buoys and pull in the sacks on the way to the barge."
-msgstr "Acenda as boias e recolha os sacos a caminho da barcaça."
-
-#: data/story_arc.json:planets.tidewell.juno
-msgid "At the workbench, open Research and queue your next project."
-msgstr "Abra Pesquisa na bancada e ponha o próximo projeto na fila."
-
-#: data/story_arc.json:planets.tidewell.juno
-msgid "Watch the toy boats circle. Wait for one to come alongside."
-msgstr "Veja os barquinhos dando voltas. Espere um passar ao seu lado."
-
-#: data/story_arc.json:planets.tidewell.juno
-msgid "Hoist the mail sack between the bells. The box is out at sea."
-msgstr "Recolha o saco de cartas entre os sinos. A caixa fica em alto-mar."
-
-#: data/story_arc.json:planets.tidewell.juno
-msgid "One last stop. Open the box at the landing by your first base."
-msgstr "Uma última parada. Abra a caixa de correio no cais da primeira base."
-
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_song_1].hint data/planets/tidewell/route.json:objectives[tw_song_2].hint
-#: data/planets/tidewell/route.json:objectives[tw_song_3].hint
-msgid "Sail where the song grows louder. Read the page in the buoy."
-msgstr "Navegue para onde o canto fica mais alto. Leia a página na boia."
-
-#: data/story_arc.json:planets.tidewell.juno
-msgid "Turn the boat if the song grows quieter. Listen for the next buoy."
-msgstr "Vire o barco se o canto diminuir. Escute para encontrar a próxima boia."
-
-#: data/story_arc.json:planets.tidewell.juno
-msgid "Follow the ripples. Check the last buoy for a page."
-msgstr "Siga as ondulações. Procure uma página na última boia."
-
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_song_free].hint
-msgid "Slow down beside the whale. Press {interact} when it surfaces."
-msgstr "Vá devagar ao lado da baleia. Aperte {interact} quando ela subir à superfície."
-
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_song_feed].hint
-msgid "Circle the fish from outside the shoal. Leave the middle clear."
-msgstr "Contorne o cardume por fora. Deixe o meio livre."
-
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_song_horn].hint
-msgid "Point the bow at the song. Press {interact} to sound the horn."
-msgstr "Vire a proa para o canto. Aperte {interact} para tocar a buzina."
-
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_song_log].hint
-msgid "Put the log in the school's box on the North Quay landing."
-msgstr "Ponha o diário na caixa da escola no desembarcadouro do Cais Norte."
-
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_load].hint
-msgid "At North Quay, press {interact} by the tray on the landing."
-msgstr "No Cais Norte, aperte {interact} junto à bandeja no desembarcadouro."
-
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_1].hint
-msgid "Plant in each marked hex. Then set up the deck chair."
-msgstr "Plante em cada hexágono marcado. Depois, abra a espreguiçadeira."
-
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_2].hint
-msgid "Plant in the marked hexes. Stand the fallen sign up."
-msgstr "Plante nos hexágonos marcados. Levante a placa caída."
 
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_3].lines
 msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
 msgstr "Duas ilhotas já têm as raízes na água, Lumi. Plante uma aqui, e acho que elas vão limpar o próximo hexágono para você."
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_4].hint
-msgid "Plant on the cleared spots. Then cut the net by the turtle."
-msgstr "Plante nos espaços livres. Depois, corte a rede perto da tartaruga."
-
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_5].lines
 msgid "Plant the first one and step back. The whole forest wants to help."
 msgstr "Plante a primeira e dê um passo para trás. A floresta inteira quer ajudar."
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_quay].hint
+#: data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_ice].hint
+#: data/planets/tidewell/route.json:objectives[tw_salt].hint
+msgid "Press {cube} to make a bale. Take it to the scale by the bin."
+msgstr "Aperte {cube} para fazer um fardo. Leve-o à balança ao lado da lixeira."
+
+#: data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways data/planets/anvil/route.json:objectives[anvil_stamp].hint
+#: data/planets/anvil/route.json:objectives[anvil_roll].hint data/planets/anvil/route.json:objectives[anvil_edwin].hint data/planets/anvil/route.json:objectives[anvil_disc].hint
+#: data/planets/ochre/route.json:objectives[ochre_sam_1].hint data/planets/ochre/route.json:objectives[ochre_sam_2].hint data/planets/ochre/route.json:objectives[ochre_sam_3].hint
+msgid "Clear the marked hex. Press {interact} at the glint."
+msgstr "Limpe o hexágono marcado. Aperte {interact} onde vir um brilho."
+
+#: data/story_arc.json:planets.tidewell.ways
+msgid "Clear the marked hex at North Quay. Ruth kept her oil can there."
+msgstr "Limpe o hexágono marcado no Cais Norte. Ruth guardava a lata de óleo ali."
+
+#: data/story_arc.json:planets.tidewell.ways data/planets/anvil/route.json:objectives[anvil_hex30].hint data/planets/ochre/route.json:objectives[ochre_hex20].hint
+#: data/planets/tidewell/route.json:objectives[tw_hex25].hint data/planets/tidewell/route.json:objectives[tw_hex100].hint data/planets/tidewell/route.json:objectives[tw_pct10].desc
+msgid "Clear the marked hex. Robots at every base help too."
+msgstr "Limpe o hexágono marcado. Os robôs de todas as bases também ajudam."
+
+#: data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways data/planets/anvil/route.json:objectives[anvil_tower2].hint
+#: data/planets/anvil/route.json:objectives[anvil_tower3].hint data/planets/rime/route.json:objectives[rime_tower4].hint data/planets/tidewell/route.json:objectives[tw_tower2].hint
+#: data/planets/tidewell/route.json:objectives[tw_tower3].hint
+msgid "Choose the signal tower under Upgrades at the workbench."
+msgstr "Escolha a torre de sinal em Melhorias na bancada."
+
+#: data/story_arc.json:planets.tidewell.ways
+msgid "Clear the marked hex at Corran Rig for Ruth's headset."
+msgstr "Limpe o hexágono marcado na Plataforma de Corran para achar o fone de Ruth."
+
+#: data/story_arc.json:planets.tidewell.ways data/planets/rime/route.json:objectives[rime_research3].hint data/planets/tidewell/route.json:objectives[tw_research3].hint
+msgid "Open Research at the workbench. No tab? Add the desk in Upgrades."
+msgstr "Abra Pesquisa na bancada. Se a aba não aparecer, adicione a mesa em Melhorias."
+
+#: data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways
+msgid "Clear the hex first. When the CD shines, press {interact} by it."
+msgstr "Limpe o hexágono. Quando o CD brilhar, aperte {interact} perto dele."
+
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_mail_boat].hint
+msgid "Press {interact} by the mail boat off Saltpan Landing."
+msgstr "Aperte {interact} junto ao barco do correio em frente ao Pouso das Salinas."
+
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_mail_reef].hint data/planets/tidewell/route.json:objectives[tw_mail_quay].hint
+#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].hint data/planets/tidewell/route.json:objectives[tw_mail_barge].hint data/planets/tidewell/route.json:objectives[tw_mail_hill].hint
+#: data/planets/tidewell/route.json:objectives[tw_mail_bell].hint data/planets/tidewell/route.json:objectives[tw_mail_home].hint
+msgid "Stay aboard. Press {interact} at each mark, then at the letter box."
+msgstr "Fique a bordo. Aperte {interact} em cada marca e depois na caixa de correio."
+
+#: data/story_arc.json:planets.tidewell.ways
+msgid "Watch for lunch boxes between the bells on the way to North Quay."
+msgstr "Procure marmitas entre os sinos a caminho do Cais Norte."
+
+#: data/story_arc.json:planets.tidewell.ways
+msgid "Pull in the floating seats before you post the letter at the dock."
+msgstr "Recolha os assentos que boiam antes de postar a carta no cais."
+
+#: data/story_arc.json:planets.tidewell.ways
+msgid "Light the buoys and pull in the sacks on the way to the barge."
+msgstr "Acenda as boias e recolha os sacos a caminho da barcaça."
+
+#: data/story_arc.json:planets.tidewell.ways
+msgid "At the workbench, open Research and queue your next project."
+msgstr "Abra Pesquisa na bancada e ponha o próximo projeto na fila."
+
+#: data/story_arc.json:planets.tidewell.ways
+msgid "Watch the toy boats circle. Wait for one to come alongside."
+msgstr "Veja os barquinhos dando voltas. Espere um passar ao seu lado."
+
+#: data/story_arc.json:planets.tidewell.ways
+msgid "Hoist the mail sack between the bells. The box is out at sea."
+msgstr "Recolha o saco de cartas entre os sinos. A caixa fica em alto-mar."
+
+#: data/story_arc.json:planets.tidewell.ways
+msgid "One last stop. Open the box at the landing by your first base."
+msgstr "Uma última parada. Abra a caixa de correio no cais da primeira base."
+
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_song_1].hint data/planets/tidewell/route.json:objectives[tw_song_2].hint
+#: data/planets/tidewell/route.json:objectives[tw_song_3].hint
+msgid "Sail where the song grows louder. Read the page in the buoy."
+msgstr "Navegue para onde o canto fica mais alto. Leia a página na boia."
+
+#: data/story_arc.json:planets.tidewell.ways
+msgid "Turn the boat if the song grows quieter. Listen for the next buoy."
+msgstr "Vire o barco se o canto diminuir. Escute para encontrar a próxima boia."
+
+#: data/story_arc.json:planets.tidewell.ways
+msgid "Follow the ripples. Check the last buoy for a page."
+msgstr "Siga as ondulações. Procure uma página na última boia."
+
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_song_free].hint
+msgid "Slow down beside the whale. Press {interact} when it surfaces."
+msgstr "Vá devagar ao lado da baleia. Aperte {interact} quando ela subir à superfície."
+
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_song_feed].hint
+msgid "Circle the fish from outside the shoal. Leave the middle clear."
+msgstr "Contorne o cardume por fora. Deixe o meio livre."
+
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_song_horn].hint
+msgid "Point the bow at the song. Press {interact} to sound the horn."
+msgstr "Vire a proa para o canto. Aperte {interact} para tocar a buzina."
+
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_song_log].hint
+msgid "Put the log in the school's box on the North Quay landing."
+msgstr "Ponha o diário na caixa da escola no desembarcadouro do Cais Norte."
+
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_load].hint
+msgid "At North Quay, press {interact} by the tray on the landing."
+msgstr "No Cais Norte, aperte {interact} junto à bandeja no desembarcadouro."
+
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_1].hint
+msgid "Plant in each marked hex. Then set up the deck chair."
+msgstr "Plante em cada hexágono marcado. Depois, abra a espreguiçadeira."
+
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_2].hint
+msgid "Plant in the marked hexes. Stand the fallen sign up."
+msgstr "Plante nos hexágonos marcados. Levante a placa caída."
+
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_4].hint
+msgid "Plant on the cleared spots. Then cut the net by the turtle."
+msgstr "Plante nos espaços livres. Depois, corte a rede perto da tartaruga."
+
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_quay].hint
 msgid "At North Quay, press {interact} on the landing to hang the hat."
 msgstr "No desembarcadouro do Cais Norte, aperte {interact} para pendurar o chapéu."
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_lost_log].hint
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_lost_log].hint
 msgid "At the Old Ferry Dock, use {interact} by the open book."
 msgstr "No Antigo Cais da Balsa, aperte {interact} perto do livro aberto."
 
-#: data/story_arc.json:planets.tidewell.juno
+#: data/story_arc.json:planets.tidewell.ways
 msgid "Go ashore at the lookout. Check the note beside the spyglass."
 msgstr "Desembarque no posto de vigia. Leia o bilhete perto da luneta."
 
-#: data/story_arc.json:planets.tidewell.juno
+#: data/story_arc.json:planets.tidewell.ways
 msgid "At Long Neck, line the spyglass up with the two white posts."
 msgstr "No Pescoço Longo, mire a luneta nos dois postes brancos."
 
-#: data/story_arc.json:planets.tidewell.juno
+#: data/story_arc.json:planets.tidewell.ways
 msgid "Use the scale in the spyglass at Gull Head to measure by fingers."
 msgstr "Na Cabeça de Gaivota, use a escala da luneta para medir em dedos."
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_lost_chart].hint
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_lost_chart].hint
 msgid "Open the chart at the last lookout. Pick where all three lines cross."
 msgstr "Abra a carta no último posto de vigia. Marque onde as três linhas se cruzam."
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_lost_sound].hint
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_lost_sound].hint
 msgid "Stop inside the floats. Press {interact} to check the depth."
 msgstr "Pare dentro do círculo de boias. Aperte {interact} para medir a profundidade."
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_lost_raise].hint
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_lost_raise].hint
 msgid "Stop above the wreck. Press {interact} to look through the glass."
 msgstr "Pare sobre o naufrágio. Aperte {interact} para olhar pelo vidro."
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_lost_home].hint
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_lost_home].hint
 msgid "Press {interact} at the bell frame on the ferry landing."
 msgstr "Aperte {interact} na armação do sino no cais da balsa."
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_wind_warn].hint
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_wind_warn].hint
 msgid "Press {interact} at the storm board below the Pan Light."
 msgstr "Aperte {interact} no quadro de tempestade sob a Luz das salinas."
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_wind_1].hint data/planets/tidewell/route.json:objectives[tw_wind_3].hint
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_wind_1].hint data/planets/tidewell/route.json:objectives[tw_wind_3].hint
 #: data/planets/tidewell/route.json:objectives[tw_wind_5].hint
 msgid "Fly to the island on your storm chart. Check each marked spot."
 msgstr "Voe até a ilha na carta da tempestade. Confira cada ponto marcado."
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_wind_2].hint data/planets/tidewell/route.json:objectives[tw_wind_4].hint
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_wind_2].hint data/planets/tidewell/route.json:objectives[tw_wind_4].hint
 msgid "The board at the Pan Light shows which islands still need work."
 msgstr "O quadro na Luz das salinas mostra quais ilhas ainda precisam de ajuda."
 
-#: data/story_arc.json:planets.tidewell.juno
+#: data/story_arc.json:planets.tidewell.ways
 msgid "On the island you chose, look near the pad for each job."
 msgstr "Na ilha escolhida, procure cada tarefa perto da plataforma."
 
-#: data/story_arc.json:planets.tidewell.juno
+#: data/story_arc.json:planets.tidewell.ways
 msgid "Choose another island at the storm board. Fly there by rocket."
 msgstr "Escolha outra ilha no quadro de tempestade. Vá até lá de foguete."
 
-#: data/story_arc.json:planets.tidewell.juno
+#: data/story_arc.json:planets.tidewell.ways
 msgid "One island left. Follow the marker to the last repairs."
 msgstr "Falta uma ilha. Siga a marca até os últimos reparos."
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_wind_watch].hint
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_wind_watch].hint
 msgid "At the storm board, light the lamp. Turn its beam toward each cry."
 msgstr "Acenda a luz no quadro de tempestade. Vire o feixe para cada chamado."
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_wind_shore].hint
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_wind_shore].hint
 msgid "Walk the beach by your first base. Check under each flock of gulls."
 msgstr "Ande pela praia da primeira base. Procure embaixo de cada bando de gaivotas."
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_wind_lamp].hint
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_wind_lamp].hint
 msgid "Press {interact} by the storm board to hang the lantern."
 msgstr "Aperte {interact} junto ao quadro de tempestade para pendurar a lanterna."
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_answer].hint
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_answer].hint
 msgid "Press {interact} at the signal tower at Saltpan Landing."
 msgstr "Aperte {interact} na torre de sinal do Pouso das Salinas."
 
@@ -31257,11 +31257,11 @@ msgstr "Perdi a conta dos pingos. Agora é um lago. Cinco Frost Plows vão cuida
 msgid "The whole moon drips in time, Lumi. Ten percent, and we can fly."
 msgstr "A lua inteira pinga no mesmo ritmo, Lumi. Dez por cento, e podemos voar."
 
-#: data/story_arc.json:planets.rime.juno data/planets/rime/route.json:objectives[rime_heater].hint data/planets/rime/route.json:objectives[rime_heater2].hint
+#: data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_heater].hint data/planets/rime/route.json:objectives[rime_heater2].hint
 msgid "Choose the Heater under Upgrades at the workbench."
 msgstr "Escolha o Aquecedor em Melhorias na bancada."
 
-#: data/story_arc.json:planets.rime.juno data/planets/anvil/route.json:objectives[anvil_base2].hint data/planets/anvil/route.json:objectives[anvil_base3].hint
+#: data/story_arc.json:planets.rime.ways data/planets/anvil/route.json:objectives[anvil_base2].hint data/planets/anvil/route.json:objectives[anvil_base3].hint
 #: data/planets/anvil/route.json:objectives[anvil_base4].hint data/planets/anvil/route.json:objectives[anvil_base5].hint data/planets/ochre/route.json:objectives[ochre_base2].hint
 #: data/planets/ochre/route.json:objectives[ochre_base3].hint data/planets/ochre/route.json:objectives[ochre_base4].hint data/planets/ochre/route.json:objectives[ochre_base5].hint
 #: data/planets/rime/route.json:objectives[rime_base3].hint data/planets/rime/route.json:objectives[rime_base4].hint data/planets/rime/route.json:objectives[rime_base5].hint
@@ -31269,28 +31269,28 @@ msgstr "Escolha o Aquecedor em Melhorias na bancada."
 msgid "Open Upgrades at the workbench and raise the base level."
 msgstr "Abra Melhorias na bancada e aumente o nível da base."
 
-#: data/story_arc.json:planets.rime.juno data/planets/anvil/route.json:objectives[anvil_cutter].hint data/planets/rime/route.json:objectives[rime_plow].hint
+#: data/story_arc.json:planets.rime.ways data/planets/anvil/route.json:objectives[anvil_cutter].hint data/planets/rime/route.json:objectives[rime_plow].hint
 #: data/planets/tidewell/route.json:objectives[tw_dredger].hint
 msgid "Use the Bot Bay. Build it under Base at the workbench if needed."
 msgstr "Vá à Baia de robôs. Se faltar uma, construa na bancada, em Base."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "At the lake hut, check the soles of all three pairs."
 msgstr "Confira as solas dos três pares de botas junto à cabana do lago."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Follow Inger's prints. Press {interact} at the flag you choose."
 msgstr "Siga as pegadas de Inger. Aperte {interact} na bandeira que escolher."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Start at her last prints. See which flag her tracks lead to."
 msgstr "Comece pelas últimas pegadas dela. Veja a que bandeira elas levam."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Go to the shelter door at the end of the tracks."
 msgstr "Vá até a porta do abrigo no fim das pegadas."
 
-#: data/story_arc.json:planets.rime.juno data/planets/anvil/route.json:objectives[anvil_cutters3].hint data/planets/anvil/route.json:objectives[anvil_cutters6].hint
+#: data/story_arc.json:planets.rime.ways data/planets/anvil/route.json:objectives[anvil_cutters3].hint data/planets/anvil/route.json:objectives[anvil_cutters6].hint
 #: data/planets/ochre/route.json:objectives[ochre_sifter].hint data/planets/ochre/route.json:objectives[ochre_sifters3].hint data/planets/ochre/route.json:objectives[ochre_sifters5].hint
 #: data/planets/ochre/route.json:objectives[ochre_sifters8].hint data/planets/rime/route.json:objectives[rime_plow2].hint data/planets/rime/route.json:objectives[rime_plow5].hint
 #: data/planets/tidewell/route.json:objectives[tw_haulbug].hint data/planets/tidewell/route.json:objectives[tw_dredger2].hint data/planets/tidewell/route.json:objectives[tw_dredger_3].hint
@@ -31298,127 +31298,127 @@ msgstr "Vá até a porta do abrigo no fim das pegadas."
 msgid "Choose the model at the Bot Bay. Return there to release it."
 msgstr "Escolha o modelo na Baia de robôs. Volte lá para liberá-lo."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Check the first three bases. Clear the hex where the marker stops."
 msgstr "Confira as três primeiras bases. Limpe o hexágono onde a marca parar."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Look for the lantern on the ice at Glasshouse Ridge."
 msgstr "Procure a lanterna no gelo da Serra das Estufas."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Turn the lenses on the ice. Follow the beam from the lantern."
 msgstr "Gire as lentes no gelo. Siga o feixe da lanterna."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Trace the light from the lantern to the far bed."
 msgstr "Siga a luz da lanterna até o canteiro do fundo."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Turn the lens until its beam lands on the ice in the way."
 msgstr "Gire a lente até o feixe atingir o gelo que bloqueia o caminho."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Turn the prism. Watch which beds each beam reaches."
 msgstr "Gire o prisma. Veja quais canteiros cada feixe alcança."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Check the bars on the beds before you turn the lenses."
 msgstr "Confira os traços nos canteiros antes de girar as lentes."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Find the lens with the rope handle and a free stand for it."
 msgstr "Procure a lente com alça de corda e um suporte livre."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "You can put the lenses back at the lantern and try again."
 msgstr "Na lanterna, dá para repor as lentes e tentar de novo."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Find the last lamp beside the glasshouse door."
 msgstr "Procure a última lâmpada junto à porta da estufa."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "At Ferry Cut, put on the skates by the rack."
 msgstr "No Canal da Balsa, calce os patins junto ao suporte."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Aim between the lanterns and glide through."
 msgstr "Mire entre as lanternas e deslize pelo meio."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Follow the faint line with your skates, right to the end."
 msgstr "Patine sobre a linha clara até o fim."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Build up speed before you reach the line on the ice."
 msgstr "Ganhe velocidade antes de chegar à linha no gelo."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Check the far end of each line before you set off."
 msgstr "Confira a outra ponta de cada linha antes de sair."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Glide from hole to hole. The open ones have blue water."
 msgstr "Deslize de um buraco a outro. A água dos que estão abertos é azul."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Press {interact} at the bench on the shore to sit and listen."
 msgstr "Aperte {interact} no banco da margem para se sentar e ouvir."
 
-#: data/story_arc.json:planets.rime.juno data/planets/rime/route.json:objectives[rime_hall_bell].hint
+#: data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_hall_bell].hint
 msgid "Press {interact} by the bell among the ice blocks at Lantern Lake."
 msgstr "Aperte {interact} junto ao sino entre os blocos de gelo no Lago das Lanternas."
 
-#: data/story_arc.json:planets.rime.juno data/planets/rime/route.json:objectives[rime_hall_1].hint
+#: data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_hall_1].hint
 msgid "Stand behind the block, facing its mark. Push with {interact}."
 msgstr "Fique atrás do bloco, de frente para a marca. Empurre com {interact}."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Look for a place to stop the block in line with its mark."
 msgstr "Procure onde parar o bloco para alinhá-lo com a marca."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "At the bell, you can take back the last push."
 msgstr "No sino, dá para desfazer o último empurrão."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "The patches of rough snow can stop a sliding block."
 msgstr "Os trechos de neve áspera podem parar um bloco deslizando."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Count the blocks and the marks. There's one block to spare."
 msgstr "Conte os blocos e as marcas. Sobra um bloco."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Look for the mark that takes up two spaces on the ice."
 msgstr "Procure a marca que ocupa dois espaços no gelo."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Leave a path for the keystone to reach the narrow mark."
 msgstr "Deixe o caminho da pedra-chave até a marca estreita livre."
 
-#: data/story_arc.json:planets.rime.juno
+#: data/story_arc.json:planets.rime.ways
 msgid "Find the two special marks before you push the first block."
 msgstr "Ache as duas marcas especiais antes de empurrar o primeiro bloco."
 
-#: data/story_arc.json:planets.rime.juno data/planets/rime/route.json:objectives[rime_hall_lamps].hint
+#: data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_hall_lamps].hint
 msgid "Look for unlit lamps inside the hall. Press {interact} beside each."
 msgstr "Procure as lâmpadas apagadas no salão. Aperte {interact} junto a cada uma."
 
-#: data/story_arc.json:planets.rime.juno data/planets/rime/route.json:objectives[rime_hall_feast].hint
+#: data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_hall_feast].hint
 msgid "Press {interact} beside the long table inside the ice hall."
 msgstr "Aperte {interact} junto à mesa comprida no salão de gelo."
 
-#: data/story_arc.json:planets.rime.juno data/planets/rime/route.json:objectives[rime_wish_drawings].hint
+#: data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_wish_drawings].hint
 msgid "Walk up to each of the three boards on the Drill Camp pad."
 msgstr "Vá até cada um dos três painéis na plataforma do Acampamento de perfuração."
 
-#: data/story_arc.json:planets.rime.juno data/planets/rime/route.json:objectives[rime_wish_run].hint
+#: data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_wish_run].hint
 msgid "Choose the Ice Run board on the Drill Camp pad."
 msgstr "Escolha o painel da Pista de Gelo na plataforma do Acampamento de perfuração."
 
-#: data/story_arc.json:planets.rime.juno data/planets/rime/route.json:objectives[rime_wish_ride].hint
+#: data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_wish_ride].hint
 msgid "Take the lift at the tower. Ride the bobsled all the way down."
 msgstr "Pegue o elevador da torre. Desça de trenó até o fim."
 

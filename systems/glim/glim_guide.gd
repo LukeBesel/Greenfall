@@ -107,6 +107,9 @@ func task_again(ob: Objectives) -> Dictionary:
 	var card := Objectives.texts(d)
 	# On a planet's route his own line may tell a story (what the depot needs next, on Ochre). Who has
 	# lost the way needs the job. Without an id the story still comes by itself, once.
+	var way := _planet_line(d, "ways")
+	if way != "" and str(cue.get("text", "")).strip_edges() in ["", card[0].strip_edges()]:
+		return {"text": way}
 	var own := _planet_line(d)
 	if own != "" and str(cue.get("text", "")) == own and not PlanetSteps.is_hub_step(d) and not card[1].strip_edges().is_empty():
 		return {"text": card[1]}
@@ -719,11 +722,12 @@ func task_cue(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
 
 
 ## Juno's own words for a step of the planet's route: "juno": {"<step id>": "..."} in
-## data/planets/<id>/story.json. "" when there are none.
-static func _planet_line(d: Dictionary) -> String:
+## data/planets/<id>/story.json. "" when there are none. "ways" there are plain directions: he gives them
+## to a player who asks or is lost, never by himself (WREN has already spoken on that step).
+static func _planet_line(d: Dictionary, key: String = "juno") -> String:
 	if not d.has("_planet"):
 		return ""
-	var lines: Dictionary = PlanetFiles.read(str(d["_planet"]), "story.json").get("juno", {})
+	var lines: Dictionary = PlanetFiles.read(str(d["_planet"]), "story.json").get(key, {})
 	return Objectives.glyphs(TranslationServer.translate(str(lines[d["id"]]))) if lines.has(d.get("id", "")) else ""
 
 
