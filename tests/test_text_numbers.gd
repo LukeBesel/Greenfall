@@ -63,7 +63,7 @@ func test_long_and_short_cards_name_the_real_target_on_all_five_planets() -> voi
 			var line := str(row.get(field, ""))
 			var said := _numbers(line)
 			if not said.is_empty():
-				assert_eq_deep(said, _card_counts(row), "%s %s" % [row["id"], line])
+				assert_eq(said, _card_counts(row), "%s %s" % [row["id"], line])
 				checked += 1
 			elif field == "text" and row.get("type") == "planet_pct":
 				assert_eq(float(row["target"]), 1.0, line)
@@ -84,8 +84,8 @@ func test_exit_cards_and_tool_hints_use_their_own_thresholds() -> void:
 	var beacon := roundi(100.0 * float(tech["cryo_beacon"]["at"]))
 	var heat := roundi(100.0 * float(tech["heat_core"]["at"]))
 	for field: String in ["desc", "why"]:
-		assert_eq_deep(_numbers(tide["tw_g_pct90"][field]), [caps["cryo_beacon"], beacon], field)
-		assert_eq_deep(_numbers(tide["tw_sea100"][field]), [heat], field)
+		assert_eq(_numbers(tide["tw_g_pct90"][field]), [caps["cryo_beacon"], beacon], field)
+		assert_eq(_numbers(tide["tw_sea100"][field]), [heat], field)
 
 
 func test_juno_counts_the_task_even_when_the_step_id_is_older_than_the_target() -> void:
@@ -118,7 +118,7 @@ func test_tool_limits_research_and_skimmer_plans() -> void:
 		assert_eq(int(u["max_level"]), (u["chart_levels"] as Array).size(), id)
 		assert_eq(float(u["chart_levels"].back()["resistance"]), 1.0, id)
 		var level_text := str(u["desc"]).replace("second", "2")
-		assert_eq_deep(_numbers(level_text), [int(u["max_level"])], id)
+		assert_eq(_numbers(level_text), [int(u["max_level"])], id)
 	var telescope: Dictionary = _by_id(_data("builds")["builds"])["telescope"]
 	var research := _data("research")
 	var optics: Dictionary = _by_id(research["nodes"])["observatory"]
@@ -152,7 +152,7 @@ func test_patch_bonus_names_only_the_work_that_gets_faster() -> void:
 	for d: Dictionary in Designs.defs():
 		var bonus: Dictionary = d["buff"]
 		var pct := roundi(100.0 * float(bonus["amount"]))
-		assert_eq_deep(_numbers(bonus["text"]), [pct], d["id"])
+		assert_eq(_numbers(bonus["text"]), [pct], d["id"])
 	var patch := Designs.buff("patch")
 	var line: String = patch["text"]
 	for word: String in ["Parts", "planting", "watering"]:
