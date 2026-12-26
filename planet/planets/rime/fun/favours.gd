@@ -12,6 +12,8 @@ const OFFSETS := [Vector2(-2.4, 0), Vector2.ZERO, Vector2(2.4, 0), Vector2(-1.2,
 const NOTE := 3
 const TRIES := 160
 const PER_POLL := 4
+const HINT_S := 6.0
+const HINT_AGAIN_S := 240.0
 
 var cfg: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(PATH))
 var words := Words.new()
@@ -24,6 +26,7 @@ var _trays: Array[Node3D] = []
 var _load: Node3D
 var _visit := 0
 var _welcome := 0.0
+var _hint_t := 0.0
 var _told: Dictionary = {}
 
 
@@ -58,7 +61,16 @@ static func _step_of(card: Objectives, id: String) -> int:
 
 
 func _available() -> bool:
-	if not is_same(GameState.flags, _owner_flags) or quiet() or not (_after_story() or _open(_key if _site >= 0 else _at(site_near(float(cfg["visit_m"]))))):
+	return _clear() and (_after_story() or _open(_key if _site >= 0 else _at(site_near(float(cfg["visit_m"])))))
+
+
+## Nothing else has the stage. The first step of a chapter only invites, so a note may hang out beside
+## the ones in "beside".
+func _clear() -> bool:
+	if not is_same(GameState.flags, _owner_flags) or stage_taken():
+		return false
+	var trail := trail_step()
+	if trail != "" and not trail in (cfg.get("beside", []) as Array):
 		return false
 	var player := lumi() as Patch
 	return (player == null or not player.cine_hold) and not Races.on_screen(world) and not Surprises.holds(world)
@@ -78,7 +90,7 @@ func _tend() -> void:
 		return
 	if _site >= 0 and lumi().global_position.distance_to(hubs[_site] * terrain.R) > float(cfg["leave_m"]):
 		_leave()
-	if not _available():
+	if not _clear():
 		_drop()
 		return
 	if not _anchors.is_empty():
@@ -109,17 +121,17 @@ func _tend() -> void:
 			say(tr("A note from the crew. Look for the red pennant."), "hint")
 
 
-## Only one direction at a time. Finishing a note opens the way to the next hint.
+## From a base with nothing (more) to do: where the next note hangs. Each is named once a visit, one at a
+## time. With none open the hint is kept for later.
 func _point_to_next() -> void:
-	if _told.has("next"):
+	_hint_t += POLL_S
+	if _hint_t < HINT_S:
 		return
-	_welcome += POLL_S
-	if _welcome < 6.0:
-		return
-	_told["next"] = true
 	for key: String in cfg["sites"]:
 		var site := int(cfg["sites"][key])
-		if woken(site) and _open(key) and not bool(state.get(key, {}).get("done", false)):
+		if not _told.has("to_" + key) and woken(site) and _open(key) and not bool(state.get(key, {}).get("done", false)):
+			_told["to_" + key] = true
+			_hint_t = -HINT_AGAIN_S
 			say(tr("The crew at %s left a note on a red pennant.") % HubPlan.hub_name("rime", site), "hint")
 			return
 

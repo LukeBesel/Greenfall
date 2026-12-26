@@ -280,7 +280,7 @@ func test_every_saved_position_can_still_be_finished() -> void:
 
 ## A long story with nothing beside it was dull: four notes hang out while the card still runs.
 func test_four_notes_come_before_the_story_ends() -> void:
-	var ids: Array = ["rime_ice", "rime_heater2", "rime_recycle", "rime_research8", "rime_telescope", "rime_hall_bell", "rime_exit"]
+	var ids: Array = ["rime_ice", "rime_cd", "rime_tracks_boots", "rime_research8", "rime_telescope", "rime_hall_bell", "rime_exit"]
 	_world.objectives.chain = ids.map(func(id: String) -> Dictionary: return {"id": id})
 	var route := FileAccess.get_file_as_string("res://data/planets/rime/route.json")
 	for key: String in _piece.cfg["opens"]:
@@ -303,3 +303,47 @@ func test_four_notes_come_before_the_story_ends() -> void:
 	assert_eq(_piece._site, -1, "no note before its step")
 	_world.objectives.step = ids.size()
 	assert_eq(MOVES.keys().filter(func(key: String) -> bool: return _piece._open(key)).size(), 6, "all six after the story")
+
+
+## Drill Camp has no note of its own, and the story keeps sending Lumi there: that is where he hears of one.
+func test_a_base_without_a_note_says_where_one_hangs() -> void:
+	_world.objectives.chain = [{"id": "rime_ice"}, {"id": "rime_cd"}, {"id": "rime_tracks_boots", "trail": "tracks"},
+		{"id": "rime_tracks_1", "trail": "tracks"}, {"id": "rime_hall_bell", "trail": "hall"}]
+	_world.patch.global_position = _terrain.ground(_hubs[0])
+	var heard: Array[String] = []
+	var listen := func(text: String, _kind: String) -> void: heard.append(text)
+	EventBus.toast.connect(listen)
+	var wait := func(seconds: float) -> void:
+		for i: int in ceili(seconds / Favours.POLL_S):
+			_piece._tend()
+	_world.objectives.step = 0
+	wait.call(20.0)
+	assert_eq(heard.size(), 0, "none is open")
+	_world.objectives.step = 1
+	wait.call(20.0)
+	assert_eq(heard.size(), 0, "Thaw Springs still sleeps")
+	HubPlan.state(1)["woken"] = true
+	wait.call(20.0)
+	assert_eq(heard.size(), 1, "an earlier base without a note has not used the hint up")
+	assert_string_contains(heard[0], HubPlan.hub_name("rime", 1))
+	HubPlan.state(3)["woken"] = true
+	_world.objectives.step = 3
+	wait.call(600.0)
+	assert_eq(heard.size(), 1, "not in the middle of a chapter")
+	_world.objectives.step = 2
+	wait.call(100.0)
+	assert_eq(heard.size(), 1, "one at a time")
+	wait.call(600.0)
+	assert_eq(heard.size(), 2, "and each of them once")
+	assert_string_contains(heard[1], HubPlan.hub_name("rime", 3))
+	EventBus.toast.disconnect(listen)
+
+
+func test_the_lamps_hang_out_beside_the_first_step_of_the_tracks() -> void:
+	_world.objectives.chain = [{"id": "rime_tracks_boots", "trail": "tracks"}, {"id": "rime_tracks_1", "trail": "tracks"},
+		{"id": "rime_hall_bell"}]
+	_world.objectives.step = 0
+	_arrive("lamps")
+	assert_true(_piece._available())
+	_world.objectives.step = 1
+	assert_false(_piece._available(), "Inger's tracks come first")

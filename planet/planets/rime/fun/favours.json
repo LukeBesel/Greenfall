@@ -1,5 +1,5 @@
 {
-  "_doc": "Notes at six woken yards. opens: from which step of route.json one hangs out before the story is over, and up to which. Each pays once, in local money, at the same scale as the ice suns. The search starts at the near edge of the yard and widens if the ground is occupied.",
+  "_doc": "Notes at six woken yards. opens: from which step of route.json one hangs out before the story is over, and up to which. beside: a chapter's first step that a note may hang out beside. Each pays once, in local money, at the same scale as the ice suns. The search starts at the near edge of the yard and widens if the ground is occupied.",
   "reward": 300,
   "near_m": 19,
   "far_m": 53,
@@ -7,11 +7,12 @@
   "leave_m": 118,
   "reach_m": 2.1,
   "opens": {
-    "brood": ["rime_heater2"],
-    "lamps": ["rime_recycle", "rime_hall_bell"],
+    "brood": ["rime_cd"],
+    "lamps": ["rime_tracks_boots", "rime_hall_bell"],
     "beans": ["rime_research8"],
     "vanes": ["rime_telescope"]
   },
+  "beside": ["rime_tracks_boots"],
   "sites": {
     "brood": 1,
     "lamps": 3,

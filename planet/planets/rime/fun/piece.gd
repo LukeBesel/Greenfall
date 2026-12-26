@@ -142,15 +142,25 @@ func woken(site: int) -> bool:
 
 ## True while something else has the stage: a flight, a film, an open screen, a story chapter's step.
 func quiet() -> bool:
+	return stage_taken() or trail_step() != ""
+
+
+func stage_taken() -> bool:
 	var sites: OrbitSites = OrbitSites.of(world)
 	if sites != null and sites.hop != null and sites.hop.flying:
 		return true
 	if StoryScene.busy(world) or Loader.active:
 		return true
-	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
-		return true
+	return world.has_method("any_modal_open") and bool(world.call("any_modal_open"))
+
+
+## The story chapter's step on the card, or "".
+func trail_step() -> String:
 	var steps: Objectives = world.get("objectives") as Objectives
-	return steps != null and steps.step < steps.chain.size() and (steps.chain[steps.step] as Dictionary).has("trail")
+	if steps == null or steps.step >= steps.chain.size():
+		return ""
+	var now: Dictionary = steps.chain[steps.step]
+	return str(now.get("id", "?")) if now.has("trail") else ""
 
 
 ## Up at a point of the globe.
