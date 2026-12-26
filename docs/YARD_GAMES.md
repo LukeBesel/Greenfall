@@ -28,7 +28,7 @@ Hold the drop button with trash in the chest and no bale in hand, look, let go. 
 count while it flies. In a trash bin it leaves the chest and is paid once, at the loose price; anywhere else it
 flies back. So it is never lost, never counted twice, and never lies on ground that counts as clean.
 
-Two hidden achievements, in the game only because Steam's list is full: a throw of 40 m, and one of 20 m into a
+Two hidden achievements, in the game only because Steam's list is full: a throw of 35 m, and one of 20 m into a
 bin. Until then the Codex shows them as "Secret achievement".
 
 ## Adding one

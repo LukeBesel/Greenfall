@@ -942,12 +942,12 @@ msgid "Beetles left: %d"
 msgstr "のこりの虫：%d"
 
 #: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/snow.gd:46
-#: planet/games/throw_game.gd:45 planet/games/tower.gd:73 planet/games/yard_games.gd:262
+#: planet/games/throw_game.gd:45 planet/games/tower.gd:73 planet/games/yard_games.gd:281
 msgid "Master: %d points"
 msgstr "達人：%d点"
 
 #: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/snow.gd:46
-#: planet/games/throw_game.gd:45 planet/games/tower.gd:73 planet/games/yard_games.gd:258
+#: planet/games/throw_game.gd:45 planet/games/tower.gd:73 planet/games/yard_games.gd:277
 msgid "To win: %d points"
 msgstr "勝つには：%d点"
 
@@ -999,51 +999,51 @@ msgstr "あと%d回落としてもOK"
 msgid "The tower is done!"
 msgstr "タワー完成！"
 
-#: planet/games/yard_games.gd:248
+#: planet/games/yard_games.gd:267
 msgid "The Scoopies have set up a game: %s. Look for its board."
 msgstr "Scoopieたちがゲームを作った：%s。看板をさがそう。"
 
-#: planet/games/yard_games.gd:261
+#: planet/games/yard_games.gd:280
 msgid "Your best: %d points"
 msgstr "自己ベスト：%d点"
 
-#: planet/games/yard_games.gd:267
+#: planet/games/yard_games.gd:286
 msgid "Put the bale down to play"
 msgstr "ベールを置くと遊べる"
 
-#: planet/games/yard_games.gd:268
+#: planet/games/yard_games.gd:287
 msgid "%s   play %s"
 msgstr "%s   %sで遊ぶ"
 
-#: planet/games/yard_games.gd:314
+#: planet/games/yard_games.gd:333
 msgid "Game left"
 msgstr "ゲームをやめた"
 
-#: planet/games/yard_games.gd:315 planet/races/races.gd:576
+#: planet/games/yard_games.gd:334 planet/races/races.gd:576
 msgid "Come back to the board to try again"
 msgstr "もう一度走るには看板に戻ってください"
 
-#: planet/games/yard_games.gd:340
+#: planet/games/yard_games.gd:359
 msgid "Unlocked: %s"
 msgstr "解放：%s"
 
-#: planet/games/yard_games.gd:342
+#: planet/games/yard_games.gd:361
 msgid "Master score!"
 msgstr "達人の点数！"
 
-#: planet/games/yard_games.gd:344
+#: planet/games/yard_games.gd:363
 msgid "Well played!"
 msgstr "お見事！"
 
-#: planet/games/yard_games.gd:346
+#: planet/games/yard_games.gd:365
 msgid "%d points to win. One more try?"
 msgstr "%d点で勝ち。もう一回？"
 
-#: planet/games/yard_games.gd:347
+#: planet/games/yard_games.gd:366
 msgid "Your best score"
 msgstr "自己ベスト"
 
-#: planet/games/yard_games.gd:375 planet/races/races.gd:828
+#: planet/games/yard_games.gd:394 planet/races/races.gd:828
 msgid "You won: %s"
 msgstr "獲得：%s"
 
@@ -5894,7 +5894,7 @@ msgstr "完成：%s。この基地のもの。"
 msgid "Building it needs %s."
 msgstr "建てるには%sが必要。"
 
-#: planet/sites/hub_hop.gd:1144
+#: planet/sites/hub_hop.gd:1145
 msgid "Losing height. Set down at Gantry Works."
 msgstr "高度が落ちてる。ガントリー工場に降りて。"
 
@@ -16495,8 +16495,8 @@ msgid "Out of Here"
 msgstr "飛んでいけ"
 
 #: data/achievements.json:achievements[throw_far].desc
-msgid "Throw a piece of trash 40 m."
-msgstr "ごみを40 m投げる。"
+msgid "Throw a piece of trash 35 m."
+msgstr "ごみを35 m投げる。"
 
 #: data/achievements.json:achievements[throw_bin].name
 msgid "Nothing but Bin"
@@ -43204,6 +43204,9 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "Throw a piece of trash 40 m."
+#~ msgstr "ごみを40 m投げる。"
 
 #~ msgid "All the bases are awake, Lumi. Now the snow between them. The crew left something under it, I think."
 #~ msgstr "基地はぜんぶ目を覚ましたよ、Lumi。次はあいだの雪だ。乗組員が下に何か残していったと思う。"

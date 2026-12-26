@@ -942,12 +942,12 @@ msgid "Beetles left: %d"
 msgstr "Käfer übrig: %d"
 
 #: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/snow.gd:46
-#: planet/games/throw_game.gd:45 planet/games/tower.gd:73 planet/games/yard_games.gd:262
+#: planet/games/throw_game.gd:45 planet/games/tower.gd:73 planet/games/yard_games.gd:281
 msgid "Master: %d points"
 msgstr "Meister: %d Punkte"
 
 #: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/snow.gd:46
-#: planet/games/throw_game.gd:45 planet/games/tower.gd:73 planet/games/yard_games.gd:258
+#: planet/games/throw_game.gd:45 planet/games/tower.gd:73 planet/games/yard_games.gd:277
 msgid "To win: %d points"
 msgstr "Zum Gewinnen: %d Punkte"
 
@@ -999,51 +999,51 @@ msgstr "Dürfen noch fallen: %d"
 msgid "The tower is done!"
 msgstr "Der Turm steht!"
 
-#: planet/games/yard_games.gd:248
+#: planet/games/yard_games.gd:267
 msgid "The Scoopies have set up a game: %s. Look for its board."
 msgstr "Die Scoopies haben ein Spiel aufgebaut: %s. Such die Tafel."
 
-#: planet/games/yard_games.gd:261
+#: planet/games/yard_games.gd:280
 msgid "Your best: %d points"
 msgstr "Dein Rekord: %d Punkte"
 
-#: planet/games/yard_games.gd:267
+#: planet/games/yard_games.gd:286
 msgid "Put the bale down to play"
 msgstr "Leg den Ballen ab, um zu spielen"
 
-#: planet/games/yard_games.gd:268
+#: planet/games/yard_games.gd:287
 msgid "%s   play %s"
 msgstr "%s   %s spielen"
 
-#: planet/games/yard_games.gd:314
+#: planet/games/yard_games.gd:333
 msgid "Game left"
 msgstr "Spiel verlassen"
 
-#: planet/games/yard_games.gd:315 planet/races/races.gd:576
+#: planet/games/yard_games.gd:334 planet/races/races.gd:576
 msgid "Come back to the board to try again"
 msgstr "Komm zurück zur Tafel, um es noch mal zu versuchen"
 
-#: planet/games/yard_games.gd:340
+#: planet/games/yard_games.gd:359
 msgid "Unlocked: %s"
 msgstr "Freigeschaltet: %s"
 
-#: planet/games/yard_games.gd:342
+#: planet/games/yard_games.gd:361
 msgid "Master score!"
 msgstr "Meisterleistung!"
 
-#: planet/games/yard_games.gd:344
+#: planet/games/yard_games.gd:363
 msgid "Well played!"
 msgstr "Gut gespielt!"
 
-#: planet/games/yard_games.gd:346
+#: planet/games/yard_games.gd:365
 msgid "%d points to win. One more try?"
 msgstr "%d Punkte zum Gewinnen. Noch ein Versuch?"
 
-#: planet/games/yard_games.gd:347
+#: planet/games/yard_games.gd:366
 msgid "Your best score"
 msgstr "Dein bestes Ergebnis"
 
-#: planet/games/yard_games.gd:375 planet/races/races.gd:828
+#: planet/games/yard_games.gd:394 planet/races/races.gd:828
 msgid "You won: %s"
 msgstr "Gewonnen: %s"
 
@@ -5894,7 +5894,7 @@ msgstr "Gebaut: %s. Gehört zu dieser Basis."
 msgid "Building it needs %s."
 msgstr "Zum Bauen brauchst du %s."
 
-#: planet/sites/hub_hop.gd:1144
+#: planet/sites/hub_hop.gd:1145
 msgid "Losing height. Set down at Gantry Works."
 msgstr "Du verlierst an Höhe. Lande beim Kranwerk."
 
@@ -16529,8 +16529,8 @@ msgid "Out of Here"
 msgstr "Weg damit"
 
 #: data/achievements.json:achievements[throw_far].desc
-msgid "Throw a piece of trash 40 m."
-msgstr "Wirf ein Stück Müll 40 m weit."
+msgid "Throw a piece of trash 35 m."
+msgstr "Wirf ein Stück Müll 35 m weit."
 
 #: data/achievements.json:achievements[throw_bin].name
 msgid "Nothing but Bin"
@@ -43238,6 +43238,9 @@ msgstr "Ich glaube, die Blume hat dich gerade angesehen."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Dann stelle ich mich gerade hin."
+
+#~ msgid "Throw a piece of trash 40 m."
+#~ msgstr "Wirf ein Stück Müll 40 m weit."
 
 #~ msgid "All the bases are awake, Lumi. Now the snow between them. The crew left something under it, I think."
 #~ msgstr "Alle Basen sind wach, Lumi. Jetzt der Schnee dazwischen. Darunter hat die Besatzung etwas zurückgelassen, glaube ich."
