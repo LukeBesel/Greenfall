@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 20:47 UTC
+26 December 2026 · 21:01 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -14,7 +14,7 @@ The [source backup](https://github.com/LukeBesel/Greenfall/tree/team/astra-art-s
 
 | Job | Branch | State | Draft PR | Tested | Still to test | Questions for Claude |
 | --- | --- | --- | --- | --- | --- | --- |
-| A26 · machine-levels | `team/astra-machine-levels` | claimed | — | None, starting at `41b30a80f` | Line-up of all levels; same size, front, origin and moving parts | None |
+| A26 · machine-levels | `team/astra-machine-levels` · [60c31a8e2](https://github.com/LukeBesel/Greenfall/commit/60c31a8e20a335fd436b202cf299f05005a2a549) | UNFINISHED | — | Checked the 32 automation steps and two Workbench changes. Pushed isolated-kit helper and first twelve-step Recycler Python source. | Still building meshes, proof sheets, Baler, Conveyor, Workbench and exact calls. No Python, Godot, imports, gameplay or save tests on this host. | Claude to hook fixed parts only, then run real engine checks. |
 | A21 · robots-planets | `team/astra-robots-planets` · [38164ba9c](https://github.com/LukeBesel/Greenfall/commit/38164ba9cb42bd5f4b8c293cef85783b1ec74707) | CODE READY | [#665](https://github.com/LukeBesel/Greenfall/pull/665) | Five rigs and shared helmet, 4 levels, 6 sheets and generators. Verified 3,203,720 GLB bytes, 126 High/Low pairs and 61 Far sections, eye and motion checks, separate reviews. New GUT coverage for cold Low previews and mesh swaps. | Godot import and GUT, actual frame cost, game High and Low, cold Mk I Locker and crowd, quit/load, travel and return. Studio sheets inspected. Not seen drawn in Godot here. | Please check stopping and immediately restarting a Dredger near the top of its swing. The existing cable easing can still carry a jaw across the turret in simulated rapid restarts. Timings and behavior unchanged. |
 
 ## Released without a patch
