@@ -57,6 +57,8 @@ static func raft(b: KitMesh.Builder, kind: String, order: int, state: String) ->
 	match [order, kind]:
 		[1, "lighthouse"]:
 			_saltpan_landing(m)
+		[2, "windpump"]:
+			_north_quay(m)
 
 
 ## Pan Light. Salt dries in three shallow pans. A patinated riser feeds them from below.
@@ -84,3 +86,31 @@ static func _saltpan_landing(m: Mount) -> void:
 	m.pipe(m.fixed, "ledger", Vector3(-3.05, 11.96, 0), Vector3(-3.05, 12.29, 0), 0.254, 10)
 	m.pipe(m.awake, "lamp_warm", Vector3(-3.05, 12.22, 0), Vector3(-3.05, 12.53, 0), 0.213, 10)
 	m.pipe(m.future, "#ebe7d7", Vector3(-0.87, 11.94, 0), Vector3(-2.56, 11.94, 0), 0.207, 10)
+
+
+## Quay Pump. The quay pump carries a pair of pressure accumulators beside the riser.
+static func _north_quay(m: Mount) -> void:
+	m.box(m.fixed, "navy", Vector3(2.35, 4.83, 0.185), Vector3(2.53, 0.19, 1.56))
+	m.pipe(m.fixed, "steel", Vector3(1.452, 3.28, -1.452), Vector3(3.38, 4.82, -0.423), 0.097, 6)
+	m.pipe(m.fixed, "steel", Vector3(1.452, 3.28, 1.452), Vector3(3.38, 4.82, 0.783), 0.097, 6)
+	m.pipe(m.fixed, "#227476", Vector3(2.065, 4.905, 0.15), Vector3(2.065, 8.58, 0.15), 0.451, 12)
+	m.sleeve(m.fixed, "steel", Vector3(2.065, 8.545, 0.15), Vector3(2.065, 8.83, 0.15), 0.46, 0.185)
+	m.pipe(m.fixed, "dark", Vector3(2.065, 8.788, 0.15), Vector3(2.065, 9.075, 0.15), 0.167, 10)
+	m.pipe(m.fixed, "steel", Vector3(2.065, 5.23, 0.15), Vector3(2.065, 5.341, 0.15), 0.475, 12)
+	m.pipe(m.fixed, "steel", Vector3(2.065, 8.22, 0.15), Vector3(2.065, 8.331, 0.15), 0.475, 12)
+	m.box(m.awake, "#e2e1d1", Vector3(2.065, 5.98, 0.613), Vector3(0.25, 0.59, 0.062))
+	m.pipe(m.fixed, "#a1482d", Vector3(3.071, 4.905, 0.15), Vector3(3.071, 7.71, 0.15), 0.451, 12)
+	m.sleeve(m.fixed, "steel", Vector3(3.071, 7.675, 0.15), Vector3(3.071, 7.96, 0.15), 0.46, 0.185)
+	m.pipe(m.fixed, "dark", Vector3(3.071, 7.918, 0.15), Vector3(3.071, 8.205, 0.15), 0.167, 10)
+	m.pipe(m.fixed, "steel", Vector3(3.071, 5.23, 0.15), Vector3(3.071, 5.341, 0.15), 0.475, 12)
+	m.pipe(m.fixed, "steel", Vector3(3.071, 7.35, 0.15), Vector3(3.071, 7.461, 0.15), 0.475, 12)
+	m.box(m.awake, "#e2e1d1", Vector3(3.071, 5.98, 0.613), Vector3(0.25, 0.59, 0.062))
+	m.pipe(m.fixed, "ledger", Vector3(1.01, 6.73, 0.083), Vector3(3.42, 6.73, 0.083), 0.115)
+	m.pipe(m.fixed, "ledger", Vector3(1.06, 6.73, -0.004), Vector3(1.06, 4.79, 0), 0.115)
+	m.pipe(m.fixed, "dark", Vector3(1.99, 6.71, 0.4715), Vector3(1.99, 6.71, 0.9285), 0.393, 14)
+	m.pipe(m.fixed, "cream", Vector3(1.99, 6.71, 0.8985), Vector3(1.99, 6.71, 0.9675), 0.314, 14)
+	m.box(m.fixed, "dark", Vector3(2.043, 6.831, 0.978), Vector3(0.048, 0.321, 0.046), Vector3(0, 0, -26))
+	m.pipe(m.ruin, "rope", Vector3(2.06, 9.01, 0.16), Vector3(3.5, 7.34, 0.07), 0.044, 5)
+	m.box(m.ruin, "#88442f", Vector3(3.07, 6.18, 0.6), Vector3(0.43, 0.72, 0.077), Vector3(0, 0, 19))
+	m.pipe(m.awake, "lamp_warm", Vector3(2.065, 9, 0.15), Vector3(2.065, 9.244, 0.15), 0.142, 10)
+	m.pipe(m.future, "cream", Vector3(3.071, 4.953, 0.15), Vector3(3.071, 5.122, 0.15), 0.481, 12)
