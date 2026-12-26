@@ -38,6 +38,13 @@ Seen while playing, for you to decide:
 | Damaged saves (files cut, emptied, missing) | **not tested.** The refused save was my test's fault, not the game's: it switched off the loading picture too early. Repaired, runs on `b1e8dd474` |
 | Ten quits in a row, two windows, a bale before the first save, cut saves by the new table, flight to Tidewell, frame rate | **not tested**, they run on `b1e8dd474` |
 
+**Message to the lead, 25 December, from the Windows laptop.** Lucas has closed the laptop work for today. Everything is stopped, and it does not start again by itself.
+
+- **Ready to merge** (reviewed; tests passed on `6f32fbec2`; nobody has seen them drawn): `anvil-small` `6a6900879`, `tale-verdance` `127c4e338`, `fun-anvil` `a8c6edfba`, `fun-tidewell` `367205863`. `docs-tidy` `e0ece6bcd` holds only papers.
+- **Do not merge yet** (last commit begins with "UNFINISHED"): `bugs-anvil`, `bugs-tidewell-one`, `drift-tidewell`, `faster-plays`, `favours-tidewell`, `goals-tidewell`, `icons-missing`, `marks-anvil`, `night-shift`, `planet-six`, `visions-tidewell`, `wren-heard`. All other branches that are not marked READY still need a review or a test result.
+- **Windows test of `40a4e7d58`:** saving, quitting, Continue and 2 of 2 loads at Gantry Works passed by script. **No 30 minutes by hand, so no pass or fail.** Not run: the flight, frame rate, a third Gantry load, more forced ends, bales, two windows. `f58f42088` is not built here.
+- **Free to take over:** every row that says "stopped" in [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md).
+
 **The big team, 25 December 22:18.** No helper works now: Lucas closed the work for today, and the laptop does not start again by itself. Who does what: [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md).
 
 **Stopped for now, 25 December 22:01.** All helpers are stopped and their work is saved. 12 branches have a last commit that begins with "UNFINISHED, do not merge yet": please leave those until it is finished and reviewed. The 30 minutes by hand on `40a4e7d58` are **not done**: the game was started at 21:52 with an empty folder and closed again before play began, so there is no pass or fail. The laptop slept from 20:42 to 21:40. Still to run on `40a4e7d58`: the flight, one more load at Gantry Works, more quitting and forced ends, bales, two windows, frame rate.
