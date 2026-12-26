@@ -1,6 +1,6 @@
 Requested by Lucas. Job F5: a guide for whoever builds planet six.
 
-READY apart from the test run: the tests are asked for, no result yet. Needs a review.
+READY apart from the test run: the tests are asked for, no result yet. Reviewed by a second helper (see "What the review changed").
 
 ## What was wrong in `docs/NEW_PLANET.md`
 
@@ -15,6 +15,12 @@ READY apart from the test run: the tests are asked for, no result yet. Needs a r
 - `tests/test_new_planet_guide.gd`: every file, class, function, key, switch, test and heading named in the guide must exist. It also fails when a new script or data file lists the planets, or a new kind of file appears in a planet's folder, and the guide does not name it. The smallest planet in the guide goes through `PlanetCfg.problems`. No game code is changed.
 
 For other branches: whoever adds such a list or file adds one line to the guide. The failure says where.
+
+## What the review changed
+
+- Three gaps in the guide: junk of a planet's own is never read without `junk.biome`; the id must also be in `JSON_RULES` of `tools/extract_strings.py`, or the planet's words for Verdance's things are never translated; where the block of the smallest planet goes, and that a new copy of the project is imported first.
+- The test's messages now hold the very line to copy into the guide, and say in which table.
+- Still to come: some open branches bring a new kind of file, `evenings.json`, in a planet's folder. When one of them is merged the test asks for one line in the table of step 1.
 
 ## Tests
 

@@ -7,7 +7,7 @@ extends GutTest
 const GUIDE: String = "res://docs/NEW_PLANET.md"
 const HOOKS: String = "res://planet/planets/%s/hooks.gd"
 ## Switches of the engine, not of the game.
-const ENGINE: Array[String] = ["headless", "path"]
+const ENGINE: Array[String] = ["headless", "path", "import"]
 
 static var _code: Dictionary = {}     # path without res:// -> text, every script but the addons' and the tests
 static var _data: String = ""         # the shared data files and the planets' folders
@@ -45,7 +45,7 @@ func after_all() -> void:
 func test_every_name_in_the_guide_exists() -> void:
 	assert_gt(_guide.length(), 5000, "the guide is there")
 	var bad: Array[String] = _faults(_guide)
-	assert_eq(bad, [] as Array[String], "docs/NEW_PLANET.md names what is not there (its last section says how to write it):\n%s" % "\n".join(bad))
+	assert_eq(bad, [] as Array[String], "docs/NEW_PLANET.md names what is not there. Renamed or removed? Put the new name into that line of the guide, or take the line out (its last section says how to write there):\n%s" % "\n".join(bad))
 
 
 ## The check itself: each of these is wrong and has to be found, and the lines like them are right.
@@ -74,12 +74,20 @@ func test_every_list_of_planets_is_in_the_guide() -> void:
 	for p: String in _shared_data():
 		if _text("res://" + p).contains("\"anvil\"") and not _guide.contains(p):
 			missing.append(p)
-	assert_eq(missing, [] as Array[String], "these name the planets: add a line to section 3 of docs/NEW_PLANET.md")
+	assert_eq(missing, [] as Array[String], "these name the planets one by one, so a new planet is left out there. Add a line for each to the tables in section 3 of docs/NEW_PLANET.md, no more:\n%s" % _lines(missing, "| `%s` | what a new planet needs there |"))
 	var kinds: Array[String] = []
 	for p: String in _folder_data():
 		if not _guide.contains("`%s`" % p.get_file()) and not kinds.has(p.get_file()):
 			kinds.append(p.get_file())
-	assert_eq(kinds, [] as Array[String], "new kinds of files in the planets' folders: add them to step 1 of docs/NEW_PLANET.md")
+	assert_eq(kinds, [] as Array[String], "new kinds of files in the planets' folders. Add a line for each to the table in section 2, step 1 of docs/NEW_PLANET.md, no more:\n%s" % _lines(kinds, "| `%s` | what it holds | 8 |"))
+
+
+## The lines somebody can copy into the guide.
+static func _lines(names: Array[String], line: String) -> String:
+	var out := PackedStringArray()
+	for n: String in names:
+		out.append(line % n)
+	return "\n".join(out)
 
 
 func test_the_smallest_planet_is_one() -> void:
@@ -101,7 +109,7 @@ func test_the_smallest_planet_is_one() -> void:
 	HubPlan.active_planet = plan
 	HubPlan.reload()
 	SoundCfg._cfg = {}
-	assert_eq(bad, [] as Array[String], "the smallest planet can be built")
+	assert_eq(bad, [] as Array[String], "the first example in docs/NEW_PLANET.md can be built (if a planet needs something new, add it there too)")
 	assert_eq(int(size["hub_count"]), (small[id]["hubs"] as Array).size(), "a base for every place")
 
 

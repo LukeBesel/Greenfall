@@ -15,7 +15,8 @@ it understands you: the last section.
 
 ## 1. The smallest planet that runs
 
-One block in `data/planets.json` is enough. `<id>` is lower case, without spaces.
+One block in `data/planets.json` is enough. Put it behind the block of `"testworld"`, with a comma between the two and
+without the first and the last brace below: the file has its own. `<id>`, here mini, is lower case, without spaces.
 
 ```json
 {"mini": {"name": "Mini", "dev": true,
@@ -29,9 +30,13 @@ One block in `data/planets.json` is enough. `<id>` is lower case, without spaces
 ```
 
 ```
+godot --headless --import --path .                                            # once, in a new copy of the project
 godot --path . -- --fresh --save-dir=mini --orbit-planet=mini --no-intro     # look at it
 tools/planet_smoke.sh mini                                                    # starts it, walks, flies, wakes base 2, saves, loads
 ```
+
+The engine is the one in `docs/TOOLS.md` "Toolchain". The script needs Bash (on Windows: Git Bash), and its last line
+must say PASS.
 
 It has Verdance's towns, sky, animals and sounds, and `PlanetCfg.problems()` finds nothing wrong with it.
 `"dev"` keeps it away from players. Always use `--orbit-planet` with `--fresh` or `--save-dir`: a save of
@@ -143,8 +148,10 @@ sky, fog, sun, ambient, night, restored, junk_tint, junk_biome, pieces_mult, no_
 
 ### Step 4b. Junk and colours
 
-- **Junk:** `<id>.junk` in `data/planet_looks.json`, or `look.junk` in `planet.json`, which wins. `junk.set` names a
-  file of your own junk models, `junk.tint` dyes it, `junk.density` thins it out.
+- **Junk:** `<id>.junk` in `data/planet_looks.json`, or `look.junk` in `planet.json`, which wins. `junk.tint` dyes
+  it, `junk.density` is how much of it there is (1 as on Verdance). For junk of your own give `junk.biome` a new name and
+  say in `junk.set.path` which file lists it, and in `junk.set.key` where in that file (empty: the whole file).
+  **Without `junk.biome` the list is never read** and Verdance's junk lies there.
 - **Colours** of the bases stand in the planet's own site scripts. `PlanetLook.palette()` could read them from data, but
   nothing in the game asks it yet.
 - Code: `core/planet_look.gd` (`PlanetLook.junk()`).
@@ -234,7 +241,8 @@ ends a film that never says so. After it comes the look back (`planets.<id>` in 
 
 1. `preload.json`: start the planet with `--record-preload` (prints `models`), `--record-shaders` (`shaders`,
    `materials`, `later_shaders`) and `--scripts-used` (`scripts`). The film's go into `film_shaders`.
-2. Words that name Verdance or its things: `<id>` in `data/planet_words.json` swaps them.
+2. Words that name Verdance or its things: `<id>` in `data/planet_words.json` swaps them. Add the id to the line of
+   `"planet_words.json"` in `JSON_RULES` (`tools/extract_strings.py`) too, or these words are never translated.
 3. Translations: `python3 tools/extract_strings.py --missing`, then the file for your branch in `tools/words/new/`, then
    `tools/words/check.py` (`docs/LOCALIZATION.md` "Extracting strings"). Never name a key by its letter. WREN is "he" in
    every language.
