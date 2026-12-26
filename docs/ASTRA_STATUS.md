@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 11:55 UTC
+26 December 2026 · 11:59 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -124,5 +124,8 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G112 · teardown-leaks | `team/astra-teardown-leaks` | claimed | — | None, starting at `3036bf9a1` | A table; each repair with a test that counts nodes or connections before and after | None |
 | G113 · random-same | `team/astra-random-same` | claimed | — | None, starting at `3036bf9a1` | Test: twice the same input gives the same result | None |
 | G126 · goal-order-late | `team/astra-goal-order-late` | claimed | — | None, starting at `05c0b9477` | A table per planet by percent clean | None |
+| G109 · focus-order | `team/astra-focus-order` | claimed | — | None, starting at `704c57109` | A table with file and line; tests for each repair | None |
+| G127 · one-hand | `team/astra-one-hand` | claimed | — | None, starting at `704c57109` | Test per repair | None |
+| G124 · radio-hidden-words | `team/astra-radio-hidden-words` | claimed | — | None, starting at `704c57109` | Each line with its source and what shows instead | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
