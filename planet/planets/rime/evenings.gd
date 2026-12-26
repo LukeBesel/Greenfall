@@ -4,6 +4,7 @@ extends EveningAct
 ## plants stay where they are, and the tin and slate can still be found.
 ## TownEvenings supplies the invitation, the music box, the dance and the photo.
 
+const Clockwork := preload("res://planet/planets/rime/closing_time.gd")
 const Props := preload("res://story/town_evening_props.gd")
 const AT := Vector3(0, 0, Props.TABLE_Z)
 const PAINT := Color("#387476")
@@ -26,6 +27,16 @@ func place(k: int, _n: int) -> Array:
 	var side: float = -1.0 if k % 2 == 0 else 1.0
 	var p := Vector3(side * (1.55 + 0.45 * row), 0, -0.82 + 1.2 * row)
 	return [p, AT + Vector3.BACK * 0.6 - p]
+
+
+func trace(caption: String, colors: Array, robots: int) -> Node3D:
+	var n := super.trace(caption, colors, robots)
+	_dusk = Clockwork.new()
+	_dusk.build(str(def["act"]))
+	if TownEvenings.peek(eve.hub_index).get("done", false):
+		_dusk.show_at(7.0, true)  # Continue with the finished sign, even without a party
+	n.add_child(_dusk)
+	return n
 
 
 func party() -> Node3D:
@@ -54,12 +65,15 @@ func party() -> Node3D:
 
 ## Nothing starts until Lumi joins in. In particular, no shower of autumn leaves on the ice.
 func begin() -> void:
+	if is_instance_valid(_dusk):
+		_dusk.show_at(0.0, Settings.reduced_motion)
 	if def["act"] == "sunflower":
 		(_lamp.get_node("Light") as Node3D).visible = true
 
 
 ## All four settle before the shared photograph and hold their last pose until packed up.
-func step(_delta: float, t: float, _dance: float) -> void:
+func step(delta: float, t: float, dance: float) -> void:
+	super.step(delta, t, dance)
 	if t < 0.0:
 		return
 	var calm: bool = Settings.reduced_motion
