@@ -2143,6 +2143,283 @@ msgstr ""
 msgid "%s   open the tap"
 msgstr ""
 
+#: planet/planets/ochre/marks/big_bench.gd:34
+msgid "P. NAIR"
+msgstr ""
+
+#: planet/planets/ochre/marks/big_bench.gd:35
+msgid "ALSO NOT ME"
+msgstr ""
+
+#: planet/planets/ochre/marks/big_bench.gd:77
+msgid "Good bench. Room for the whole shift."
+msgstr ""
+
+#: planet/planets/ochre/marks/big_bench.gd:78
+msgid "From here the whole pit fits in one look. I think that is what the bench was for."
+msgstr ""
+
+#: planet/planets/ochre/marks/duck_whistle.gd:57
+msgid "%s   pull the whistle"
+msgstr ""
+
+#: planet/planets/ochre/marks/duck_whistle.gd:90
+msgid "It sounds like a duck."
+msgstr ""
+
+#: planet/planets/ochre/marks/duck_whistle.gd:91
+msgid "The echo does too."
+msgstr ""
+
+#: planet/planets/ochre/marks/duck_whistle.gd:94
+msgid "I could do this all shift."
+msgstr ""
+
+#: planet/planets/ochre/marks/duck_whistle.gd:95
+msgid "Forty-two. The whole pit knows it is lunch, Lumi."
+msgstr ""
+
+#: planet/planets/ochre/marks/duck_whistle.gd:140
+msgid "SHIFT WHISTLE"
+msgstr ""
+
+#: planet/planets/ochre/marks/duck_whistle.gd:141
+msgid "one pull is enough"
+msgstr ""
+
+#: planet/planets/ochre/marks/glass_curling.gd:225
+msgid "LOSER MAKES SAM'S LUNCH"
+msgstr ""
+
+#: planet/planets/ochre/marks/hot_air.gd:59
+msgid "%s   go up"
+msgstr ""
+
+#: planet/planets/ochre/marks/hot_air.gd:88
+msgid "It is a sandwich. They raked a sandwich."
+msgstr ""
+
+#: planet/planets/ochre/marks/hot_air.gd:89
+msgid "With bites out of it. One, two, three. Four. Lumi, those are not the same mouth."
+msgstr ""
+
+#: planet/planets/ochre/marks/last_pour.gd:76
+msgid "B SHIFT"
+msgstr ""
+
+#: planet/planets/ochre/marks/little_digger.gd:87
+msgid "ONE AT A TIME"
+msgstr ""
+
+#: planet/planets/ochre/marks/little_digger.gd:123
+msgid "LITTLE"
+msgstr ""
+
+#: planet/planets/ochre/marks/long_table.gd:78
+msgid "%s   sit down"
+msgstr ""
+
+#: planet/planets/ochre/marks/long_table.gd:88
+msgid "Nobody rings. We can stay as long as we like."
+msgstr ""
+
+#: planet/planets/ochre/marks/long_table.gd:89
+msgid "There is one sandwich wrapped in blue, Lumi. It says: whoever turns up."
+msgstr ""
+
+#: planet/planets/ochre/marks/long_table.gd:108
+msgid "WHOEVER TURNS UP"
+msgstr ""
+
+#: planet/planets/ochre/marks/lost_ball.gd:118
+msgid "LUMI %d"
+msgstr ""
+
+#: planet/planets/ochre/marks/lost_ball.gd:154
+msgid "B SHIFT %d"
+msgstr ""
+
+#: planet/planets/ochre/marks/lunch_lift.gd:118
+msgid "C SHIFT, LUNCH"
+msgstr ""
+
+#: planet/planets/ochre/marks/lunch_lift.gd:119
+msgid "send the plate back"
+msgstr ""
+
+#: planet/planets/ochre/marks/lunch_shelf.gd:28
+msgid "%s   read the note in Sam's tin"
+msgstr ""
+
+#: planet/planets/ochre/marks/lunch_shelf.gd:55
+msgid "\"I knew by Tuesday. It was all four of you. There are five in here now. Eat slower. Sam\""
+msgstr ""
+
+#: planet/planets/ochre/marks/lunch_shelf.gd:80
+msgid "WHO?"
+msgstr ""
+
+#: planet/planets/ochre/marks/marks_late_props.gd:32
+msgid "No. 10. \"A swing. The big kind.\" M. Zhao"
+msgstr ""
+
+#: planet/planets/ochre/marks/marks_late_props.gd:33
+msgid "No. 9. \"Four hundred cracked mirrors. That is 2,800 years of bad luck. Dominoes?\" L. Nygaard"
+msgstr ""
+
+#: planet/planets/ochre/marks/marks_late_props.gd:34
+msgid "No. 8. \"This place is called Bench Cut. There is no bench.\" P. Nair"
+msgstr ""
+
+#: planet/planets/ochre/marks/marks_late_props.gd:35
+msgid "No. 7. \"Could somebody rake the slag? It looks like the end of the world.\" A. Quispe"
+msgstr ""
+
+#: planet/planets/ochre/marks/marks_late_props.gd:36
+msgid "No. 6. \"The wheel goes round all day with nobody on it. Seats?\" M. Zhao"
+msgstr ""
+
+#: planet/planets/ochre/marks/marks_late_props.gd:37
+msgid "No. 5. \"We have a field of glass. We could be curling.\" L. Nygaard"
+msgstr ""
+
+#: planet/planets/ochre/marks/marks_late_props.gd:38
+msgid "No. 4. \"The sea.\" A. Quispe"
+msgstr ""
+
+#: planet/planets/ochre/marks/marks_late_props.gd:39
+msgid "No. 3. \"The smelter makes hot air all day. So does the office. Use one of them.\" P. Nair"
+msgstr ""
+
+#: planet/planets/ochre/marks/marks_late_props.gd:40
+msgid "No. 2. \"Find out who eats my sandwich.\" S. Okafor"
+msgstr ""
+
+#: planet/planets/ochre/marks/marks_late_props.gd:41
+msgid "No. 1. \"One table. All five of us. No bell.\" B shift"
+msgstr ""
+
+#: planet/planets/ochre/marks/marks_late_ride.gd:115
+msgid "%s   hop off"
+msgstr ""
+
+#: planet/planets/ochre/marks/mirror_dominoes.gd:44
+msgid "NOT ME EITHER. LARS"
+msgstr ""
+
+#: planet/planets/ochre/marks/mirror_dominoes.gd:62
+msgid "%s   push the first one"
+msgstr ""
+
+#: planet/planets/ochre/marks/new_starter.gd:49
+msgid "My head is not that big."
+msgstr ""
+
+#: planet/planets/ochre/marks/new_starter.gd:49
+msgid "It is a very good likeness."
+msgstr ""
+
+#: planet/planets/ochre/marks/new_starter.gd:64
+msgid "THE NEW STARTER"
+msgstr ""
+
+#: planet/planets/ochre/marks/new_starter.gd:65
+msgid "thank you"
+msgstr ""
+
+#: planet/planets/ochre/marks/sams_board.gd:142
+msgid "B SHIFT, TOMORROW"
+msgstr ""
+
+#: planet/planets/ochre/marks/sams_board.gd:153
+msgid "ALL DONE, SAM"
+msgstr ""
+
+#: planet/planets/ochre/marks/suggestion_box.gd:56
+msgid "%s   stamp a slip"
+msgstr ""
+
+#: planet/planets/ochre/marks/suggestion_box.gd:56
+msgid "%s   read the next slip"
+msgstr ""
+
+#: planet/planets/ochre/marks/suggestion_box.gd:68
+msgid "The box is empty. Somebody has swept it."
+msgstr ""
+
+#: planet/planets/ochre/marks/suggestion_box.gd:71
+msgid "They are working on it."
+msgstr ""
+
+#: planet/planets/ochre/marks/suggestion_box.gd:75
+msgid "Done."
+msgstr ""
+
+#: planet/planets/ochre/marks/suggestion_box.gd:117
+msgid "SUGGESTIONS"
+msgstr ""
+
+#: planet/planets/ochre/marks/suggestion_box.gd:119
+msgid "NO %d"
+msgstr ""
+
+#: planet/planets/ochre/marks/suggestion_box.gd:125 ui/goals_panel.gd:255 ui/list_detail.gd:650
+#: ui/objective_card.gd:874
+msgid "DONE"
+msgstr ""
+
+#: planet/planets/ochre/marks/tin_sea.gd:33
+msgid "SEA"
+msgstr ""
+
+#: planet/planets/ochre/marks/tin_sea.gd:44
+msgid "%s   make a wave"
+msgstr ""
+
+#: planet/planets/ochre/marks/two_lunches.gd:141
+msgid "LUNCH"
+msgstr ""
+
+#: planet/planets/ochre/marks/two_lunches.gd:141
+msgid "also lunch"
+msgstr ""
+
+#: planet/planets/ochre/marks/two_lunches.gd:142
+msgid "START"
+msgstr ""
+
+#: planet/planets/ochre/marks/two_lunches.gd:142 planet/sites/orbit_sites.gd:438
+msgid "HOME"
+msgstr ""
+
+#: planet/planets/ochre/marks/tyre_swing.gd:36
+msgid "NOT ME. MEI"
+msgstr ""
+
+#: planet/planets/ochre/marks/tyre_swing.gd:55
+msgid "%s   get on the swing"
+msgstr ""
+
+#: planet/planets/ochre/marks/wheel_seats.gd:41
+msgid "I SAW WHO IT WAS."
+msgstr ""
+
+#: planet/planets/ochre/marks/wheel_seats.gd:42
+msgid "I PROMISED NOT TO SAY. ANA"
+msgstr ""
+
+#: planet/planets/ochre/marks/wheel_seats.gd:132
+msgid "%s   take a seat"
+msgstr ""
+
+#: planet/planets/ochre/marks/wheel_seats.gd:165
+msgid "You can see everything from up here."
+msgstr ""
+
+#: planet/planets/ochre/marks/wheel_seats.gd:166
+msgid "So could Ana. Every day at noon. She never said a word."
+msgstr ""
+
 #: planet/planets/ochre/moments/ochre_moment_bells.gd:200
 msgid "B shift had a glass oven here. Four sands, and any colour you like."
 msgstr ""
@@ -5699,10 +5976,6 @@ msgstr ""
 
 #: planet/sites/orbit_sites.gd:350
 msgid "E   Rocket: choose where to fly"
-msgstr ""
-
-#: planet/sites/orbit_sites.gd:438
-msgid "HOME"
 msgstr ""
 
 #: planet/sites/orbit_sites.gd:438 planet/sites/orbit_sites.gd:494 story/survey_route.gd:226
@@ -12348,10 +12621,6 @@ msgstr[1] ""
 
 #: ui/goals_page.gd:439
 msgid "This chapter"
-msgstr ""
-
-#: ui/goals_panel.gd:255 ui/list_detail.gd:650 ui/objective_card.gd:874
-msgid "DONE"
 msgstr ""
 
 #: ui/goals_panel.gd:286
@@ -34533,6 +34802,214 @@ msgstr ""
 
 #: data/planets/ochre/fauna.json:species[kite].photo.desc
 msgid "The forked tail is the steering. The air does the rest."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[sams_board].title
+msgid "Wipe this board"
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[sams_board].wren
+msgid "Sam's list for the next morning. The mine closed that night. We could do a few."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[sams_board].call
+msgid "The dust is coming off the big board at the depot. There is writing under it."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[little_digger].title
+msgid "Get the little digger going"
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[little_digger].wren
+msgid "The big one needs a whole crew. This one only needed somebody to look at it."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[little_digger].call
+msgid "Something small has started up at the Fallen Wheel. It sounds pleased."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[duck_whistle].title
+msgid "Whistle sounds like a duck. Fix"
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[duck_whistle].juno
+msgid "The shift whistle has steam again. Sam wrote that it sounds like a duck. That seems unkind."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[duck_whistle].call
+msgid "The shift whistle at the depot has steam again. Somebody should pull it."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[washing_line].title
+msgid "Do the washing, once there is water"
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[washing_line].wren
+msgid "The crew found water, and then they found B shift's washing. Nobody asked them to. They washed a spanner."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[washing_line].call
+msgid "The crew at Spring Terraces has been busy with something. It is not trash. It is laundry."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[two_lunches].title
+msgid "Settle which sun is lunch"
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[two_lunches].wren
+msgid "Two suns, two shadows, two lunches. I don't think B shift wanted it settled."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[two_lunches].call
+msgid "The old sundial at Mirror Field is telling the time again. Both of them."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[lunch_lift].title
+msgid "Lunch lift is stuck again"
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[lunch_lift].wren
+msgid "The lunch lift is running. There is nobody up there. I wouldn't mention it."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[lunch_lift].call
+msgid "The lunch lift at Bench Cut has come unstuck. The sandwich is still on it."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[lost_ball].title
+msgid "Ball is on the tin roof"
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[lost_ball].juno
+msgid "It was on the tin roof the whole time. And they left the score up."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[lost_ball].call
+msgid "Something round has rolled off the tin roof at the truck stop."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[cutters_window].title
+msgid "Put the cutters' window up"
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[cutters_window].wren
+msgid "The glass cutters kept the broken colours for themselves. Look at the ground, Lumi."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[cutters_window].call
+msgid "The suns have found some glass at Sun-Glass Flats. Go and look while it is light."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[last_pour].title
+msgid "Finish the last pour"
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[last_pour].wren
+msgid "That ladle was full the day they left. So this is what they were going to say."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[last_pour].call
+msgid "The ladle at Slag Dunes is warm. I think it means to finish."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[new_starter].title
+msgid "Say thank you to the new starter"
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[new_starter].wren
+msgid "The last job on Sam's list was to thank the new starter. The crew can read, Lumi."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[new_starter].call
+msgid "The crew has built something at the depot. They put a sheet over it and will not say what it is."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[suggestion_box].wren
+msgid "The office stamped every one of these NO. The crew reads that as 'number', Lumi. They have started at the top of the pile."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[suggestion_box].call
+msgid "The crew has found something at the depot and built a machine to go with it. I would come and look."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[tyre_swing].wren
+msgid "Slip number ten said the big kind. They asked OH-7 what he had lying about."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[tyre_swing].call
+msgid "Slip number ten is done. It is hanging at the truck stop."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[mirror_dominoes].wren
+msgid "Careful, they are lined up. No, I take that back. Don't be careful."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[mirror_dominoes].call
+msgid "Slip number nine is standing at Mirror Field. All of it. I would not lean on anything."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[big_bench].wren
+msgid "The slip did not say what size."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[big_bench].call
+msgid "Bench Cut has a bench now. You will see it before you see the base."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[raked_slag].juno
+msgid "They have raked it. All of it. I keep thinking it is a picture and I am standing on it."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[raked_slag].call
+msgid "The crew at Slag Dunes has been out all night with a rake. Nobody is saying why."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[wheel_seats].wren
+msgid "It dug for years and nobody ever got a ride out of it. Take whichever seat you like."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[wheel_seats].call
+msgid "The big wheel has grown seats. Slip number six, if you are counting."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[glass_curling].wren
+msgid "Four players, and every game ended level. Nobody is that good, Lumi. Somebody wanted it level."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[glass_curling].call
+msgid "There is a lane at Sun-Glass Flats, and four stones, and nobody to play them."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[tin_sea].lumi
+msgid "I have seen the real one. This one has chairs."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[tin_sea].call
+msgid "Slip number four was two words long. It is at Spring Terraces, and it is wet."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[hot_air].wren
+msgid "Hot air from the smelter. The office has not been asked for any. You should go up, Lumi. That raking looks different from there."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[hot_air].call
+msgid "Look towards Slag Dunes. No, higher."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[lunch_shelf].wren
+msgid "The crew has worked on slip two for weeks. They have string. The answer was in the tin the whole time."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[lunch_shelf].call
+msgid "The crew at the depot thinks it knows who ate the sandwich. They have string and everything."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[long_table].juno
+msgid "Five names on it, Lumi. And a low seat at the end that nobody ordered."
+msgstr ""
+
+#: data/planets/ochre/marks.json:marks[long_table].call
+msgid "The last slip is the first one they ever wrote. It is at Spring Terraces, by the water. There is a place laid for you."
 msgstr ""
 
 #: data/planets/ochre/odd_finds.json:series[gloves].done

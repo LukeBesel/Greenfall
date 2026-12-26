@@ -2194,6 +2194,283 @@ msgstr "%s   ほこりを洗い流す"
 msgid "%s   open the tap"
 msgstr "%s   蛇口を開ける"
 
+#: planet/planets/ochre/marks/big_bench.gd:34
+msgid "P. NAIR"
+msgstr "P. NAIR"
+
+#: planet/planets/ochre/marks/big_bench.gd:35
+msgid "ALSO NOT ME"
+msgstr "私でもない"
+
+#: planet/planets/ochre/marks/big_bench.gd:77
+msgid "Good bench. Room for the whole shift."
+msgstr "いいベンチだ。班のみんなが座れるよ。"
+
+#: planet/planets/ochre/marks/big_bench.gd:78
+msgid "From here the whole pit fits in one look. I think that is what the bench was for."
+msgstr "ここからだと、鉱山が全部いっぺんに見えるね。このベンチは、そのためだったんだと思う。"
+
+#: planet/planets/ochre/marks/duck_whistle.gd:57
+msgid "%s   pull the whistle"
+msgstr "%s   汽笛を鳴らす"
+
+#: planet/planets/ochre/marks/duck_whistle.gd:90
+msgid "It sounds like a duck."
+msgstr "アヒルみたいな音だ。"
+
+#: planet/planets/ochre/marks/duck_whistle.gd:91
+msgid "The echo does too."
+msgstr "こだまもそうだね。"
+
+#: planet/planets/ochre/marks/duck_whistle.gd:94
+msgid "I could do this all shift."
+msgstr "交代の時間まで、ずっとやっていられる。"
+
+#: planet/planets/ochre/marks/duck_whistle.gd:95
+msgid "Forty-two. The whole pit knows it is lunch, Lumi."
+msgstr "四十二回目。お昼だって、もう鉱山じゅうが知ってるよ、Lumi。"
+
+#: planet/planets/ochre/marks/duck_whistle.gd:140
+msgid "SHIFT WHISTLE"
+msgstr "交代の汽笛"
+
+#: planet/planets/ochre/marks/duck_whistle.gd:141
+msgid "one pull is enough"
+msgstr "引くのは一回でいい"
+
+#: planet/planets/ochre/marks/glass_curling.gd:225
+msgid "LOSER MAKES SAM'S LUNCH"
+msgstr "負けた人がサムの昼ごはんを作る"
+
+#: planet/planets/ochre/marks/hot_air.gd:59
+msgid "%s   go up"
+msgstr "%s   空に上がる"
+
+#: planet/planets/ochre/marks/hot_air.gd:88
+msgid "It is a sandwich. They raked a sandwich."
+msgstr "サンドイッチだ。熊手でサンドイッチを描いたんだ。"
+
+#: planet/planets/ochre/marks/hot_air.gd:89
+msgid "With bites out of it. One, two, three. Four. Lumi, those are not the same mouth."
+msgstr "かじったあとがある。一つ、二つ、三つ。四つ。Lumi、これ、同じ人の口じゃないよ。"
+
+#: planet/planets/ochre/marks/last_pour.gd:76
+msgid "B SHIFT"
+msgstr "B班"
+
+#: planet/planets/ochre/marks/little_digger.gd:87
+msgid "ONE AT A TIME"
+msgstr "一人ずつ"
+
+#: planet/planets/ochre/marks/little_digger.gd:123
+msgid "LITTLE"
+msgstr "ちび"
+
+#: planet/planets/ochre/marks/long_table.gd:78
+msgid "%s   sit down"
+msgstr "%s   座る"
+
+#: planet/planets/ochre/marks/long_table.gd:88
+msgid "Nobody rings. We can stay as long as we like."
+msgstr "ベルは鳴らない。好きなだけここにいられる。"
+
+#: planet/planets/ochre/marks/long_table.gd:89
+msgid "There is one sandwich wrapped in blue, Lumi. It says: whoever turns up."
+msgstr "青い紙に包んだサンドイッチが一つあるよ、Lumi。「来てくれただれかへ」って書いてある。"
+
+#: planet/planets/ochre/marks/long_table.gd:108
+msgid "WHOEVER TURNS UP"
+msgstr "来てくれただれか"
+
+#: planet/planets/ochre/marks/lost_ball.gd:118
+msgid "LUMI %d"
+msgstr "LUMI %d"
+
+#: planet/planets/ochre/marks/lost_ball.gd:154
+msgid "B SHIFT %d"
+msgstr "B班 %d"
+
+#: planet/planets/ochre/marks/lunch_lift.gd:118
+msgid "C SHIFT, LUNCH"
+msgstr "C班 昼ごはん"
+
+#: planet/planets/ochre/marks/lunch_lift.gd:119
+msgid "send the plate back"
+msgstr "皿は返すこと"
+
+#: planet/planets/ochre/marks/lunch_shelf.gd:28
+msgid "%s   read the note in Sam's tin"
+msgstr "%s   サムの缶のメモを読む"
+
+#: planet/planets/ochre/marks/lunch_shelf.gd:55
+msgid "\"I knew by Tuesday. It was all four of you. There are five in here now. Eat slower. Sam\""
+msgstr "「火曜日にはわかっていた。四人全員だ。今は五つ入れてある。もっとゆっくり食べなさい。サム」"
+
+#: planet/planets/ochre/marks/lunch_shelf.gd:80
+msgid "WHO?"
+msgstr "だれ？"
+
+#: planet/planets/ochre/marks/marks_late_props.gd:32
+msgid "No. 10. \"A swing. The big kind.\" M. Zhao"
+msgstr "No. 10 「ブランコ。大きいやつ。」 M. Zhao"
+
+#: planet/planets/ochre/marks/marks_late_props.gd:33
+msgid "No. 9. \"Four hundred cracked mirrors. That is 2,800 years of bad luck. Dominoes?\" L. Nygaard"
+msgstr "No. 9 「ひびの入った鏡が四百枚。不運2800年分だ。ドミノにする？」 L. Nygaard"
+
+#: planet/planets/ochre/marks/marks_late_props.gd:34
+msgid "No. 8. \"This place is called Bench Cut. There is no bench.\" P. Nair"
+msgstr "No. 8 「ここの名前はベンチカット。でも、ベンチがない。」 P. Nair"
+
+#: planet/planets/ochre/marks/marks_late_props.gd:35
+msgid "No. 7. \"Could somebody rake the slag? It looks like the end of the world.\" A. Quispe"
+msgstr "No. 7 「だれか鉱さいを熊手でならしてくれない？ この世の終わりみたいに見える。」 A. Quispe"
+
+#: planet/planets/ochre/marks/marks_late_props.gd:36
+msgid "No. 6. \"The wheel goes round all day with nobody on it. Seats?\" M. Zhao"
+msgstr "No. 6 「車輪は一日中回っているのに、だれも乗っていない。座席は？」 M. Zhao"
+
+#: planet/planets/ochre/marks/marks_late_props.gd:37
+msgid "No. 5. \"We have a field of glass. We could be curling.\" L. Nygaard"
+msgstr "No. 5 「ガラスの野原があるんだ。カーリングができるのに。」 L. Nygaard"
+
+#: planet/planets/ochre/marks/marks_late_props.gd:38
+msgid "No. 4. \"The sea.\" A. Quispe"
+msgstr "No. 4 「海。」 A. Quispe"
+
+#: planet/planets/ochre/marks/marks_late_props.gd:39
+msgid "No. 3. \"The smelter makes hot air all day. So does the office. Use one of them.\" P. Nair"
+msgstr "No. 3 「製錬所は一日中、熱い空気を出している。事務所もだ。どちらかを使おう。」 P. Nair"
+
+#: planet/planets/ochre/marks/marks_late_props.gd:40
+msgid "No. 2. \"Find out who eats my sandwich.\" S. Okafor"
+msgstr "No. 2 「私のサンドイッチを食べているのはだれか、調べてほしい。」 S. Okafor"
+
+#: planet/planets/ochre/marks/marks_late_props.gd:41
+msgid "No. 1. \"One table. All five of us. No bell.\" B shift"
+msgstr "No. 1 「テーブルを一つ。五人いっしょに。ベルはなし。」 B班"
+
+#: planet/planets/ochre/marks/marks_late_ride.gd:115
+msgid "%s   hop off"
+msgstr "%s   降りる"
+
+#: planet/planets/ochre/marks/mirror_dominoes.gd:44
+msgid "NOT ME EITHER. LARS"
+msgstr "私でもない。LARS"
+
+#: planet/planets/ochre/marks/mirror_dominoes.gd:62
+msgid "%s   push the first one"
+msgstr "%s   最初の一枚を押す"
+
+#: planet/planets/ochre/marks/new_starter.gd:49
+msgid "My head is not that big."
+msgstr "頭、こんなに大きくない。"
+
+#: planet/planets/ochre/marks/new_starter.gd:49
+msgid "It is a very good likeness."
+msgstr "とってもよく似てるよ。"
+
+#: planet/planets/ochre/marks/new_starter.gd:64
+msgid "THE NEW STARTER"
+msgstr "新入りさん"
+
+#: planet/planets/ochre/marks/new_starter.gd:65
+msgid "thank you"
+msgstr "ありがとう"
+
+#: planet/planets/ochre/marks/sams_board.gd:142
+msgid "B SHIFT, TOMORROW"
+msgstr "B班 あしたの仕事"
+
+#: planet/planets/ochre/marks/sams_board.gd:153
+msgid "ALL DONE, SAM"
+msgstr "全部できたよ、サム"
+
+#: planet/planets/ochre/marks/suggestion_box.gd:56
+msgid "%s   stamp a slip"
+msgstr "%s   紙に判を押す"
+
+#: planet/planets/ochre/marks/suggestion_box.gd:56
+msgid "%s   read the next slip"
+msgstr "%s   次の紙を読む"
+
+#: planet/planets/ochre/marks/suggestion_box.gd:68
+msgid "The box is empty. Somebody has swept it."
+msgstr "箱はからっぽ。だれかが中を掃いたみたい。"
+
+#: planet/planets/ochre/marks/suggestion_box.gd:71
+msgid "They are working on it."
+msgstr "今、取りかかっている。"
+
+#: planet/planets/ochre/marks/suggestion_box.gd:75
+msgid "Done."
+msgstr "できた。"
+
+#: planet/planets/ochre/marks/suggestion_box.gd:117
+msgid "SUGGESTIONS"
+msgstr "提案箱"
+
+#: planet/planets/ochre/marks/suggestion_box.gd:119
+msgid "NO %d"
+msgstr "NO %d"
+
+#: planet/planets/ochre/marks/suggestion_box.gd:125 ui/goals_panel.gd:255 ui/list_detail.gd:650
+#: ui/objective_card.gd:874
+msgid "DONE"
+msgstr "完了"
+
+#: planet/planets/ochre/marks/tin_sea.gd:33
+msgid "SEA"
+msgstr "海"
+
+#: planet/planets/ochre/marks/tin_sea.gd:44
+msgid "%s   make a wave"
+msgstr "%s   波を立てる"
+
+#: planet/planets/ochre/marks/two_lunches.gd:141
+msgid "LUNCH"
+msgstr "昼ごはん"
+
+#: planet/planets/ochre/marks/two_lunches.gd:141
+msgid "also lunch"
+msgstr "ここも昼ごはん"
+
+#: planet/planets/ochre/marks/two_lunches.gd:142
+msgid "START"
+msgstr "はじめ"
+
+#: planet/planets/ochre/marks/two_lunches.gd:142 planet/sites/orbit_sites.gd:438
+msgid "HOME"
+msgstr "ホーム"
+
+#: planet/planets/ochre/marks/tyre_swing.gd:36
+msgid "NOT ME. MEI"
+msgstr "私じゃない。MEI"
+
+#: planet/planets/ochre/marks/tyre_swing.gd:55
+msgid "%s   get on the swing"
+msgstr "%s   ブランコに乗る"
+
+#: planet/planets/ochre/marks/wheel_seats.gd:41
+msgid "I SAW WHO IT WAS."
+msgstr "だれだったか、見た。"
+
+#: planet/planets/ochre/marks/wheel_seats.gd:42
+msgid "I PROMISED NOT TO SAY. ANA"
+msgstr "言わないと約束した。ANA"
+
+#: planet/planets/ochre/marks/wheel_seats.gd:132
+msgid "%s   take a seat"
+msgstr "%s   席に着く"
+
+#: planet/planets/ochre/marks/wheel_seats.gd:165
+msgid "You can see everything from up here."
+msgstr "ここからなら、全部見える。"
+
+#: planet/planets/ochre/marks/wheel_seats.gd:166
+msgid "So could Ana. Every day at noon. She never said a word."
+msgstr "アナにも見えてたんだよ。毎日、お昼に。ひとことも言わなかったけどね。"
+
 #: planet/planets/ochre/moments/ochre_moment_bells.gd:200
 msgid "B shift had a glass oven here. Four sands, and any colour you like."
 msgstr "ここにはB班のガラス窯があったんだ。砂は四種類。好きな色が作れるよ。"
@@ -6110,10 +6387,6 @@ msgstr "ロケット：大破。%sを起こして直そう。"
 #: planet/sites/orbit_sites.gd:350
 msgid "E   Rocket: choose where to fly"
 msgstr "E   ロケット：行き先を選ぶ"
-
-#: planet/sites/orbit_sites.gd:438
-msgid "HOME"
-msgstr "ホーム"
 
 #: planet/sites/orbit_sites.gd:438 planet/sites/orbit_sites.gd:494 story/survey_route.gd:226
 msgid "NEXT STOP"
@@ -12744,10 +13017,6 @@ msgstr[0] "この章の残りステップ：%d"
 #: ui/goals_page.gd:439
 msgid "This chapter"
 msgstr "この章"
-
-#: ui/goals_panel.gd:255 ui/list_detail.gd:650 ui/objective_card.gd:874
-msgid "DONE"
-msgstr "完了"
 
 #: ui/goals_panel.gd:286
 msgid "Goal complete  ·  %s%s"
@@ -35305,6 +35574,214 @@ msgstr "写真：トビ"
 #: data/planets/ochre/fauna.json:species[kite].photo.desc
 msgid "The forked tail is the steering. The air does the rest."
 msgstr "切れこみのある尾が舵。あとは空気がやってくれる。"
+
+#: data/planets/ochre/marks.json:marks[sams_board].title
+msgid "Wipe this board"
+msgstr "この黒板をふく"
+
+#: data/planets/ochre/marks.json:marks[sams_board].wren
+msgid "Sam's list for the next morning. The mine closed that night. We could do a few."
+msgstr "サムが次の朝のために書いた一覧だ。鉱山は、その夜に閉まった。少しなら、わたしたちでできるね。"
+
+#: data/planets/ochre/marks.json:marks[sams_board].call
+msgid "The dust is coming off the big board at the depot. There is writing under it."
+msgstr "運搬基地の大きな黒板から、砂ぼこりが落ちてきた。下に字が見えるよ。"
+
+#: data/planets/ochre/marks.json:marks[little_digger].title
+msgid "Get the little digger going"
+msgstr "小さい掘削機を動かす"
+
+#: data/planets/ochre/marks.json:marks[little_digger].wren
+msgid "The big one needs a whole crew. This one only needed somebody to look at it."
+msgstr "大きいほうには、クルーが全員いる。こっちは、だれかが見てやるだけでよかったんだ。"
+
+#: data/planets/ochre/marks.json:marks[little_digger].call
+msgid "Something small has started up at the Fallen Wheel. It sounds pleased."
+msgstr "倒れた大車輪で、何か小さいものが動きだした。うれしそうな音だよ。"
+
+#: data/planets/ochre/marks.json:marks[duck_whistle].title
+msgid "Whistle sounds like a duck. Fix"
+msgstr "汽笛がアヒルの声になる。直す"
+
+#: data/planets/ochre/marks.json:marks[duck_whistle].juno
+msgid "The shift whistle has steam again. Sam wrote that it sounds like a duck. That seems unkind."
+msgstr "交代の汽笛に、また蒸気が来たよ。サムは、アヒルみたいな音だって書いてる。ちょっとひどいな。"
+
+#: data/planets/ochre/marks.json:marks[duck_whistle].call
+msgid "The shift whistle at the depot has steam again. Somebody should pull it."
+msgstr "運搬基地の交代の汽笛に、また蒸気が来た。だれか引いてみないとね。"
+
+#: data/planets/ochre/marks.json:marks[washing_line].title
+msgid "Do the washing, once there is water"
+msgstr "水が来たら洗濯をする"
+
+#: data/planets/ochre/marks.json:marks[washing_line].wren
+msgid "The crew found water, and then they found B shift's washing. Nobody asked them to. They washed a spanner."
+msgstr "クルーは水を見つけて、それからB班の洗濯物を見つけた。だれも頼んでいないのにね。スパナまで洗ってあるよ。"
+
+#: data/planets/ochre/marks.json:marks[washing_line].call
+msgid "The crew at Spring Terraces has been busy with something. It is not trash. It is laundry."
+msgstr "泉の段々畑のクルーが、何かにはげんでいた。ゴミじゃない。洗濯物だよ。"
+
+#: data/planets/ochre/marks.json:marks[two_lunches].title
+msgid "Settle which sun is lunch"
+msgstr "どちらの太陽が昼かを決める"
+
+#: data/planets/ochre/marks.json:marks[two_lunches].wren
+msgid "Two suns, two shadows, two lunches. I don't think B shift wanted it settled."
+msgstr "太陽が二つ、影も二つ、昼ごはんも二回。B班は、決めたくなかったんだと思うよ。"
+
+#: data/planets/ochre/marks.json:marks[two_lunches].call
+msgid "The old sundial at Mirror Field is telling the time again. Both of them."
+msgstr "鏡の原の古い日時計が、また時を指している。二つともね。"
+
+#: data/planets/ochre/marks.json:marks[lunch_lift].title
+msgid "Lunch lift is stuck again"
+msgstr "弁当リフトがまた止まった"
+
+#: data/planets/ochre/marks.json:marks[lunch_lift].wren
+msgid "The lunch lift is running. There is nobody up there. I wouldn't mention it."
+msgstr "弁当リフトが動いている。上にはだれもいない。言わないでおこうか。"
+
+#: data/planets/ochre/marks.json:marks[lunch_lift].call
+msgid "The lunch lift at Bench Cut has come unstuck. The sandwich is still on it."
+msgstr "ベンチカットの弁当リフトが、また動くようになった。サンドイッチはのったままだよ。"
+
+#: data/planets/ochre/marks.json:marks[lost_ball].title
+msgid "Ball is on the tin roof"
+msgstr "ボールがトタン屋根の上"
+
+#: data/planets/ochre/marks.json:marks[lost_ball].juno
+msgid "It was on the tin roof the whole time. And they left the score up."
+msgstr "ずっとトタン屋根の上にあったんだね。点数も、そのまま残ってる。"
+
+#: data/planets/ochre/marks.json:marks[lost_ball].call
+msgid "Something round has rolled off the tin roof at the truck stop."
+msgstr "トラック休憩所で、トタン屋根から丸いものが転がり落ちたよ。"
+
+#: data/planets/ochre/marks.json:marks[cutters_window].title
+msgid "Put the cutters' window up"
+msgstr "ガラス職人の窓を立てる"
+
+#: data/planets/ochre/marks.json:marks[cutters_window].wren
+msgid "The glass cutters kept the broken colours for themselves. Look at the ground, Lumi."
+msgstr "ガラス職人たちは、割れた色ガラスを自分たちのために取っておいたんだ。地面を見て、Lumi。"
+
+#: data/planets/ochre/marks.json:marks[cutters_window].call
+msgid "The suns have found some glass at Sun-Glass Flats. Go and look while it is light."
+msgstr "太陽ガラスの平原で、二つの太陽がガラスを見つけた。明るいうちに見ておいで。"
+
+#: data/planets/ochre/marks.json:marks[last_pour].title
+msgid "Finish the last pour"
+msgstr "最後の流しこみを終わらせる"
+
+#: data/planets/ochre/marks.json:marks[last_pour].wren
+msgid "That ladle was full the day they left. So this is what they were going to say."
+msgstr "あのとりべは、みんなが去った日、いっぱいだったんだ。これを言おうとしていたんだね。"
+
+#: data/planets/ochre/marks.json:marks[last_pour].call
+msgid "The ladle at Slag Dunes is warm. I think it means to finish."
+msgstr "鉱さいの砂丘のとりべが温かい。仕事を終わらせるつもりらしいよ。"
+
+#: data/planets/ochre/marks.json:marks[new_starter].title
+msgid "Say thank you to the new starter"
+msgstr "新入りさんにお礼を言う"
+
+#: data/planets/ochre/marks.json:marks[new_starter].wren
+msgid "The last job on Sam's list was to thank the new starter. The crew can read, Lumi."
+msgstr "サムの一覧の最後は、新入りさんにお礼を言うことだった。クルーは字が読めるんだよ、Lumi。"
+
+#: data/planets/ochre/marks.json:marks[new_starter].call
+msgid "The crew has built something at the depot. They put a sheet over it and will not say what it is."
+msgstr "クルーが運搬基地で何か作った。布をかぶせて、何なのか教えてくれないんだ。"
+
+#: data/planets/ochre/marks.json:marks[suggestion_box].wren
+msgid "The office stamped every one of these NO. The crew reads that as 'number', Lumi. They have started at the top of the pile."
+msgstr "事務所は、どの紙にもNOと押して断った。クルーはそれを「ナンバー」と読んだんだ、Lumi。それで、上から順に始めている。"
+
+#: data/planets/ochre/marks.json:marks[suggestion_box].call
+msgid "The crew has found something at the depot and built a machine to go with it. I would come and look."
+msgstr "クルーが運搬基地で何か見つけて、それに合う機械まで作った。見に来るといいよ。"
+
+#: data/planets/ochre/marks.json:marks[tyre_swing].wren
+msgid "Slip number ten said the big kind. They asked OH-7 what he had lying about."
+msgstr "十番の紙には「大きいやつ」とあった。それで、何か余っていないかOH-7に聞いたんだ。"
+
+#: data/planets/ochre/marks.json:marks[tyre_swing].call
+msgid "Slip number ten is done. It is hanging at the truck stop."
+msgstr "十番の紙はできあがり。トラック休憩所にぶら下がっているよ。"
+
+#: data/planets/ochre/marks.json:marks[mirror_dominoes].wren
+msgid "Careful, they are lined up. No, I take that back. Don't be careful."
+msgstr "気をつけて、一列に並んでいるから。いや、取り消そう。気をつけなくていい。"
+
+#: data/planets/ochre/marks.json:marks[mirror_dominoes].call
+msgid "Slip number nine is standing at Mirror Field. All of it. I would not lean on anything."
+msgstr "九番の紙が、鏡の原に立っている。全部だ。何にも寄りかからないほうがいいよ。"
+
+#: data/planets/ochre/marks.json:marks[big_bench].wren
+msgid "The slip did not say what size."
+msgstr "紙に大きさは書いてなかったからね。"
+
+#: data/planets/ochre/marks.json:marks[big_bench].call
+msgid "Bench Cut has a bench now. You will see it before you see the base."
+msgstr "ベンチカットに、ベンチができた。基地が見えるより先に、ベンチが見えるよ。"
+
+#: data/planets/ochre/marks.json:marks[raked_slag].juno
+msgid "They have raked it. All of it. I keep thinking it is a picture and I am standing on it."
+msgstr "熊手でならしてある。全部だよ。なんだか絵みたいで、ぼくはその上に立ってる気がするんだ。"
+
+#: data/planets/ochre/marks.json:marks[raked_slag].call
+msgid "The crew at Slag Dunes has been out all night with a rake. Nobody is saying why."
+msgstr "鉱さいの砂丘のクルーが、熊手を持って一晩中外にいた。わけはだれも言わない。"
+
+#: data/planets/ochre/marks.json:marks[wheel_seats].wren
+msgid "It dug for years and nobody ever got a ride out of it. Take whichever seat you like."
+msgstr "何年も掘りつづけたのに、だれも乗せてもらえなかった。好きな席をえらんで。"
+
+#: data/planets/ochre/marks.json:marks[wheel_seats].call
+msgid "The big wheel has grown seats. Slip number six, if you are counting."
+msgstr "大車輪に座席が生えた。数えているなら、六番の紙だよ。"
+
+#: data/planets/ochre/marks.json:marks[glass_curling].wren
+msgid "Four players, and every game ended level. Nobody is that good, Lumi. Somebody wanted it level."
+msgstr "四人で遊んで、毎回引き分け。そんなにうまい人はいないよ、Lumi。だれかがそうしたかったんだ。"
+
+#: data/planets/ochre/marks.json:marks[glass_curling].call
+msgid "There is a lane at Sun-Glass Flats, and four stones, and nobody to play them."
+msgstr "太陽ガラスの平原に、レーンと石が四つある。遊ぶ人だけがいない。"
+
+#: data/planets/ochre/marks.json:marks[tin_sea].lumi
+msgid "I have seen the real one. This one has chairs."
+msgstr "本物も見た。こっちには椅子がある。"
+
+#: data/planets/ochre/marks.json:marks[tin_sea].call
+msgid "Slip number four was two words long. It is at Spring Terraces, and it is wet."
+msgstr "四番の紙は、たったひとことだった。泉の段々畑にあって、ぬれている。"
+
+#: data/planets/ochre/marks.json:marks[hot_air].wren
+msgid "Hot air from the smelter. The office has not been asked for any. You should go up, Lumi. That raking looks different from there."
+msgstr "製錬所の熱い空気だ。事務所には頼んでいない。上がってごらん、Lumi。熊手のあとが、上からだと違って見えるよ。"
+
+#: data/planets/ochre/marks.json:marks[hot_air].call
+msgid "Look towards Slag Dunes. No, higher."
+msgstr "鉱さいの砂丘のほうを見て。いや、もっと上。"
+
+#: data/planets/ochre/marks.json:marks[lunch_shelf].wren
+msgid "The crew has worked on slip two for weeks. They have string. The answer was in the tin the whole time."
+msgstr "クルーは二番の紙に何週間もかけた。ひもまで張ってね。答えは、ずっと缶の中にあったんだ。"
+
+#: data/planets/ochre/marks.json:marks[lunch_shelf].call
+msgid "The crew at the depot thinks it knows who ate the sandwich. They have string and everything."
+msgstr "運搬基地のクルーが、サンドイッチを食べた人をつきとめたらしい。ひもまで張って本格的だよ。"
+
+#: data/planets/ochre/marks.json:marks[long_table].juno
+msgid "Five names on it, Lumi. And a low seat at the end that nobody ordered."
+msgstr "名前が五つあるよ、Lumi。それから、はしに低い席が一つ。だれも頼んでないのに。"
+
+#: data/planets/ochre/marks.json:marks[long_table].call
+msgid "The last slip is the first one they ever wrote. It is at Spring Terraces, by the water. There is a place laid for you."
+msgstr "最後の紙は、みんなが最初に書いた一枚だ。泉の段々畑の、水のそばにある。きみの席も用意してあるよ。"
 
 #: data/planets/ochre/odd_finds.json:series[gloves].done
 msgid "Two left gloves and a right one. That makes one pair, and a spare for somebody very specific."
