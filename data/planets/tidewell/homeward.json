@@ -1,5 +1,5 @@
 {"id": "tidewell", "name": "Tidewell", "type": "ocean_world", "seed": 66391, "mods": ["heavy_rain", "wild_bloom"], "nav": 5, "needs_tech": [["cryo_beacon", 0.75], ["heat_core", 0.9]],
-  "arrival": {"research_tier": 3, "robots": ["scoopie", "scoopie", "haulbug", "scoopie", "haulbug"], "robot_tier": {"scoopie": 1}, "cubes": 5000, "parts": 500},
+  "arrival": {"research_tier": 3, "crews": ["scoopie", "haulbug"], "robot_tier": {"scoopie": 1}, "cubes": 5000, "parts": 500},
   "thriving": 140, "bases": 2, "relic": "tidewell_pearl",
   "far_hub": {"_doc": "Bases 9 to 12 (step n = far bases already awake). This table takes the place of the shared one (Hub.far_cfg), whose fourfold steps cost a hundredth of the wallet here: every base makes a sale pay 3.5 times more. Each price is about a third of what the test player holds when the card asks for it (docs/PACING.md).",
     "cost_override": {"4": {"cubes": 200000, "parts": 60}, "7": {"cubes": 40000000, "parts": 320}, "8": {"cubes": 1200000000, "parts": 440}, "9": {"cubes": 3000000000, "parts": 620}, "10": {"cubes": 12000000000, "parts": 870}}},

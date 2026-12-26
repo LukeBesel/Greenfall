@@ -1007,10 +1007,11 @@ static func cost_text(cost: Dictionary) -> String:
 
 # --- Travel -----------------------------------------------------------------------------------
 
-## [orbC] What a crew brings to planet k (data/homeward.json planets[k].arrival): the tools and
+## [orbC] What Lumi brings to planet k (data/homeward.json planets[k].arrival): the tools and
 ## bots of the planets before it, so each bigger planet starts further along and never plays
-## slower than Verdance. Keys (all optional): research_tier (grants every research below that
-## tier), robots (kit robots, added to the Heirloom crew), robot_tier {type: Mk index}, cubes, parts,
+## slower than Verdance. No robot is there before the player has built one (Lucas, 26 Dec 2026). Keys (all optional): research_tier (grants every research below that
+## tier), crews (robot types whose upgrades from earlier planets count here), robot_tier {type: Mk index
+## the first one built has}, cubes, parts,
 ## seeds (also unlocks seeds).
 static func arrival_kit(k: int) -> Dictionary:
 	return (planet_def(k).get("arrival", {}) as Dictionary).duplicate(true) if k > 0 else {}
@@ -1031,15 +1032,14 @@ static func archive_crew_upgrades(w: Dictionary, upgrades: Dictionary = GameStat
 		w["crew_upgrades"] = levels
 
 
-## Only crew members already in the destination's kit can bring their
-## upgrades. Take the best previous level, never a sum across planets.
+## Only the destination's "crews" keep their upgrades from earlier planets. Take the best previous level, never a sum across planets.
 static func arrival_upgrades(k: int) -> Dictionary:
 	var cfg_: Dictionary = Economy.robot_cfg.get("arrival_upgrades", {})
 	var cap := int(cfg_.get("levels", {}).get(str(planet_def(k).get("id", "")), 0))
 	var levels: Dictionary = {}
 	if k <= 0 or cap <= 0:
 		return levels
-	var bots: Array = arrival_kit(k).get("robots", [])
+	var bots: Array = arrival_kit(k).get("crews", [])
 	for earlier: int in k:
 		var wi := world_of(earlier)
 		if wi < 0:

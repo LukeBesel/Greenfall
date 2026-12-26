@@ -355,8 +355,19 @@ void fragment() {
 		sl = mix(sl * (0.28 + 1.8 * lb), mix(vec3(0.11, 0.11, 0.12), vec3(0.36, 0.35, 0.35), smoothstep(0.4, 0.58, n2 * 0.4 + n3 * 0.6)) * (0.3 + 2.0 * grit.w), lies);
 		float glass = smoothstep(0.5, 0.36, t1) * (1.0 - lies);
 		alb = mix(alb, sl, min(slag * 1.3, 1.0) * (1.0 - 0.3 * smoothstep(0.6, 0.9, n2) * (1.0 - slope)));
-		rough = mix(rough, mix(0.9, 0.55, glass), slag);
-		spec = mix(spec, mix(0.3, 0.5, glass), slag);
+		// Its foot lies in the dust of the yard: the wind has blown it up the first metre, higher in the hollows.
+		float blown = mix(0.16, 0.95, smoothstep(0.32, 0.68, n3));
+		float foot = 1.0 - smoothstep(0.35, 1.0, wpos.y / blown + (lb - 0.45) * 0.5);
+		// The colour the ground has just here, soot and all (as for the flats above).
+		float by_works = 1.0 - smoothstep(works_r * 0.45, works_r * 1.15, length(site_p) + (n2 - 0.5) * 26.0 + (n1 - 0.5) * 18.0);
+		by_works = max(by_works, smoothstep(0.6, 0.78, n2 * 0.55 + n1 * 0.45 + n3 * 0.12) * 0.75) * site_zone;
+		by_works *= 0.94 * (1.0 - 0.7 * smoothstep(0.1, 0.8, restore));
+		vec3 sooty = soot_col * (0.7 + 1.5 * la) + rock_col * 0.08 * n3;
+		vec3 yard = mix(dust, mix(sooty, sooty * 1.9 + rock_col * 0.1, smoothstep(0.58, 0.8, n3) * 0.5), by_works);
+		alb = mix(alb, yard, foot);
+		glass *= 1.0 - foot;
+		rough = mix(rough, mix(0.9, 0.6, glass), slag);
+		spec = mix(spec, mix(0.3, 0.42, glass), slag);
 		if (ember > 0.001 && dist < 160.0) {
 			// Still-warm slag: the crust has burst into plates, and the heat shows deep in some of the cracks,
 			// most of it low on the heap. The burnt lip and the dark wall of a crack stay when it has gone out.
@@ -381,7 +392,7 @@ void fragment() {
 			float hot = open * (0.3 + 0.7 * low);
 			float core = 1.0 - smoothstep(0.0, wide * 0.9 + aa, inner);
 			vec3 glow = mix(ember_col * vec3(0.55, 0.3, 0.2), vec3(1.0, 0.5, 0.13) * 1.5, core * core * smoothstep(0.35, 0.9, hot));
-			em = (glow * core * gap + ember_col * 0.03 * lip) * hot * min(ember, 1.0) * 2.4 * (1.0 - restore);
+			em = (glow * core * gap + ember_col * 0.03 * lip) * hot * (1.0 - foot) * min(ember, 1.0) * 2.4 * (1.0 - restore);
 		}
 	}
 	float flat_ = 1.0 - smoothstep(0.25, 0.6, slope);
