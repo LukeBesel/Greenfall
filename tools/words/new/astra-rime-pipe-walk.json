@@ -159,14 +159,6 @@
     "pt_BR": "sentir o calor   %d / 5",
     "zh_CN": "摸摸热不热   %d / 5"
   },
-  "The heat is on its way.": {
-    "de": "Die Wärme ist unterwegs.",
-    "es": "El calor está en camino.",
-    "fr": "La chaleur arrive.",
-    "ja": "熱が近づいてくる。",
-    "pt_BR": "O calor está chegando.",
-    "zh_CN": "热气正传过来。"
-  },
   "read the pipe fitter's note": {
     "de": "Notiz des Rohrschlossers lesen",
     "es": "leer la nota del tubero",
@@ -174,5 +166,13 @@
     "ja": "配管工のメモを読む",
     "pt_BR": "ler o bilhete do encanador",
     "zh_CN": "读管道工的便条"
+  },
+  "Heat in the pipe   %d m to go": {
+    "de": "Wärme im Rohr   noch %d m",
+    "es": "Calor en la tubería   faltan %d m",
+    "fr": "Chaleur dans le tuyau   encore %d m",
+    "ja": "管の熱が届くまで あと%d m",
+    "pt_BR": "Calor no cano   faltam %d m",
+    "zh_CN": "管道里的热流还差 %d 米"
   }
 }

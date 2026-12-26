@@ -27,6 +27,7 @@ var _front := 0.0
 var _rack := false
 var _poll := 0.0
 var _invited := false
+var _approaching := false
 
 
 ## No entry on old saves, even on a fully repaired pipe. A check is a
@@ -58,10 +59,10 @@ static func advance(s: Dictionary, stop: int, warm: bool) -> bool:
 	return true
 
 
-## About two minutes for the full length. If Lumi reaches a handle first,
-## the pulse catches him up at its old repair speed. It never runs past him.
+## 153 m of pipe in about two minutes, then a walk back to the rack.
+## If Lumi gets there first the heat closes the gap. It waits at each joint.
 static func flow(at: float, goal: float, near_handle: bool, delta: float) -> float:
-	return move_toward(at, goal, (4.4 if near_handle else 1.3) * maxf(delta, 0.0))
+	return move_toward(at, goal, (1.55 if near_handle else 1.15) * maxf(delta, 0.0))
 
 
 func setup(job: Job, stops: Array, joints: PackedFloat32Array, end_m: float, coil: Vector3, mat: ShaderMaterial) -> void:
@@ -99,12 +100,13 @@ func _free_to_walk() -> bool:
 	if (sites.hop != null and sites.hop.flying) or (sites.sled != null and sites.sled.mounted):
 		return false
 	var base := sites.purpose
-	if base == null or base.site != SITE or base.planet != "rime" or base.jobs != _job.jobs \
+	if base == null or base.site != SITE or base.planet != "rime" \
+			or not is_instance_valid(base.jobs) or base.jobs != _job.jobs \
 			or base.jobs.get("game") != _job or base.jobs.get("_laying_out") != false:
 		return false
 	# Let the last thaw and the whole wake play out first.
 	if base.title_node() != null or (base.moment != null and base.moment.playing()) \
-			or float(_mat.get_shader_parameter("calm")) < 1.0:
+			or _mat.get_shader_parameter("calm") != 1.0:
 		return false
 	var pilot := _job.lumi() as Patch
 	if not is_instance_valid(pilot) or pilot.cine_hold or pilot.hands_busy or pilot.has_meta("aboard") or not pilot.carried.is_empty():
@@ -122,17 +124,27 @@ static func rack_point(host: Treasures, world: Node, spots: Variant) -> Vector3:
 	if not is_instance_valid(host) or not host.is_inside_tree() or host.is_queued_for_deletion() \
 			or host.world != world or host.planet != "rime" or host.hub_index != SITE:
 		return Vector3.INF
-	for item: Dictionary in host.placed:
-		if item.get("id") != RACK:
-			continue
-		var obj: Variant = item.get("node")
-		if is_instance_valid(obj) and obj is Node3D and obj.is_inside_tree() and not obj.is_queued_for_deletion():
-			return obj.global_position
-	if spots is Dictionary and spots.get(RACK) is Dictionary and spots[RACK].get("pos") is Array:
-		var saved := host._saved_spot(spots, RACK)
-		if not saved.is_empty():
-			return host.to_global(saved["pos"])
-	return Vector3.INF
+	# An uncollected rack may be buried. The saved coordinates alone never
+	# give away a find or make the round finish at an invisible object.
+	if not Treasures.is_kept(RACK):
+		for item: Dictionary in host.placed:
+			if item.get("id") != RACK:
+				continue
+			var obj: Variant = item.get("node")
+			if is_instance_valid(obj) and obj is Node3D and obj.is_inside_tree() \
+					and not obj.is_queued_for_deletion() and obj.is_visible_in_tree() and host._shown(item):
+				return obj.global_position
+		return Vector3.INF
+	if not (spots is Dictionary and spots.get(RACK) is Dictionary):
+		return Vector3.INF
+	var spot: Dictionary = spots[RACK]
+	var pos: Variant = spot.get("pos")
+	if spot.get("hub") != SITE or not pos is Array or pos.size() < 3:
+		return Vector3.INF
+	for i: int in 3:
+		if not (pos[i] is int or pos[i] is float) or not is_finite(float(pos[i])):
+			return Vector3.INF
+	return host.to_global(Vector3(float(pos[0]), float(pos[1]), float(pos[2])))
 
 
 func _target(s: Dictionary) -> void:
@@ -147,6 +159,7 @@ func _target(s: Dictionary) -> void:
 		var at := rack_point(frame.node("Treasures") as Treasures, _job.world, GameState.flags.get("treasure_spots"))
 		_rack = at.is_finite()
 		global_position = at if _rack else (_stops[0] as Node3D).global_position
+		_approaching = _distance() > 20.0
 	elif _next == COIL:
 		global_position = _coil
 	else:
@@ -170,6 +183,11 @@ func _process(delta: float) -> void:
 		if not _invited and (_next != START or _distance() < 25.0):
 			_invited = true
 			_guide(tr(str(_words["hint"])) if _next == START else "")
+		elif _next == RETURN and _approaching and _distance() < 12.0:
+			# After collection there is no glint to steer by on the last few metres.
+			_approaching = false
+			if _distance() > REACH and _rack and Treasures.is_kept(RACK):
+				_guide("")
 	if _next < 1 or _next > COIL or InputGuard.away or Loader.active:
 		return
 	var gap := _distance()
@@ -215,7 +233,7 @@ func _prompt() -> String:
 		var key := "note" if Treasures.is_kept(RACK) else "finish"
 		return "E   " + tr(str(_words[key]["prompt"]))
 	if not _warm():
-		return "~ " + tr(str(_words["check"]["hint"]))
+		return "~ " + tr(str(_words["check"]["hint"])) % ceili(_marks[_next] - _front)
 	return "E   " + tr(str(_words["check"]["prompt"])) % _next
 
 

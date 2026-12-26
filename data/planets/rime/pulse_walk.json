@@ -39,7 +39,7 @@
   },
   "check": {
     "prompt": "feel for warmth   %d / 5",
-    "hint": "The heat is on its way."
+    "hint": "Heat in the pipe   %d m to go"
   },
   "note": {
     "prompt": "read the pipe fitter's note"
