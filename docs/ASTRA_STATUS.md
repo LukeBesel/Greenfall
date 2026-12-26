@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 15:01 UTC
+26 December 2026 · 15:04 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -170,7 +170,7 @@ G181 covers both Parts balances on the survey and the flight card in #619. X07 i
 | G159 · weather-lines | `team/astra-weather-lines` · [2cf4e8881](https://github.com/LukeBesel/Greenfall/commit/2cf4e888173ae1ecffc7ffbb130e09d9a82cdd9c) | CODE READY | [#621](https://github.com/LukeBesel/Greenfall/pull/621) | Two readers. 27 weather IDs, 26 lines and 156 translations checked. Sandstorm Run is silent. Original 112 moments unchanged. | Needs X07 for delivery. Extraction, GUT, race, WREN, movie, save/return and High/Low checks pending. | Apply with X07, the separate reader for the weather table. |
 | G168 · first-minute-planets | `team/astra-first-minute-planets` | claimed | — | None, starting at `20c122b26` | By second, by planet; three proposals each | None |
 | G167 · unused-files | `team/astra-unused-files` | claimed | — | None, starting at `20c122b26` | How names put together in code were followed | None |
-| G154 · glued-words | `team/astra-glued-words` | claimed | — | None, starting at `20c122b26` | Examples before and after in all six languages | None |
+| G154 · glued-words | `team/astra-glued-words` · [6fa336795](https://github.com/LukeBesel/Greenfall/commit/6fa336795008b3000884d098eb67f290da8d0d7b) | CODE READY | [#625](https://github.com/LukeBesel/Greenfall/pull/625) | Two readers. 3,346 source/data cases, 8 keys × 6 languages, font metrics, signatures, map context against #619. Six GUT cases authored. | Import, Python word tools, GUT, live title, Ark, Rime shelf, ES/PT map wraps, High/Low, reload and return. No runner. | None |
 | G155 · one-word-one-thing | `team/astra-one-word-one-thing` | claimed | — | None, starting at `20c122b26` | python3 tools/words/check.py: 0 faults | None |
 | G182 · goal-tests-loose | `team/astra-goal-tests-loose` · [909d19afe](https://github.com/LukeBesel/Greenfall/commit/909d19afede325269d7d365b38ba99da7252beec) | CODE READY | [#620](https://github.com/LukeBesel/Greenfall/pull/620) | Two readers. Four files, 50 methods retained. Modeled goal insertion, missing keys, pair swaps, chapter order and two old saves. | GUT import, Verdance open and closed, route and old saves. No runner. | Watch the fixed 6/4 job count in test_goals_ochre_anvil.gd:245 for future additions. |
 | G185 · scale-receipt | `team/astra-scale-receipt` · [07c1eaebb](https://github.com/LukeBesel/Greenfall/commit/07c1eaebb61957200461b3d1b025677aab1ce0f0) | CODE READY | [#623](https://github.com/LukeBesel/Greenfall/pull/623) | Two readers. Five worlds, 50 amounts recomputed. 17 GUT cases authored, 851 source and data checks. Found a compact price mismatch. | Import and execute the tests, physical conveyor, High and Low, return flights and reload. No local runtime. | Lead-only workbench. At ui/list_detail.gd:667 consider display_price(v) for the row. 1,110 and 1,112 both show 1.11K. |
