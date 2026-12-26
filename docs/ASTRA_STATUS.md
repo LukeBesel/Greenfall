@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 11:19 UTC
+26 December 2026 · 11:22 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -113,7 +113,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | X05 · codex-discoveries | `team/astra-codex-discoveries` | claimed | — | None, starting at `8801e7101` | Handle absent companion data, all encounter triggers, saved records, and revisit across planets without revealing unseen pages. | None |
 | G111 · timers-paused | `team/astra-timers-paused` | claimed | — | None, starting at `1edce2621` | Test per repair | None |
 | G114 · missing-tests | `team/astra-missing-tests` | claimed | — | None, starting at `1edce2621` | Each test fails when its rule is broken by hand (say which line you changed in your head) | None |
-| X06 · repair-prompts | `team/astra-repair-prompts` | claimed | — | None, starting at `bb76cdf78` | Check HUD._prompt_text using actual bindings, gamepad, changed key and focus loss. Check the one-time first hint resumes. | None |
+| X06 · repair-prompts | `team/astra-repair-prompts` · [325751d8e](https://github.com/LukeBesel/Greenfall/commit/325751d8e84bc29ff65fc819081c819b2b197c61) | CODE READY | [#560](https://github.com/LukeBesel/Greenfall/pull/560) | 2,142 modeled HUD paths. 1,785 blanks before, zero after. Two added regression checks and independent review. | Godot tests, device switch and focus loss, reload, flight and screens. | Includes the one-time Verdance focus fix found alongside G111. |
 | G119 · favours-guide | `team/astra-favours-guide` | claimed | — | None, starting at `bb76cdf78` | Test: half done, saved, loaded, still shown with its next step | None |
 | G122 · tidewell-camera | `team/astra-tidewell-camera` | claimed | — | None, starting at `bb76cdf78` | A line test from the camera to Lumi at the pad of all 15 bases | None |
 | G128 · colour-blind | `team/astra-colour-blind` | claimed | — | None, starting at `bb76cdf78` | A table; a test per repair | None |
