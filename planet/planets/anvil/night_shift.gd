@@ -1544,23 +1544,49 @@ static func hold_ground(ctx: Dictionary) -> void:
 		keep.add_world("night:first", _things_of(c, terrain, f), true)
 
 
+## The drums, the fuses, the pylons and the notice, in the base's flat metres.
+static func _spots_of(c: Dictionary) -> Array[Vector2]:
+	var out: Array[Vector2] = [_v(c["notice"])]
+	for it: Dictionary in c["fuses"]:
+		out.append(_v(it["at"]))
+	for id: String in c["lines"]:
+		out.append(_v(c["lines"][id]["drum"]))
+		for p: String in c["lines"][id]["pylons"]:
+			out.append(_v(c["lines"][id]["pylons"][p]))
+	return out
+
+
+## The same places on the globe, and the hut with the ground before its board. The ball run keeps off them,
+## also one that a save from before this chapter had put there (ball_run.gd setup()).
+static func places(ctx: Dictionary) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	var c: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(PATH))
+	var hubs: Array = ctx.get("hubs", [])
+	var terrain: SphereTerrain = ctx.get("terrain")
+	if terrain == null or hubs.size() <= int(c["site"]):
+		return out
+	var f: Transform3D = _base_frame(terrain, hubs[int(c["site"])])
+	var h: Transform3D = _level(terrain, f, _v(c["hut"]["at"]), float(c["hut"]["yaw"]))
+	for x: float in [-3.2, 0.0, 3.2]:
+		for z: float in [-4.6, -1.0, 2.7]:
+			out.append(h * Vector3(x, 0.0, z))
+	for at: Vector2 in _spots_of(c):
+		out.append(_level(terrain, f, at, 0.0).origin)
+	return out
+
+
 ## [frame, rectangle] of what stands near the base.
 static func _things_of(c: Dictionary, terrain: SphereTerrain, f: Transform3D) -> Array:
 	var hut_at: Vector2 = _v(c["hut"]["at"])
 	var out: Array = [[_level(terrain, f, hut_at, float(c["hut"]["yaw"])), Rect2(-3.2, -2.7, 6.4, 5.4)]]
 	var ways: Array = [[hut_at * 0.62, hut_at]]
-	var spots: Array = [_v(c["notice"])]
 	for it: Dictionary in c["fuses"]:
-		spots.append(_v(it["at"]))
 		ways.append([hut_at, _v(it["at"])])
 	for id: String in c["lines"]:
 		var line: Dictionary = c["lines"][id]
-		spots.append(_v(line["drum"]))
 		if id != "line4":  # that one stands at the dance hall
 			ways.append([hut_at, _v(line["drum"])])
-		for p: String in line["pylons"]:
-			spots.append(_v(line["pylons"][p]))
-	for at: Vector2 in spots:
+	for at: Vector2 in _spots_of(c):
 		out.append([_level(terrain, f, at, 0.0), Rect2(-1.2, -1.2, 2.4, 2.4)])
 	for w: Array in ways:
 		var d: Vector2 = w[1] - w[0]
