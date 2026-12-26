@@ -1,0 +1,31 @@
+{
+  "hosts": {
+    "verdance": {
+      "bus_depot": "vf_bus",
+      "crane_court": "vf_kite",
+      "tank_hill": "vf_tap",
+      "lake_light": "vf_nest"
+    },
+    "rime": {
+      "cold_store": "crates",
+      "mess_hall": "supper"
+    },
+    "anvil": {
+      "old_smelt": "8"
+    }
+  },
+  "lines": {
+    "1": {
+      "text": "Up for a favour? Wake %s."
+    },
+    "2": {
+      "text": "Up for a favour? Wake %s and %s."
+    },
+    "3": {
+      "text": "Up for a favour? Wake %s and %s. %s too."
+    },
+    "4": {
+      "text": "Up for a favour? Wake %s and %s. The crews at %s and %s need a hand too."
+    }
+  }
+}
