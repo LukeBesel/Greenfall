@@ -130,6 +130,42 @@ for(const s of [-1,1]){
   }
 }
 
+// Mk V: paired heat exchangers for the longer pressure section. The ends
+// are keyed by paint. Short canted hinges carry the extra stabilisers.
+// Mk VI: bridge the moving surfaces and lock the fold ring between fins.
+// Mk VII: give the germination vault a protected, slotted inspection rail.
+for(const s of [-1,1]){
+  let A=station("hull_mid",s,[602*s,1747,1125],-24);
+  A("panel","jacket",[204,50,1490],[0,10,0],18,11);
+  A("dark","return throat",[150,16,1110],[0,41,0],5);
+  for(const z of [-450,-270,-90,90,270,450])A("steel","exchanger vane",[120,18,58],[0,56,z],6,9);
+  A("accent","inlet lock",[166,22,108],[0,43,637],7);
+  A("paint","rear shoe",[166,22,108],[0,43,-637],7);
+  A=station("fins",s,[620*s,1700,0],-32);
+  A("accent","hinge",[47,595,84],[39,493,-2660],9);
+  for(const y of [278,695])A("paint","knuckle",[63,89,200],[44,y,-2620],16);
+  A=station("wing_big",s,[0,0,0],0);
+  A("panel","inner ram base",[166,51,200],[3920,971,-1915],12);
+  A("panel","inner ram end",[156,63,128],[3920,968,-2440],11);
+  A("paint","inner ram",[177,18,703],[3920,1000,-2160],7);
+  A("accent","inner tab",[182,32,91],[3920,998,-2433],6);
+  A("panel","outer ram",[147,121,369],[5110,904,-2322],17);
+  A("paint","outer cover",[115,22,305],[5110,971,-2322],6);
+  A("accent","outer tab",[131,30,80],[5110,979,-2406],7);
+  const t=rad(66),slope=Math.atan2(840*Math.cos(t),1400*Math.sin(t))*180/Math.PI;
+  A=station("ring",s,[1400*Math.cos(t)*s,1300+840*Math.sin(t),-1975],-slope);
+  A("steel","collar",[238,122,202],[0,41,0],22,8);
+  A("trim","clasp",[126,64,205],[0,84,0],12);
+  A("panel","lock",[66,62,210],[0,96,0],10);
+  A=station("vault",s,[0,0,0],0);
+  for(const z of [775,1425]){
+    A("panel","standoff",[56,138,535],[397,1967,z],12);
+    A("steel","guard",[54,32,537],[397,2047,z],9);
+    A("vault","seed monitor",[14,46,390],[422,1970,z],5);
+    for(const d of [-117,117])A("steel","divider",[18,105,31],[421,1973,z+d],5);
+  }
+}
+
 const packed="{\n"+Object.entries(fit).map(([name,parts])=>
   JSON.stringify(name)+":[\n"+parts.map(row=>JSON.stringify(row)).join(",\n")+"\n]"
 ).join(",\n")+"\n}\n";
