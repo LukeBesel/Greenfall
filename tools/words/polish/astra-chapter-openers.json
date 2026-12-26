@@ -1,0 +1,268 @@
+{
+  "english": [
+    {
+      "old": "Nothing makes a sound here, Lumi. Three hexes to start.",
+      "new": "Clear three hexes, Lumi. Is that steam coming out of the snow?",
+      "in": "data/planets/rime/story.json"
+    },
+    {
+      "old": "Barge Cut is next. The canal starts there.",
+      "new": "Fly to Barge Cut. I'll count the posts. You tie the ropes.",
+      "in": "data/planets/anvil/story.json"
+    }
+  ],
+  "words": {
+    "de": [
+      {
+        "id": "Fly to Spring Terraces. That dome is a lid on a spring.",
+        "now": "Flieg zu den Quellterrassen. Die Kuppel ist der Deckel der Quelle."
+      },
+      {
+        "id": "Pick Slag Dunes at the rocket. Those hills came out of a furnace.",
+        "now": "Wähl an der Rakete die Schlackendünen. Die Hügel kamen aus dem Ofen."
+      },
+      {
+        "id": "Fly to Corran Rig. That crane owes the sea a favour.",
+        "now": "Flieg zu Corrans Plattform. Der Kran schuldet dem Meer noch was."
+      },
+      {
+        "id": "Set course for Coral Reach. Those nets are still fishing.",
+        "now": "Kurs auf die Korallenbucht. Die Netze fischen immer noch."
+      },
+      {
+        "id": "Pick Bell Moorings at the rocket. You fly. I'll listen.",
+        "now": "Wähl an der Rakete die Glockenreede. Du fliegst. Ich lausche."
+      },
+      {
+        "id": "Tern Rocks, Lumi. Fly us in. The chicks need a path home.",
+        "now": "Zu den Seeschwalbenfelsen, Lumi. Die Küken brauchen einen Heimweg."
+      },
+      {
+        "id": "Those cans came from somewhere. Let's fly to Sunk Pier.",
+        "now": "Wo kommen die Dosen her? Fliegen wir zum Versunkenen Steg."
+      },
+      {
+        "id": "Set course for Far Rig. We'll put that light back together.",
+        "now": "Kurs auf die Ferne Plattform. Wir bauen das Licht wieder zusammen."
+      },
+      {
+        "id": "Clear three hexes, Lumi. Is that steam coming out of the snow?",
+        "now": "Säubere drei Hexfelder, Lumi. Dampft da der Schnee?"
+      },
+      {
+        "id": "Fly to Barge Cut. I'll count the posts. You tie the ropes.",
+        "now": "Flieg zum Kahnkanal. Ich zähle die Pfosten, du knüpfst die Seile."
+      }
+    ],
+    "es": [
+      {
+        "id": "Fly to Spring Terraces. That dome is a lid on a spring.",
+        "now": "Vuela a las Terrazas del Manantial. Esa cúpula tapa la fuente."
+      },
+      {
+        "id": "Pick Slag Dunes at the rocket. Those hills came out of a furnace.",
+        "now": "Elige Dunas de Escoria en el cohete. Esos cerros salieron del horno."
+      },
+      {
+        "id": "Fly to Corran Rig. That crane owes the sea a favour.",
+        "now": "Vuela a la Plataforma de Corran. Esa grúa le debe un favor al mar."
+      },
+      {
+        "id": "Set course for Coral Reach. Those nets are still fishing.",
+        "now": "Rumbo al Canal de Coral. Esas redes siguen pescando."
+      },
+      {
+        "id": "Pick Bell Moorings at the rocket. You fly. I'll listen.",
+        "now": "Elige Amarres de la Campana en el cohete. Tú pilota. Yo escucho."
+      },
+      {
+        "id": "Tern Rocks, Lumi. Fly us in. The chicks need a path home.",
+        "now": "Llévanos a Rocas del Charrán, Lumi. Las crías necesitan un camino."
+      },
+      {
+        "id": "Those cans came from somewhere. Let's fly to Sunk Pier.",
+        "now": "¿De dónde salen las latas? Volemos al Muelle Hundido."
+      },
+      {
+        "id": "Set course for Far Rig. We'll put that light back together.",
+        "now": "Rumbo a la Plataforma Lejana. Vamos a montar de nuevo esa luz."
+      },
+      {
+        "id": "Clear three hexes, Lumi. Is that steam coming out of the snow?",
+        "now": "Limpia tres hexágonos, Lumi. ¿Está saliendo vapor de la nieve?"
+      },
+      {
+        "id": "Fly to Barge Cut. I'll count the posts. You tie the ropes.",
+        "now": "Vuela al Canal de las Barcazas. Cuento los postes. Tú ata las sogas."
+      }
+    ],
+    "fr": [
+      {
+        "id": "Fly to Spring Terraces. That dome is a lid on a spring.",
+        "now": "Vole aux Terrasses de la source. Le dôme lui sert de couvercle."
+      },
+      {
+        "id": "Pick Slag Dunes at the rocket. Those hills came out of a furnace.",
+        "now": "Choisis Dunes de Scories dans la fusée. Ces collines sortent du four."
+      },
+      {
+        "id": "Fly to Corran Rig. That crane owes the sea a favour.",
+        "now": "Vole à la Plateforme de Corran. La grue doit un service à la mer."
+      },
+      {
+        "id": "Set course for Coral Reach. Those nets are still fishing.",
+        "now": "Cap sur la Passe du Corail. Ces filets pêchent encore."
+      },
+      {
+        "id": "Pick Bell Moorings at the rocket. You fly. I'll listen.",
+        "now": "Dans la fusée, choisis Mouillages de la Cloche. Tu pilotes, j’écoute."
+      },
+      {
+        "id": "Tern Rocks, Lumi. Fly us in. The chicks need a path home.",
+        "now": "Aux Rochers des Sternes, Lumi. Il faut un chemin pour les petits."
+      },
+      {
+        "id": "Those cans came from somewhere. Let's fly to Sunk Pier.",
+        "now": "D’où viennent ces boîtes ? Volons à la Jetée Engloutie."
+      },
+      {
+        "id": "Set course for Far Rig. We'll put that light back together.",
+        "now": "Cap sur la Plateforme du Large. On va remonter le feu."
+      },
+      {
+        "id": "Clear three hexes, Lumi. Is that steam coming out of the snow?",
+        "now": "Nettoie trois hexagones, Lumi. La neige dégage de la vapeur ?"
+      },
+      {
+        "id": "Fly to Barge Cut. I'll count the posts. You tie the ropes.",
+        "now": "Vole au Canal des Péniches. Je compte les pieux, tu noues les cordes."
+      }
+    ],
+    "ja": [
+      {
+        "id": "Fly to Spring Terraces. That dome is a lid on a spring.",
+        "now": "泉の段々畑に飛ぼう。あのドームは泉にかぶせたふただよ。"
+      },
+      {
+        "id": "Pick Slag Dunes at the rocket. Those hills came out of a furnace.",
+        "now": "ロケットで鉱さいの砂丘を選んで。あの丘は炉から出てきたんだ。"
+      },
+      {
+        "id": "Fly to Corran Rig. That crane owes the sea a favour.",
+        "now": "Corranのリグに飛ぼう。あのクレーンには海に返す借りがある。"
+      },
+      {
+        "id": "Set course for Coral Reach. Those nets are still fishing.",
+        "now": "サンゴの瀬に向かおう。あの網はまだ魚をとってるよ。"
+      },
+      {
+        "id": "Pick Bell Moorings at the rocket. You fly. I'll listen.",
+        "now": "ロケットで鐘の係留地を選んで。操縦は任せたよ。ぼくは耳をすます。"
+      },
+      {
+        "id": "Tern Rocks, Lumi. Fly us in. The chicks need a path home.",
+        "now": "アジサシ岩に飛ぼう、Lumi。ひなたちに帰り道を作ろう。"
+      },
+      {
+        "id": "Those cans came from somewhere. Let's fly to Sunk Pier.",
+        "now": "あの缶はどこから来たんだろう。沈んだ桟橋に飛んでみよう。"
+      },
+      {
+        "id": "Set course for Far Rig. We'll put that light back together.",
+        "now": "沖のリグに向かおう。あの明かりをもう一度組み立てるんだ。"
+      },
+      {
+        "id": "Clear three hexes, Lumi. Is that steam coming out of the snow?",
+        "now": "Lumi、ヘックスを3個片付けよう。雪から湯気が出てるの？"
+      },
+      {
+        "id": "Fly to Barge Cut. I'll count the posts. You tie the ropes.",
+        "now": "はしけの運河に飛ぼう。ぼくがくいを数えるから、ロープを結んでね。"
+      }
+    ],
+    "pt_BR": [
+      {
+        "id": "Fly to Spring Terraces. That dome is a lid on a spring.",
+        "now": "Voe até os Terraços da nascente. A cúpula é a tampa da fonte."
+      },
+      {
+        "id": "Pick Slag Dunes at the rocket. Those hills came out of a furnace.",
+        "now": "Escolha Dunas de Escória no foguete. Esses morros saíram de um forno."
+      },
+      {
+        "id": "Fly to Corran Rig. That crane owes the sea a favour.",
+        "now": "Voe até a Plataforma de Corran. O guindaste deve um favor ao mar."
+      },
+      {
+        "id": "Set course for Coral Reach. Those nets are still fishing.",
+        "now": "Rumo ao Canal dos Corais. Essas redes ainda estão pescando."
+      },
+      {
+        "id": "Pick Bell Moorings at the rocket. You fly. I'll listen.",
+        "now": "Escolha Ancoradouro do Sino no foguete. Você pilota. Eu escuto."
+      },
+      {
+        "id": "Tern Rocks, Lumi. Fly us in. The chicks need a path home.",
+        "now": "Voe aos Rochedos das Andorinhas-do-mar. Abra caminho aos filhotes."
+      },
+      {
+        "id": "Those cans came from somewhere. Let's fly to Sunk Pier.",
+        "now": "De onde vêm essas latas? Vamos voar até o Píer Submerso."
+      },
+      {
+        "id": "Set course for Far Rig. We'll put that light back together.",
+        "now": "Rumo à Plataforma Distante. Vamos montar aquela luz de novo."
+      },
+      {
+        "id": "Clear three hexes, Lumi. Is that steam coming out of the snow?",
+        "now": "Limpe três hexágonos, Lumi. É vapor saindo da neve?"
+      },
+      {
+        "id": "Fly to Barge Cut. I'll count the posts. You tie the ropes.",
+        "now": "Voe ao Canal das Barcaças. Conto os postes. Você amarra as cordas."
+      }
+    ],
+    "zh_CN": [
+      {
+        "id": "Fly to Spring Terraces. That dome is a lid on a spring.",
+        "now": "飞去泉水梯田吧。那座圆顶就是泉眼的盖子。"
+      },
+      {
+        "id": "Pick Slag Dunes at the rocket. Those hills came out of a furnace.",
+        "now": "在火箭上选矿渣沙丘。那些小山都是从炉子里倒出来的。"
+      },
+      {
+        "id": "Fly to Corran Rig. That crane owes the sea a favour.",
+        "now": "飞去 Corran 平台吧。那台起重机还欠大海一个人情。"
+      },
+      {
+        "id": "Set course for Coral Reach. Those nets are still fishing.",
+        "now": "向珊瑚水道出发。那些网还在捕鱼。"
+      },
+      {
+        "id": "Pick Bell Moorings at the rocket. You fly. I'll listen.",
+        "now": "在火箭上选钟声锚地。你来开，我来听。"
+      },
+      {
+        "id": "Tern Rocks, Lumi. Fly us in. The chicks need a path home.",
+        "now": "Lumi，飞去燕鸥礁吧。小鸟们得有条回家的路。"
+      },
+      {
+        "id": "Those cans came from somewhere. Let's fly to Sunk Pier.",
+        "now": "这些罐头是哪儿来的？飞去沉没的栈桥看看吧。"
+      },
+      {
+        "id": "Set course for Far Rig. We'll put that light back together.",
+        "now": "向远海平台出发。我们去把那盏灯重新装起来。"
+      },
+      {
+        "id": "Clear three hexes, Lumi. Is that steam coming out of the snow?",
+        "now": "Lumi，清理三个六角格。雪里怎么冒出热气来了？"
+      },
+      {
+        "id": "Fly to Barge Cut. I'll count the posts. You tie the ropes.",
+        "now": "飞去驳船运河吧。我数桩子，你来系绳。"
+      }
+    ]
+  }
+}
