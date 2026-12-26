@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 11:04 UTC
+26 December 2026 · 11:06 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -102,7 +102,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G115 · first-hour-words | `team/astra-first-hour-words` · [2f14ebc8d](https://github.com/LukeBesel/Greenfall/commit/2f14ebc8d8f0cb872f0c2d047faefa90c828781e) | CODE READY | [#552](https://github.com/LukeBesel/Greenfall/pull/552) | 42-row source audit. Seven literal changes, reversed against originals. 42 translations and references checked. | Python, import, GUT, fresh profile, flight, reload and visual order at both qualities. | Please correct the opening tower brief in the lead file. Tower takes 50 cubes, Parts come later. Five proposals in the audit. |
 | G104 · wren-news | `team/astra-wren-news` · [549f37818](https://github.com/LukeBesel/Greenfall/commit/549f3781892ee379fcf4030aa7352a25b696f91e) | CODE READY | [#550](https://github.com/LukeBesel/Greenfall/pull/550) | Two reads. Verified landing claim and actual land/water cells. 2,401 rankings, 2–120 Hz model, 97 calls, 18 translations and 9 GUT cases written. | Engine, named word check, real long trip, interrupted arrival, Continue, return and both visual settings pending. | The real payable play interval can include a carried-over short visit below the 120 s payout floor. |
 | G105 · chats-by-place | `team/astra-chats-by-place` · [dabf85978](https://github.com/LukeBesel/Greenfall/commit/dabf8597881c32a51741b7ca7782e11bfeca5357) | CODE READY | [#553](https://github.com/LukeBesel/Greenfall/pull/553) | 10 places and builders, 92 retained rows, 200 filter combinations, 30 repeat checks, 21 beats × six languages. | Pair X03. Python, import, GUT, actual location, travel, reload and both screen qualities pending. | Please land with X03. No place tag fires until the runtime reader is present. |
-| G102 · achievements-new | `team/astra-achievements-new` | claimed | — | None, starting at `8eb8accc0` | Each can happen with the numbers in the data; test_goals_can_happen passes your model | None |
+| G102 · achievements-new | `team/astra-achievements-new` · [d7bec2aa5](https://github.com/LukeBesel/Greenfall/commit/d7bec2aa5bc17f4d686c3e39be6dcbb309ea49f5) | CODE READY | [#554](https://github.com/LukeBesel/Greenfall/pull/554) | 203 visible goals, 122 active awards, all eight new thresholds and 96 translations modeled. Preserved prior 130 rows and 100 platform IDs. | Import, Python, test_goal_audit and achievement suites, real triggers, reload, travel, captures. | Four ideas awaiting counter writers in the draft. No new Steam IDs. |
 | G99 · favours-ochre | `team/astra-favours-ochre` | claimed | — | None, starting at `9134fef06` | as favours-verdance | None |
 | G106 · save-migration-tests | `team/astra-save-migration-tests` | claimed | — | None, starting at `9134fef06` | One test per step; propose, don't edit, what you find | None |
 | G107 · number-words | `team/astra-number-words` | claimed | — | None, starting at `8801e7101` | A table of screens; tests for 999, 1,000, 999,999 and 1e15 | None |
