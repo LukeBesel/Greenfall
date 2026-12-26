@@ -1518,9 +1518,10 @@ func apply_render_quality(env: Environment, vp: Viewport) -> void:
 	env.ssr_enabled = q >= Quality.ULTRA
 	env.ssao_enabled = q >= Quality.MEDIUM
 	env.volumetric_fog_enabled = q >= Quality.MEDIUM
-	env.fog_density = 0.0025 if env.volumetric_fog_enabled else 0.005
+	if env.fog_mode == Environment.FOG_MODE_EXPONENTIAL:  # in depth fog (the title) this number is its strength, 0 to 1
+		env.fog_density = 0.0025 if env.volumetric_fog_enabled else 0.005
 	# Without GI the scene loses bounce light: lift ambient so Low still looks bright.
-	env.ambient_light_energy = 1.7
+	env.ambient_light_energy = 1.7 * float(env.get_meta("ambient_share", 1.0))
 	env.glow_enabled = q >= Quality.MEDIUM
 	if vp:
 		vp.use_taa = false  # needs motion vectors: a second, larger set of every shader (QualityUpscale)
