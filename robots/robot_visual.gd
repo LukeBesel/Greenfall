@@ -181,6 +181,9 @@ func build(p_type: String, p_look: String, preview_theme: String = "@worn") -> v
 		if ears != null:
 			WorkerTheme.fit(ears, theme_id, width, shell.scale.y if shell else 0.8 * width)
 	_build_beam()
+	# A still Locker preview may never tick NearCrew.
+	if Settings.quality == Settings.Quality.LOW and _body.has_meta(&"planet_mesh_pairs"):
+		show_middle(true)
 	if stored > 0.0:
 		set_hopper(stored)
 
@@ -781,12 +784,21 @@ func show_full_body(on: bool) -> void:
 
 ## Middle or full meshes on the same nodes: pose, materials, shadows and expression carry on.
 func show_middle(on: bool) -> void:
-	# On Low the five planet rigs use their lighter moving parts even
-	# beside the camera. The crew's existing swap includes Mk I scrap.
-	if Settings.quality == Settings.Quality.LOW and _body != null and _body.has_meta(&"planet_mesh_pairs"):
+	var planet: bool = _body != null and _body.has_meta(&"planet_mesh_pairs")
+	if planet and Settings.quality == Settings.Quality.LOW:
 		on = true
-	if on == middle or (on and _mids_read < MID_PATHS.size()):
+	if on == middle:
 		return
+	if on and _mids_read < MID_PATHS.size():
+		if not planet or Settings.quality != Settings.Quality.LOW:
+			return
+		# A planet GLB already holds both grades. Only these fittings come
+		# from the common shelves. Leave the background reader's place alone.
+		if type_id == PlanetRobots.KEEPER:
+			if not _mids.has("eye_0500_open"):
+				_index_mids(load("res://assets/helpers/worker_eyes_mid.glb") as PackedScene)
+		elif look == "salvage" and not _mids.has(type_id + "_scrap_salvage"):
+			_index_mids(load("res://assets/helpers/worker_junk_mid.glb") as PackedScene)
 	middle = on
 	for part: Array in _mid_parts:
 		var mi: MeshInstance3D = part[0]
@@ -837,6 +849,10 @@ static func load_mids() -> void:
 
 static func _keep_mids(scene: PackedScene) -> void:
 	_mids_read += 1
+	_index_mids(scene)
+
+
+static func _index_mids(scene: PackedScene) -> void:
 	var inst: Node = scene.instantiate()
 	for n: Node in inst.find_children("*", "MeshInstance3D", true, false):
 		_mids[str(n.name)] = (n as MeshInstance3D).mesh

@@ -125,7 +125,8 @@ func test_every_kind_wears_its_scrap_as_garbage_only() -> void:
 		for look: String in LOOKS:
 			for part: Array in _robot(type_id, look)._mid_parts:
 				var own := "%s_%s" % [part[1], look]
-				var mesh: Mesh = (part[0] as MeshInstance3D).mesh
+				# On Low a specialist already wears its light mesh and retains the full original.
+				var mesh: Mesh = part[2] if part[2] != null else (part[0] as MeshInstance3D).mesh
 				for name: String in [own, str(part[1])]:
 					if name in scrap and mesh == RobotVisual._wparts[name]:
 						assert_eq(look, "salvage", "%s wears %s" % [type_id, name])
