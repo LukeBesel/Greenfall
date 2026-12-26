@@ -139,7 +139,8 @@ void fragment() {
 	vec3 tw = pow(abs(normalize(cross(dFdx(lpos), dFdy(lpos)) + n * 1e-9)), vec3(6.0));
 	tw /= (tw.x + tw.y + tw.z);
 	vec3 rock = two_scale(tex_wall, lpos.zy, 0.07) * tw.x + two_scale(tex_wall, lpos.xy, 0.07) * tw.z + two_scale(tex_wall, p, 0.07) * tw.y;
-	float rl = dot(rock, vec3(0.33));
+	// As it is seen: the desktop renderer hands pictures over linear, the compatibility one does not.
+	float rl = OUTPUT_IS_SRGB ? dot(rock, vec3(0.33)) : pow(dot(rock, vec3(0.33)), 1.0 / 2.2);
 	// Near the eye the same rock again, much finer: one stone face spans fourteen metres.
 	float near_k = (1.0 - smoothstep(12.0, 40.0, dist)) * smoothstep(0.2, 0.4, slope);
 	bool above = tw.y > max(tw.x, tw.z);
@@ -150,10 +151,13 @@ void fragment() {
 	vec2 side_x = above ? lx.xz : (along_x ? lx.zy : lx.xy);
 	vec2 side_y = above ? ly.xz : (along_x ? ly.zy : ly.xy);
 	if (near_k > 0.01) {
-		rl *= mix(1.0, clamp(dot(textureGrad(tex_wall, side * 0.41, side_x, side_y).rgb, vec3(0.33)) * 14.0, 0.5, 1.7), 0.6 * near_k);
+		float fine = dot(textureGrad(tex_wall, side * 0.41, side_x, side_y).rgb, vec3(0.33));
+		fine = OUTPUT_IS_SRGB ? fine : pow(fine, 1.0 / 2.2);
+		rl *= mix(1.0, clamp(1.0 + (fine - 0.29) * 5.0, 0.45, 1.7), 0.85 * near_k);
 	}
-	vec3 st = strata(lpos, lh);
-	vec3 wall_c = st * (0.55 + rl * 0.55);
+	// The stone's own light and dark, and beds whose edges break along it.
+	vec3 st = strata(lpos, lh + (rl - 0.29) * 3.0);
+	vec3 wall_c = st * clamp(0.59 + (rl - 0.29) * 2.2, 0.3, 1.0);
 	// Benches: red gravel and haul dust, ochre sand drifting against the toe.
 	vec3 grav = two_scale(tex_bench, p, 0.22);
 	vec3 bench_c = mix(grav * vec3(1.05, 0.78, 0.62), c_terra * (0.8 + 0.5 * dot(grav, vec3(0.33))), 0.55 + 0.3 * n2);

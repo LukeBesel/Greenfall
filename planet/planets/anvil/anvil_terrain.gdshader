@@ -73,8 +73,15 @@ float fbm(vec2 p) {
 	return v;
 }
 
-float lum(vec3 c) {
-	return dot(c, vec3(0.3, 0.55, 0.15));
+// All colour here is mixed as it is seen (sRGB). The desktop renderer hands pictures over linear and wants
+// linear back; the compatibility one works in sRGB throughout.
+vec3 seen(vec3 c, bool srgb) {
+	return srgb ? c : pow(max(c, vec3(0.0)), vec3(1.0 / 2.2));
+}
+
+float lum(vec3 c, bool srgb) {
+	float l = dot(c, vec3(0.3, 0.55, 0.15));
+	return srgb ? l : pow(max(l, 0.0), 1.0 / 2.2);
 }
 
 vec3 two_scale(sampler2D t, vec2 p, float s) {
@@ -107,23 +114,23 @@ float vnoise3(vec3 p) {
 
 // One texture from the three sides, the sides that hardly count left out: its brightness in w, its relief
 // (which way the surface leans, site frame) in xyz.
-vec4 sides(sampler2D t, sampler2D tn, vec3 q, vec3 qx, vec3 qy, vec3 w, float s) {
+vec4 sides(sampler2D t, sampler2D tn, vec3 q, vec3 qx, vec3 qy, vec3 w, float s, bool srgb) {
 	vec4 o = vec4(0.0);
 	q *= s;
 	qx *= s;
 	qy *= s;
 	if (w.y > 0.02) {
 		vec2 k = textureGrad(tn, q.xz, qx.xz, qy.xz).rg * 2.0 - 1.0;
-		o += w.y * vec4(k.x, 0.0, -k.y, lum(textureGrad(t, q.xz, qx.xz, qy.xz).rgb));
+		o += w.y * vec4(k.x, 0.0, -k.y, lum(textureGrad(t, q.xz, qx.xz, qy.xz).rgb, srgb));
 	}
 	const vec2 up = vec2(1.0, -1.0);
 	if (w.x > 0.02) {
 		vec2 k = textureGrad(tn, q.zy * up, qx.zy * up, qy.zy * up).rg * 2.0 - 1.0;
-		o += w.x * vec4(0.0, k.y, k.x, lum(textureGrad(t, q.zy * up, qx.zy * up, qy.zy * up).rgb));
+		o += w.x * vec4(0.0, k.y, k.x, lum(textureGrad(t, q.zy * up, qx.zy * up, qy.zy * up).rgb, srgb));
 	}
 	if (w.z > 0.02) {
 		vec2 k = textureGrad(tn, q.xy * up, qx.xy * up, qy.xy * up).rg * 2.0 - 1.0;
-		o += w.z * vec4(k.x, k.y, 0.0, lum(textureGrad(t, q.xy * up, qx.xy * up, qy.xy * up).rgb));
+		o += w.z * vec4(k.x, k.y, 0.0, lum(textureGrad(t, q.xy * up, qx.xy * up, qy.xy * up).rgb, srgb));
 	}
 	return o;
 }
@@ -177,9 +184,9 @@ void fragment() {
 	vec3 tw = pow(abs(normalize(cross(qx, qy) + n * 1e-9)), vec3(6.0));
 	tw /= (tw.x + tw.y + tw.z);
 	float near_k = 1.0 - smoothstep(14.0, 45.0, dist);
-	vec4 grit = sides(tex_b, nrm_b, q, qx, qy, tw, scale_b);
+	vec4 grit = sides(tex_b, nrm_b, q, qx, qy, tw, scale_b, OUTPUT_IS_SRGB);
 	// Dust: the texture's detail, recoloured.
-	float la = mix(lum(two_scale(tex_a, p, scale_a)), min(grit.w * 2.0, 0.75), 0.65);
+	float la = mix(lum(two_scale(tex_a, p, scale_a), OUTPUT_IS_SRGB), min(grit.w * 2.0, 0.75), 0.65);
 	vec3 dust = dust_col * la * 1.9 * mix(0.86, 1.1, n2);
 	// Not one red all over: beds of dark basalt grit and paler clay show through, their edges broken up by the stones.
 	float bare = n2 * 0.6 + n3 * 0.4 + (grit.w - 0.11) * 0.25;
@@ -188,9 +195,9 @@ void fragment() {
 	// Rock: slabs, with the same rock four times finer over them near the eye.
 	vec4 face = vec4(0.0, 0.0, 0.0, 0.36);
 	if (slope > 0.08 || slag > 0.001) {
-		face = sides(tex_c, nrm_c, q, qx, qy, tw, scale_c);
+		face = sides(tex_c, nrm_c, q, qx, qy, tw, scale_c, OUTPUT_IS_SRGB);
 		if (near_k > 0.01) {
-			vec4 close = sides(tex_c, nrm_c, q + 0.37, qx, qy, tw, scale_c * 4.3);
+			vec4 close = sides(tex_c, nrm_c, q + 0.37, qx, qy, tw, scale_c * 4.3, OUTPUT_IS_SRGB);
 			face = vec4(face.xyz * 2.2 + close.xyz * 1.3 * near_k, face.w * mix(1.0, clamp(close.w * 2.8, 0.4, 1.8), 0.6 * near_k));
 		} else {
 			face.xyz *= 2.2;
@@ -238,7 +245,7 @@ void fragment() {
 	vec3 lean = vec3(0.0);
 	if (slag > 0.001) {
 		// The crust itself, burst fine as it cooled.
-		vec3 cd = sides(nrm_d, nrm_d, q, qx, qy, tw, 0.33).xyz * smoothstep(0.4, 0.55, n2 + (n3 - 0.5) * 0.4);
+		vec3 cd = sides(nrm_d, nrm_d, q, qx, qy, tw, 0.33, OUTPUT_IS_SRGB).xyz * smoothstep(0.4, 0.55, n2 + (n3 - 0.5) * 0.4);
 		lean = cd * 1.1;
 		// Tipped load by load: black glass, grey ash, rust and burnt ochre lie in beds, bent and broken off.
 		float bed = by * 0.6 + n3 * 1.5 + n2 * 1.6 + (lb - 0.45) * 1.7;
@@ -283,22 +290,22 @@ void fragment() {
 	}
 	float flat_ = 1.0 - smoothstep(0.25, 0.6, slope);
 	if (restore > 0.001) {
-		float lg = lum(two_scale(tex_g, p, 0.25));
+		float lg = lum(two_scale(tex_g, p, 0.25), OUTPUT_IS_SRGB);
 		// Preserve texture through the lichen and break up large red patches
 		// with the same fine leaf detail that drives the meadow.
 		float cover = clamp(0.42 + lg * 1.25, 0.42, 1.1);
 		float lich = (1.0 - smoothstep(0.42, 0.62, n3 * 0.6 + n2 * 0.6 - restore * 0.6)) * smoothstep(0.0, 0.3, restore);
-		alb = mix(alb, lichen_col * (0.35 + 0.42 * n3) * cover, lich * 0.74 * mix(0.55, 1.0, flat_));
+		alb = mix(alb, seen(lichen_col, OUTPUT_IS_SRGB) * (0.35 + 0.42 * n3) * cover, lich * 0.74 * mix(0.55, 1.0, flat_));
 		float red = (1.0 - smoothstep(0.36, 0.68, n2 + slope * 0.9 - restore * 0.32 + (n1 - 0.5) * 0.4)) * smoothstep(0.15, 0.55, restore) * flat_;
-		alb = mix(alb, mix(redleaf_col, rock_col, 0.38) * cover, red * 0.57);
+		alb = mix(alb, mix(seen(redleaf_col, OUTPUT_IS_SRGB), rock_col, 0.38) * cover, red * 0.57);
 		float dry = (1.0 - n2) * 0.8 + slope * 0.9 + (n1 - 0.5) * 0.6 + (n3 - 0.5) * 0.25;
 		float green = (1.0 - smoothstep(0.24, 0.55, dry - restore * 0.16)) * smoothstep(0.36, 0.9, restore) * flat_;
-		alb = mix(alb, mix(green_col, rock_col, 0.24) * cover * (0.38 + 0.48 * lg) * mix(0.8, 1.2, n3), green * 0.86);
+		alb = mix(alb, mix(seen(green_col, OUTPUT_IS_SRGB), rock_col, 0.24) * cover * (0.38 + 0.48 * lg) * mix(0.8, 1.2, n3), green * 0.86);
 		rough = mix(rough, 0.82, max(red, green));
 	}
 	alb *= mix(0.84, 1.06, n1);
 	if (rim_r > 0.0) {
-		alb = mix(alb, rim_col * (0.7 + 0.6 * la) * mix(0.9, 1.08, n2), smoothstep(rim_r * 0.72, rim_r * 0.98, length(site_p) + (n3 - 0.5) * 6.0) * (1.0 - slag) * (1.0 - 0.75 * restore));  // a green base keeps its green to the edge
+		alb = mix(alb, seen(rim_col, OUTPUT_IS_SRGB) * (0.7 + 0.6 * la) * mix(0.9, 1.08, n2), smoothstep(rim_r * 0.72, rim_r * 0.98, length(site_p) + (n3 - 0.5) * 6.0) * (1.0 - slag) * (1.0 - 0.75 * restore));  // a green base keeps its green to the edge
 	}
 	float nk = 1.0 - smoothstep(60.0, 260.0, dist);
 	vec3 sand = vec3(0.0);
@@ -311,10 +318,10 @@ void fragment() {
 	// The hollows of the relief hold the shade the sun does not draw: much of a pit lies out of it.
 	vec3 dent = (wn - n * dot(wn, n)) * (1.0 - 0.6 * restore);
 	alb *= clamp(1.0 + dent.y * 0.7 - length(dent) * 0.55, 0.45, 1.25);
-	ALBEDO = alb;
+	ALBEDO = OUTPUT_IS_SRGB ? alb : pow(max(alb, vec3(0.0)), vec3(2.2));
 	// Back from the site's frame to the world (site_inv has no scale), then to view space.
 	NORMAL = normalize((VIEW_MATRIX * vec4(transpose(mat3(site_inv)) * wn, 0.0)).xyz);
 	ROUGHNESS = rough;
 	SPECULAR = spec;
-	EMISSION = em;
+	EMISSION = OUTPUT_IS_SRGB ? em : pow(em, vec3(2.2));
 }
