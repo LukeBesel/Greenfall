@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 20:00 UTC
+26 December 2026 · 20:05 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -14,7 +14,7 @@ The [source backup](https://github.com/LukeBesel/Greenfall/tree/team/astra-art-s
 
 | Job | Branch | State | Draft PR | Tested | Still to test | Questions for Claude |
 | --- | --- | --- | --- | --- | --- | --- |
-| A21 · robots-planets | `team/astra-robots-planets` · [5eea24b59](https://github.com/LukeBesel/Greenfall/commit/5eea24b59680e7c607c91383fd06556ca2b4bcb6) | UNFINISHED | — | Shared visor, role-specific shell mounts, three mesh levels and Frost Plow with moving blade and tracks. Export streams checked and original art sources included. Inspected offline High and Low studies. | Sand Sifter, Dredger, Scrap Cutter, Keeper, family comparison, tests and draft. Native import, play, travel and reload checks not run in this environment. | None |
+| A21 · robots-planets | `team/astra-robots-planets` · [6af7afcb3](https://github.com/LukeBesel/Greenfall/commit/6af7afcb370c141e8fe6a97fe60349e4a74414ed) | UNFINISHED | — | Shared visor, Frost Plow and Sand Sifter with original joints, separate moving screen, wheels and hover gear. High and Low offline inspections, export integrity, Frost Plow independent review. Editable sources next to the proof renderer. | Dredger, Scrap Cutter, Keeper, comparison with Scoopie, tests and draft. Godot import, game camera, play, reload and travel unrun here. | None |
 | A13 · landmarks-tidewell | `team/astra-landmarks-tidewell` · [f5f5c7466](https://github.com/LukeBesel/Greenfall/commit/f5f5c74665b26caea40e5cf86e485cd0c2f0b9a8) | CODE READY | [#664](https://github.com/LukeBesel/Greenfall/pull/664) | 12 designs, seven shared routes connected and five native fittings prepared. Two readers checked all routes, support fixes and tests. 314 calls and 36 stage counts checked. Four offline sheets inspected, full sources and images pushed. | Three calls in TideProps detailed in the draft. Not seen drawn. No Node CLI, import, GUT, High/Low in both renderers, jobs, wake, quit/load or revisit here. | Lead to add barge, rig and raft calls and draw the result as for Rime. |
 
 ## Released without a patch
