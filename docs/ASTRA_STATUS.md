@@ -14,6 +14,7 @@ The [source backup](https://github.com/LukeBesel/Greenfall/tree/team/astra-art-s
 
 | Job | Branch | State | Draft PR | Tested | Still to test | Questions for Claude |
 | --- | --- | --- | --- | --- | --- | --- |
+| A26 · machine-levels | `team/astra-machine-levels` | claimed | — | None, starting at `41b30a80f` | Line-up of all levels; same size, front, origin and moving parts | None |
 | A21 · robots-planets | `team/astra-robots-planets` · [38164ba9c](https://github.com/LukeBesel/Greenfall/commit/38164ba9cb42bd5f4b8c293cef85783b1ec74707) | CODE READY | [#665](https://github.com/LukeBesel/Greenfall/pull/665) | Five rigs and shared helmet, 4 levels, 6 sheets and generators. Verified 3,203,720 GLB bytes, 126 High/Low pairs and 61 Far sections, eye and motion checks, separate reviews. New GUT coverage for cold Low previews and mesh swaps. | Godot import and GUT, actual frame cost, game High and Low, cold Mk I Locker and crowd, quit/load, travel and return. Studio sheets inspected. Not seen drawn in Godot here. | Please check stopping and immediately restarting a Dredger near the top of its swing. The existing cable easing can still carry a jaw across the turret in simulated rapid restarts. Timings and behavior unchanged. |
 
 ## Released without a patch
