@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 09:31 UTC
+26 December 2026 · 09:34 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -73,7 +73,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G41 · planet-six | `team/astra-planet-six` | claimed | — | None, starting at `31e8c85eb` | Somebody who doesn't know the project can follow it | None |
 | G29 · old-notes | `team/astra-old-notes` | claimed | — | None, starting at `31e8c85eb` | Each note answered with a test or a line | None |
 | G80 · empty-answers | `team/astra-empty-answers` | claimed | — | None, starting at `31e8c85eb` | A list with file, line and when it can happen; each real one repaired by waiting or leaving, one test each | None |
-| G81 · nothing-as-bool | `team/astra-nothing-as-bool` | claimed | — | None, starting at `31e8c85eb` | Use `== true` or a default. A list in the PR, no change of meaning | None |
+| G81 · nothing-as-bool | `team/astra-nothing-as-bool` · [76989e737](https://github.com/LukeBesel/Greenfall/commit/76989e73714d01462442f168dd48a17fe74bfc63) | CODE READY | [#525](https://github.com/LukeBesel/Greenfall/pull/525) | Two readers, 2,509 scripts indexed. 543 conversions, 31 aliases, 85 text cases. Read all hunks, 30 API checks, UID, duplicate names and 7 GUT cases. | No runner. GUT, import, station and soak walks, High/Low, loading, saves and travel pending. | Four launch checks for integration in PR. HomewardDirector:599 is on the museum path. G82 owns the five shared files. |
 | G82 · after-await | `team/astra-after-await` | claimed | — | None, starting at `31e8c85eb` | A list; the real ones repaired with the check that the neighbours use | None |
 | G78 · quiet-anvil | `team/astra-quiet-anvil` · [5a793587b](https://github.com/LukeBesel/Greenfall/commit/5a793587b34c1720576e8be52c3ccdafa833c838) | CODE READY | [#523](https://github.com/LukeBesel/Greenfall/pull/523) | Two readers, 21 WREN pairs, 84-step route, 65 unique lines, 96 translations. 16 moves and 5 retained lines. Model only. | No runner. Import, Anvil story, guide and route GUT, listen to High/Low and help, quit/load and travel pending. | Take #522 first so the test covers directions too. |
 | G78T · anvil-guide-test | `team/astra-anvil-guide-test` · [d687b9a74](https://github.com/LukeBesel/Greenfall/commit/d687b9a744440516113e8a630ef7efaac49e4da7) | CODE READY | [#522](https://github.com/LukeBesel/Greenfall/pull/522) | Two readers. 84 live route IDs modeled, 65 lines resolved. Rejected 5 bad data cases. Reviewed guide, glyphs and PlanetSteps. | Godot unavailable. Please run GUT before and after G78, including actual help priority. No visual or save changes. | Please integrate before G78 to test both automatic and requested directions. |
