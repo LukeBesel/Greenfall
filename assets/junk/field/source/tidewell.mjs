@@ -101,8 +101,8 @@ function netBundle(m) {
   }
   if(m.near) {
     m.tube([[216,97,137],[288,44,135],[342,16,90],[351,24,41],[299,83,31]],11,4,rope);
-    m.box([-301,98,43],[45,87,138],blue,0,[8,-13,-7]);
-    m.stamp([-317.7,90.3,110.5],36,43,ink.tag,paper,[8,-13,-7]);
+    m.box([-301,98,75],[45,87,138],blue,0,[8,-13,-7]);
+    m.stamp([-317.7,90.3,142.5],36,43,ink.tag,paper,[8,-13,-7]);
   }
 }
 
@@ -209,11 +209,58 @@ function hullPort(m) {
   }
 }
 
+function mooringLine(m) {
+  // A braided hawser, two iron ties and a parted eye. The bottom lay
+  // sits level. The upper turns compress against it and spill sideways.
+  if(m.far){
+    m.turn([0,0,0],[[0,236],[118,242],[145,134],[42,118]],8,[rope,wood,tar],[],dark);
+    m.box([-70,95,218],[290,72,114],tar,0,[0,0,24]);
+    return;
+  }
+  if(m.low) {
+    for (let j=0;j<2;j++)m.tube(ring(10,(x,z)=>[257*x,37+j*62,184*z]),51,3,j?rope:wood,true);
+    m.box([-221,67,65],[117,142,98],tire,0,[0,28,0]);
+    m.box([85,55,166],[56,131,119],blue,0,[0,21,0]);
+    m.beam([226,97,-57],[328,31,-188],54,66,rope);
+    return;
+  }
+  const n=m.near?14:12;
+  const turns=each(3*n+1,i=>{
+    const a=2*Math.PI*i/n,t=i/n;
+    const wobble=Math.sin(3*a+.7*t)*14;
+    return [(236+wobble+11*t)*Math.cos(a)-14*t,32+Math.max(0,t-.72)*53,(171+wobble+3*t)*Math.sin(a)+8*t];
+  });
+  turns.push([280,138,83],[338,76,66],[360,33,-4],[344,31,-94],[302,30,-158]);
+  // Tanned fibres, rubbed bare on the bends. Interrupt the smooth outer
+  // spiral with the returning end and a dark strip of the steel thimble.
+  const start=m.p.length,section=m.near?5:4;
+  m.tube(turns,34,section,"r9f825f");
+  for(let i=0;i<turns.length-1;i++)for(let j=0;j<section;j++) {
+    const v=start+4*(i*section+j);
+    const tone=1+.078*Math.sin((j*2+i)*2.5);
+    for(let k=0;k<4;k++)m.color[v+k]=m.color[v+k].map((n,c)=>c===3?n:Math.round(n*tone));
+  }
+  m.tube([[131,119,144],[63,113,64],[-54,98,-4],[-142,61,-23],[-200,71,-86]],26,4,"r896f54");
+  m.box([68,87,184],[77,167,104],blue,10,[0,13,0]);
+  m.stamp([68,172,184],54,61,ink.tag,paper,[-90,13,0]);
+  m.box([-247,65,0],[94,130,79],tire);
+  if(!m.near)return;
+  m.box([-249,142,0],[97,32,52],steel);
+  m.stamp([-249,159,0],37,37,ink.bolt,zinc,top);
+  m.tube([[335,32,-113],[293,30,-171]],38,7,tire);
+  for(let i=0;i<3;i++){
+    const x=288+i*11;
+    m.tube([[x,29,-161],[x-23,21,-191],[x-59+i*18,14,-210-i*17]],13,4,i===2?wood:rope);
+  }
+  m.tube([[95,97,-156],[54,151,-100],[63,171,40],[53,105,148]],13,4,tire);
+}
+
 const parts={
   tidewell_crab_pot: crabPot,
   tidewell_net_bundle: netBundle,
   tidewell_channel_buoy: channelBuoy,
-  tidewell_hull_port: hullPort
+  tidewell_hull_port: hullPort,
+  tidewell_mooring_line: mooringLine
 };
 
 const pack = models(parts);

@@ -22,5 +22,11 @@
       "field_model": "tidewell_hull_port",
       "field_lie": 0
     }
+  ],
+  "old_tyre": [
+    {
+      "field_model": "tidewell_mooring_line",
+      "field_lie": 0
+    }
   ]
 }
