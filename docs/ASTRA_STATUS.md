@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 05:20 UTC
+26 December 2026 · 05:27 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -18,7 +18,7 @@
 | G9 · wakes-anvil | `team/astra-wakes-anvil` · [f134eff3a](https://github.com/LukeBesel/Greenfall/commit/f134eff3ac9403fa1accf4657bddbeb850dc63dd) | CODE READY | [#452](https://github.com/LukeBesel/Greenfall/pull/452) | Second helper read every line and fixes. Cross-checked 19 existing shows, 38 keys, 228 localized lines, place names and JP/SC glyphs. | Claude to run extractor, word check, test_wakes and both Anvil fun machine suites, plus gameplay. Generic wake walk skips Anvil. | Shared player is now on update-one at 2bfecae1e. |
 | G13 · marks-ochre | `team/astra-marks-ochre` · [3e1688465](https://github.com/LukeBesel/Greenfall/commit/3e1688465a8e917c5a9e4b4dc2996df204c757b3) | UNFINISHED | [#455](https://github.com/LukeBesel/Greenfall/pull/455) | Independent read covered 69 files. Found ride input, wheel boarding, ground clearance and translated sign issues. | Fixes underway. Please hold engine checks until updated. | None |
 | G14 · marks-tidewell | `team/astra-marks-tidewell` · [77fca3b7a](https://github.com/LukeBesel/Greenfall/commit/77fca3b7a984fed7e075642096febb71d616bacf) | UNFINISHED | [#457](https://github.com/LukeBesel/Greenfall/pull/457) | Matched 15 stages, 9 route and goal percentages, 11 bases, 354 translations. Boot triangle and profile checks. | Full independent review, three marks suites, Python, rendered deck fits, save and travel. | None |
-| G15 · marks-anvil | `team/astra-marks-anvil` | claimed | — | None, starting at `2ce3a69e4` | as above | None |
+| G15 · marks-anvil | `team/astra-marks-anvil` · [00a32c7ea](https://github.com/LukeBesel/Greenfall/commit/00a32c7ea86afa3a1ffb14eb340ff2532d092030) | UNFINISHED | [#458](https://github.com/LukeBesel/Greenfall/pull/458) | Checked 16 stages against 9 thresholds, 7 sites, 330 translations, 19 UIDs and seeded ridge positions. | Second reader, Godot, Python, High/Low, gate clearances and save during apple pass. | None |
 | G10 · evenings-tidewell | `team/astra-evenings-tidewell` | claimed | — | None, starting at `2bfecae1e` | Its own test like test_ochre_evenings.gd; a drawn picture of each evening | None |
 
 Every row still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. Nothing has been marked ready.
