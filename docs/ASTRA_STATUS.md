@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 06:52 UTC
+26 December 2026 · 06:55 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -32,7 +32,7 @@
 | G58 · juno-hints | `team/astra-juno-hints` · [79051c2c5](https://github.com/LukeBesel/Greenfall/commit/79051c2c57ba05faefd7200e5cff51e121e6930e) | CODE READY | [#478](https://github.com/LukeBesel/Greenfall/pull/478) | Two readers. 355 story steps mapped, 188 prompts added. G44 corrections included. 990 new localized values and 114 reused, goal arrays unchanged. | Godot, Python tools, GUT, timing, text fit, isolated quit/load, return and High/Low captures unrun. | Consider Mk III override in GlimGuide. Retain #464 and #467 goal arrays. |
 | G51 · pause-safe | `team/astra-pause-safe` | claimed | — | None, starting at `2bfecae1e` | A table; a test for each repair | None |
 | G52 · leaving-a-planet | `team/astra-leaving-a-planet` · [0e712bae0](https://github.com/LukeBesel/Greenfall/commit/0e712bae0f6d41f293cb5200e306b1d1e148a6a0) | CODE READY | [#479](https://github.com/LukeBesel/Greenfall/pull/479) | Two readers. JS local CD counts 1/2/2 → 0/1/1, global 2/3/3. Four regressions added, 46 helper and GUT calls checked for the cue patch. Both arrivals preserved in source. | No execution environment. Run import, GUT, live fast switch and slow build, isolated quit/load and return plus graphics. | None |
-| G44 · story-in-order | `team/astra-story-in-order` | claimed | — | None, starting at `2bfecae1e` | A list with file and line for each; plain mistakes repaired with translations | None |
+| G44 · story-in-order | `team/astra-story-in-order` · [b49c229a4](https://github.com/LukeBesel/Greenfall/commit/b49c229a45bbe6f4376a934142c549c53baa87c0) | UNFINISHED | [#483](https://github.com/LukeBesel/Greenfall/pull/483) | 355 steps, 73 chapter anchors and 23 TV slots mapped. Verified 107 source ranges and 6 translations. Other shared repairs in #478. | Peer review, import, GUT, Python, live timing, audio, quit/return and renderer captures. | Lead follow-ups for the early Mk V choice, Rime bell line and copper/glass dispatch in report. |
 | G20 · favours-rime | `team/astra-favours-rime` · [dc24d9582](https://github.com/LukeBesel/Greenfall/commit/dc24d95821f0086dbe9d5d32c28cadd0938a4316) | UNFINISHED | [#481](https://github.com/LukeBesel/Greenfall/pull/481) | Four GUT tests written. JS checked 126 states, 378 inputs, 251 moves. 198 translations checked. 14 files read back. | Second reader. No import, GUT, Python, in-game placement, quit/load, return or graphics here. | None |
 | G19 · favours-tidewell | `team/astra-favours-tidewell` | claimed | — | None, starting at `2bfecae1e` | Each can be begun, left, saved in the middle and finished | None |
 | G61 · home-light-view | `team/astra-home-light-view` | claimed | — | None, starting at `2bfecae1e` | A test that casts a ray from the camera to the lamp at ten moments of the shot, at every level of the base. I look at the picture | None |
