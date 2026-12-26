@@ -59,6 +59,8 @@ static func raft(b: KitMesh.Builder, kind: String, order: int, state: String) ->
 			_saltpan_landing(m)
 		[2, "windpump"]:
 			_north_quay(m)
+		[5, "radio_mast"]:
+			_coral_reach(m)
 
 
 ## Native ships and rigs already have all four phase builders. Call at
@@ -189,3 +191,27 @@ static func _ore_barge(m: Mount) -> void:
 	m.box(m.awake, "lamp_warm", Vector3(0, 11.146, 0.654), Vector3(0.56, 0.104, 0.05), Vector3(-9, 0, 0))
 	m.pipe(m.future, "cream", Vector3(0, 10.385, -0.8266), Vector3(0, 10.501, -0.8446), 1.625, 16)
 	m.box(m.fixed, "dark", Vector3(-0.12, 11.11, 0.463), Vector3(0.736, 1.86, 0.234), Vector3(-8.84, 0, 0))
+
+
+## Reef Beacon. A red can and a green cone show the channel past the reef.
+static func _coral_reach(m: Mount) -> void:
+	m.pipe(m.fixed, "dark", Vector3(0, 12, 0), Vector3(0, 12.355, 0), 0.702, 14)
+	m.pipe(m.fixed, "dark", Vector3(0, 13.415, 0), Vector3(0, 13.863, 0), 0.664, 14)
+	m.pipe(m.fixed, "steel", Vector3(-0.41, 12.12, 0), Vector3(-3.408, 13.59, 0), 0.138)
+	m.pipe(m.fixed, "navy", Vector3(0, 13.63, 0), Vector3(-3.82, 13.63, 0), 0.188)
+	m.pipe(m.fixed, "steel", Vector3(-3.32, 13.44, 0), Vector3(-3.32, 14.316, 0), 0.17)
+	m.pipe(m.fixed, "dark", Vector3(-3.32, 14.12, 0), Vector3(-3.32, 14.32, 0), 1.034, 12)
+	m.pipe(m.fixed, "steel", Vector3(0.41, 12.12, 0), Vector3(3.408, 13.59, 0), 0.138)
+	m.pipe(m.fixed, "navy", Vector3(0, 13.63, 0), Vector3(3.82, 13.63, 0), 0.188)
+	m.pipe(m.fixed, "steel", Vector3(3.32, 13.44, 0), Vector3(3.32, 14.316, 0), 0.17)
+	m.pipe(m.fixed, "dark", Vector3(3.32, 14.12, 0), Vector3(3.32, 14.32, 0), 1.034, 12)
+	m.pipe(m.fixed, "#be352d", Vector3(-3.32, 14.29, 0), Vector3(-3.32, 15.924, 0), 0.834, 12)
+	m.pipe(m.fixed, "cream", Vector3(-3.32, 14.518, 0), Vector3(-3.32, 14.826, 0), 0.855, 12)
+	m.pipe(m.fixed, "#7f2821", Vector3(-3.32, 15.84, 0), Vector3(-3.32, 16.001, 0), 0.904, 12)
+	m.sleeve(m.fixed, "#168159", Vector3(3.32, 14.29, 0), Vector3(3.32, 16.012, 0), 0.983, 0.15)
+	m.pipe(m.fixed, "steel", Vector3(3.32, 14.28, 0), Vector3(3.32, 15.988, 0), 0.16, 10)
+	m.box(m.ruin, "#90532d", Vector3(-3.46, 15.37, 0.798), Vector3(0.68, 0.82, 0.162), Vector3(0, 0, -16))
+	m.pipe(m.ruin, "rope", Vector3(4.05, 14.201, 0.16), Vector3(3.23, 12.34, 0.134), 0.062, 5)
+	m.pipe(m.awake, "lamp_red", Vector3(-3.32, 15.955, 0), Vector3(-3.32, 16.31, 0), 0.169)
+	m.pipe(m.awake, "lamp_cool", Vector3(3.32, 15.955, 0), Vector3(3.32, 16.31, 0), 0.169)
+	m.pipe(m.future, "cream", Vector3(0, 13.51, 0), Vector3(0, 13.75, 0), 0.73, 10)
