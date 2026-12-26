@@ -167,12 +167,12 @@
   "pt_BR": "Já há robôs nos baixios mais distantes.",
   "zh_CN": "远处的浅滩上也有机器人干活了。"
  },
- "I'll draw the light beside us on my map.": {
-  "de": "Auf meiner Karte male ich das Licht neben uns.",
-  "es": "Voy a dibujar la luz a nuestro lado en mi mapa.",
-  "fr": "Je vais dessiner le feu à côté de nous sur ma carte.",
-  "ja": "マップのぼくらの横に灯りを描いておくね。",
-  "pt_BR": "Vou desenhar a luz do nosso lado no meu mapa.",
-  "zh_CN": "我想在地图上画盏灯，就画在咱俩旁边。"
+ "I want to draw the light beside us.": {
+  "de": "Das Licht neben uns will ich zeichnen.",
+  "es": "Quiero dibujar la luz que tenemos al lado.",
+  "fr": "J'ai envie de dessiner la lumière à côté de nous.",
+  "ja": "ぼくらの横の灯り、描いておきたいな。",
+  "pt_BR": "Quero desenhar a luz do nosso lado.",
+  "zh_CN": "真想把咱俩旁边的灯画下来。"
  }
 }
