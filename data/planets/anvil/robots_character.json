@@ -5,6 +5,53 @@
 			"weight": 3,
 			"text": "Still listens for the shift bell.",
 			"habits": [{"act": "listen", "when": "idle", "every": [18, 40]}, {"act": "listen", "when": "work", "every": [35, 75]}]
+		},
+		"train_ears": {
+			"weight": 2,
+			"text": "Hears a train in every rattle.",
+			"habits": [{"act": "train_ears", "when": "idle", "every": [29, 63], "still": true}]
+		},
+		"rust_inspector": {
+			"weight": 2,
+			"text": "Checks you for rust.",
+			"habits": [{"act": "rust_inspector", "when": "pass", "every": [34, 71], "near": 4.5, "still": true}]
+		},
+		"steel_bow": {
+			"weight": 3,
+			"text": "Bows to the steel. Then cuts it.",
+			"models": ["scrap_cutter"],
+			"habits": [{"act": "steel_bow", "when": "work", "every": [32, 68], "still": true}]
+		}
+	},
+	"acts": {
+		"train_ears": {
+			"s": 2.3,
+			"ch": {
+				"head_tilt": [[0, 0], [0.26, 16], [0.6, 16], [0.93, 0]],
+				"head_turn": [[0, 0], [0.49, 0], [0.86, 42], [1.06, 42], [1.82, -38], [2.3, 0]],
+				"head_nod": [[0, 0], [0.49, 0], [0.9, 9], [1.82, 9], [2.24, 0]]
+			},
+			"cues": [[0.5, "face", "open", 1.36]]
+		},
+		"rust_inspector": {
+			"s": 2.15,
+			"look": "lumi",
+			"ch": {
+				"look": [[0, 0], [0.32, 1], [1.75, 1], [2.15, 0]],
+				"head_nod": [[0, 0], [0.4, 7], [1.16, -17], [1.37, -17], [1.7, 0]],
+				"head_tilt": [[0, 0], [0.83, 0], [1.2, 14], [1.46, 14], [1.8, 0]]
+			},
+			"cues": [[0.39, "face", "focus", 1.21]]
+		},
+		"steel_bow": {
+			"s": 2.1,
+			"look": "ground",
+			"ch": {
+				"look": [[0, 0], [0.41, 0.52], [1.8, 0.52], [2.1, 0]],
+				"head_nod": [[0, 0], [0.32, 4], [0.85, -23], [1.16, -23], [1.6, 0]],
+				"head_turn": [[0, 0], [1.5, 0], [1.75, 9], [2.1, 0]]
+			},
+			"cues": [[0.46, "face", "sleepy", 0.88], [1.45, "face", "focus", 0.56]]
 		}
 	}
 }
