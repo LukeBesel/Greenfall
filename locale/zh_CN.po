@@ -11167,27 +11167,27 @@ msgstr "经帧率检测后降低"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "画质已设为%s，以保持流畅。你可以在设置中更改。"
 
-#: systems/remote_progress.gd:722
-msgid "Your robots kept working on %s while we were away. %s."
-msgstr "我们离开后，你的机器人一直在 %s 干活。%s。"
+#: systems/remote_progress.gd:725
+msgid "Your robots on %s earned %s. Open Juno and choose Goals."
+msgstr "%s 的机器人赚了 %s。打开 Juno，选“目标”。"
 
-#: systems/remote_progress.gd:724
-msgid "Your robots cleaned %s%% of %s while we were away. %s."
-msgstr "我们离开后，机器人又清理了 %s%%（%s），收入 %s。"
+#: systems/remote_progress.gd:728
+msgid "Your robots on %s earned %s. They cleaned %s%% of the planet. Open Juno and choose Goals."
+msgstr "%s 的机器人赚了 %s。它们清理了星球的 %s%%。打开 Juno，选“目标”。"
 
-#: systems/remote_progress.gd:747 systems/remote_progress.gd:753
+#: systems/remote_progress.gd:751 systems/remote_progress.gd:757
 msgid "No world in view."
 msgstr "视野中没有世界。"
 
-#: systems/remote_progress.gd:749
+#: systems/remote_progress.gd:753
 msgid "A care package is already on its way."
 msgstr "补给包已经在路上了。"
 
-#: systems/remote_progress.gd:755
+#: systems/remote_progress.gd:759
 msgid "A care package won’t help this crew clean any faster."
 msgstr "送补给包也无法让这支队伍清理得更快。"
 
-#: systems/remote_progress.gd:757
+#: systems/remote_progress.gd:761
 msgid "Needs %s."
 msgstr "需要 %s。"
 
@@ -49032,6 +49032,12 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "Your robots kept working on %s while we were away. %s."
+#~ msgstr "我们离开后，你的机器人一直在 %s 干活。%s。"
+
+#~ msgid "Your robots cleaned %s%% of %s while we were away. %s."
+#~ msgstr "我们离开后，机器人又清理了 %s%%（%s），收入 %s。"
 
 #~ msgid "The songs while you play and in films."
 #~ msgstr "游玩时和影片中的音乐。"

@@ -11190,27 +11190,27 @@ msgstr "abaissé après un test de fluidité"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "Graphismes réglés sur %s pour garder la fluidité. Tu peux changer ça dans les paramètres."
 
-#: systems/remote_progress.gd:722
-msgid "Your robots kept working on %s while we were away. %s."
-msgstr "Tes robots ont continué à travailler sur %s pendant notre absence. %s."
+#: systems/remote_progress.gd:725
+msgid "Your robots on %s earned %s. Open Juno and choose Goals."
+msgstr "Tes robots sur %s ont gagné %s. Ouvre Juno et choisis Objectifs."
 
-#: systems/remote_progress.gd:724
-msgid "Your robots cleaned %s%% of %s while we were away. %s."
-msgstr "Tes robots ont nettoyé %s %% de %s pendant notre absence. %s."
+#: systems/remote_progress.gd:728
+msgid "Your robots on %s earned %s. They cleaned %s%% of the planet. Open Juno and choose Goals."
+msgstr "Tes robots sur %s ont gagné %s. Ils ont nettoyé %s %% de la planète. Ouvre Juno et choisis Objectifs."
 
-#: systems/remote_progress.gd:747 systems/remote_progress.gd:753
+#: systems/remote_progress.gd:751 systems/remote_progress.gd:757
 msgid "No world in view."
 msgstr "Aucun monde en vue."
 
-#: systems/remote_progress.gd:749
+#: systems/remote_progress.gd:753
 msgid "A care package is already on its way."
 msgstr "Un colis de soutien est déjà en route."
 
-#: systems/remote_progress.gd:755
+#: systems/remote_progress.gd:759
 msgid "A care package won’t help this crew clean any faster."
 msgstr "Un colis de soutien n'accélérera pas le nettoyage de cette équipe."
 
-#: systems/remote_progress.gd:757
+#: systems/remote_progress.gd:761
 msgid "Needs %s."
 msgstr "Il faut %s."
 
@@ -49066,6 +49066,12 @@ msgstr "Je crois que cette fleur vient de te regarder."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Alors je vais me tenir droit."
+
+#~ msgid "Your robots kept working on %s while we were away. %s."
+#~ msgstr "Tes robots ont continué à travailler sur %s pendant notre absence. %s."
+
+#~ msgid "Your robots cleaned %s%% of %s while we were away. %s."
+#~ msgstr "Tes robots ont nettoyé %s %% de %s pendant notre absence. %s."
 
 #~ msgid "The songs while you play and in films."
 #~ msgstr "Les chansons pendant le jeu et dans les films."

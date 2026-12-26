@@ -11187,27 +11187,27 @@ msgstr "[šţéþþéð ðôŵñ àƒţéŕ à ƒŕàmé-ŕàţé çĥéçķ ~~~
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "[Ĝŕàþĥîçš šéţ ţô %s ţô ķééþ ţĥîñĝš šmôôţĥ. Ýôû çàñ çĥàñĝé îţ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:722
-msgid "Your robots kept working on %s while we were away. %s."
-msgstr "[Ýôûŕ ŕôbôţš ķéþţ ŵôŕķîñĝ ôñ %s ŵĥîļé ŵé ŵéŕé àŵàý. %s. ~~~~~~~~~~~~~~~~]"
+#: systems/remote_progress.gd:725
+msgid "Your robots on %s earned %s. Open Juno and choose Goals."
+msgstr "[Ýôûŕ ŕôbôţš ôñ %s éàŕñéð %s. Ôþéñ Ĵûñô àñð çĥôôšé Ĝôàļš. ~~~~~~~~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:724
-msgid "Your robots cleaned %s%% of %s while we were away. %s."
-msgstr "[Ýôûŕ ŕôbôţš çļéàñéð %s%% ôƒ %s ŵĥîļé ŵé ŵéŕé àŵàý. %s. ~~~~~~~~~~~~~~~~]"
+#: systems/remote_progress.gd:728
+msgid "Your robots on %s earned %s. They cleaned %s%% of the planet. Open Juno and choose Goals."
+msgstr "[Ýôûŕ ŕôbôţš ôñ %s éàŕñéð %s. Ţĥéý çļéàñéð %s%% ôƒ ţĥé þļàñéţ. Ôþéñ Ĵûñô àñð çĥôôšé Ĝôàļš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:747 systems/remote_progress.gd:753
+#: systems/remote_progress.gd:751 systems/remote_progress.gd:757
 msgid "No world in view."
 msgstr "[Ñô ŵôŕļð îñ vîéŵ. ~~~]"
 
-#: systems/remote_progress.gd:749
+#: systems/remote_progress.gd:753
 msgid "A care package is already on its way."
 msgstr "[À çàŕé þàçķàĝé îš àļŕéàðý ôñ îţš ŵàý. ~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:755
+#: systems/remote_progress.gd:759
 msgid "A care package won’t help this crew clean any faster."
 msgstr "[À çàŕé þàçķàĝé ŵôñ’ţ ĥéļþ ţĥîš çŕéŵ çļéàñ àñý ƒàšţéŕ. ~~~~~~~~~~~~~~~~]"
 
-#: systems/remote_progress.gd:757
+#: systems/remote_progress.gd:761
 msgid "Needs %s."
 msgstr "[Ñééðš %s. ~]"
 

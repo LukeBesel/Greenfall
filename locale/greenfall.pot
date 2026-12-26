@@ -10763,27 +10763,27 @@ msgstr ""
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr ""
 
-#: systems/remote_progress.gd:722
-msgid "Your robots kept working on %s while we were away. %s."
+#: systems/remote_progress.gd:725
+msgid "Your robots on %s earned %s. Open Juno and choose Goals."
 msgstr ""
 
-#: systems/remote_progress.gd:724
-msgid "Your robots cleaned %s%% of %s while we were away. %s."
+#: systems/remote_progress.gd:728
+msgid "Your robots on %s earned %s. They cleaned %s%% of the planet. Open Juno and choose Goals."
 msgstr ""
 
-#: systems/remote_progress.gd:747 systems/remote_progress.gd:753
+#: systems/remote_progress.gd:751 systems/remote_progress.gd:757
 msgid "No world in view."
 msgstr ""
 
-#: systems/remote_progress.gd:749
+#: systems/remote_progress.gd:753
 msgid "A care package is already on its way."
 msgstr ""
 
-#: systems/remote_progress.gd:755
+#: systems/remote_progress.gd:759
 msgid "A care package won’t help this crew clean any faster."
 msgstr ""
 
-#: systems/remote_progress.gd:757
+#: systems/remote_progress.gd:761
 msgid "Needs %s."
 msgstr ""
 

@@ -11167,27 +11167,27 @@ msgstr "フレームレート確認の結果、下げました"
 msgid "Graphics set to %s to keep things smooth. You can change it in Settings."
 msgstr "なめらかに動くようグラフィックを%sに設定しました。設定で変更できます。"
 
-#: systems/remote_progress.gd:722
-msgid "Your robots kept working on %s while we were away. %s."
-msgstr "わたしたちが留守の間も、ロボットたちは%sで働き続けていたよ。%s。"
+#: systems/remote_progress.gd:725
+msgid "Your robots on %s earned %s. Open Juno and choose Goals."
+msgstr "%sでロボットが働いたよ。稼ぎは%s。Junoの「目標」を見よう。"
 
-#: systems/remote_progress.gd:724
-msgid "Your robots cleaned %s%% of %s while we were away. %s."
-msgstr "留守の間、ロボットたちがさらに%s%%を片づけたよ。%sでの収入は%s。"
+#: systems/remote_progress.gd:728
+msgid "Your robots on %s earned %s. They cleaned %s%% of the planet. Open Juno and choose Goals."
+msgstr "%sでロボットが働いたよ。稼ぎは%s。星の%s%%を片づけたよ。Junoの「目標」を見よう。"
 
-#: systems/remote_progress.gd:747 systems/remote_progress.gd:753
+#: systems/remote_progress.gd:751 systems/remote_progress.gd:757
 msgid "No world in view."
 msgstr "見えている惑星がない。"
 
-#: systems/remote_progress.gd:749
+#: systems/remote_progress.gd:753
 msgid "A care package is already on its way."
 msgstr "支援物資はもう向かっている。"
 
-#: systems/remote_progress.gd:755
+#: systems/remote_progress.gd:759
 msgid "A care package won’t help this crew clean any faster."
 msgstr "このクルーに支援物資を送っても、清掃はこれ以上速くならない。"
 
-#: systems/remote_progress.gd:757
+#: systems/remote_progress.gd:761
 msgid "Needs %s."
 msgstr "%sが必要。"
 
@@ -49032,6 +49032,12 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "Your robots kept working on %s while we were away. %s."
+#~ msgstr "わたしたちが留守の間も、ロボットたちは%sで働き続けていたよ。%s。"
+
+#~ msgid "Your robots cleaned %s%% of %s while we were away. %s."
+#~ msgstr "留守の間、ロボットたちがさらに%s%%を片づけたよ。%sでの収入は%s。"
 
 #~ msgid "The songs while you play and in films."
 #~ msgstr "プレイ中やムービーで流れる曲です。"
