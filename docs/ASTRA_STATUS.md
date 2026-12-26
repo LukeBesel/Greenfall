@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 08:37 UTC
+26 December 2026 · 08:39 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -58,5 +58,8 @@
 | G77 · parts-flow | `team/astra-parts-flow` | claimed | — | None, starting at `304086876` | A table per planet: source, Parts an hour, by which rule and line; what there is to buy; the three smallest changes that would make a Part matter again | None |
 | G73 · ways-read | `team/astra-ways-read` | blocked | — | Checked all four story.json files on update-one 304086876 and lead fbd259423. They have juno dialogue and zero ways entries. | Fetch the first update-one carrying Claude’s separated ways, then check every card and destination against that text. | Waiting for the separated entries. Leaving automatic juno lines alone. |
 | G70 · autoplay-bridge | `team/astra-autoplay-bridge` | claimed | — | None, starting at `304086876` | A test: with 25 Parts and the bridge as the goal it goes there and presses; with fewer it keeps gathering | None |
+| G35 · texts-german | `team/astra-texts-german` | claimed | — | None, starting at `304086876` | as above; nothing cut off at 1280x720 | None |
+| G36 · texts-asian | `team/astra-texts-asian` | claimed | — | None, starting at `304086876` | as above, and all signs are in the fonts | None |
+| G55 · long-words | `team/astra-long-words` | claimed | — | None, starting at `304086876` | A list with the letters counted; shorter wording where it is too long | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
