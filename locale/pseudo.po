@@ -11495,6 +11495,10 @@ msgstr "[%s ļéţš ýôû ŕéšţôŕé ûþ ţô %d%% ĥéŕé. ~~~~~~~~~~]"
 msgid "Your crews can restore up to %d%% here."
 msgstr "[Ýôûŕ çŕéŵš çàñ ŕéšţôŕé ûþ ţô %d%% ĥéŕé. ~~~~~~~~~~~]"
 
+#: systems/story_arc.gd:323
+msgid "Scrap is worth less here, Lumi, so your bales start at %d%% of the usual price before bonuses."
+msgstr "[Šçŕàþ îš ŵôŕţĥ ļéšš ĥéŕé, Ļûmî, šô ýôûŕ bàļéš šţàŕţ àţ %d%% ôƒ ţĥé ûšûàļ þŕîçé béƒôŕé bôñûšéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: systems/thermal_control.gd:51
 msgid "BOOST %ds"
 msgstr "[BÔÔŠŢ %dš ~]"
@@ -25965,16 +25969,16 @@ msgid "Claim paid jobs. Sort Pure bales with the press."
 msgstr "[Çļàîm þàîð ĵôbš. Šôŕţ Þûŕé bàļéš ŵîţĥ ţĥé þŕéšš. ~~~~~~~~~~~~~~]"
 
 #: data/planet_words.json:all
-msgid "Nights last twice as long, and bales pay 10% more."
-msgstr "[Ñîĝĥţš ļàšţ ţŵîçé àš ļôñĝ, àñð bàļéš þàý 10% môŕé. ~~~~~~~~~~~~~~~]"
+msgid "Nights last twice as long. Your local bale price gets a 10% bonus."
+msgstr "[Ñîĝĥţš ļàšţ ţŵîçé àš ļôñĝ. Ýôûŕ ļôçàļ bàļé þŕîçé ĝéţš à 10% bôñûš. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planet_words.json:all
 msgid "The trash here is better: bales pay 30% more, but the chest fills 10% sooner."
 msgstr "[Ţĥé ţŕàšĥ ĥéŕé îš béţţéŕ: bàļéš þàý 30% môŕé, bûţ ţĥé çĥéšţ ƒîļļš 10% sôôñéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planet_words.json:all
-msgid "Dense trash: scooping is 10% slower, but bales pay 20% more."
-msgstr "[Ðéñšé ţŕàšĥ: šçôôþîñĝ îš 10% sļôŵéŕ, bûţ bàļéš þàý 20% môŕé. ~~~~~~~~~~~~~~~~~~]"
+msgid "Dense trash slows scooping by 10%. Your local bale price gets a 20% bonus."
+msgstr "[Ðéñšé ţŕàšĥ šļôŵš šçôôþîñĝ bý 10%. Ýôûŕ ļôçàļ bàļé þŕîçé ĝéţš à 20% bôñûš. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planet_words.json:all
 msgid "The most gain for its price."
@@ -30381,8 +30385,8 @@ msgid "Auto-Sort"
 msgstr "[Àûţô-Šôŕţ ~]"
 
 #: data/research.json:nodes[auto_sort].desc
-msgid "Lumi earns more for his own bales and for loose trash at the bin."
-msgstr "[Ļûmî éàŕñš môŕé ƒôŕ ĥîš ôŵñ bàļéš àñð ƒôŕ ļôôšé ţŕàšĥ àţ ţĥé bîñ. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "Lumi earns more for his bales. Before he gets the Baler, loose trash pays more too."
+msgstr "[Ļûmî éàŕñš môŕé ƒôŕ ĥîš bàļéš. Béƒôŕé ĥé ĝéţš ţĥé Bàļéŕ, ļôôšé ţŕàšĥ þàýš môŕé ţôô. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/research.json:nodes[field_magnet].name
 msgid "Field Magnet"

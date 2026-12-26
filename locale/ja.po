@@ -11472,6 +11472,10 @@ msgstr "%sを使うと、ここは%d%%まで再生できる。"
 msgid "Your crews can restore up to %d%% here."
 msgstr "クルーの力でここは%d%%まで再生できる。"
 
+#: systems/story_arc.gd:323
+msgid "Scrap is worth less here, Lumi, so your bales start at %d%% of the usual price before bonuses."
+msgstr "ここはスクラップが安いから、Lumiのベールはボーナスを足す前だといつもの%d%%の値段なんだ。"
+
 #: systems/thermal_control.gd:51
 msgid "BOOST %ds"
 msgstr "加速 %d秒"
@@ -25934,16 +25938,16 @@ msgid "Claim paid jobs. Sort Pure bales with the press."
 msgstr "報酬のある依頼をこなそう。プレスでピュアベールを作れる。"
 
 #: data/planet_words.json:all
-msgid "Nights last twice as long, and bales pay 10% more."
-msgstr "夜が2倍長く続き、ベールの稼ぎが10%増える。"
+msgid "Nights last twice as long. Your local bale price gets a 10% bonus."
+msgstr "夜の長さが2倍になる。自分のベールは現地の価格に10%のボーナスがつく。"
 
 #: data/planet_words.json:all
 msgid "The trash here is better: bales pay 30% more, but the chest fills 10% sooner."
 msgstr "ここのゴミは上物。ベールの稼ぎが30%増えるけど、収納が10%早くいっぱいになる。"
 
 #: data/planet_words.json:all
-msgid "Dense trash: scooping is 10% slower, but bales pay 20% more."
-msgstr "ぎっしり重いゴミ。すくうのが10%遅くなるけど、ベールの稼ぎが20%増える。"
+msgid "Dense trash slows scooping by 10%. Your local bale price gets a 20% bonus."
+msgstr "ぎっしり詰まったゴミですくうのが10%遅くなる。自分のベールは現地の価格に20%のボーナスがつく。"
 
 #: data/planet_words.json:all
 msgid "The most gain for its price."
@@ -30350,8 +30354,8 @@ msgid "Auto-Sort"
 msgstr "自動仕分け"
 
 #: data/research.json:nodes[auto_sort].desc
-msgid "Lumi earns more for his own bales and for loose trash at the bin."
-msgstr "Lumiが作ったベールも、ゴミ箱に直接入れたゴミも、価値が上がる。"
+msgid "Lumi earns more for his bales. Before he gets the Baler, loose trash pays more too."
+msgstr "Lumiのベールの稼ぎが増える。ベーラーを手に入れるまでは、ばらのゴミの稼ぎも増える。"
 
 #: data/research.json:nodes[field_magnet].name
 msgid "Field Magnet"
@@ -49032,6 +49036,15 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "Nights last twice as long, and bales pay 10% more."
+#~ msgstr "夜が2倍長く続き、ベールの稼ぎが10%増える。"
+
+#~ msgid "Dense trash: scooping is 10% slower, but bales pay 20% more."
+#~ msgstr "ぎっしり重いゴミ。すくうのが10%遅くなるけど、ベールの稼ぎが20%増える。"
+
+#~ msgid "Lumi earns more for his own bales and for loose trash at the bin."
+#~ msgstr "Lumiが作ったベールも、ゴミ箱に直接入れたゴミも、価値が上がる。"
 
 #~ msgid "WREN finds the plans around base level 3. Then build one at the Bot Bay."
 #~ msgstr "基地レベル3のころ、WRENが設計図を見つける。そうしたらボットベイで作ろう。"

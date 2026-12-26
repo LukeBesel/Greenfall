@@ -313,7 +313,15 @@ static func _lines(k: int, key: String) -> Array[String]:
 
 
 static func arrive_lines(k: int) -> Array[String]:
-	return _lines(k, "arrive")
+	var lines := _lines(k, "arrive")
+	if lines.is_empty():
+		return lines
+	# Part of the existing once-per-planet welcome. A silent tower still
+	# owes the whole welcome. Quote the local starting rate, before bonuses.
+	var rate := Hub.own_bale() if k == Homeward.current_planet() else float(Hub.far_cfg(k).get("own_bale", 1.0))
+	if rate < 1.0:
+		lines.append(TranslationServer.translate("Scrap is worth less here, Lumi, so your bales start at %d%% of the usual price before bonuses.") % roundi(100.0 * rate))
+	return lines
 
 
 ## Play the first departure line during the last cleanup stretch. If the

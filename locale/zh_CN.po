@@ -11472,6 +11472,10 @@ msgstr "%s可以把这里的恢复进度提升到 %d%%。"
 msgid "Your crews can restore up to %d%% here."
 msgstr "队伍可以把这里的恢复进度提升到 %d%%。"
 
+#: systems/story_arc.gd:323
+msgid "Scrap is worth less here, Lumi, so your bales start at %d%% of the usual price before bonuses."
+msgstr "这里的废料不值钱，Lumi，所以不算加成，你的捆包只能卖到平时价格的 %d%%。"
+
 #: systems/thermal_control.gd:51
 msgid "BOOST %ds"
 msgstr "加速 %d 秒"
@@ -25934,16 +25938,16 @@ msgid "Claim paid jobs. Sort Pure bales with the press."
 msgstr "完成有报酬的委托。用压机压出纯净捆包。"
 
 #: data/planet_words.json:all
-msgid "Nights last twice as long, and bales pay 10% more."
-msgstr "夜晚持续时间加倍，捆包收入多 10%。"
+msgid "Nights last twice as long. Your local bale price gets a 10% bonus."
+msgstr "夜晚时长翻倍。你的捆包在当地价格的基础上加价 10%。"
 
 #: data/planet_words.json:all
 msgid "The trash here is better: bales pay 30% more, but the chest fills 10% sooner."
 msgstr "这里的垃圾品质更好：捆包收入多 30%，但胸舱满得早 10%。"
 
 #: data/planet_words.json:all
-msgid "Dense trash: scooping is 10% slower, but bales pay 20% more."
-msgstr "又密又实的垃圾：铲取慢 10%，但捆包收入多 20%。"
+msgid "Dense trash slows scooping by 10%. Your local bale price gets a 20% bonus."
+msgstr "密实的垃圾让铲取速度降低 10%。你的捆包在当地价格的基础上加价 20%。"
 
 #: data/planet_words.json:all
 msgid "The most gain for its price."
@@ -30350,8 +30354,8 @@ msgid "Auto-Sort"
 msgstr "自动分拣"
 
 #: data/research.json:nodes[auto_sort].desc
-msgid "Lumi earns more for his own bales and for loose trash at the bin."
-msgstr "Lumi 自己压的捆包和直接倒进垃圾箱的散装垃圾都更值钱。"
+msgid "Lumi earns more for his bales. Before he gets the Baler, loose trash pays more too."
+msgstr "Lumi 自己压的捆包能卖更多钱。拿到打包机之前，散装垃圾也能卖更多钱。"
 
 #: data/research.json:nodes[field_magnet].name
 msgid "Field Magnet"
@@ -49032,6 +49036,15 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "Nights last twice as long, and bales pay 10% more."
+#~ msgstr "夜晚持续时间加倍，捆包收入多 10%。"
+
+#~ msgid "Dense trash: scooping is 10% slower, but bales pay 20% more."
+#~ msgstr "又密又实的垃圾：铲取慢 10%，但捆包收入多 20%。"
+
+#~ msgid "Lumi earns more for his own bales and for loose trash at the bin."
+#~ msgstr "Lumi 自己压的捆包和直接倒进垃圾箱的散装垃圾都更值钱。"
 
 #~ msgid "WREN finds the plans around base level 3. Then build one at the Bot Bay."
 #~ msgstr "基地 3 级左右，WREN 会找到图纸。然后到机器人舱造一台。"

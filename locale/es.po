@@ -11498,6 +11498,10 @@ msgstr "Con %s puedes restaurar hasta el %d%% de este planeta."
 msgid "Your crews can restore up to %d%% here."
 msgstr "Tus equipos pueden restaurar hasta el %d%% de este planeta."
 
+#: systems/story_arc.gd:323
+msgid "Scrap is worth less here, Lumi, so your bales start at %d%% of the usual price before bonuses."
+msgstr "Aquí la chatarra vale menos, Lumi, así que tus pacas parten del %d%% del precio habitual antes de las bonificaciones."
+
 #: systems/thermal_control.gd:51
 msgid "BOOST %ds"
 msgstr "TURBO %ds"
@@ -25968,16 +25972,16 @@ msgid "Claim paid jobs. Sort Pure bales with the press."
 msgstr "Cobra tus encargos. Clasifica pacas puras con la prensa."
 
 #: data/planet_words.json:all
-msgid "Nights last twice as long, and bales pay 10% more."
-msgstr "Las noches duran el doble y las pacas valen un 10% más."
+msgid "Nights last twice as long. Your local bale price gets a 10% bonus."
+msgstr "Las noches duran el doble. Tus pacas reciben un 10% extra sobre el precio local."
 
 #: data/planet_words.json:all
 msgid "The trash here is better: bales pay 30% more, but the chest fills 10% sooner."
 msgstr "La basura de aquí es mejor: las pacas valen un 30% más, pero el cofre se llena un 10% antes."
 
 #: data/planet_words.json:all
-msgid "Dense trash: scooping is 10% slower, but bales pay 20% more."
-msgstr "Basura densa: recoger es un 10% más lento, pero las pacas valen un 20% más."
+msgid "Dense trash slows scooping by 10%. Your local bale price gets a 20% bonus."
+msgstr "La basura densa se recoge un 10% más despacio. Tus pacas reciben un 20% extra sobre el precio local."
 
 #: data/planet_words.json:all
 msgid "The most gain for its price."
@@ -30384,8 +30388,8 @@ msgid "Auto-Sort"
 msgstr "Autoclasificación"
 
 #: data/research.json:nodes[auto_sort].desc
-msgid "Lumi earns more for his own bales and for loose trash at the bin."
-msgstr "Lumi gana más por sus propias pacas y por la basura suelta que lleva al contenedor."
+msgid "Lumi earns more for his bales. Before he gets the Baler, loose trash pays more too."
+msgstr "Lumi gana más por sus pacas. Hasta que consiga la Empacadora, también gana más por la basura suelta."
 
 #: data/research.json:nodes[field_magnet].name
 msgid "Field Magnet"
@@ -49066,6 +49070,15 @@ msgstr "Creo que esa flor acaba de mirarte."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Entonces me pondré bien derecho."
+
+#~ msgid "Nights last twice as long, and bales pay 10% more."
+#~ msgstr "Las noches duran el doble y las pacas valen un 10% más."
+
+#~ msgid "Dense trash: scooping is 10% slower, but bales pay 20% more."
+#~ msgstr "Basura densa: recoger es un 10% más lento, pero las pacas valen un 20% más."
+
+#~ msgid "Lumi earns more for his own bales and for loose trash at the bin."
+#~ msgstr "Lumi gana más por sus propias pacas y por la basura suelta que lleva al contenedor."
 
 #~ msgid "WREN finds the plans around base level 3. Then build one at the Bot Bay."
 #~ msgstr "WREN halla los planos hacia el nivel 3 de la base. Luego haz uno en la Bahía de robots."

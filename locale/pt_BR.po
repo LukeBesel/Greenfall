@@ -11498,6 +11498,10 @@ msgstr "Com %s, dá para restaurar até %d%% deste planeta."
 msgid "Your crews can restore up to %d%% here."
 msgstr "Suas equipes podem restaurar até %d%% deste planeta."
 
+#: systems/story_arc.gd:323
+msgid "Scrap is worth less here, Lumi, so your bales start at %d%% of the usual price before bonuses."
+msgstr "A sucata vale menos aqui, Lumi, então seus fardos rendem %d%% do preço normal antes dos bônus."
+
 #: systems/thermal_control.gd:51
 msgid "BOOST %ds"
 msgstr "TURBO %ds"
@@ -25968,16 +25972,16 @@ msgid "Claim paid jobs. Sort Pure bales with the press."
 msgstr "Atenda pedidos pagos. Separe fardos puros com a prensa."
 
 #: data/planet_words.json:all
-msgid "Nights last twice as long, and bales pay 10% more."
-msgstr "As noites duram o dobro, e os fardos rendem 10% a mais."
+msgid "Nights last twice as long. Your local bale price gets a 10% bonus."
+msgstr "As noites duram o dobro. Seus fardos recebem um bônus de 10% sobre o preço local."
 
 #: data/planet_words.json:all
 msgid "The trash here is better: bales pay 30% more, but the chest fills 10% sooner."
 msgstr "O lixo daqui é melhor: os fardos rendem 30% a mais, mas o baú enche 10% antes."
 
 #: data/planet_words.json:all
-msgid "Dense trash: scooping is 10% slower, but bales pay 20% more."
-msgstr "Lixo denso: recolher fica 10% mais lento, mas os fardos rendem 20% a mais."
+msgid "Dense trash slows scooping by 10%. Your local bale price gets a 20% bonus."
+msgstr "O lixo denso reduz a velocidade de coleta em 10%. Seus fardos recebem um bônus de 20% sobre o preço local."
 
 #: data/planet_words.json:all
 msgid "The most gain for its price."
@@ -30384,8 +30388,8 @@ msgid "Auto-Sort"
 msgstr "Triagem automática"
 
 #: data/research.json:nodes[auto_sort].desc
-msgid "Lumi earns more for his own bales and for loose trash at the bin."
-msgstr "Lumi ganha mais pelos fardos que ele prensa e pelo lixo solto que leva à lixeira."
+msgid "Lumi earns more for his bales. Before he gets the Baler, loose trash pays more too."
+msgstr "Lumi ganha mais pelos fardos dele. Antes de obter a Enfardadeira, ele também ganha mais pelo lixo solto."
 
 #: data/research.json:nodes[field_magnet].name
 msgid "Field Magnet"
@@ -49066,6 +49070,15 @@ msgstr "Acho que aquela flor acabou de olhar para você."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Então vou ficar bem retinho."
+
+#~ msgid "Nights last twice as long, and bales pay 10% more."
+#~ msgstr "As noites duram o dobro, e os fardos rendem 10% a mais."
+
+#~ msgid "Dense trash: scooping is 10% slower, but bales pay 20% more."
+#~ msgstr "Lixo denso: recolher fica 10% mais lento, mas os fardos rendem 20% a mais."
+
+#~ msgid "Lumi earns more for his own bales and for loose trash at the bin."
+#~ msgstr "Lumi ganha mais pelos fardos que ele prensa e pelo lixo solto que leva à lixeira."
 
 #~ msgid "WREN finds the plans around base level 3. Then build one at the Bot Bay."
 #~ msgstr "O WREN acha os planos perto do nível 3 da base. Aí, construa um na Baia de robôs."

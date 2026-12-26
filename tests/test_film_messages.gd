@@ -165,7 +165,7 @@ func test_welcome_waiting_for_the_tower_still_gets_a_turn() -> void:
 		_tick()
 	GameState.flags["signal_tower"] = 1
 	_home.signal_up()
-	assert_eq(_read(["wren", "wren"], 1), StoryArc.arrive_lines(3))
+	assert_eq(_read(["wren", "wren", "wren"], 1), StoryArc.arrive_lines(3))  # two story lines and the scale rate
 
 
 func test_every_finish_and_look_back(k: int = use_parameters([0, 1, 2, 3, 4])) -> void:
