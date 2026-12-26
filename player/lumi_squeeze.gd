@@ -89,7 +89,7 @@ func pose() -> Dictionary:
 	var pop := smoothstep(0.0, 0.07, _out) * (1.0 - smoothstep(0.07, 0.26, _out)) * k
 	var sag := smoothstep(0.2, 0.5, _out) * (1.0 - smoothstep(0.8, RELIEF_S, _out)) * k
 	return {
-		"y": -0.03 * s - 0.045 * push + 0.055 * pop - 0.045 * sag,
+		"y": -0.02 * s - 0.03 * push + 0.055 * pop - 0.045 * sag,
 		"pitch": -0.05 * s - 0.1 * push + 0.07 * pop,
 		"roll": 0.075 * shuffle + 0.012 * tremble,
 		"yaw": 0.1 * shuffle + 0.85 * sag,  # he turns to look back at it, which shows his face from behind

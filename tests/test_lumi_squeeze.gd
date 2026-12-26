@@ -102,3 +102,16 @@ func test_walking_off_and_reduced_motion_keep_the_body_still() -> void:
 	_press(m, 0.6)
 	assert_eq(m._float.rotation.y, 0.0)
 	assert_gt(_face(m, "relief"), 0.95, "the face stays")
+
+
+func test_the_lamp_under_him_stays_above_the_road_while_he_pushes() -> void:
+	var m := _model()
+	m.bale_act.begin()
+	var lowest := INF
+	for i: int in 69:
+		m.bale_act.hold(i * DT / Patch.CUBE_TIME)
+		if i == 31:
+			m.squash(0.45)
+		m._process(DT)
+		lowest = minf(lowest, m._idl_hover.global_position.y)
+	assert_gt(lowest, 0.08)
