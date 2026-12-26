@@ -519,7 +519,7 @@ static func _ferry(m: Mount) -> void:
 static func _weather(m: Mount) -> void:
 	m.pipe(m.fixed, "steel", Vector3(0, 18.1, 0), Vector3(0, 18.56, 0), 0.37, 10)
 	m.pipe(m.fixed, "dark", Vector3(0, 18.39, 0), Vector3(-1.07, 18.39, 0), 0.088)
-	m.pipe(m.fixed, "steel", Vector3(0, 17.72, 0), Vector3(-0.95, 18.39, 0), 0.061, 6)
+	m.pipe(m.fixed, "steel", Vector3(-0.1431, 17.65, 0), Vector3(-0.95, 18.39, 0), 0.061, 6)
 	m.pipe(m.fixed, "ledger", Vector3(-0.99, 18.39, 0), Vector3(-1.15, 18.39, 0), 0.15)
 	m.pipe(m.frozen, "rope", Vector3(-1.07, 18.39, 0), Vector3(-1.425, 17.7, -0.576), 0.038, 5)
 	m.pipe(m.frozen, "rope", Vector3(-1.07, 18.39, 0), Vector3(-1.425, 17.7, 0.576), 0.038, 5)
