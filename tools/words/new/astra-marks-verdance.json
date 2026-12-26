@@ -1,0 +1,442 @@
+{
+ "Someone planted daisies in the station kettle.": {
+  "de": "Jemand hat Gänseblümchen in den Bahnhofskessel gepflanzt.",
+  "es": "Alguien plantó margaritas en la tetera de la estación.",
+  "fr": "Quelqu’un a planté des pâquerettes dans la bouilloire de la gare.",
+  "ja": "駅のやかんに誰かがヒナギクを植えたんだ。",
+  "pt_BR": "Alguém plantou margaridas na chaleira da estação.",
+  "zh_CN": "有人在车站的水壶里种了雏菊。"
+ },
+ "Drips at the spout. Still good for six cups.": {
+  "de": "Tropft am Ausguss. Reicht noch für sechs Tassen.",
+  "es": "Gotea por el pico. Aún da para seis tazas.",
+  "fr": "Le bec fuit. Il reste de quoi remplir six tasses.",
+  "ja": "注ぎ口から水がもれる。まだ6杯はいけるよ。",
+  "pt_BR": "O bico pinga. Ainda dá para seis xícaras.",
+  "zh_CN": "壶嘴漏水。还够倒六杯。"
+ },
+ "Landing Yard  ·  Look for flowers on a bench.": {
+  "de": "Landehof  ·  Such nach Blumen an einer Bank.",
+  "es": "Patio de aterrizaje  ·  Busca flores en un banco.",
+  "fr": "Cour d'atterrissage  ·  Cherche des fleurs sur un banc.",
+  "ja": "着陸ヤード  ·  ベンチの花を探そう。",
+  "pt_BR": "Pátio de pouso  ·  Procure flores em um banco.",
+  "zh_CN": "降落场  ·  找找长椅上的花。"
+ },
+ "The last crate of pears came back full of flowers.": {
+  "de": "Die letzte Birnenkiste kam voller Blumen zurück.",
+  "es": "La última caja de peras volvió llena de flores.",
+  "fr": "La dernière cagette de poires est revenue pleine de fleurs.",
+  "ja": "最後のナシの箱が花でいっぱいになって戻ってきた。",
+  "pt_BR": "A última caixa de peras voltou cheia de flores.",
+  "zh_CN": "最后一箱梨送出去，回来时装满了花。"
+ },
+ "Leave the crate. We'll need it come September.": {
+  "de": "Lass die Kiste hier. Im September brauchen wir sie.",
+  "es": "Deja la caja. Nos hará falta en septiembre.",
+  "fr": "Laisse la cagette. On en aura besoin en septembre.",
+  "ja": "箱は置いておいて。9月に使うから。",
+  "pt_BR": "Deixe a caixa aqui. Vamos precisar dela em setembro.",
+  "zh_CN": "箱子留下吧。九月还用得上。"
+ },
+ "Garden Row  ·  Look for flowers on a bench.": {
+  "de": "Gartenzeile  ·  Such nach Blumen an einer Bank.",
+  "es": "Calle de los Jardines  ·  Busca flores en un banco.",
+  "fr": "Allée des Jardins  ·  Cherche des fleurs sur un banc.",
+  "ja": "ガーデン通り  ·  ベンチの花を探そう。",
+  "pt_BR": "Rua dos Jardins  ·  Procure flores em um banco.",
+  "zh_CN": "花园街  ·  找找长椅上的花。"
+ },
+ "Look what took root in that old gear.": {
+  "de": "Sieh mal, was in dem alten Zahnrad Wurzeln geschlagen hat.",
+  "es": "Mira qué ha echado raíces en ese engranaje viejo.",
+  "fr": "Regarde ce qui a pris racine dans ce vieux pignon.",
+  "ja": "見て。古い歯車の中に根を張ってるよ。",
+  "pt_BR": "Olha o que criou raízes naquela engrenagem velha.",
+  "zh_CN": "快看，旧齿轮里长出东西来了。"
+ },
+ "Out of service. Half a tooth missing.": {
+  "de": "Außer Betrieb. Ein halber Zahn fehlt.",
+  "es": "Fuera de servicio. Le falta medio diente.",
+  "fr": "Hors service. Il manque une demi-dent.",
+  "ja": "使用停止。歯が半分欠けている。",
+  "pt_BR": "Fora de serviço. Falta meio dente.",
+  "zh_CN": "停用。缺了半颗齿。"
+ },
+ "Gantry Works  ·  Look for flowers on a bench.": {
+  "de": "Kranwerk  ·  Such nach Blumen an einer Bank.",
+  "es": "Astillero del Pórtico  ·  Busca flores en un banco.",
+  "fr": "Chantier du Portique  ·  Cherche des fleurs sur un banc.",
+  "ja": "ガントリー工場  ·  ベンチの花を探そう。",
+  "pt_BR": "Estaleiro do Pórtico  ·  Procure flores em um banco.",
+  "zh_CN": "龙门工厂  ·  找找长椅上的花。"
+ },
+ "The cable ran out. The asters took over.": {
+  "de": "Das Kabel ist alle. Jetzt wachsen da Astern.",
+  "es": "Se acabó el cable. Las flores tomaron el relevo.",
+  "fr": "Le câble est fini. Les asters ont pris la relève.",
+  "ja": "ケーブルがなくなって、代わりに花が咲いた。",
+  "pt_BR": "Acabou o cabo. As flores tomaram conta.",
+  "zh_CN": "线缆用完了，紫色的花接着长。"
+ },
+ "Keep one end tied to the fence.": {
+  "de": "Ein Ende am Zaun festbinden.",
+  "es": "Deja un extremo atado a la valla.",
+  "fr": "Laisser un bout attaché à la clôture.",
+  "ja": "片方の端は柵に結んだままに。",
+  "pt_BR": "Deixe uma ponta amarrada na cerca.",
+  "zh_CN": "一头要系在围栏上。"
+ },
+ "Signal Heights  ·  Look for flowers on a bench.": {
+  "de": "Signalhöhe  ·  Such nach Blumen an einer Bank.",
+  "es": "Altos de la Señal  ·  Busca flores en un banco.",
+  "fr": "Hauts du Signal  ·  Cherche des fleurs sur un banc.",
+  "ja": "シグナル・ハイツ  ·  ベンチの花を探そう。",
+  "pt_BR": "Altos do Sinal  ·  Procure flores em um banco.",
+  "zh_CN": "信号高地  ·  找找长椅上的花。"
+ },
+ "First prize for the tallest weed.": {
+  "de": "Erster Preis fürs höchste Unkraut.",
+  "es": "Primer premio a la hierba más alta.",
+  "fr": "Premier prix de la plus grande mauvaise herbe.",
+  "ja": "一等賞は一番背の高い雑草です。",
+  "pt_BR": "Primeiro prêmio para o mato mais alto.",
+  "zh_CN": "最高的野草得了一等奖。"
+ },
+ "Class three. Anything that grew by accident.": {
+  "de": "Klasse drei. Alles, was von selbst gewachsen ist.",
+  "es": "Categoría tres. Todo lo que haya crecido por casualidad.",
+  "fr": "Catégorie trois. Tout ce qui a poussé par hasard.",
+  "ja": "第3部門。たまたま生えてきたもの。",
+  "pt_BR": "Categoria três. Tudo que brotou por acaso.",
+  "zh_CN": "第三组。自己冒出来的都算。"
+ },
+ "Fairground  ·  Look for flowers on a bench.": {
+  "de": "Rummelplatz  ·  Such nach Blumen an einer Bank.",
+  "es": "Feria  ·  Busca flores en un banco.",
+  "fr": "Fête foraine  ·  Cherche des fleurs sur un banc.",
+  "ja": "遊園地  ·  ベンチの花を探そう。",
+  "pt_BR": "Parque de diversões  ·  Procure flores em um banco.",
+  "zh_CN": "游乐场  ·  找找长椅上的花。"
+ },
+ "Purple flowers coming out of a chimney. That's new.": {
+  "de": "Lila Blüten aus einem Schornstein. Das ist neu.",
+  "es": "Flores moradas en una chimenea. Eso es nuevo.",
+  "fr": "Des fleurs violettes qui sortent d’une cheminée. C’est nouveau.",
+  "ja": "煙突から紫の花が出てる。初めて見たよ。",
+  "pt_BR": "Flores roxas saindo da chaminé. Essa é novidade.",
+  "zh_CN": "烟囱里开出了紫花。真新鲜。"
+ },
+ "Kiln three. Cool before handling.": {
+  "de": "Ofen drei. Vor dem Anfassen abkühlen lassen.",
+  "es": "Horno tres. Dejar enfriar antes de tocar.",
+  "fr": "Four trois. Laisser refroidir avant de toucher.",
+  "ja": "3号窯。冷めてから触ること。",
+  "pt_BR": "Forno três. Deixe esfriar antes de tocar.",
+  "zh_CN": "三号窑。冷却后再碰。"
+ },
+ "Stack Works  ·  Look for flowers on a bench.": {
+  "de": "Schlotwerk  ·  Such nach Blumen an einer Bank.",
+  "es": "Fábrica de la Chimenea  ·  Busca flores en un banco.",
+  "fr": "Usine de la Cheminée  ·  Cherche des fleurs sur un banc.",
+  "ja": "煙突工場  ·  ベンチの花を探そう。",
+  "pt_BR": "Fábrica da Chaminé  ·  Procure flores em um banco.",
+  "zh_CN": "烟囱工厂  ·  找找长椅上的花。"
+ },
+ "The fare box takes seeds now.": {
+  "de": "Der Fahrkartenkasten nimmt jetzt Samen an.",
+  "es": "Ahora la caja del autobús acepta semillas.",
+  "fr": "La caisse du bus accepte les graines, maintenant.",
+  "ja": "運賃箱に種を入れてもいいんだね。",
+  "pt_BR": "Agora a caixa de passagens aceita sementes.",
+  "zh_CN": "现在可以往投币箱里投种子了。"
+ },
+ "Children and dogs ride free.": {
+  "de": "Kinder und Hunde fahren gratis.",
+  "es": "Los niños y los perros viajan gratis.",
+  "fr": "Trajet gratuit pour les enfants et les chiens.",
+  "ja": "子どもと犬は無料。",
+  "pt_BR": "Crianças e cachorros viajam de graça.",
+  "zh_CN": "儿童和小狗免费乘车。"
+ },
+ "Bus Depot  ·  Look for flowers on a bench.": {
+  "de": "Busdepot  ·  Such nach Blumen an einer Bank.",
+  "es": "Cochera de autobuses  ·  Busca flores en un banco.",
+  "fr": "Dépôt de bus  ·  Cherche des fleurs sur un banc.",
+  "ja": "バス車庫  ·  ベンチの花を探そう。",
+  "pt_BR": "Garagem de ônibus  ·  Procure flores em um banco.",
+  "zh_CN": "公交车场  ·  找找长椅上的花。"
+ },
+ "That pail used to carry bolts up the crane.": {
+  "de": "In dem Eimer fuhren früher Bolzen den Kran hinauf.",
+  "es": "Antes subían los pernos a la grúa en ese cubo.",
+  "fr": "Ce seau servait à monter les boulons dans la grue.",
+  "ja": "このバケツでクレーンの上までボルトを運んでたんだ。",
+  "pt_BR": "Esse balde levava parafusos até o alto do guindaste.",
+  "zh_CN": "这个桶以前往吊车上运螺栓。"
+ },
+ "Send the pail back down when you're done.": {
+  "de": "Wenn du fertig bist, lass den Eimer wieder runter.",
+  "es": "Cuando acabes, vuelve a bajar el cubo.",
+  "fr": "Quand tu as fini, fais redescendre le seau.",
+  "ja": "使い終わったらバケツを下ろしてね。",
+  "pt_BR": "Quando terminar, mande o balde de volta pra baixo.",
+  "zh_CN": "用完了把桶放下来。"
+ },
+ "Crane Court  ·  Look for flowers on a bench.": {
+  "de": "Kranhof  ·  Such nach Blumen an einer Bank.",
+  "es": "Patio de la Grúa  ·  Busca flores en un banco.",
+  "fr": "Cour de la Grue  ·  Cherche des fleurs sur un banc.",
+  "ja": "クレーン・コート  ·  ベンチの花を探そう。",
+  "pt_BR": "Pátio do Guindaste  ·  Procure flores em um banco.",
+  "zh_CN": "塔吊庭  ·  找找长椅上的花。"
+ },
+ "How do you water a watering can?": {
+  "de": "Wie gießt man eine Gießkanne?",
+  "es": "¿Cómo se riega una regadera?",
+  "fr": "Comment on arrose un arrosoir ?",
+  "ja": "じょうろにはどうやって水をやるの？",
+  "pt_BR": "Como se rega um regador?",
+  "zh_CN": "要怎么给洒水壶浇水呢？"
+ },
+ "Two small cans. Easier on the walk uphill.": {
+  "de": "Zwei kleine Kannen. Damit geht’s leichter bergauf.",
+  "es": "Dos regaderas pequeñas. Así cuesta menos subir la cuesta.",
+  "fr": "Deux petits arrosoirs. C’est plus facile pour la montée.",
+  "ja": "小さなじょうろを二つ。坂を上るのが楽になる。",
+  "pt_BR": "Dois regadores pequenos. Fica mais fácil subir o morro.",
+  "zh_CN": "用两把小壶。上坡省点力。"
+ },
+ "Tank Hill  ·  Look for flowers on a bench.": {
+  "de": "Tankhügel  ·  Such nach Blumen an einer Bank.",
+  "es": "Colina del Tanque  ·  Busca flores en un banco.",
+  "fr": "Colline du Réservoir  ·  Cherche des fleurs sur un banc.",
+  "ja": "タンクの丘  ·  ベンチの花を探そう。",
+  "pt_BR": "Morro do Tanque  ·  Procure flores em um banco.",
+  "zh_CN": "水罐山  ·  找找长椅上的花。"
+ },
+ "The old lamp has a dozen little white lights again.": {
+  "de": "An der alten Lampe leuchten wieder zwölf weiße Pünktchen.",
+  "es": "La vieja lámpara vuelve a tener una docena de lucecitas blancas.",
+  "fr": "La vieille lampe a retrouvé sa douzaine de petites lumières blanches.",
+  "ja": "古いランプに白い明かりがまた12個ともったよ。",
+  "pt_BR": "A velha lanterna voltou a ter uma dúzia de luzinhas brancas.",
+  "zh_CN": "旧灯上又亮起了十二点白光。"
+ },
+ "Last launch at dusk. Wait for the lamp.": {
+  "de": "Letzte Abfahrt bei Dämmerung. Warte auf das Licht.",
+  "es": "Última salida al anochecer. Espera a que se encienda la luz.",
+  "fr": "Dernier départ au crépuscule. Attendre le signal de la lampe.",
+  "ja": "最終便は夕暮れ。ランプがともるまで待ってね。",
+  "pt_BR": "Última saída ao anoitecer. Espere a luz da lanterna.",
+  "zh_CN": "黄昏末班船。等灯亮。"
+ },
+ "Lake Light  ·  Look for flowers on a bench.": {
+  "de": "Seelicht  ·  Such nach Blumen an einer Bank.",
+  "es": "Luz del Lago  ·  Busca flores en un banco.",
+  "fr": "Phare du Lac  ·  Cherche des fleurs sur un banc.",
+  "ja": "レイク・ライト  ·  ベンチの花を探そう。",
+  "pt_BR": "Luz do Lago  ·  Procure flores em um banco.",
+  "zh_CN": "湖畔灯塔  ·  找找长椅上的花。"
+ },
+ "A cup to go with the kettle.": {
+  "de": "Eine Tasse für den Kessel.",
+  "es": "Una taza para la tetera.",
+  "fr": "Une tasse pour aller avec la bouilloire.",
+  "ja": "やかんとおそろいのカップだ。",
+  "pt_BR": "Uma xícara para acompanhar a chaleira.",
+  "zh_CN": "这下水壶有杯子配了。"
+ },
+ "Sugar's in the blue tin.": {
+  "de": "Der Zucker ist in der blauen Dose.",
+  "es": "El azúcar está en la lata azul.",
+  "fr": "Le sucre est dans la boîte bleue.",
+  "ja": "砂糖は青い缶の中。",
+  "pt_BR": "O açúcar está na lata azul.",
+  "zh_CN": "糖在蓝罐子里。"
+ },
+ "The smallest can in the garden finally sprang a leak.": {
+  "de": "Jetzt hat auch die kleinste Kanne im Garten ein Loch.",
+  "es": "La regadera más pequeña del jardín por fin tiene una fuga.",
+  "fr": "Le plus petit arrosoir du jardin a fini par se percer.",
+  "ja": "庭で一番小さなじょうろにも、とうとう穴が開いた。",
+  "pt_BR": "Até o menor regador do jardim acabou furando.",
+  "zh_CN": "花园里最小的洒水壶也终于漏水了。"
+ },
+ "The one by the gate is for little hands.": {
+  "de": "Die am Tor ist für kleine Hände.",
+  "es": "La de la entrada es para manos pequeñas.",
+  "fr": "Celui du portail est pour les petites mains.",
+  "ja": "門のそばのは小さな手でも使えるよ。",
+  "pt_BR": "O do portão é para mãos pequenas.",
+  "zh_CN": "门边那把是给小手用的。"
+ },
+ "There's still a bit of wire under the leaves.": {
+  "de": "Unter den Blättern ist noch etwas Draht.",
+  "es": "Aún queda alambre bajo las hojas.",
+  "fr": "Il reste un peu de fil de fer sous les feuilles.",
+  "ja": "葉っぱの下にまだ針金が残ってる。",
+  "pt_BR": "Ainda tem um pouco de arame sob as folhas.",
+  "zh_CN": "叶子底下还剩一点铁丝。"
+ },
+ "Save the short ends for tying up peas.": {
+  "de": "Heb die kurzen Stücke zum Hochbinden der Erbsen auf.",
+  "es": "Guarda los trozos cortos para atar los guisantes.",
+  "fr": "Garde les petits bouts pour attacher les pois.",
+  "ja": "短いのはエンドウを結ぶのに取っておいて。",
+  "pt_BR": "Guarde as pontas para amarrar as ervilhas.",
+  "zh_CN": "短的留着绑豌豆。"
+ },
+ "That's a bait bucket. The worms can stay.": {
+  "de": "Ein Köderkübel. Die Würmer dürfen bleiben.",
+  "es": "Es un cubo de cebo. Las lombrices pueden quedarse.",
+  "fr": "C’est un seau à appâts. Les vers peuvent rester.",
+  "ja": "釣りのえさ入れだ。ミミズはここにいていいよ。",
+  "pt_BR": "É um balde de iscas. As minhocas podem ficar.",
+  "zh_CN": "是个鱼饵桶。小虫可以留下。"
+ },
+ "Please put the lid back on.": {
+  "de": "Bitte den Deckel wieder auflegen.",
+  "es": "Vuelve a poner la tapa, por favor.",
+  "fr": "Merci de remettre le couvercle.",
+  "ja": "ふたを戻してください。",
+  "pt_BR": "Por favor, recoloque a tampa.",
+  "zh_CN": "请把盖子盖好。"
+ },
+ "A flower in every socket.": {
+  "de": "In jeder Buchse eine Blume.",
+  "es": "Una flor en cada toma.",
+  "fr": "Une fleur dans chaque prise.",
+  "ja": "差し込み口の一つ一つに花が咲いてる。",
+  "pt_BR": "Uma flor em cada tomada.",
+  "zh_CN": "每个插孔里都有一朵花。"
+ },
+ "Unplug before a storm.": {
+  "de": "Vor Gewittern den Stecker ziehen.",
+  "es": "Desenchufar antes de una tormenta.",
+  "fr": "Débrancher avant l’orage.",
+  "ja": "嵐の前にプラグを抜くこと。",
+  "pt_BR": "Tire da tomada antes da tempestade.",
+  "zh_CN": "暴风雨前拔掉插头。"
+ },
+ "One of the little wheels from the carousel.": {
+  "de": "Eins von den kleinen Rädern vom Karussell.",
+  "es": "Una de las ruedecitas del carrusel.",
+  "fr": "Une des petites roues du manège.",
+  "ja": "メリーゴーランドの小さな車輪だ。",
+  "pt_BR": "Uma das rodinhas do carrossel.",
+  "zh_CN": "是旋转木马上的小轮子。"
+ },
+ "Grease this one first. It squeaks.": {
+  "de": "Dieses zuerst ölen. Es quietscht.",
+  "es": "Engrasa esta primero. Chirría.",
+  "fr": "Graisse d’abord celle-ci. Elle grince.",
+  "ja": "これから油をさしてね。キーキー鳴るから。",
+  "pt_BR": "Passe graxa nesta primeiro. Ela range.",
+  "zh_CN": "先给这个上油。它吱吱响。"
+ },
+ "Two rows of poppies where the bricks used to set.": {
+  "de": "Zwei Reihen Mohn, wo früher die Ziegel trockneten.",
+  "es": "Dos filas de amapolas donde antes se secaban los ladrillos.",
+  "fr": "Deux rangs de coquelicots là où séchaient les briques.",
+  "ja": "レンガを固めてた所にヒナゲシが2列。",
+  "pt_BR": "Duas fileiras de papoulas onde os tijolos secavam.",
+  "zh_CN": "以前晾砖的地方长出了两排虞美人。"
+ },
+ "Press your thumb into the last brick.": {
+  "de": "Drück deinen Daumen in den letzten Ziegel.",
+  "es": "Deja la huella del pulgar en el último ladrillo.",
+  "fr": "Laisse la marque de ton pouce sur la dernière brique.",
+  "ja": "最後のレンガに親指の跡をつけてね。",
+  "pt_BR": "Aperte o polegar no último tijolo.",
+  "zh_CN": "在最后一块砖上按个手印。"
+ },
+ "The last bus left its tail light behind.": {
+  "de": "Der letzte Bus hat sein Rücklicht dagelassen.",
+  "es": "El último autobús se dejó un piloto trasero.",
+  "fr": "Le dernier bus a laissé son feu arrière ici.",
+  "ja": "最終バスがテールランプを置いていったよ。",
+  "pt_BR": "O último ônibus deixou a lanterna traseira para trás.",
+  "zh_CN": "末班车把尾灯落下了。"
+ },
+ "If you miss the last bus, knock on the side door.": {
+  "de": "Letzten Bus verpasst? Klopf an die Seitentür.",
+  "es": "Si pierdes el último autobús, llama a la puerta lateral.",
+  "fr": "Si tu rates le dernier bus, frappe à la porte de côté.",
+  "ja": "最終バスに乗り遅れたら横のドアをたたいて。",
+  "pt_BR": "Se perder o último ônibus, bata na porta lateral.",
+  "zh_CN": "错过末班车就敲侧门。"
+ },
+ "The crane driver had his own kettle.": {
+  "de": "Der Kranführer hatte seinen eigenen Kessel.",
+  "es": "El gruista tenía su propia tetera.",
+  "fr": "Le grutier avait sa propre bouilloire.",
+  "ja": "クレーンの運転手さんは自分のやかんを持ってたんだ。",
+  "pt_BR": "O operador do guindaste tinha sua própria chaleira.",
+  "zh_CN": "吊车司机有自己的水壶。"
+ },
+ "Take the tea up first. The tools can wait.": {
+  "de": "Erst den Tee hochbringen. Werkzeug kann warten.",
+  "es": "Sube primero el té. Las herramientas pueden esperar.",
+  "fr": "Monte le thé d’abord. Les outils peuvent attendre.",
+  "ja": "先にお茶を上げて。道具は後でいいよ。",
+  "pt_BR": "Leve o chá primeiro. As ferramentas podem esperar.",
+  "zh_CN": "先把茶送上去。工具晚点再说。"
+ },
+ "Even the old overflow pipe has a garden.": {
+  "de": "Sogar das alte Überlaufrohr hat einen Garten.",
+  "es": "Hasta el viejo tubo de desagüe tiene jardín.",
+  "fr": "Même le vieux trop-plein a son jardin.",
+  "ja": "古い排水管にまで庭ができた。",
+  "pt_BR": "Até o velho cano de escoamento ganhou um jardim.",
+  "zh_CN": "连旧溢水管都有了小花园。"
+ },
+ "Keep clear of the tap. It kicks.": {
+  "de": "Abstand zum Hahn halten. Der schlägt aus.",
+  "es": "No te acerques al grifo. Da golpes.",
+  "fr": "Attention au robinet. Il donne des à-coups.",
+  "ja": "蛇口から離れて。急に跳ねるよ。",
+  "pt_BR": "Fique longe da torneira. Ela dá um tranco.",
+  "zh_CN": "离水龙头远点。它会猛地一弹。"
+ },
+ "There's a return ticket in the ferry box.": {
+  "de": "In der Fährkasse liegt noch eine Rückfahrkarte.",
+  "es": "Queda un billete de vuelta en la caja del ferry.",
+  "fr": "Il reste un billet de retour dans la caisse du bac.",
+  "ja": "渡し船の運賃箱に帰りの切符が入ってる。",
+  "pt_BR": "Tem uma passagem de volta na caixa da balsa.",
+  "zh_CN": "渡船的票箱里还有一张回程票。"
+ },
+ "Good for one crossing in either direction.": {
+  "de": "Gültig für eine Überfahrt in beliebiger Richtung.",
+  "es": "Válido para un viaje en cualquier sentido.",
+  "fr": "Valable pour une traversée dans un sens ou dans l’autre.",
+  "ja": "どちら向きでも1回乗れます。",
+  "pt_BR": "Vale uma travessia em qualquer sentido.",
+  "zh_CN": "可乘船一次，方向不限。"
+ },
+ "They left a place for us, Lumi.": {
+  "de": "Sie haben uns einen Platz freigehalten, Lumi.",
+  "es": "Nos han guardado un sitio, Lumi.",
+  "fr": "Ils nous ont gardé une place, Lumi.",
+  "ja": "Lumi、僕たちの席を空けてくれたよ。",
+  "pt_BR": "Guardaram um lugar pra gente, Lumi.",
+  "zh_CN": "Lumi，他们给我们留了个位置。"
+ },
+ "If you get here early, put the kettle on.": {
+  "de": "Wenn du zuerst da bist, setz schon mal Wasser auf.",
+  "es": "Si llegas pronto, pon el agua a hervir.",
+  "fr": "Si tu arrives en avance, mets l’eau à chauffer.",
+  "ja": "先に着いたらお湯をわかしてね。",
+  "pt_BR": "Se chegar cedo, ponha a água para ferver.",
+  "zh_CN": "要是早到了，就烧壶水吧。"
+ },
+ "%s   read the seed tickets": {
+  "de": "%s   Saatkarten lesen",
+  "es": "%s   leer los billetes con semillas",
+  "fr": "%s   lire les tickets de graines",
+  "ja": "%s   種の切符を読む",
+  "pt_BR": "%s   ler os bilhetes de sementes",
+  "zh_CN": "%s   阅读种子票"
+ }
+}
