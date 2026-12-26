@@ -32139,16 +32139,8 @@ msgid "A Bot Bay next. Workbench, under Base."
 msgstr "Ensuite, une baie à robots. Établi, sous Base."
 
 #: data/story_arc.json:planets.anvil.juno
-msgid "Ten hexes. The crew's hexes count too."
-msgstr "Dix hexagones. Ceux de l'équipe comptent aussi."
-
-#: data/story_arc.json:planets.anvil.juno
 msgid "The live wire runs to Coilworks. Board the rocket and choose it."
 msgstr "Le câble sous tension mène au Laminoir. Monte dans la fusée et choisis-le."
-
-#: data/story_arc.json:planets.anvil.juno
-msgid "Level 2 for Cinder Gate. Workbench, Upgrades tab."
-msgstr "Niveau 2 pour la Porte des Cendres. Établi, onglet Améliorations."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Furnace Row next. I wonder what the canteen served."
@@ -32175,16 +32167,8 @@ msgid "Take the end from the drum. I'll tell you how much is left."
 msgstr "Prends le bout sur le tambour. Je te dirai ce qu'il reste."
 
 #: data/story_arc.json:planets.anvil.juno
-msgid "Close one switch at a time and watch the needle."
-msgstr "Ferme un interrupteur à la fois et regarde l'aiguille."
-
-#: data/story_arc.json:planets.anvil.juno
 msgid "The straight way isn't always the short one."
 msgstr "Tout droit, ce n'est pas toujours le plus court."
-
-#: data/story_arc.json:planets.anvil.juno
-msgid "Pumps first, then the small things."
-msgstr "Les pompes d'abord, puis les petites choses."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Two drums this time. The joint box is on the tall pylon."
@@ -32215,24 +32199,12 @@ msgid "Fourteen robots. Build some at each Bot Bay."
 msgstr "Quatorze robots. Construis-en dans chaque baie à robots."
 
 #: data/story_arc.json:planets.anvil.juno
-msgid "Something small is under the trash here. Clean the marked hexes."
-msgstr "Il y a quelque chose de petit sous les déchets. Nettoie les hexagones marqués."
-
-#: data/story_arc.json:planets.anvil.juno
 msgid "Another of Edwin's things is under the trash at Coilworks."
 msgstr "Un autre objet d'Edwin est sous les déchets du Laminoir."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "The last of Edwin's things is at Furnace Row."
 msgstr "Le dernier objet d'Edwin est dans la Rue des Fourneaux."
-
-#: data/story_arc.json:planets.anvil.juno
-msgid "Thirty hexes. The rails are a good place to start."
-msgstr "Trente hexagones. Les rails sont un bon point de départ."
-
-#: data/story_arc.json:planets.anvil.juno
-msgid "The signal tower has another level. Workbench, under Base."
-msgstr "La tour radio a un autre niveau. Établi, sous Base."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Barge Cut is next. The canal starts there."
@@ -32249,10 +32221,6 @@ msgstr "Ensuite, Recueille-Pluie. Cherche les hauts entonnoirs."
 #: data/story_arc.json:planets.anvil.juno
 msgid "Clear the marked hexes, or fly on. Both help."
 msgstr "Nettoie les hexagones marqués, ou repars en vol. Les deux sont utiles."
-
-#: data/story_arc.json:planets.anvil.juno
-msgid "Level 4 for Cinder Gate. Upgrades tab."
-msgstr "Niveau 4 pour la Porte des Cendres. Onglet Améliorations."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Kiln Street. Look for three round kilns."
@@ -32273,38 +32241,6 @@ msgstr "Le Terminus de la Rotonde est le bout de la ligne."
 #: data/story_arc.json:planets.anvil.juno
 msgid "Doors, fuse, brake. Then climb into the cab."
 msgstr "Portes, fusible, frein. Puis monte dans la cabine."
-
-#: data/story_arc.json:planets.anvil.juno
-msgid "The board by the points shows the order. Take your time."
-msgstr "Le panneau près de l'aiguillage montre l'ordre. Prends ton temps."
-
-#: data/story_arc.json:planets.anvil.juno
-msgid "Hold forward and let the plough do the work."
-msgstr "Maintiens la marche avant et laisse la lame faire le travail."
-
-#: data/story_arc.json:planets.anvil.juno
-msgid "Slowly, Lumi. One bay at a time under the loader."
-msgstr "Doucement, Lumi. Un emplacement à la fois sous le chargeur."
-
-#: data/story_arc.json:planets.anvil.juno
-msgid "The water crane is halfway. Roll up to it gently."
-msgstr "La grue à eau est à mi-chemin. Approche doucement."
-
-#: data/story_arc.json:planets.anvil.juno
-msgid "A heavy train takes a while to stop. Let go early."
-msgstr "Un train lourd met du temps à s'arrêter. Relâche tôt."
-
-#: data/story_arc.json:planets.anvil.juno
-msgid "Every wagon has a sign, and so has every garden."
-msgstr "Chaque wagon a un signe, et chaque jardin aussi."
-
-#: data/story_arc.json:planets.anvil.juno
-msgid "There's a book on the seat in the cab."
-msgstr "Il y a un carnet sur le siège de la cabine."
-
-#: data/story_arc.json:planets.anvil.juno
-msgid "Six Scrap Cutters. Any Bot Bay can build them."
-msgstr "Six Scrap Cutters. N'importe quelle baie à robots peut les construire."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Blackglass Cut. It shines from a long way off."
@@ -32377,6 +32313,70 @@ msgstr "Le grand. Suis le moule tout autour."
 #: data/story_arc.json:planets.anvil.juno
 msgid "The lamp goes on top. The switch is at the foot of the mast."
 msgstr "La lampe va tout en haut. L'interrupteur est au pied du mât."
+
+#: data/story_arc.json:planets.anvil.ways
+msgid "Ten hexes. The crew's hexes count too."
+msgstr "Dix hexagones. Ceux de l'équipe comptent aussi."
+
+#: data/story_arc.json:planets.anvil.ways
+msgid "Something small is under the trash here. Clean the marked hexes."
+msgstr "Il y a quelque chose de petit sous les déchets. Nettoie les hexagones marqués."
+
+#: data/story_arc.json:planets.anvil.ways
+msgid "Level 2 for Cinder Gate. Workbench, Upgrades tab."
+msgstr "Niveau 2 pour la Porte des Cendres. Établi, onglet Améliorations."
+
+#: data/story_arc.json:planets.anvil.ways
+msgid "Thirty hexes. The rails are a good place to start."
+msgstr "Trente hexagones. Les rails sont un bon point de départ."
+
+#: data/story_arc.json:planets.anvil.ways
+msgid "Close one switch at a time and watch the needle."
+msgstr "Ferme un interrupteur à la fois et regarde l'aiguille."
+
+#: data/story_arc.json:planets.anvil.ways
+msgid "Pumps first, then the small things."
+msgstr "Les pompes d'abord, puis les petites choses."
+
+#: data/story_arc.json:planets.anvil.ways
+msgid "The signal tower has another level. Workbench, under Base."
+msgstr "La tour radio a un autre niveau. Établi, sous Base."
+
+#: data/story_arc.json:planets.anvil.ways
+msgid "Level 4 for Cinder Gate. Upgrades tab."
+msgstr "Niveau 4 pour la Porte des Cendres. Onglet Améliorations."
+
+#: data/story_arc.json:planets.anvil.ways
+msgid "The board by the points shows the order. Take your time."
+msgstr "Le panneau près de l'aiguillage montre l'ordre. Prends ton temps."
+
+#: data/story_arc.json:planets.anvil.ways
+msgid "Hold forward and let the plough do the work."
+msgstr "Maintiens la marche avant et laisse la lame faire le travail."
+
+#: data/story_arc.json:planets.anvil.ways
+msgid "Slowly, Lumi. One bay at a time under the loader."
+msgstr "Doucement, Lumi. Un emplacement à la fois sous le chargeur."
+
+#: data/story_arc.json:planets.anvil.ways
+msgid "The water crane is halfway. Roll up to it gently."
+msgstr "La grue à eau est à mi-chemin. Approche doucement."
+
+#: data/story_arc.json:planets.anvil.ways
+msgid "A heavy train takes a while to stop. Let go early."
+msgstr "Un train lourd met du temps à s'arrêter. Relâche tôt."
+
+#: data/story_arc.json:planets.anvil.ways
+msgid "Every wagon has a sign, and so has every garden."
+msgstr "Chaque wagon a un signe, et chaque jardin aussi."
+
+#: data/story_arc.json:planets.anvil.ways data/planets/anvil/route.json:objectives[anvil_nine_book].hint
+msgid "Stop the engine. Press {interact} in the cab to read the book."
+msgstr "Arrête la locomotive. Appuie sur {interact} dans la cabine pour lire le livre."
+
+#: data/story_arc.json:planets.anvil.ways
+msgid "Six Scrap Cutters. Any Bot Bay can build them."
+msgstr "Six Scrap Cutters. N'importe quelle baie à robots peut les construire."
 
 #: data/story_arc.json:cradle.reason
 msgid "Once every world is clean, build the Homeward rocket at Landing Yard on Verdance."
@@ -36454,10 +36454,6 @@ msgstr "Lis le carnet du conducteur"
 #: data/planets/anvil/route.json:objectives[anvil_nine_book].desc
 msgid "Stop and read the driver's book in the cab of Engine Nine."
 msgstr "Arrête-toi et lis le carnet du conducteur dans la cabine de la locomotive neuf."
-
-#: data/planets/anvil/route.json:objectives[anvil_nine_book].hint
-msgid "Stop the engine. Press {interact} in the cab to read the book."
-msgstr "Arrête la locomotive. Appuie sur {interact} dans la cabine pour lire le livre."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_book].lines
 msgid "He must have kept a book. He counts everything else."
@@ -47449,6 +47445,9 @@ msgstr "Je crois que cette fleur vient de te regarder."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Alors je vais me tenir droit."
+
+#~ msgid "There's a book on the seat in the cab."
+#~ msgstr "Il y a un carnet sur le siège de la cabine."
 
 #~ msgid "It flew over twice to see if the camera was food."
 #~ msgstr "Il est passé deux fois pour voir si l'appareil se mangeait."
