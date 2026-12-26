@@ -94,3 +94,15 @@ func test_the_ice_blocks_of_a_base_are_in_the_way() -> void:
 	var c: Vector3 = site.ice_spots[0]
 	assert_true(space.blocked(Vector3(c.x, 0, c.y), 0.2))
 	assert_lt(space.cells.size(), 5000, "room is left to walk")
+
+
+## Rime's colour lay so thick over the arctic fox that by day on the snow its face was as pale as its body.
+## The look is laid over the coat as in fauna_fur.gdshader (linear brightness; the coat: arctic_fox_skin_col.png).
+func test_the_arctic_foxs_face_shows_on_the_snow() -> void:
+	var lk: Dictionary = FaunaRules.look("arctic_fox", "rime")
+	var tint: float = pow(FaunaRules.look_color(lk).y, 2.2)
+	var drawn: Callable = func(l: float) -> float: return lerpf(l, tint * clampf(l * 3.0 + 0.12, 0.0, 1.25), float(lk.get("amount", 0.0)))
+	var fur: float = drawn.call(0.26)
+	assert_lt(float(drawn.call(0.005)), 0.035, "a black nose and dark eyes")
+	assert_lt(float(drawn.call(0.16)), fur * 0.72, "ears darker than the body")
+	assert_gt(fur, 0.3, "and still a white fox")
