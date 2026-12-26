@@ -358,7 +358,7 @@ func _finish() -> void:
 	if first:
 		words = tr("Unlocked: %s") % tr(str(def["unlock"]))
 		match str(def["perk"]):
-			"throw", "strong":
+			"throw", "strong", "snow":
 				words += "\n" + Objectives.glyphs(tr("With empty hands, hold {drop} to aim.\nLet go to throw."))
 			"glide":
 				words += "\n" + Objectives.glyphs(tr("Jump, then hold {jump} again in midair."))

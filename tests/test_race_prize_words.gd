@@ -163,9 +163,13 @@ func _yard(def: Dictionary, together: bool, first_try: bool = false) -> void:
 		assert_false(yard.hud._gap.text.contains(hat_line), id)
 		YardGames.saved(id)["tries"] = 2
 	_play(yard, def, master if together else int(def["pass"]))
-	var action := "jump" if def["perk"] == "glide" else "drop"
+	# A lucky hand and steady hands work by themselves: there is no button to name.
+	var action: String = {"glide": "jump", "curve": "", "carry": ""}.get(def["perk"], "drop")
 	assert_true(yard.hud._gate.text.contains(tr(str(def["unlock"]))), id)
-	assert_true(yard.hud._gate.text.contains("[%s]" % Settings.glyph(action)), id)
+	if action == "":
+		assert_false(yard.hud._gate.text.contains("["), id)
+	else:
+		assert_true(yard.hud._gate.text.contains("[%s]" % Settings.glyph(action)), id)
 	assert_false(yard.hud._gate.text.contains("{"), id)
 	_check_row(yard.hud, id)
 	if not together:
