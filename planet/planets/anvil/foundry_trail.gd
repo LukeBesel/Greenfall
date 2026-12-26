@@ -11,6 +11,7 @@ extends Node3D
 const Seat := preload("res://planet/planets/anvil/machine_seat.gd")
 const CHAPTERS: Dictionary = {
 	"rail": "res://planet/planets/anvil/engine_nine.gd",
+	"night": "res://planet/planets/anvil/night_shift.gd",
 	"cast": "res://planet/planets/anvil/home_light.gd",
 }
 
