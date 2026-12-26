@@ -10,7 +10,7 @@ static func rounded_box(size: Vector3, radius: float, seg: int = 4, color: Color
 	var out := ArrayMesh.new()
 	var arrays: Array = rounded_arrays(size, radius, seg, color)
 	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	MeshData.made(out, arrays)
+	MeshData.made(out, arrays, true)
 	return out
 
 
@@ -74,7 +74,7 @@ static func merge(parts: Array) -> ArrayMesh:
 	var out := ArrayMesh.new()
 	var arrays: Array = merged_arrays(parts)
 	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	MeshData.made(out, arrays)
+	MeshData.briefly(out, arrays)
 	AutoLod.later(out, [arrays])
 	return out
 
