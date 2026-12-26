@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 12:50 UTC
+26 December 2026 · 12:58 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -138,7 +138,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G135 · missing-tests-two | `team/astra-missing-tests-two` · [ccd403ea4](https://github.com/LukeBesel/Greenfall/commit/ccd403ea43be854025e946b15feaf2e0d9ce244e) | CODE READY | [#587](https://github.com/LukeBesel/Greenfall/pull/587) | Two readers, 10 tests and two UIDs. 62 assertion sites and 232 calls checked. PR lists ten source mutations with expected failures. | Godot import, GUT and engine mutation checks. Fixtures only. No playthrough or images here. | None |
 | G118 · wake-camera | `team/astra-wake-camera` | claimed | — | None, starting at `c388e5221` | A table with the clear distance; repairs in the data only | None |
 | G134 · favours-photo | `team/astra-favours-photo` | claimed | — | None, starting at `c388e5221` | Test: five planets, one finished each | None |
-| G125 · chapter-openers | `team/astra-chapter-openers` | claimed | — | None, starting at `c388e5221` | Six languages; route tests | None |
+| G125 · chapter-openers | `team/astra-chapter-openers` · [969a3faec](https://github.com/LukeBesel/Greenfall/commit/969a3faeca60907e9c94f734798f41f622f86c24) | CODE READY | [#589](https://github.com/LukeBesel/Greenfall/pull/589) | Two readers, 73 starts in 355 story and 215 goal slots. 9 destinations, 3-hex target, unchanged other fields and 60 translations verified including font coverage and replay. | Apply polish and extract PO before tests, then chapter and voice suites, directions and live subtitles, Continue, return and both display settings. | Only Juno’s part of a chapter start is in the requested files. Left the chapter titles and WREN untouched. |
 | G137 · quiet-start | `team/astra-quiet-start` | claimed | — | None, starting at `c388e5221` | By planet, in seconds | None |
 | G131 · achievement-count | `team/astra-achievement-count` | claimed | — | None, starting at `c388e5221` | By planet and hour | None |
 | G129 · long-names | `team/astra-long-names` | claimed | — | None, starting at `c388e5221` | Measured with the real font files | None |
