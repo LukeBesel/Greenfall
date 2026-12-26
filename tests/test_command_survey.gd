@@ -240,3 +240,30 @@ func test_shared_hex_tracks_the_active_yard_without_double_counting_the_planet()
 	assert_eq(sm.region_counts(1).x, area1.x + 1)
 	assert_eq(sm.live_counts().x, total.x + 1)
 	assert_eq(CommandOverlay.regional_state(sm, cell, true, 1), CommandOverlay.Survey.CLEAN)
+
+
+func test_survey_rims_follow_each_projected_hull_without_joining_neighbours() -> void:
+	var lines := PackedVector2Array()
+	CommandOverlay._add_rim(lines, PackedVector2Array(), 0.5)
+	assert_true(lines.is_empty())
+	for n: int in [3, 4, 5, 6]:
+		var hull := PackedVector2Array()
+		var mid := Vector2(120.0 * n, 100.0)
+		for i: int in n:
+			hull.append(mid + Vector2.from_angle(TAU * i / n) * Vector2(30, 14))
+		var start := lines.size()
+		CommandOverlay._add_rim(lines, hull, 0.0)
+		assert_eq(lines.size(), start)
+		CommandOverlay._add_rim(lines, hull, 0.5)
+		assert_eq(lines.size(), start + 2 * n)
+		for i: int in n:
+			var tip := lines[start + 2 * i + 1]
+			assert_true(Geometry2D.is_point_in_polygon(tip, hull))
+			assert_lt(tip.distance_to(mid.lerp(hull[i], 0.5)), 0.001)
+			assert_eq(tip, lines[start + 2 * ((i + 1) % n)], "each outline closes on itself")
+	var tiny := PackedVector2Array([Vector2.ZERO, Vector2(0, 3), Vector2(3, 3), Vector2(3, 0)])
+	var count := lines.size()
+	CommandOverlay._add_rim(lines, tiny, 0.5)
+	assert_eq(lines.size(), count + 2, "one short mark for a distant cell")
+	for tip: Vector2 in [lines[-2], lines[-1]]:
+		assert_true(Geometry2D.is_point_in_polygon(tip, tiny))

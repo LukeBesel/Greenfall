@@ -96,7 +96,7 @@ func setup(p_role: String, height: float = 1.2, p_tier: int = 0, type_id: String
 	_glyph.outline_size = 24
 	_glyph.outline_modulate = Color(0.05, 0.05, 0.06, 0.9)
 	_glyph.position = Vector3(0, GLYPH_UP_MARK, 0)
-	_glyph.visibility_range_end = FAR_M * 0.6
+	_glyph.visibility_range_end = FAR_M  # keep the ! as far as the mark it belongs to
 	_glyph.visible = false
 	add_child(_glyph)
 	set_state(CrewTalk.IDLE)
