@@ -1,0 +1,154 @@
+{
+  "The foundry has gone quiet. Put on a CD for the night shift.": {
+    "de": "In der Gießerei ist es still. Leg eine CD für die Nachtschicht auf.",
+    "es": "La fundición está en silencio. Pon un CD para el turno de noche.",
+    "fr": "La fonderie est silencieuse. Mets un CD pour l’équipe de nuit.",
+    "ja": "鋳物工場が静かになったね。夜勤のみんなにCDをかけよう。",
+    "pt_BR": "A fundição ficou em silêncio. Ponha um CD para o turno da noite.",
+    "zh_CN": "铸造厂安静下来了。给上夜班的伙伴放张 CD 吧。"
+  },
+  "Upgrade Scoopie to Mk II": {
+    "de": "Rüste Scoopie auf Mk II auf",
+    "es": "Mejora el Scoopie a Mk II",
+    "fr": "Améliore Scoopie en Mk II",
+    "ja": "ScoopieをMk IIにアップグレードする",
+    "pt_BR": "Melhore o Scoopie para Mk II",
+    "zh_CN": "把 Scoopie 升级到 Mk II"
+  },
+  "Scoopie to Mk II": {
+    "de": "Scoopie auf Mk II",
+    "es": "Scoopie a Mk II",
+    "fr": "Scoopie en Mk II",
+    "ja": "ScoopieをMk IIに",
+    "pt_BR": "Scoopie para Mk II",
+    "zh_CN": "Scoopie 升到 Mk II"
+  },
+  "Choose Models at the Bot Bay. One upgrade helps every Scoopie.": {
+    "de": "Wähle in der Bot-Bucht „Modelle“. Ein Upgrade hilft allen Scoopies.",
+    "es": "Elige Modelos en la Bahía de robots. Una mejora sirve para todos los Scoopies.",
+    "fr": "Dans la baie à robots, choisis Modèles. Une amélioration profite à tous les Scoopies.",
+    "ja": "ボットベイの「モデル」を選ぼう。一度ですべてのScoopieを強化できるよ。",
+    "pt_BR": "Escolha Modelos na Baia de robôs. Uma melhoria vale para todos os Scoopies.",
+    "zh_CN": "在机器人舱选择“型号”。升级一次，所有 Scoopie 都能受益。"
+  },
+  "Place a garden decoration": {
+    "de": "Platziere eine Gartendeko",
+    "es": "Coloca un adorno de jardín",
+    "fr": "Place une décoration de jardin",
+    "ja": "庭に飾りを置く",
+    "pt_BR": "Coloque um enfeite de jardim",
+    "zh_CN": "放置一件花园装饰"
+  },
+  "First decoration": {
+    "de": "Erste Deko",
+    "es": "Primer adorno",
+    "fr": "Première déco",
+    "ja": "最初の飾り",
+    "pt_BR": "Primeiro enfeite",
+    "zh_CN": "第一件装饰"
+  },
+  "The old rail stop could use a bench. Open Garden Mode on clean ground.": {
+    "de": "Am alten Bahnhof fehlt eine Bank. Öffne den Gartenmodus auf sauberem Boden.",
+    "es": "Falta un banco en la vieja estación. Abre el modo jardín en terreno limpio.",
+    "fr": "Il manque un banc à l’ancienne gare. Ouvre le mode jardin sur un sol propre.",
+    "ja": "古い駅にベンチがあるといいね。きれいな地面でガーデンモードを開こう。",
+    "pt_BR": "Falta um banco na velha estação. Abra o modo jardim em terreno limpo.",
+    "zh_CN": "老车站还缺张长椅。在清理过的地面上打开花园模式吧。"
+  },
+  "Fit a robot part in the Locker": {
+    "de": "Montiere im Spind ein Roboterteil",
+    "es": "Equipa al robot desde la taquilla",
+    "fr": "Monte une pièce de robot au casier",
+    "ja": "ロッカーでロボットにパーツをつける",
+    "pt_BR": "Instale uma peça de robô no armário",
+    "zh_CN": "在储物柜里给机器人装上零件"
+  },
+  "Fit a part": {
+    "de": "Teil montieren",
+    "es": "Pon una pieza",
+    "fr": "Monte une pièce",
+    "ja": "パーツをつける",
+    "pt_BR": "Instale uma peça",
+    "zh_CN": "装上零件"
+  },
+  "Try a crew flag in the Locker. It makes a cutter easy to spot.": {
+    "de": "Probier im Spind die Team-Fahne aus. Damit fällt ein Scrap Cutter gleich auf.",
+    "es": "Prueba la bandera del equipo en la taquilla. Así verás enseguida al Scrap Cutter.",
+    "fr": "Essaie le drapeau d’équipe au casier. Tu repéreras le Scrap Cutter de loin.",
+    "ja": "ロッカーでクルーの旗をつけてみよう。遠くからでもScrap Cutterが見つかるよ。",
+    "pt_BR": "Experimente a bandeira da equipe no armário. Assim fica fácil achar um Scrap Cutter.",
+    "zh_CN": "试试储物柜里的队伍旗帜。有了它，一眼就能认出Scrap Cutter。"
+  },
+  "Upgrade the Haul Bug to Mk II": {
+    "de": "Rüste den Haul Bug auf Mk II auf",
+    "es": "Mejora el Haul Bug a Mk II",
+    "fr": "Améliore le Haul Bug en Mk II",
+    "ja": "Haul BugをMk IIにアップグレードする",
+    "pt_BR": "Melhore o Haul Bug para Mk II",
+    "zh_CN": "把 Haul Bug 升级到 Mk II"
+  },
+  "Haul Bug to Mk II": {
+    "de": "Haul Bug auf Mk II",
+    "es": "Haul Bug a Mk II",
+    "fr": "Haul Bug en Mk II",
+    "ja": "Haul BugをMk IIに",
+    "pt_BR": "Haul Bug para Mk II",
+    "zh_CN": "Haul Bug 升到 Mk II"
+  },
+  "Choose Models at the Bot Bay to upgrade all your Haul Bugs at once.": {
+    "de": "Wähle in der Bot-Bucht „Modelle“, um alle Haul Bugs auf einmal aufzurüsten.",
+    "es": "Elige Modelos en la Bahía de robots para mejorar todos los Haul Bugs a la vez.",
+    "fr": "Choisis Modèles dans la baie à robots pour améliorer tous les Haul Bugs à la fois.",
+    "ja": "ボットベイで「モデル」を選ぶと、すべてのHaul Bugをまとめて強化できるよ。",
+    "pt_BR": "Escolha Modelos na Baia de robôs para melhorar todos os Haul Bugs de uma vez.",
+    "zh_CN": "在机器人舱选择“型号”，就能一次升级所有 Haul Bug。"
+  },
+  "Reach 6 charm at one base": {
+    "de": "Erreiche 6 Charme an einer Basis",
+    "es": "Alcanza 6 de encanto en una base",
+    "fr": "Atteins 6 de charme dans une base",
+    "ja": "1つの基地で魅力6に到達する",
+    "pt_BR": "Alcance 6 de charme em uma base",
+    "zh_CN": "在一座基地达到 6 点魅力"
+  },
+  "6 charm": {
+    "de": "6 Charme",
+    "es": "6 de encanto",
+    "fr": "6 de charme",
+    "ja": "魅力6",
+    "pt_BR": "6 de charme",
+    "zh_CN": "6 点魅力"
+  },
+  "Four benches give six points. Or try flower beds along the old tracks.": {
+    "de": "Vier Bänke bringen sechs Punkte. Oder leg Beete an den alten Gleisen an.",
+    "es": "Cuatro bancos dan seis puntos. También puedes poner flores junto a las vías.",
+    "fr": "Quatre bancs valent six points. Ou plante des fleurs le long des vieilles voies.",
+    "ja": "ベンチ4つで6ポイント。古い線路沿いに花壇を並べてもいいね。",
+    "pt_BR": "Quatro bancos valem seis pontos. Ou faça canteiros ao longo dos velhos trilhos.",
+    "zh_CN": "四张长椅就有六点魅力。也可以沿着旧铁轨布置花坛。"
+  },
+  "Photograph an animal": {
+    "de": "Fotografiere ein Tier",
+    "es": "Fotografía un animal",
+    "fr": "Photographie un animal",
+    "ja": "動物を撮影する",
+    "pt_BR": "Fotografe um animal",
+    "zh_CN": "拍摄一只动物"
+  },
+  "One animal photo": {
+    "de": "Ein Tierfoto",
+    "es": "Una foto de animal",
+    "fr": "Une photo d’animal",
+    "ja": "動物の写真1枚",
+    "pt_BR": "Uma foto de animal",
+    "zh_CN": "一张动物照片"
+  },
+  "Open Photo Mode with Juno. Look for a jackdaw near the foundry.": {
+    "de": "Öffne bei Juno den Fotomodus. Such bei der Gießerei nach einer Dohle.",
+    "es": "Abre el modo foto con Juno. Busca una grajilla cerca de la fundición.",
+    "fr": "Ouvre le mode photo avec Juno. Cherche un choucas près de la fonderie.",
+    "ja": "Junoからフォトモードを開こう。鋳物工場の近くでコクマルガラスを探してみて。",
+    "pt_BR": "Abra o modo foto com Juno. Procure uma gralha perto da fundição.",
+    "zh_CN": "找 Juno 打开拍照模式。去铸造厂附近找找寒鸦吧。"
+  }
+}
