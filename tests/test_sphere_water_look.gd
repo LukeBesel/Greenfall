@@ -306,3 +306,22 @@ func test_a_swimmer_is_set_on_the_drawn_surface() -> void:
 			assert_almost_eq(SphereWater.fan_r(points, d), drawn, 0.004)
 			off_land = maxf(off_land, absf(_terrain.ground(d).length() - SphereWater.BELOW_LAND - drawn))
 	gut.p("the land's own curve is up to %.3f m off it" % off_land)
+
+
+## Rime's lakes and seas are sheets of ice: slicks of dirty foam lay on them as flat beige patches with sharp
+## edges, drums bobbed in them, reeds and lily pads grew through and fish jumped out.
+func test_nothing_floats_grows_or_jumps_on_ice() -> void:
+	var before: String = PlanetCfg.current
+	for planet: String in ["rime", "verdance", "ochre", "tidewell", "anvil"]:
+		PlanetCfg.current = planet
+		var frozen: bool = planet == "rime"
+		assert_eq(SphereWater.ice() > 0.5, frozen, planet)
+		var life := _water_life()
+		assert_eq(life.piece_counts()[0] == 0, frozen, planet + ": junk afloat")
+		for c: int in _lake:
+			life.cells.set_junk(c, 0.0)
+		life._process(7.0)
+		assert_eq(life.piece_counts()[1] == 0, frozen, planet + ": reeds and lily pads")
+		life.water._build(_lake[0])
+		assert_eq(life.water.fish_count() == 0, frozen, planet + ": fish")
+	PlanetCfg.current = before

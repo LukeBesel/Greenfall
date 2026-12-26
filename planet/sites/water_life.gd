@@ -10,6 +10,7 @@ extends Node3D
 ##   Clearing the lake grows any remaining reeds, lily pads and flowers over GROW_S.
 ##   The ocean (a water body of OCEAN_CELLS or more) gets dark rocks with a lighter wet top in its
 ##   shallows instead (rocks are there clean or not: they are stone, not life).
+## - A planet whose water is ice (Rime) has the rocks only.
 ## Drawn as one MultiMesh per kind (8 draws in all), no shadows. Placement is seeded from the cell
 ## id, so a cell that leaves the ring and comes back looks the same. Motion lives in the shaders;
 ## the CPU only writes a piece's presence while it sinks or grows. --no-water-life turns it off.
@@ -59,6 +60,7 @@ var _body: Dictionary = {}  # water cell -> true (ocean) / false (lake)
 var _rng := RandomNumberGenerator.new()
 var _inr: float = -1.0
 var _on: bool = false
+var _frozen: bool = false  # the water is a sheet of ice (Rime): nothing floats on it and nothing grows out of it
 
 
 ## Hooks onto SphereWater (after its setup_globe: grid, terrain, cells, its cells built) and the globe's streamer.
@@ -74,6 +76,7 @@ func setup(w: SphereWater, g: Node) -> void:
 		var br: Dictionary = _river["bridge"]
 		var hw: float = float(BellfordRiver.cfg()["bridge"]["width_m"]) * 0.5
 		_span = Rect2(float(br["a"]), -hw, float(br["b"]) - float(br["a"]), hw * 2.0).grow(1.35)
+	_frozen = SphereWater.ice() > 0.5
 	_build_kit()
 	_on = true
 	var st: SphereStreamer = g.get("streamer")
@@ -259,10 +262,10 @@ func add_cell(c: int) -> void:
 			if cells.state[o2] != 5 and grid.centers[o2].angle_to(dir) * terrain.R - _inradius() < SHALLOW_M:
 				shallow = true
 				break
-	_place_junk(pcs, xf, rim, banks)
+	_place_junk([] if _frozen else pcs, xf, rim, banks)  # (worked out on ice too: the rocks stay where they were)
 	if ocean:
 		_place_rocks(pcs, xf, rim, banks)
-	elif shallow:
+	elif shallow and not _frozen:
 		_place_reeds(pcs, xf, rim, banks)
 		_place_pads(pcs, xf, rim, banks)
 	for pc: Piece in pcs:
