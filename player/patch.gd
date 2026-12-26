@@ -1946,7 +1946,7 @@ func _put_down_spot(size: float) -> Vector3:
 ## Where Lumi stands, or the sled under him: riding he is 0.55 m higher, and what he can reach over
 ## must not grow with that.
 func _stand() -> Vector3:
-	return global_position - up() * sphere_motor.ride_height
+	return global_position - up() * (sphere_motor.ride_height if sphere_motor else 0.0)
 
 
 ## The bale or the heap at `front`, up to 2.5 m over Lumi's feet.

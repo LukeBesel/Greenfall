@@ -159,8 +159,9 @@ func _update_sprint(delta: float) -> void:
 	var down: bool = enabled and not keys_withheld() and (_forward_key_down() if sprint_key.is_null() else bool(sprint_key.call()))
 	_fwd_since += delta
 	# On a slow computer a whole tap, or the gap between the two presses, can begin and end between
-	# two ticks. The key then reads as it did before; only the press itself is reported.
-	if down == _fwd_down and _fresh() and InputMap.has_action("move_forward") and Input.is_action_just_pressed("move_forward"):
+	# two ticks. The key then reads as it did before; only the press itself is reported. (Not in the
+	# tick after a press that was seen: it can be the same one, reported a tick late.)
+	if down == _fwd_down and _fwd_since > delta * 1.5 and _fresh() and InputMap.has_action("move_forward") and Input.is_action_just_pressed("move_forward"):
 		if down:
 			_fwd_let_go()
 		else:

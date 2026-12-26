@@ -409,6 +409,26 @@ Lucas, 23 Dec: finish the game soon. So these stayed out. What the first update 
 | 328 | `team/faster-tests` | not tested as a whole set. Clash: `tools/check_exit.sh` |
 | 338 | `team/old-saves-log` | `docs/QA_LOG.md` only |
 
+## Left over from the Windows laptop (the Dell)
+
+Compared branch by branch on 26 Dec. 103 of its 193 branches are in whole, most others through a newer version. **Of its small repairs from 23 Dec (24 sets, `team/playtest-w-*`), written for a much older state, none was taken in until 26 Dec.** Each is compared with today's code first: some faults were repaired another way since.
+
+| Branch `team/playtest-` | What | State |
+|---|---|---|
+| w-hints-all, w-yard, w-hud, w-juno, w-move, w-pad-all, w-camp | clues and prompts, house yards, display, Juno, bales and window focus, controllers, telescope | in `team/update-next` |
+| w-story-all, w-sound, w-landing | story films, sounds, first lessons | read: nearly all repaired another way. Small rests open |
+| w-window | windows, minimizing | needs a check on Windows. Touches `ui/loading_screen.gd` |
+| w-map, w-lang, menus, w-extras-all | map, words after a change of language, Codex counts | next |
+| w-goals, w-extras, w-nature, w-robots, w-saves, w-settings-all, w-bench-all, w-memory, w-windows-all, hitches | counts, plants, robots, saves, settings, workbench, memory | open |
+| fps-*, w-gpu, load, map | speed on slow computers | open, measured on the old state only |
+| visions-rime 76adf14a9 | two more old-TV films on Rime | next after the repairs |
+| roads-ochre f96c7ef6e | surprises along Ochre's lamp roads | after that |
+| drift-tidewell 7f6dfae9a | things that drift past, odd catches | after that, unfinished |
+| anvil-small-two b95465ef3 | the rest of Anvil's second half | open |
+| faster-plays 9e72032d4, tests-anvil fb1bee476 | test tools, tests | open |
+
+Windows tests still missing: 30 minutes by hand on anything after b1e8dd474, the flight to Tidewell, the frame rate with a good charger, a third load at Gantry Works, two windows on one save, a bale before the first save. No version after 40a4e7d58 has run on Windows.
+
 ## Not to be merged now
 
 | PR | Branch | Waits for |
