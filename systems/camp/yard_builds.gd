@@ -46,8 +46,9 @@ static func built(id: String) -> bool:
 	if id == "shuttle" and bool(GameState.orbit.get("rocket_owned", false)):  # [v10pace] a rocket that has flown is built
 		return true
 	if bool(def(id).get("global", false)):  # [camp3] one build for the whole game (the camera bot)
-		return bool(_global().get(id, false))
-	# Asking must not write: state() makes the "camp" record, and a question that leaves a new key in
+		var all: Variant = GameState.flags.get("yard_global")
+		return all is Dictionary and bool((all as Dictionary).get(id, false))
+	# Asking must not write (also above): state() makes the "camp" record, and a question that leaves a new key in
 	# the save shows up as a difference between a played game and a plain load (the speed test's check).
 	var camp: Variant = GameState.world.get("camp")
 	if not (camp is Dictionary):

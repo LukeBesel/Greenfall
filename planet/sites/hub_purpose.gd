@@ -33,6 +33,7 @@ var planet: String = "verdance"
 var site: int = -1          # the hub Lumi is at (-1: between hubs)
 var card_text: String = ""  # what the card shows now (tests, the clarity log)
 var title_reason: String = ""  # the arrival title's "why we came" line (tests, the walkthrough)
+var moment: WakeMoment  # what the landmark does when a base wakes
 var jobs: Node  # does the bases' own jobs (chain step "job"): focus() -> Dictionary, use_focus()
 var _t: float = 0.0
 var _lvl_t: float = 0.0
@@ -79,7 +80,10 @@ func _ready() -> void:
 	_way.set_target(null)
 	_build_ui()
 	sites.hop.hopped.connect(_on_hopped)
+	moment = WakeMoment.attach(self)
 	_apply_saved()
+	if DevHooks.has("wake-show"):  # dev: flies to bases and plays their wakes (tools/wake_preview.gd)
+		add_child((load("res://tools/wake_preview.gd") as GDScript).new())
 	if DevHooks.has("hub-wake"):
 		for s: String in DevHooks.get_s("hub-wake", "").split(",", false):
 			wake(int(s), true)
@@ -145,7 +149,7 @@ func _process(delta: float) -> void:
 		if site >= 0:
 			_enter(site, false)
 	_lvl_t += POLL_S
-	if _lvl_t >= 3.0:
+	if _lvl_t >= 3.0 and not (moment and moment.playing()):  # a base is not built anew in the middle of its waking
 		_lvl_t = 0.0
 		_update_levels()
 	_refresh()
@@ -411,14 +415,15 @@ func wake(i: int, free: bool = false) -> bool:
 	var tl: String = HubPlan.trade_line()  # the per-hub multiplier (v6pace's Hub.trade_mult, off SiteManager.built)
 	if tl != "":
 		lines.append(tl)
-	if not Audio.can_sting():  # a song plays, or the music rests: the biggest reward still has a sound
-		Audio.play_turn("base_wake", 1.0, 0.0, "wake")
-	Audio.music_sting("wake")  # [v13goals] one sound for the moment (the thud went); [sound] a stinger of its own
+	if moment == null or not moment.begin(i):  # what its landmark does (planet/sites/wake/), with the stinger in it
+		WakeMoment.sting()
 	Objectives.quiet_until_ms = Time.get_ticks_msec() + 3000  # [clarity] ...so the finished "Wake base N" step plays no chime on top of it
 	HubPlan.opt_static("res://systems/tunes.gd", "play_moment", ["base_restored"])  # v6sound: a song for the moment, once one is marked
 	EventBus.shake_requested.emit(0.25)
 	# [v13goals] [calm] The wake was six toasts at once. One toast: the line, then what it gave on one row under it.
-	var head: String = tr("%s is awake. %s keeps cleaning after you leave.") % [HubPlan.landmark_name(planet, i), HubPlan.hub_name(planet, i)]
+	var head: String = WakeMoment.line(planet, i)
+	if head == "":
+		head = tr("%s is awake. %s keeps cleaning after you leave.") % [HubPlan.landmark_name(planet, i), HubPlan.hub_name(planet, i)]
 	# [clarity] The wake is one moment: one line. It says the base is awake and, under it, the one
 	# thing Lumi came for (the rocket piece). The row of everything else it gave (cubes, boosts, the
 	# trade line) ran over three more lines on the bar; the counters and the card show those.
@@ -447,8 +452,7 @@ func _update_levels() -> void:
 			continue
 		var share: float = sm.region_clean(i)
 		awake += 1
-		if planet == "verdance":
-			TownEvenings.note(i, share)
+		TownEvenings.note(i, share, planet)
 		if share >= 1.0:
 			clean += 1
 		var lv: int = 2
@@ -459,10 +463,12 @@ func _update_levels() -> void:
 		lv = clampi(lv, 2, 5)
 		if lv > sm.levels[i]:
 			sm.set_level(i, lv)
+			if moment:
+				moment.grown(i)
 			if i == site:
 				EventBus.toast.emit(tr("%s grows: level %d.") % [HubPlan.hub_name(planet, i), lv], "info")
-	if planet == "verdance" and not TownEvenings.peek(0).get("due", false):
-		TownEvenings.note(0, sm.region_clean(0))
+	if not TownEvenings.town(0, planet).is_empty() and not TownEvenings.peek(0).get("due", false):
+		TownEvenings.note(0, sm.region_clean(0), planet)
 	# Reuse the level survey, including side towns. Empty regions have zero
 	# share. Only the home region needs an extra count on this three-second tick.
 	_clean_yards = Vector2i.ZERO
@@ -554,8 +560,9 @@ var _harbour: Dictionary = {}
 
 ## After a visit, give the next local task and its price before the player flies back.
 func status_text(i: int) -> String:
-	if planet == "verdance" and TownEvenings.waiting(i):
-		return tr("All clean. The crew is waiting for you.")
+	var evening: String = TownEvenings.status(i, planet)
+	if evening != "":
+		return evening
 	if HubPlan.is_home(planet, i):
 		return tr("Home: %s%% clean") % HUD.fmt_area_pct(sm.region_clean(i))
 	if HubPlan.woken(i):

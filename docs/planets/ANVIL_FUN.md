@@ -49,21 +49,27 @@ Models alone: `fun/fun_preview.tscn -- --fun-look=PART --fun-shot=FILE`.
 world and continues. `tests/test_anvil_fun_base.gd` does the same with everything one base has (Switchback Yard,
 three times as fast). Both stand on `tests/fixtures/anvil_fun_world.gd`. Each part also has its own `tests/test_anvil_fun_<part>.gd`.
 
-## Before the second half can go in
+## Before the switched off parts can go in
 
-1. Use the shared systems and not a second copy: odd things through the finds the game already has, the
-   ten events through the game's own events (`systems/events.gd`), and compare the closing of a clean base
-   with the party for a finished town (`town_evenings`).
-2. Translate it: `tools/words/new/playtest-anvil-small.json` holds the first half only.
-   `tools/extract_strings.py` doesn't read `data/planets/anvil/fun/` yet (JSON_RULES).
-3. One open question: in a run of nine parts at one base the valve event once didn't take E. Alone, and in
-   a row with the other nine events, it did.
-4. The finds and the events were written when the company had closed forty years ago. In the story the
-   miners left three hundred years ago: read every number of years again.
-5. `life.gd` reads whole meshes back (`get_faces()`) while Lumi plays, which makes the game wait for the
-   graphics card. `counter.gd` did the same; a base's ground now keeps its heights (`Ground`, meta `heights`).
+1. Use the shared systems and not a second copy: odd things through the finds the game already has
+   (`story/odd_finds.gd`, Ochre's are the model), the ten events through the game's own events (`systems/events.gd`),
+   and compare the closing of a clean base with the party for a finished town (`story/town_evenings.gd`).
+   What wants to begin by itself asks `Surprises.on(world)` first.
+2. `spotless` needs `events`: it calls `fun.parts["events"]` for `ground_at`, `is_open` and `_anchor_points`, and is
+   a script error without it. Move those three into `fun_part.gd`, or switch both on together.
+3. Translate each part into `tools/words/new/`. `gardens.json` puts a landmark's name into Juno's five sentences
+   ("past the %s"), which gives wrong grammar in German, French and others: put the name in quotation marks there.
+4. One open question: in a run of nine parts at one base the valve event once didn't take E. Alone, and in
+   a row with the other nine events, it did. Not proven: `begin()` lists the taken places before it waits for
+   `place()`, so what is put up meanwhile can stand nearer and take E; or the valve had run out of steam (`blow_s`).
+5. The company left three hundred years ago. `events.json` still says "forty years" in three texts (balloon, and two
+   words of Juno's). The forty-one pranks in `finds.json` are a score and stay.
+6. `life.gd` reads whole meshes back (`_drawn_things()`, `get_faces()`) while Lumi plays, which makes the game wait
+   for the graphics card. A base's ground keeps its heights (`Ground`, meta `heights`); for the rest ask the solids.
+7. Leaving in the middle of an `await` on a node that goes with the base never comes back: poll `is_instance_valid()`
+   instead (`bowling.gd`, `_build()`), or a flag such as `_busy` stays set.
 
-## Still to do for the first half
+## Still to do for the parts in the game
 
 1. Play it for real: a whole planet has not been played with this, only single bases by a scripted player.
 2. Look at it: most stands and most wake shows were seen only as models.
