@@ -66,6 +66,7 @@ func test_low_has_the_right_parts_before_any_animation_or_ranking() -> void:
 			assert_not_null(part[2], kind + " remembers " + key)
 			assert_same(node.mesh, RobotVisual._mids.get(key), key)
 		assert_eq(fittings, 0 if kind == "keeper" else 2, kind)
+		assert_eq(PlanetRobots._face_eyes(v).size(), 2, kind)
 		if kind == "keeper":
 			for eye: MeshInstance3D in PlanetRobots._face_eyes(v):
 				assert_same(eye.mesh, RobotVisual._mids.get("eye_0500_open"))
@@ -81,7 +82,6 @@ func test_close_low_keeps_the_working_rig_and_high_restores_it() -> void:
 			Settings.quality = Settings.Quality.HIGH
 			var v := _bot(kind, look)
 			var label := kind + "/" + look
-			var before: int = _tris(v)
 			var head: Node3D = v._head
 			var eyes: Node3D = v._eye
 			var far_mesh: Mesh = v._far.mesh
@@ -95,6 +95,7 @@ func test_close_low_keeps_the_working_rig_and_high_restores_it() -> void:
 			v.nod()
 			PlanetRobots.feel(v, false, 0.02)
 			var expression: String = PlanetRobots.expression(v)
+			var before: int = _tris(v)
 			Settings.quality = Settings.Quality.LOW
 			v.show_middle(false)  # the closest robot under the camera
 			assert_true(v.middle, label)

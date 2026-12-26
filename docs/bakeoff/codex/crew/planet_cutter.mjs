@@ -57,6 +57,28 @@ function trim(m){
   if(m.far)return;
   for(const s of sides)m.box([s*558,639,0],[14,12,1100],"glow");
   m.box([0,641,-731],[490,12,9],"glow");
+  // Folded plate safety screen and two outboard locks on the skip.
+  // The raised portion is entirely aft of the drop point and the jib.
+  m.plate([0,0,720],[[-379,784],[379,784],[375,1001],[291,1129],[-291,1129],[-375,1001]],
+    36,"brushed");
+  m.box([0,1014,741],[539,149,18],"weave");
+  m.box([0,1112,720],[588,36,57],"slate");
+  m.box([0,1093,750],[333,17,12],"glow");
+  for(const s of sides){
+    m.plate([s*462,0,0],[[295,977],[707,940],[735,1147],[514,1106]],
+      59,"enamel",across);
+    m.beam([s*456,1084,701],[s*280,1084,701],59,59,"iron");
+    m.box([s*446,849,700],[80,350,84],"slate",m.near?12:0);
+    m.drum([s*486,1015,630],64,50,m.near?10:6,"iron",axle,"hub");
+    if(!m.near)continue;
+    m.box([s*209,910,741],[29,284,52],"iron");
+    m.box([s*433,850,747],[36,164,26],"stripe");
+    m.drum([s*506,1015,630],43,26,9,"brushed",[0,0,-90*s],"hub");
+    m.beam([s*518,707,353],[s*518,852,483],46,46,"iron");
+    m.beam([s*518,815,450],[s*518,1015,630],24,24,"zinc");
+    m.box([s*496,718,365],[117,74,87],"brushed",6);
+    m.hub([s*552,718,365],23,7,s);
+  }
 }
 function patch(m){
   if(m.far)return;

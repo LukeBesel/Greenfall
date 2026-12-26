@@ -119,7 +119,7 @@ static func build(v: RobotVisual) -> void:
 		if lk == "restored":
 			v._stencil(body, "SC-2", Vector3(0.486, 0.83, 0.5), Vector3(0, 90, 0), 44, Color(0.2, 0.18, 0.15, 0.9))
 		else:
-			rig.put(body, "trim", Vector3.ZERO, Vector3.ZERO, "glow", v._glow(Color(1.0, 0.7, 0.3), 2.0))
+			rig.fit(body, "trim", {"glow": v._glow(Color(1.0, 0.7, 0.3), 2.0)})
 
 	# --- Head: the family face on a neck where a driver would sit, turned to watch the saw ---
 	var neck := v._node(body, NECK)
