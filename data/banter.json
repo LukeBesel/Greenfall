@@ -97,6 +97,16 @@
     {"id": "anvil_ribbon", "planet": "anvil", "when": ["juno"], "beats": [{"juno": "I made you a bow out of steel ribbon."}, {"lumi": "I love it."}, {"juno": "Good. It won't come off."}]},
     {"id": "anvil_crane", "planet": "anvil", "when": ["juno", "full"], "beats": [{"lumi": "Can the crane at Coilworks lift anything?"}, {"juno": "Stay right there."}, {"lumi": "I was only asking."}]},
     {"id": "anvil_turntable", "planet": "anvil", "when": ["juno", "idle"], "beats": [{"lumi": "I'd like a turntable like the one in the yard."}, {"juno": "What for?"}, {"lumi": "To turn over in bed."}]},
-    {"id": "anvil_echo", "planet": "anvil", "when": ["juno", "greener"], "beats": [{"juno": "I could live in a cooling tower."}, {"lumi": "What about the echo?"}, {"juno": "We get along."}]}
+    {"id": "anvil_echo", "planet": "anvil", "when": ["juno", "greener"], "beats": [{"juno": "I could live in a cooling tower."}, {"lumi": "What about the echo?"}, {"juno": "We get along."}]},
+    {"id": "place_verdance_7", "when": ["juno", "near_verdance_7"], "react": true, "beats": [{"lumi": "How did they get the cab up on the Gantry Crane?"}, {"juno": "With a slightly taller crane."}]},
+    {"id": "place_verdance_5", "when": ["juno", "near_verdance_5"], "react": true, "beats": [{"lumi": "Can we still catch the Last Bus?"}, {"juno": "We've got time for a nap."}]},
+    {"id": "place_ochre_7", "when": ["juno", "near_ochre_7"], "react": true, "beats": [{"juno": "The Sun-Glass Flats used to be sand."}, {"lumi": "Someone left both suns on."}]},
+    {"id": "place_ochre_5", "when": ["juno", "near_ochre_5"], "react": true, "beats": [{"lumi": "How do you change a tyre on Haul Truck OH-7?"}, {"juno": "I'd change trucks."}]},
+    {"id": "place_tidewell_5", "when": ["juno", "near_tidewell_5"], "react": true, "beats": [{"lumi": "Who gets the night shift at the Bell Buoy?"}, {"juno": "The sea does."}]},
+    {"id": "place_tidewell_7", "when": ["juno", "near_tidewell_7"], "react": true, "beats": [{"juno": "Two tickets from Old Ferry Dock, please."}, {"lumi": "You go free. You're luggage."}]},
+    {"id": "place_rime_5", "when": ["juno", "near_rime_5"], "react": true, "beats": [{"lumi": "The Borehole just swallowed a bolt."}, {"juno": "How deep is it?"}, {"lumi": "I'm still listening."}]},
+    {"id": "place_rime_14", "when": ["juno", "near_rime_14"], "react": true, "beats": [{"juno": "The Weather Hut kept a log. Cold. Cold. Cold."}, {"lumi": "They could've used a stamp."}]},
+    {"id": "place_anvil_11", "when": ["juno", "near_anvil_11"], "react": true, "beats": [{"lumi": "The Great Funnel would make a good hat."}, {"juno": "Until it rains."}]},
+    {"id": "place_anvil_14", "when": ["juno", "near_anvil_14"], "react": true, "beats": [{"lumi": "Why build the Flue Bridge so high up?"}, {"juno": "The chimneys wanted to hold hands."}]}
   ]
 }

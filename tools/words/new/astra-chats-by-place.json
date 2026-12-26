@@ -1,0 +1,170 @@
+{
+  "How did they get the cab up on the Gantry Crane?": {
+    "de": "Wie haben sie die Kabine auf den Portalkran gehievt?",
+    "es": "¿Cómo subieron la cabina a la grúa pórtico?",
+    "fr": "Comment ils ont monté la cabine du pont roulant ?",
+    "ja": "ガントリークレーンの運転席、どうやってあそこまで上げたの？",
+    "pt_BR": "Como puseram a cabine lá em cima no guindaste de pórtico?",
+    "zh_CN": "龙门吊的驾驶室是怎么装上去的？"
+  },
+  "With a slightly taller crane.": {
+    "de": "Mit einem etwas höheren Kran.",
+    "es": "Con una grúa un poquito más alta.",
+    "fr": "Avec une grue un peu plus haute.",
+    "ja": "もう少し背の高いクレーンで。",
+    "pt_BR": "Com um guindaste um pouquinho mais alto.",
+    "zh_CN": "用一台稍微高一点的吊车。"
+  },
+  "Can we still catch the Last Bus?": {
+    "de": "Kriegen wir den letzten Bus noch?",
+    "es": "¿Llegamos a tiempo al último autobús?",
+    "fr": "On peut encore attraper le dernier bus ?",
+    "ja": "最終バス、まだ間に合う？",
+    "pt_BR": "Ainda dá pra pegar o último ônibus?",
+    "zh_CN": "我们还赶得上末班车吗？"
+  },
+  "We've got time for a nap.": {
+    "de": "Zeit für ein Nickerchen haben wir noch.",
+    "es": "Nos da tiempo a echar una siesta.",
+    "fr": "On a le temps de faire une sieste.",
+    "ja": "ひと眠りする時間もあるよ。",
+    "pt_BR": "Dá até pra tirar uma soneca.",
+    "zh_CN": "先睡一觉都来得及。"
+  },
+  "The Sun-Glass Flats used to be sand.": {
+    "de": "Die Sonnenglasebene war mal Sand.",
+    "es": "La Llanura de Vidrio Solar antes era arena.",
+    "fr": "Avant, la Plaine du Verre Solaire, c'était du sable.",
+    "ja": "太陽ガラスの平原も昔は砂だったんだよ。",
+    "pt_BR": "A Planície de Vidro Solar já foi só areia.",
+    "zh_CN": "日光玻璃平原以前全是沙子。"
+  },
+  "Someone left both suns on.": {
+    "de": "Da hat jemand beide Sonnen angelassen.",
+    "es": "Alguien se dejó los dos soles encendidos.",
+    "fr": "Quelqu'un a laissé les deux soleils allumés.",
+    "ja": "誰かが太陽を二つともつけっぱなしにしたんだ。",
+    "pt_BR": "Alguém deixou os dois sóis ligados.",
+    "zh_CN": "有人忘了关那两个太阳。"
+  },
+  "How do you change a tyre on Haul Truck OH-7?": {
+    "de": "Wie wechselt man am Muldenkipper OH-7 einen Reifen?",
+    "es": "¿Cómo le cambias una rueda al camión minero OH-7?",
+    "fr": "Comment tu changes un pneu du camion minier OH-7 ?",
+    "ja": "鉱山ダンプOH-7のタイヤ、どうやって替えるの？",
+    "pt_BR": "Como se troca um pneu do caminhão de mineração OH-7?",
+    "zh_CN": "矿用卡车 OH-7 的轮胎怎么换？"
+  },
+  "I'd change trucks.": {
+    "de": "Ich würde den Muldenkipper wechseln.",
+    "es": "Yo cambiaría de camión.",
+    "fr": "Moi, je changerais de camion.",
+    "ja": "ぼくならダンプを替えるよ。",
+    "pt_BR": "Eu trocaria de caminhão.",
+    "zh_CN": "要是我，直接换车。"
+  },
+  "Who gets the night shift at the Bell Buoy?": {
+    "de": "Wer hat an der Glockentonne Nachtschicht?",
+    "es": "¿A quién le toca el turno de noche en la boya de campana?",
+    "fr": "Qui prend le quart de nuit à la bouée à cloche ?",
+    "ja": "鐘付きブイの夜の当番は誰？",
+    "pt_BR": "Quem faz o turno da noite na boia de sino?",
+    "zh_CN": "钟浮标那边谁值夜班？"
+  },
+  "The sea does.": {
+    "de": "Das Meer.",
+    "es": "Al mar.",
+    "fr": "La mer.",
+    "ja": "海だよ。",
+    "pt_BR": "O mar.",
+    "zh_CN": "大海。"
+  },
+  "Two tickets from Old Ferry Dock, please.": {
+    "de": "Zwei Fahrkarten vom Alten Fähranleger, bitte.",
+    "es": "Dos billetes desde el Viejo Embarcadero, por favor.",
+    "fr": "Deux billets depuis l'Ancien Embarcadère, s'il vous plaît.",
+    "ja": "古い渡し場から二枚、お願いします。",
+    "pt_BR": "Duas passagens saindo do Antigo Cais da Balsa, por favor.",
+    "zh_CN": "两张从旧渡口出发的票，谢谢。"
+  },
+  "You go free. You're luggage.": {
+    "de": "Du fährst umsonst. Du bist Gepäck.",
+    "es": "Tú viajas gratis. Cuentas como equipaje.",
+    "fr": "Toi, c'est gratuit. Tu comptes comme bagage.",
+    "ja": "きみは荷物だから無料だよ。",
+    "pt_BR": "Você não paga. Vai como bagagem.",
+    "zh_CN": "你是行李，免票。"
+  },
+  "The Borehole just swallowed a bolt.": {
+    "de": "Das Bohrloch hat gerade eine Schraube verschluckt.",
+    "es": "El Pozo se acaba de tragar un tornillo.",
+    "fr": "Le Puits de forage vient d'avaler un boulon.",
+    "ja": "ボーリング坑にボルトが落ちちゃった。",
+    "pt_BR": "O Poço acabou de engolir um parafuso.",
+    "zh_CN": "钻井刚吞了一颗螺丝。"
+  },
+  "How deep is it?": {
+    "de": "Wie tief ist es?",
+    "es": "¿Qué profundidad tiene?",
+    "fr": "Il fait quelle profondeur ?",
+    "ja": "深さはどのくらい？",
+    "pt_BR": "Qual é a profundidade?",
+    "zh_CN": "有多深？"
+  },
+  "I'm still listening.": {
+    "de": "Ich lausche noch.",
+    "es": "Sigo escuchando.",
+    "fr": "J'écoute encore.",
+    "ja": "まだ音を待ってる。",
+    "pt_BR": "Ainda tô escutando.",
+    "zh_CN": "还在听呢。"
+  },
+  "The Weather Hut kept a log. Cold. Cold. Cold.": {
+    "de": "Im Buch der Wetterhütte steht immer nur kalt, kalt, kalt.",
+    "es": "El diario de la Caseta del Tiempo dice frío, frío, frío.",
+    "fr": "Le journal de l'Abri Météo dit froid, froid, froid.",
+    "ja": "気象観測小屋の記録だ。寒い。寒い。寒い。",
+    "pt_BR": "Olha o diário do Abrigo do Tempo. Frio. Frio. Frio.",
+    "zh_CN": "气象小屋有本日志。冷。冷。冷。"
+  },
+  "They could've used a stamp.": {
+    "de": "Ein Stempel hätte es auch getan.",
+    "es": "Con un sello les habría bastado.",
+    "fr": "Un tampon aurait suffi.",
+    "ja": "はんこ一つで足りたね。",
+    "pt_BR": "Era só usar um carimbo.",
+    "zh_CN": "刻个章就行了。"
+  },
+  "The Great Funnel would make a good hat.": {
+    "de": "Der Große Trichter gäbe einen guten Hut ab.",
+    "es": "El Gran Embudo sería un buen sombrero.",
+    "fr": "Le Grand Entonnoir ferait un beau chapeau.",
+    "ja": "大じょうご、いい帽子になりそう。",
+    "pt_BR": "O Grande Funil daria um belo chapéu.",
+    "zh_CN": "大漏斗倒是顶好帽子。"
+  },
+  "Until it rains.": {
+    "de": "Bis es regnet.",
+    "es": "Hasta que llueva.",
+    "fr": "Jusqu'à la première pluie.",
+    "ja": "雨が降るまではね。",
+    "pt_BR": "Até chover.",
+    "zh_CN": "下雨就知道了。"
+  },
+  "Why build the Flue Bridge so high up?": {
+    "de": "Warum ist die Schornsteinbrücke so weit oben?",
+    "es": "¿Por qué pusieron tan alto el puente de las chimeneas?",
+    "fr": "Pourquoi construire le pont des cheminées si haut ?",
+    "ja": "煙突の橋、どうしてあんなに高い所に？",
+    "pt_BR": "Por que fizeram a ponte das chaminés tão no alto?",
+    "zh_CN": "烟囱桥为什么架得那么高？"
+  },
+  "The chimneys wanted to hold hands.": {
+    "de": "Die Schornsteine wollten Händchen halten.",
+    "es": "Las chimeneas querían darse la mano.",
+    "fr": "Les cheminées voulaient se tenir la main.",
+    "ja": "煙突が手をつなぎたかったんだよ。",
+    "pt_BR": "As chaminés queriam dar as mãos.",
+    "zh_CN": "两根烟囱想牵手。"
+  }
+}
