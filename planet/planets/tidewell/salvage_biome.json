@@ -9,6 +9,10 @@
     {
       "field_model": "tidewell_net_bundle",
       "field_lie": 0
+    },
+    {
+      "field_model": "tidewell_line_tub",
+      "field_lie": 0
     }
   ],
   "lifebuoy": [

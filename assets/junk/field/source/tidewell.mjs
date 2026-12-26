@@ -361,6 +361,55 @@ function skegProp(m) {
   }
 }
 
+function lineTub(m) {
+  // Tapered longline basket with a chalk band, one split grip, two
+  // corks and a leader spilling down the side. Black tar on the foot.
+  const ember="pb85930", lip="pf2a453";
+  if (m.far) {
+    m.turn([0,0,0],[[0,185],[315,235],[359,247]],8,[ember,lip],[],net);
+    for (const s of pair) m.box([s*225,303,0],[87,61,134],tire);
+    return;
+  }
+  const n=m.choose(0,8,12,14);
+  if (m.low) {
+    m.turn([0,0,0],[[0,183],[259,220],[294,225],[331,229],[336,245],
+      [363,243],[365,216],[320,208]],n,[ember,chalk,ember,red,lip,lip,ember],[],net);
+    for(const s of pair)m.box([s*235,309,0],[87,65,154],tire);
+    m.tube([[104,306,38],[157,393,125],[181,378,201],[172,204,212]],14,3,rope);
+    m.drum([-61,335,55],63,114,5,yellow,[47,-21,64],red);
+    m.drum([-85,330,-87],51,143,5,sun,axle);
+    return;
+  }
+  m.turn([0,0,0],[[0,178],[20,184],[31,178],[257,220],[294,227],[332,233],
+    [335,247],[361,245],[363,222],[313,211]],
+    n,[tar,red,ember,chalk,ember,red,lip,sun,red],[],net);
+  for(const s of pair) {
+    m.box([s*224,300,0],[37,65,171],red);
+    m.box([s*240,302,0],[18,41,143],dark);
+    m.box([s*246,328,0],[61,25,163],tire,0,[s<0?8:0,0,0]);
+  }
+  // A turn and a half of green tarred line. Keep a short end attached
+  // where it crosses the lip and meets the weathered rope.
+  const turns=each(m.near?16:11,i=>{
+    const a=2*Math.PI*i/(m.near?10:7),r=182-6*i;
+    return [Math.cos(a)*r,310+i*1.7,Math.sin(a)*r];
+  });
+  m.tube(turns,27,m.near?4:3,web);
+  m.tube([[66,336,28],[126,367,103],[168,386,155],[182,369,199],[175,196,200],
+    [132,102,194]],13,4,rope);
+  m.drum([-58,344,55],52,128,6,yellow,[18,19,65],red);
+  m.drum([-82,339,-84],42,135,5,sun,[9,-16,79],tar);
+  if(!m.near)return;
+  m.tube([[176,187,198],[137,139,211],[79,136,237],[54,191,228],
+    [42,345,258],[26,391,202],[18,328,154]],10,4,rope);
+  m.drum([134,109,196],22,58,5,iron,[20,8,-24],zinc);
+  m.box([-14,171,201],[135,93,22],paper,0,[10,0,-4]);
+  m.stamp([-14,169,213],117,78,ink.tag,paper,[10,0,-4]);
+  m.drum([13,353,8],28,118,5,chalk,[7,-12,58],red);
+  for (const s of pair) for(const k of pair)
+    m.box([s*244,302,k*79],[46,62,20],ember);
+}
+
 const parts={
   tidewell_crab_pot: crabPot,
   tidewell_net_bundle: netBundle,
@@ -368,7 +417,8 @@ const parts={
   tidewell_hull_port: hullPort,
   tidewell_mooring_line: mooringLine,
   tidewell_fish_box: fishBox,
-  tidewell_skeg_prop: skegProp
+  tidewell_skeg_prop: skegProp,
+  tidewell_line_tub: lineTub
 };
 
 const pack = models(parts);
