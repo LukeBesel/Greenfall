@@ -465,9 +465,9 @@ static func _shaft(m: Mount) -> void:
 	m.box(m.fixed, "timber2", Vector3(2.54, 11.126, -0.26), Vector3(1.68, 0.22, 1.24))
 	m.box(m.fixed, "timber", Vector3(2.81, 12.84, -0.26), Vector3(0.28, 3.62, 0.29))
 	m.pipe(m.fixed, "steel", Vector3(1.96, 11.14, -0.75), Vector3(2.81, 12.86, -0.26), 0.091, 6)
-	m.pipe(m.fixed, "timber2", Vector3(1.53, 10.4, -0.75), Vector3(3.21, 11.12, -0.75), 0.134, 4)
+	m.pipe(m.fixed, "timber2", Vector3(1.59, 9.66, -0.75), Vector3(3.21, 11.12, -0.75), 0.134, 4)
 	m.pipe(m.fixed, "steel", Vector3(1.96, 11.14, 0.23), Vector3(2.81, 12.86, -0.26), 0.091, 6)
-	m.pipe(m.fixed, "timber2", Vector3(1.53, 10.4, 0.23), Vector3(3.21, 11.12, 0.23), 0.134, 4)
+	m.pipe(m.fixed, "timber2", Vector3(1.59, 9.66, 0.23), Vector3(3.21, 11.12, 0.23), 0.134, 4)
 	m.box(m.fixed, "navy", Vector3(2.81, 11.43, -0.26), Vector3(0.39, 0.56, 0.38))
 	m.pipe(m.fixed, "steel", Vector3(2.81, 14.39, -0.194), Vector3(2.81, 14.39, 0.126), 0.455, 14)
 	m.box(m.fixed, "red", Vector3(4.145, 15.224, 0.15), Vector3(3.67, 0.57, 0.17), Vector3(0, 0, 32))
@@ -481,6 +481,7 @@ static func _shaft(m: Mount) -> void:
 	m.pipe(m.awake, "lamp_warm", Vector3(2.81, 13.01, 0.275), Vector3(2.81, 13.01, 0.355), 0.132, 14)
 	m.box(m.frozen, "snow", Vector3(4.19, 15.651, 0.122), Vector3(2.85, 0.149, 0.24), Vector3(0, 0, 32))
 	m.box(m.future, "cream", Vector3(2.81, 12.12, -0.26), Vector3(0.33, 0.85, 0.34))
+	m.pipe(m.fixed, "timber2", Vector3(1.59, 9.66, -1.64), Vector3(1.59, 9.66, 1.64), 0.133, 5)
 
 
 ## Ferry Lantern. Twin foghorns and a diamond daymark face the ice crossing, away from the ladder.
