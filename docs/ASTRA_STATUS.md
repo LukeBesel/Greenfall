@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 04:54 UTC
+26 December 2026 · 04:58 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -14,7 +14,7 @@
 | A7 · rime-bases-a | `team/astra-rime-bases-a` | blocked | — | Read kit, source and archived plates only. No edits. | Waiting for game access per new orders. | None |
 | G6 · wakes-ochre | `team/astra-wakes-ochre` · [91e726e37](https://github.com/LukeBesel/Greenfall/commit/91e726e37dc6699f983414d6330ab33f85760650) | UNFINISHED | [#453](https://github.com/LukeBesel/Greenfall/pull/453) | 7 IDs, 7 act scripts and 84 translations checked, including glyphs. Main agent read all lines. | Second helper reading next. Run shared suites, Python localization and in-game checks with 9d09f69cb. | None |
 | G7 · wakes-tidewell | `team/astra-wakes-tidewell` | claimed | — | None, starting at `2ce3a69e4` | `tests/test_wakes_bases.gd` passes; each act seen drawn | None |
-| G8 · wakes-rime | `team/astra-wakes-rime` | claimed | — | None, starting at `2ce3a69e4` | `tests/test_wakes_bases.gd` passes; each act seen drawn | None |
+| G8 · wakes-rime | `team/astra-wakes-rime` · [78ac6950b](https://github.com/LukeBesel/Greenfall/commit/78ac6950bb5894b4984d80ba1fbebdac12062e53) | UNFINISHED | [#454](https://github.com/LukeBesel/Greenfall/pull/454) | 15 bases, 19 act options, both ramp transforms and 180 translations checked against sources and fonts. | Second reader pending. Run shared suites, localization and in-game checks, especially Ice Road Halt. | None |
 | G9 · wakes-anvil | `team/astra-wakes-anvil` · [b25b962ec](https://github.com/LukeBesel/Greenfall/commit/b25b962ec0b0d446795e75c7e18a396c683b02c4) | UNFINISHED | [#452](https://github.com/LukeBesel/Greenfall/pull/452) | 19 sites matched to 19 existing shows. Words only. Checked 38 texts and 228 translations including both CJK font tables. | Second reader pending. Shared wake suites, localization pipeline and in-game checks not run. | Shared wake player 9d09f69cb missing at 2ce3a69e4. Please integrate once for G6–G9. |
 | G13 · marks-ochre | `team/astra-marks-ochre` | claimed | — | None, starting at `2ce3a69e4` | All marks run in a test and are seen drawn | None |
 
