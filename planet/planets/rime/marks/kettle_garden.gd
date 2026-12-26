@@ -39,7 +39,7 @@ func stand() -> void:
 		p.add(["paint:#f2c14e", "paint:#e98aa0", "paint:#f5f2ec"][k % 3], KitMesh.lathe(PackedVector3Array([Vector3(0, -0.012, 0), Vector3(0.03, 0.0, 0), Vector3(0.055, 0.03, 0), Vector3(0.02, 0.02, 0), Vector3(0, 0.03, 0)]), 8), KitMesh.look_y(head, Vector3.UP + out * 0.7))
 	shown(p, _pot)
 	var g: KitMesh.Builder = Road.kit(437)
-	Props.turned(g, "glass", Transform3D(Basis(), Vector3(0, 0.8, 0)), [Vector3(0.39, 0, 0), Vector3(0.39, 0.5, 0), Vector3(0.33, 0.74, 0), Vector3(0.19, 0.89, 0), Vector3(0, 0.94, 0)], 22)
+	Props.turned(g, "glasshouse", Transform3D(Basis(), Vector3(0, 0.8, 0)), [Vector3(0.39, 0, 0), Vector3(0.39, 0.5, 0), Vector3(0.33, 0.74, 0), Vector3(0.19, 0.89, 0), Vector3(0, 0.94, 0)], 22)
 	g.rod("steel", Vector3(0, 1.73, 0), Vector3(0, 1.8, 0), 0.035, 8)
 	shown(g, null, false)
 	solid(at, Vector3(1.1, 1.6, 0.8))
