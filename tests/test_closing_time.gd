@@ -118,6 +118,27 @@ func test_reduced_motion_and_a_single_long_frame_share_the_same_final_pose() -> 
 			assert_eq(_pose(e.act._dusk), still, "skipped to the end of %s" % sign._kind)
 
 
+func test_packing_up_for_a_storm_leaves_one_idle_sign_for_the_returning_crew() -> void:
+	Settings.reduced_motion = false
+	for planet: String in SITES:
+		for site: int in SITES[planet]:
+			GameState.flags = {}
+			var e := _up(planet, site, true)
+			TownEvenings.note(site, 0.5, planet)
+			var sign := e.act._dusk
+			var first := _pose(sign)
+			e._pack_up()
+			assert_null(e.party)
+			assert_true(TownEvenings.waiting(site))
+			assert_same(e.trace.get_node("ClosingTime"), sign)
+			e.party = e.act.party()
+			e.add_child(e.party)
+			e._animate(0.1)
+			assert_eq(_pose(sign), first)
+			assert_eq(e.find_children("ClosingTime", "Node3D", true, false).size(), 1)
+			assert_false(e._photo().visible)
+
+
 func test_both_quality_levels_stay_over_the_existing_stands() -> void:
 	for planet: String in SITES:
 		for site: int in SITES[planet]:

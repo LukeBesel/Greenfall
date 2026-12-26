@@ -129,7 +129,7 @@ func _last_take() -> void:
 				_disc(wheel, pos + Vector3.BACK * 0.01, 0.059, 0.011, IRON)
 		_disc(wheel, Vector3(0, 0, 0.074), 0.077, 0.124, BRASS)
 		_piece("Feed" if side < 0.0 else "TakeUp", hub, wheel)
-	P._rod(_parts, Vector3(-1.536, 0.943, 0.051), Vector3(1.536, 0.943, 0.051), 0.017, SLATE)
+	P._rod(_parts, Vector3(-1.536, 0.943, 0.058), Vector3(1.536, 0.943, 0.058), 0.017, SLATE)
 	_box(_parts, Vector3(0, 0.331, 0.184), Vector3(1.85, 0.271, 0.136), IRON)
 	for side: float in [-1.0, 1.0]:
 		_box(_parts, Vector3(side * 0.75, 0.202, 0.093), Vector3(0.145, 0.09, 0.236), OXIDE)
