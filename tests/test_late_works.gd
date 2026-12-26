@@ -49,9 +49,11 @@ func _late() -> LateWorks:
 
 
 func test_the_data_has_what_every_work_needs() -> void:
-	for planet: String in LateWorks._cfg.get("planets", {PLANET: {}}):
+	for planet: String in ["ochre", "tidewell", "rime", "anvil"]:
 		var ids: Array[String] = []
-		for d: Dictionary in LateWorks.defs(planet):
+		var works := LateWorks.defs(planet)
+		assert_false(works.is_empty(), planet + " has late works")
+		for d: Dictionary in works:
 			var id: String = d["id"]
 			assert_false(id in ids, "%s once" % id)
 			for key: String in ["name", "desc", "model", "pos", "size", "board", "sketch", "stages"]:
@@ -59,6 +61,7 @@ func test_the_data_has_what_every_work_needs() -> void:
 			assert_true(str(d["model"]).begins_with("res://planet/late/%s/" % planet), "%s: its own planet's model" % id)
 			assert_eq(int(d["base"]), 0)
 			var last := 0.0
+			assert_false((d["stages"] as Array).is_empty(), id + " has stages")
 			for s: Dictionary in d["stages"]:
 				for key: String in ["name", "desc", "caption"]:
 					assert_ne(str(s.get(key, "")), "", "%s: %s" % [id, key])

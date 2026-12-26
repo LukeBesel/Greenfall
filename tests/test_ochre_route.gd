@@ -396,7 +396,7 @@ func test_chapters_start_at_real_steps_in_order() -> void:
 
 func test_merged_chapters_put_every_step_in_the_right_one() -> void:
 	if Chapters.list("ochre").is_empty():
-		pass_test("data/chapters.json has no Ochre block yet (story.patch not merged)")
+		fail_test("Ochre's chapters did not load")
 		return
 	assert_eq(Chapters.list("ochre"), Economy.read_json(OWN + "chapters.json")["chapters"], "the merged block is the one written here")
 	var steps: Array = _ids(_chain())
@@ -404,6 +404,7 @@ func test_merged_chapters_put_every_step_in_the_right_one() -> void:
 		"ochre_green": 3, "hub_fly_4": 4, "ochre_power": 4, "hub_wake_6": 5, "ochre_charge": 5, "hub_wake_8": 6, "ochre_exit": 9,
 		"ochre_lamp_1": 7, "ochre_road_bench": 7, "ochre_base5": 8, "ochre_switch": 8, "ochre_haul_call": 9, "ochre_garden": 9}
 	for id: String in want:
+		assert_has(steps, id)
 		assert_eq(Chapters.of_step(steps.find(id), steps, "ochre"), int(want[id]), "%s is in chapter %d" % [id, int(want[id]) + 1])
 	assert_eq(Chapters.label(1, "ochre"), "Chapter 2 · The Fallen Wheel")
 

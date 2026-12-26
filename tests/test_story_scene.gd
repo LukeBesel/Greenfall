@@ -92,6 +92,15 @@ func _vision() -> VisionPlayer:
 	return p
 
 
+# Put the replay site within reach for this call only, without moving Lumi.
+func _can_replay_here(intro: Intro) -> bool:
+	var old_site := intro._site
+	intro._site = _world.get("patch") as Node3D
+	var allowed := intro.can_replay()
+	intro._site = old_site
+	return allowed
+
+
 func test_no_film_or_beat_starts_over_a_vision() -> void:
 	var hd: HomewardDirector = HomewardDirector.of(_world)
 	var cc: CoreCharge = _world.get("core_charge")
@@ -99,6 +108,11 @@ func test_no_film_or_beat_starts_over_a_vision() -> void:
 	await _wait(func() -> bool: return hd._quiet() and cc._quiet(), 20.0)
 	assert_true(hd._quiet(), "quiet before")
 	assert_true(cc._quiet(), "quiet before")
+	var intro := _world.get("intro") as Intro
+	if intro == null:
+		fail_test("the opening replay is missing")
+		return
+	assert_true(_can_replay_here(intro), "replay available before the vision")
 	await _vision()
 	assert_false(hd._quiet(), "the ending, the restored moments and the letters wait")
 	assert_false(cc._quiet(), "the Bloom Core memories wait")
@@ -108,7 +122,7 @@ func test_no_film_or_beat_starts_over_a_vision() -> void:
 	assert_null(film, "the ending does not begin behind the picture")
 	if film:
 		film.free()
-	assert_false((_world.get("intro") as Intro).can_replay() if _world.get("intro") is Intro else false)
+	assert_false(_can_replay_here(intro), "the vision blocks even a nearby replay")
 
 
 func test_no_vision_starts_over_a_film() -> void:

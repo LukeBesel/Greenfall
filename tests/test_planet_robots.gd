@@ -174,7 +174,7 @@ func test_every_planet_body_builds_and_animates_in_every_look() -> void:
 
 func test_rebuild_to_a_verdance_type_drops_the_body_script() -> void:
 	if PlanetRobots.body("frost_plow") == null:
-		pending("frost_plow body not written yet")
+		fail_test("the Frost Plow body is missing")
 		return
 	var v := RobotVisual.new()
 	add_child(v)
@@ -254,7 +254,7 @@ func _eye_mesh_is(v: RobotVisual, ex: String) -> bool:
 
 func test_family_face_eyes_follow_nod_work_and_rest() -> void:
 	if PlanetRobots.body("frost_plow") == null:
-		pending("frost_plow body not written yet")
+		fail_test("the Frost Plow body is missing")
 		return
 	var v: RobotVisual = _face_bot()
 	var eyes: Array = v.get_meta("face_eyes", [])
@@ -315,7 +315,7 @@ func test_family_face_eyes_follow_nod_work_and_rest() -> void:
 
 func test_family_face_eyes_look_with_the_head() -> void:
 	if PlanetRobots.body("frost_plow") == null:
-		pending("frost_plow body not written yet")
+		fail_test("the Frost Plow body is missing")
 		return
 	var v: RobotVisual = _face_bot()
 	var eye: Node3D = (v.get_meta("face_eyes")[0] as Node3D).get_parent()
@@ -357,7 +357,7 @@ func test_a_robot_without_the_family_face_is_untouched() -> void:
 
 func test_rebuild_drops_a_stale_face() -> void:
 	if PlanetRobots.body("frost_plow") == null:
-		pending("frost_plow body not written yet")
+		fail_test("the Frost Plow body is missing")
 		return
 	var v: RobotVisual = _face_bot()
 	var old: Array = v.get_meta("face_eyes")

@@ -233,12 +233,14 @@ func test_it_can_be_built_a_piece_a_frame() -> void:
 	# And one that is freed in the middle just stops.
 	var gone := Node3D.new()
 	add_child(gone)
-	AnvilFinish.build(gone, {"in_pieces": true}).raise()
+	var interrupted := AnvilFinish.build(gone, {"in_pieces": true})
+	interrupted.raise()
 	await get_tree().process_frame
+	assert_false(interrupted.stands, "the set is still going up")
 	gone.free()
 	await get_tree().process_frame
 	await get_tree().process_frame
-	assert_true(true, "no error")
+	assert_false(is_instance_valid(interrupted), "the unfinished set went away with its owner")
 
 
 func test_reduced_motion_holds_the_camera_still() -> void:

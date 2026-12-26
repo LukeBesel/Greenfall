@@ -140,28 +140,42 @@ func test_nobody_speaks_of_juno_before_he_is_found() -> void:
 
 
 func test_wren_names_juno_when_the_card_does() -> void:
+	var matched := 0
 	for step: Dictionary in Economy.read_json("res://data/objectives.json")["objectives"]:
 		if step["id"] == "glim":
+			matched += 1
 			assert_string_contains(str(step["text"]), "Juno")
 			assert_string_contains(str(step["lines"][0]), "Juno")
+	assert_eq(matched, 1, "Juno's card")
 
 
 func test_auto_scan_promises_no_interval_it_does_not_keep() -> void:
+	var matched := 0
 	for tool_def: Dictionary in Economy.read_json("res://data/glim.json")["tracks"]:
 		if tool_def["id"] == "auto":
+			matched += 1
 			assert_false("few seconds" in str(tool_def["desc"]))
 			var every: Array = tool_def["values"].slice(1).map(func(v: Dictionary) -> float: return v["every"])
+			assert_gt(every.size(), 1, "at least two scan intervals to compare")
 			for i: int in range(1, every.size()):
 				assert_lt(every[i], every[i - 1], "each level scans more often")
+	assert_eq(matched, 1, "automatic scan track")
 
 
 func test_words_that_ran_ahead_of_the_player() -> void:
 	var pot := FileAccess.get_file_as_string("res://locale/greenfall.pot")
+	assert_false(pot.is_empty(), "the translation template loaded")
 	assert_false("keeps cleaning when you fly on" in pot, "the first base is woken before there is a rocket")
 	assert_false("WREN reaches you through the signal tower. Each level makes her clearer." in pot, "WREN is he (Lucas's rule)")
+	var drives := 0
+	var cleanups := 0
 	for goal: Dictionary in Economy.read_json("res://data/goals.json")["goals"]:
 		if goal["id"] == "home_drive_5":
+			drives += 1
 			assert_string_contains(str(goal["short"]), "Orbital")
 			assert_string_contains(str(goal["text"]), "Orbital")
 		if goal["type"] == "planet_pct":  # the receipt (_complete_goal) uses the card's own words
+			cleanups += 1
 			assert_string_contains(Objectives.task_title(goal), tr("Clean %d%% of base areas") % roundi(float(goal["target"]) * 100.0))
+	assert_eq(drives, 1, "Orbital drive card")
+	assert_gt(cleanups, 0, "percentage cards")
