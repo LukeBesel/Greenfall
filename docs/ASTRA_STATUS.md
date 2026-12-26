@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 14:20 UTC
+26 December 2026 · 14:21 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -163,7 +163,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G162 · film-words | `team/astra-film-words` | claimed | — | None, starting at `a09c4e92a` | A table: line, seconds, characters per second in seven languages | None |
 | G163 · help-calls | `team/astra-help-calls` | claimed | — | None, starting at `a09c4e92a` | By state: sign, words, way out | None |
 | G165 · test-names | `team/astra-test-names` | claimed | — | None, starting at `a09c4e92a` | Say for each how you made it fail by reading | None |
-| G169 · race-lines-in | `team/astra-race-lines-in` | claimed | — | None, starting at `d73ef273f` | Test: won, retry, abandoned, a second race at once, speech off, no signal yet. No line delays the countdown | None |
+| G169 · race-lines-in | `team/astra-race-lines-in` · [6f4b3c5a1](https://github.com/LukeBesel/Greenfall/commit/6f4b3c5a123a71e0f5408829d5b0e9177fb073ad) | CODE READY | [#613](https://github.com/LukeBesel/Greenfall/pull/613) | Two readers. Compared all 252 texts with the accepted data, checked 12 courses, speaker map, fonts, placeholders, UID, five call-site additions and six packaging filters. 14 GUT cases added. | Import and GUT, extraction and check.py, real ride, pause and return paths, quit/load, both qualities and renderers and captures pending. | None |
 | G177 · own-bale-words | `team/astra-own-bale-words` · [06bd6656d](https://github.com/LukeBesel/Greenfall/commit/06bd6656df673eebe00324d3ebdcf79c2ef91e4d) | CODE READY | [#612](https://github.com/LukeBesel/Greenfall/pull/612) | Two readers. Checked five rates, 10,240 modeled welcome schedules and 24 translations. Added WREN output, silent tower, repeat, return and rate override checks. Updated both Rime counts while preserving the original lines. | Extraction, check.py, import, welcome and economy suites, actual first landing, quit/load and planet return, both qualities and renderers, translated captures pending. | None |
 | G171 · album-dpad | `team/astra-album-dpad` | claimed | — | None, starting at `d73ef273f` | Test: walk through every button of the page with ui_left, ui_right, ui_up and ui_down | None |
 | G172 · letter-over-line | `team/astra-letter-over-line` | claimed | — | None, starting at `d73ef273f` | Test: line on, letter due; letter on, line due; nothing is lost | None |
