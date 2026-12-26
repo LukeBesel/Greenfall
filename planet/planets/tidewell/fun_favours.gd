@@ -12,7 +12,7 @@ extends "res://planet/planets/tidewell/fun_part.gd"
 ## fun_favours_words.gd; looks: fun_favours_props.gd, fun_favours_props_b.gd.
 ## Saved in mine(): {"open": id, "clock": s to the next one asked, "idle": s since the open one was
 ## touched, "asked": [id..], "thanks": [id..] still to be said, "boards": {site: [x, y, z]},
-## "favs": {id: {"read", "begun", "done", "at": [x, y, z], ..the play's own}}}.
+## "favs": {id: {"read", "begun", "done", "paid": {"salt", "parts"}, "at": [x, y, z], ..the play's own}}}.
 ##
 ## Lumi can be gone at any second, also while a thing is being put up. Whatever waits compares _visit
 ## first, and a play that is freed never comes back from its lay_out(): left() alone frees the way.
@@ -317,11 +317,29 @@ func _open(fav: String) -> void:
 func _read(fav: String) -> void:
 	var w: Dictionary = Words.of(fav)
 	if is_done(fav):
-		fun.page(tr("A DRAWING"), str(w["title"]), tr("A small robot with very long arms, in ink and boat paint. Under it, in careful letters, a thank you."), "drawing")
+		fun.page(tr("A DRAWING"), str(w["title"]), _drawing(fav), "drawing")
 		return
 	state_of(fav)["read"] = true
 	_open(fav)
 	fun.page(tr("A FAVOUR"), str(w["title"]), str(w["body"]))
+
+
+## Keep old drawings as they were. Reopening a board must never price a past favour at today's rate.
+func _drawing(fav: String) -> String:
+	var drawing: String = tr("A small robot with very long arms, in ink and boat paint. Under it, in careful letters, a thank you.")
+	var paid: Variant = state_of(fav).get("paid")
+	if not paid is Dictionary:
+		return drawing
+	var salt: Variant = paid.get("salt")
+	var parts: Variant = paid.get("parts")
+	if not (salt is float or salt is int) or not (parts is float or parts is int):
+		return drawing
+	if not is_finite(float(salt)) or float(salt) <= 0.0 or not is_finite(float(parts)) or float(parts) < 0.0:
+		return drawing
+	var line: String = tr("Paid") + "  " + L10nFmt.amount("cubes", float(salt), true, Fun.PLANET, true)
+	if float(parts) > 0.0:
+		line += "  " + L10nFmt.reward("parts", int(parts))
+	return drawing + "\n\n" + line
 
 
 ## A favour is done: paid here and nowhere else, once. gift_at: where the thank-you is shown.
@@ -334,7 +352,11 @@ func finish(fav: String, gift_at: Vector3) -> void:
 		m["open"] = ""
 	m["clock"] = float(cfg["gap_s"])
 	_list("thanks").append(fav)
-	fun.gift(gift_at, float(cfg["plays"][fav]["gift_s"]), int(cfg["plays"][fav]["parts"]))
+	var income_s: float = float(cfg["plays"][fav]["gift_s"])
+	var parts_n: int = int(cfg["plays"][fav]["parts"])
+	# gift() returns nothing. Take its exact quote on the same tick, before any wallet listener runs.
+	state_of(fav)["paid"] = {"salt": WorldEvents.progress_cubes(income_s), "parts": parts_n}
+	fun.gift(gift_at, income_s, parts_n)
 	fun.spoke(5.0)
 	if is_instance_valid(_board):
 		_dress_board(fav)

@@ -4015,7 +4015,7 @@ msgstr "月じゅうに聞こえる大きさだ。"
 msgid "start this board again"
 msgstr "この盤をやり直す"
 
-#: planet/planets/rime/tales/hall.gd:134 planet/planets/tidewell/fun_favours.gd:197 planet/planets/tidewell/fun_favours.gd:630
+#: planet/planets/rime/tales/hall.gd:134 planet/planets/tidewell/fun_favours.gd:197 planet/planets/tidewell/fun_favours.gd:652
 msgid "read the note"
 msgstr "メモを読む"
 
@@ -4767,7 +4767,7 @@ msgstr "石板には「まだ瓶が来ない場所：%s」と書いてある。"
 msgid "BOTTLE %d OF %d"
 msgstr "瓶 %d / %d"
 
-#: planet/planets/tidewell/fun_favours.gd:197 planet/planets/tidewell/fun_favours.gd:604
+#: planet/planets/tidewell/fun_favours.gd:197 planet/planets/tidewell/fun_favours.gd:626
 msgid "look at the drawing"
 msgstr "絵を見る"
 
@@ -4779,13 +4779,17 @@ msgstr "オレンジの旗を探して。着陸場のそばにメモがあるよ
 msgid "A DRAWING"
 msgstr "一枚の絵"
 
-#: planet/planets/tidewell/fun_favours.gd:320
-msgid "A small robot with very long arms, in ink and boat paint. Under it, in careful letters, a thank you."
-msgstr "インクと船のペンキで描いた、腕の長い小さなロボット。下に丁寧な字で「ありがとう」。"
-
 #: planet/planets/tidewell/fun_favours.gd:324
 msgid "A FAVOUR"
 msgstr "お願い"
+
+#: planet/planets/tidewell/fun_favours.gd:329
+msgid "A small robot with very long arms, in ink and boat paint. Under it, in careful letters, a thank you."
+msgstr "インクと船のペンキで描いた、腕の長い小さなロボット。下に丁寧な字で「ありがとう」。"
+
+#: planet/planets/tidewell/fun_favours.gd:339 tools/audit_fabricator.gd:166 ui/fabricator_panel.gd:29
+msgid "Paid"
+msgstr "支払済み"
 
 #: planet/planets/tidewell/fun_favours_bottles.gd:61 planet/planets/tidewell/fun_favours_bottles.gd:170 ui/tidewell_favour_guide.gd:55
 msgid "crank the horn"
@@ -12157,10 +12161,6 @@ msgstr "%s：%sが完成した。"
 #: tools/audit_fabricator.gd:114 ui/bench_bots.gd:614
 msgid "Recent deliveries"
 msgstr "最近の配送"
-
-#: tools/audit_fabricator.gd:166 ui/fabricator_panel.gd:29
-msgid "Paid"
-msgstr "支払済み"
 
 #: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:1094
 #: ui/bench_lists.gd:526 ui/fabricator_panel.gd:485
