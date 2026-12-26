@@ -9830,11 +9830,11 @@ msgstr "Lumi？そこにいたんだね。Verdanceの重力は計算よりも強
 msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
 msgstr "軌道に乗るには強化フレーム、誘導システム、燃料電池、スラスターが必要だよ。短い距離を飛んで一つずつ集めよう。"
 
-#: story/wren.gd:422
+#: story/wren.gd:433
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr "軌道上までクルーの音が届いたよ、Lumi。今、ヤードのはかりが鳴った。"
 
-#: story/wren.gd:431
+#: story/wren.gd:442
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Lumi、最初の草の芽を覚えてる？今のマップを見てみて[%s]。"
 
@@ -10498,11 +10498,11 @@ msgstr "Verdanceの着陸ヤードで作る"
 msgid "Rocket drive built: %s."
 msgstr "ロケットのドライブが完成：%s。"
 
-#: systems/homeward_director.gd:634
+#: systems/homeward_director.gd:638
 msgid "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps."
 msgstr "表面のゴミはなくなった。残りはもっと深いところにあるから、どのロボットも前より時間がかかる。それでも、新しいロボットが増えればちゃんと助けになる。"
 
-#: systems/homeward_director.gd:679
+#: systems/homeward_director.gd:683
 msgid "Codex  [%s]"
 msgstr "図鑑  [%s]"
 
@@ -10510,35 +10510,35 @@ msgstr "図鑑  [%s]"
 msgid "Intercepted: %s"
 msgstr "傍受：%s"
 
-#: systems/homeward_director.gd:781 ui/bench_bots.gd:482
+#: systems/homeward_director.gd:811 ui/bench_bots.gd:482
 msgid "%s: %s"
 msgstr "%s：%s"
 
-#: systems/homeward_director.gd:864
+#: systems/homeward_director.gd:894
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr "Lumi、帰れるように灯りを一つ残しておいたよ。きみは五つの星をまるごと照らしたんだね。"
 
-#: systems/homeward_director.gd:865
+#: systems/homeward_director.gd:895
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "Lumi、帰れるように灯りを一つ残しておいたよ。きみは星をまるごと照らしたんだね。"
 
-#: systems/homeward_director.gd:986
+#: systems/homeward_director.gd:1016
 msgid "%s is restored. System: %d%%."
 msgstr "%sがよみがえった。星系：%d%%。"
 
-#: systems/homeward_director.gd:989
+#: systems/homeward_director.gd:1019
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "遺物：%s。選べる家宝 +1（アークブリッジ）。"
 
-#: systems/homeward_director.gd:1261
+#: systems/homeward_director.gd:1304
 msgid "E   launch home"
 msgstr "E   故郷へ飛び立つ"
 
-#: systems/homeward_director.gd:1261
+#: systems/homeward_director.gd:1304
 msgid "E   plant the last seed"
 msgstr "E   最後の種を植える"
 
-#: systems/homeward_director.gd:1283
+#: systems/homeward_director.gd:1326
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "最後の種が土に入った。準備は全部できた。もう一度ここで{interact}を押すと、故郷へ飛び立つ。"
 

@@ -9414,11 +9414,11 @@ msgstr ""
 msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
 msgstr ""
 
-#: story/wren.gd:422
+#: story/wren.gd:433
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr ""
 
-#: story/wren.gd:431
+#: story/wren.gd:442
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr ""
 
@@ -10082,11 +10082,11 @@ msgstr ""
 msgid "Rocket drive built: %s."
 msgstr ""
 
-#: systems/homeward_director.gd:634
+#: systems/homeward_director.gd:638
 msgid "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps."
 msgstr ""
 
-#: systems/homeward_director.gd:679
+#: systems/homeward_director.gd:683
 msgid "Codex  [%s]"
 msgstr ""
 
@@ -10094,35 +10094,35 @@ msgstr ""
 msgid "Intercepted: %s"
 msgstr ""
 
-#: systems/homeward_director.gd:781 ui/bench_bots.gd:482
+#: systems/homeward_director.gd:811 ui/bench_bots.gd:482
 msgid "%s: %s"
 msgstr ""
 
-#: systems/homeward_director.gd:864
+#: systems/homeward_director.gd:894
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr ""
 
-#: systems/homeward_director.gd:865
+#: systems/homeward_director.gd:895
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr ""
 
-#: systems/homeward_director.gd:986
+#: systems/homeward_director.gd:1016
 msgid "%s is restored. System: %d%%."
 msgstr ""
 
-#: systems/homeward_director.gd:989
+#: systems/homeward_director.gd:1019
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr ""
 
-#: systems/homeward_director.gd:1261
+#: systems/homeward_director.gd:1304
 msgid "E   launch home"
 msgstr ""
 
-#: systems/homeward_director.gd:1261
+#: systems/homeward_director.gd:1304
 msgid "E   plant the last seed"
 msgstr ""
 
-#: systems/homeward_director.gd:1283
+#: systems/homeward_director.gd:1326
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr ""
 

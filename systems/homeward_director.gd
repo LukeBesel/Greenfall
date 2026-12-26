@@ -51,6 +51,8 @@ var finish_max_s: float = FINISH_MAX_S  # tests shorten it
 ## WREN explains the slower crews of a later planet once they are down to this share of their speed.
 const LATE_TOLD: float = 0.85
 var _opening_letter := false
+var _letters: Array[Dictionary] = []
+var _letter_age := 0.0
 var _welcoming := ""
 var _arrival_notice := ""
 var tbc: ToBeContinued  # [end] the end card (ui/to_be_continued.gd)
@@ -290,6 +292,8 @@ func _check_departure() -> void:
 
 
 func _process(delta: float) -> void:
+	if not _letters.is_empty():
+		_turn_letter(delta)
 	_check_departure()
 	_t += delta
 	if _t < CHECK_S:
@@ -681,7 +685,7 @@ func _codex_notice(doc: Dictionary) -> String:
 
 
 ## Shows a planet document (data/homeward.json docs) once per profile.
-func _doc_beat(key: String, wren_key: String) -> void:
+func _doc_beat(key: String, wren_key: String, report: Array[String] = []) -> void:
 	var again: bool = wren_key == "home_half" and Homeward.beat_done(_half_due(Homeward.current_planet()))
 	if Homeward.beat_done(key) and not again:
 		return
@@ -714,13 +718,39 @@ func _doc_beat(key: String, wren_key: String) -> void:
 			EventBus.toast.emit(notice, "story")
 		return
 	if not doc.is_empty() and world.get("doc_view") != null and DisplayServer.get_name() != "headless":
-		_opening_letter = true
-		get_tree().create_timer(3.0, false).timeout.connect(func() -> void:
-			_opening_letter = false
-			if _quiet():
-				world.doc_view.show_doc(doc))
+		_queue_letter(doc)
 	if not doc.is_empty():
-		EventBus.toast.emit(tr("Intercepted: %s") % tr(str(doc.get("title", ""))), "story")
+		var note := tr("Intercepted: %s") % tr(str(doc.get("title", "")))
+		if report.is_empty():
+			EventBus.toast.emit(note, "story")
+		else:
+			report.append(note)  # follows the restoration and relic
+
+
+## The paper pauses the game. The old three-second timer opened it over
+## WREN's first line, or discarded it if the player had opened the map.
+## The Codex already has the letter. Only showing the page waits here.
+func _queue_letter(doc: Dictionary) -> void:
+	_letters.append(doc)
+	_opening_letter = true
+
+
+func _turn_letter(delta: float) -> void:
+	if _letters.is_empty() or delta <= 0.0:
+		return
+	_letter_age += delta
+	if _letter_age < 3.0 or not _quiet():
+		return
+	var bar := Subtitles.current
+	if is_instance_valid(bar) and bar.world == world and (Subtitles.chat_up or not bar.story_toast_ready()):
+		return
+	var radio := world.get("wren") as Wren
+	if radio and radio.heard() and radio.queued() > 0:
+		return
+	var doc: Dictionary = _letters.pop_front()
+	_opening_letter = not _letters.is_empty()
+	_letter_age = 0.0
+	world.doc_view.show_doc(doc)
 
 
 func _schedule_arrival(k: int) -> void:
@@ -1010,8 +1040,21 @@ func _restored_beat(k: int) -> void:
 				beat.tween_interval(OrbitEmblem.LEAF_FULL_S - OrbitEmblem.LEAF_OPEN_S)
 				beat.tween_callback(_renewal_visible.bind(title))
 				return
-	EventBus.toast.emit(line, "story")
-	_finish_restoration(k, renewed)
+	# Record the restoration now, even on an immediate quit. Let the
+	# queued voice take the first slot before either notice can start.
+	var report: Array[String] = [line]
+	var radio := world.get("wren") as Wren
+	var before := radio.queued() if radio else 0
+	_finish_restoration(k, renewed, report)
+	if radio and radio.heard() and radio.queued() > before and is_instance_valid(Subtitles.current):
+		radio.line_out.connect(_post_restoration.bind(report).unbind(2), CONNECT_ONE_SHOT)
+	else:
+		_post_restoration(report)
+
+
+func _post_restoration(report: Array[String]) -> void:
+	for notice: String in report:
+		EventBus.toast.emit(notice, "story")
 
 
 func _renewal_visible(title: Control) -> void:
@@ -1024,7 +1067,7 @@ func _renewal_visible(title: Control) -> void:
 		_finish_restoration(0, true)
 
 
-func _finish_restoration(k: int, renewed: bool) -> void:
+func _finish_restoration(k: int, renewed: bool, report: Array[String] = []) -> void:
 	if renewed:
 		if not Homeward.all_restored() and not Homeward.beat_done(RENEWAL_VOICE_DUE):
 			# Save the unheard line with the title. Delivery waits for a working local mast.
@@ -1036,7 +1079,7 @@ func _finish_restoration(k: int, renewed: bool) -> void:
 		# A single report for the fifth world. The card follows the pilot
 		# through the trip back, the ship purchase and planting the seed.
 		(Homeward.state()["beats"] as Array).erase(_restored_due(k))
-		_doc_beat("%s_restored" % str(d["id"]), "" if Homeward.beat_done(Homeward.SYSTEM_VOICE_DUE) else "home_restored")
+		_doc_beat("%s_restored" % str(d["id"]), "" if Homeward.beat_done(Homeward.SYSTEM_VOICE_DUE) else "home_restored", report)
 		Homeward.save()
 
 

@@ -8,7 +8,15 @@ const Nine := preload("res://planet/planets/anvil/nine_words.gd")
 const Sea := preload("res://planet/planets/tidewell/sea_lines.gd")
 
 
+class FilmPaper extends Node:
+	var opened: Array[String] = []
+
+	func show_doc(doc: Dictionary) -> void:
+		opened.append(str(doc["title"]))
+
+
 class Yard extends Node3D:
+	var doc_view: FilmPaper
 	var wren: Wren
 	var hud: HUD
 	var patch: Patch
@@ -40,6 +48,12 @@ func before_each() -> void:
 	_done.clear()
 	_yard = add_child_autofree(Yard.new())
 	_yard.hud = autofree(HUD.new())
+	# The gameplay HUD normally mounts this control in its bottom strip.
+	# Give it a hidden parent here so its own children also leave with the yard.
+	var mount := Control.new()
+	_yard.add_child(mount)
+	mount.hide()
+	mount.add_child(_yard.hud.now_playing)
 	EventBus.toast.connect(_yard.hud.show_toast)
 	_yard.wren = Wren.new()
 	_yard.wren.world = _yard
@@ -85,12 +99,14 @@ func _tick() -> void:
 func _read(order: Array, earlier: int = 0) -> Array[String]:
 	_done.clear()
 	var got: Array[String] = []
+	var started: Array[String] = []
 	var last := -100
 	for frame: int in 2000:
 		if _bar.starts_total != earlier + got.size():
 			assert_eq(_bar.starts_total, earlier + got.size() + 1)
 			assert_gte((frame - last) * STEP, 8.0, "starts at frames %d and %d" % [last, frame])
 			last = frame
+			started.append(str(_bar._cur["speaker"]))
 			got.append(str(_bar._cur.get("line", _bar._cur.get("notice", _bar.current_text()))))
 		if _done.size() >= order.size() and _yard.wren.queued() == 0 and _bar.story_toast_ready():
 			break
@@ -98,6 +114,7 @@ func _read(order: Array, earlier: int = 0) -> Array[String]:
 	assert_eq(got.size(), order.size())
 	var wanted: Array[String] = []
 	wanted.assign(order)
+	assert_eq(started, wanted, "first page of each message in priority order")
 	assert_eq(_done, wanted, "last page of each message in priority order")
 	return got
 
@@ -158,16 +175,75 @@ func test_every_finish_and_look_back(k: int = use_parameters([0, 1, 2, 3, 4])) -
 	EventBus.toast.emit("The last task", "goal")
 	_end_film(film)
 	_home._moment_over(k)
-	var order := ["toast:story"]  # restoration and relic
+	var order: Array[String] = []
 	if k > 0:
+		assert_true(Homeward.beat_done(PlanetCfg.current + "_restored"), "recorded before the radio dispatches")
 		order.append("wren")
 		if k == 2:
 			Sea.say(_yard, k, "finish")
 			for _line: String in StoryArc._lines(k, "finish"):
 				order.append("wren")
+	order.append("toast:story")  # restoration and relic
+	if k > 0:
 		order.append("toast:story")  # the letter
 	order.append("toast:goal")
-	_read(order)
+	var words := _read(order)
+	if words.size() == order.size():
+		assert_string_contains(words[order.find("toast:story")], Homeward.planet_name(k))
+		if k > 0:
+			var letter: Dictionary = Homeward.cfg()["docs"][PlanetCfg.current + "_restored"]
+			assert_eq(words[-2], tr("Intercepted: %s") % tr(str(letter["title"])))
+		assert_eq(words[-1], "The last task")
+
+
+func test_paper_does_not_cover_a_spoken_return_or_get_lost_behind_a_map() -> void:
+	_land(3)
+	_end_film(_begin())
+	var page := FilmPaper.new()
+	_yard.add_child(page)
+	_yard.doc_view = page
+	_home.map = autofree(SystemMap.new())
+	_yard.wren.speak("The crew at Drill Camp has left a lamp burning for you, Lumi.")
+	_home._queue_letter({"title": "Rime"})
+	_home._turn_letter(3.0)  # the old deadline, with a line still due
+	assert_true(page.opened.is_empty())
+	_tick()
+	assert_true(_bar.is_busy("wren"))
+	_home._turn_letter(STEP)
+	assert_true(page.opened.is_empty())
+	_home.map.is_open = true
+	for frame: int in 160:
+		_tick()
+		_home._turn_letter(STEP)
+	assert_true(page.opened.is_empty())
+	assert_true(_home._opening_letter)
+	_home.map.is_open = false
+	_home._turn_letter(STEP)
+	_home._turn_letter(4.0)
+	assert_eq(page.opened, ["Rime"] as Array[String])
+	assert_false(_home._opening_letter)
+	assert_true(_home._letters.is_empty())
+
+
+func test_finish_without_a_tower_does_not_wait_for_wren() -> void:
+	_land(3)
+	GameState.flags.erase("signal_tower")
+	Homeward.state()["pct"][PlanetCfg.current] = 1.0
+	_end_film(_begin())
+	_home._moment_over(3)
+	assert_eq(_bar.starts_total, 1)
+	_read(["toast:story", "toast:story"])
+
+
+func test_late_speech_leaves_an_open_notice_together(stay: float = use_parameters([1.0, 2.0])) -> void:
+	Settings.subtitle_hold = stay
+	_end_film(_begin())
+	var notice := "The yard is open. The last crew has put all the glass back in the windows of the greenhouse."
+	assert_gte(Subtitles.chunks(notice).size(), 2)
+	EventBus.toast.emit(notice, "story")
+	assert_eq(_bar.starts_total, 1)
+	_yard.wren.speak("The road is clear.")
+	assert_eq(_read(["toast:story", "wren"]), [notice, "The road is clear."] as Array[String])
 
 
 func test_home_light_keeps_its_four_cues_then_spaces_the_waiting_radio() -> void:

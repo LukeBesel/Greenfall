@@ -9839,11 +9839,11 @@ msgstr "¿Lumi? Ahí estás. La gravedad de Verdance es mayor de lo que calculé
 msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
 msgstr "Para llegar a órbita necesitamos un armazón más fuerte, un sistema de guiado, una pila de combustible y propulsores. Iremos a saltitos."
 
-#: story/wren.gd:422
+#: story/wren.gd:433
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr "Oigo a tu equipo desde la órbita, Lumi. Acaba de sonar la báscula del patio."
 
-#: story/wren.gd:431
+#: story/wren.gd:442
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "¿Recuerdas aquella primera brizna de hierba, Lumi? Mira tu mapa ahora [%s]."
 
@@ -10507,11 +10507,11 @@ msgstr "Constrúyelo en el Patio de aterrizaje de Verdance"
 msgid "Rocket drive built: %s."
 msgstr "Motor construido: %s."
 
-#: systems/homeward_director.gd:634
+#: systems/homeward_director.gd:638
 msgid "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps."
 msgstr "La basura suelta ya no está. La que queda está más hondo, así que ahora todos los robots tardan más. Cada robot nuevo sigue ayudando."
 
-#: systems/homeward_director.gd:679
+#: systems/homeward_director.gd:683
 msgid "Codex  [%s]"
 msgstr "Códice  [%s]"
 
@@ -10519,35 +10519,35 @@ msgstr "Códice  [%s]"
 msgid "Intercepted: %s"
 msgstr "Interceptado: %s"
 
-#: systems/homeward_director.gd:781 ui/bench_bots.gd:482
+#: systems/homeward_director.gd:811 ui/bench_bots.gd:482
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: systems/homeward_director.gd:864
+#: systems/homeward_director.gd:894
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr "Te dejé una luz encendida, Lumi. Tú iluminaste cinco mundos enteros."
 
-#: systems/homeward_director.gd:865
+#: systems/homeward_director.gd:895
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "Te dejé una luz encendida, Lumi. Tú iluminaste un planeta entero."
 
-#: systems/homeward_director.gd:986
+#: systems/homeward_director.gd:1016
 msgid "%s is restored. System: %d%%."
 msgstr "%s está restaurado. Sistema: %d%%."
 
-#: systems/homeward_director.gd:989
+#: systems/homeward_director.gd:1019
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "Reliquia: %s. Elección de herencia +1 (Puente del Arca)."
 
-#: systems/homeward_director.gd:1261
+#: systems/homeward_director.gd:1304
 msgid "E   launch home"
 msgstr "E   despegar hacia casa"
 
-#: systems/homeward_director.gd:1261
+#: systems/homeward_director.gd:1304
 msgid "E   plant the last seed"
 msgstr "E   plantar la última semilla"
 
-#: systems/homeward_director.gd:1283
+#: systems/homeward_director.gd:1326
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "La última semilla está en la tierra. Todo está listo. Pulsa {interact} otra vez aquí para despegar hacia casa."
 
