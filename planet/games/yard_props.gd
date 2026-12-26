@@ -123,11 +123,11 @@ static func pipe(seed_: int) -> Node3D:
 	var root := Node3D.new()
 	var b := _builder(6480 + seed_)
 	b.cyl("steel", PIPE_R, PIPE_HIGH, KitMesh.xf(Vector3(0, PIPE_HIGH * 0.5, 0)), 0.03, 28)
-	b.cyl("pad:#17130f", PIPE_R - 0.1, 0.02, KitMesh.xf(Vector3(0, PIPE_HIGH, 0)), 0.002, 24)
+	b.cyl("pad:#0d0b0a", PIPE_R - 0.075, 0.03, KitMesh.xf(Vector3(0, PIPE_HIGH + 0.004, 0)), 0.002, 28)  # its dark inside, just under the rim
 	var ring := PackedVector3Array()
 	for i: int in 29:
 		ring.append(Vector3(cos(TAU * i / 28.0) * (PIPE_R - 0.03), PIPE_HIGH, sin(TAU * i / 28.0) * (PIPE_R - 0.03)))
-	b.tube(CLOTH[seed_ % 3], ring, 0.05, 8)
+	b.tube(CLOTH[seed_ % 3], ring, 0.06, 8)
 	_done(root, b)
 	var body := StaticBody3D.new()
 	body.collision_layer = PhysLayers.PROP

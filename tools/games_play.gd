@@ -4,6 +4,7 @@ extends Node
 ##       --orbit-planet=PLANET --no-intro --rocket-tier=9 --hop-skip --game=ID
 ## `--game-miss=M`: how badly the player aims (metres, default 0.5). `--game-runs=N`: so many games.
 ## `--game-free`: throws trash about with what the first game unlocks, into the bin too (its own checks).
+## `--game-level=N`: the base is woken and has this level, as in a real game.
 ## `--game-perks`: throws a little beside a bin with and without the lucky hand, and snowballs on Rime.
 ## `--game-away`: leaves in the middle of a game, by foot and by rocket, and comes back.
 ## `--game-glide`: hops and glides (what Beetle Bop unlocks).
@@ -44,7 +45,7 @@ func _go() -> void:
 	var id: String = DevHooks.get_s("game", "")
 	if DevHooks.has("game-look"):
 		print("[game] SAVED %s: %s, won %s, thrown %s, stats %s, hats %s" % [id, YardGames.saved(id), GameState.flags.get("games_won", []), GameState.flags.get("throw_best", {}), GameState.stats.get("throw_far_m", 0), GameState.flags.get("style_earned", [])])
-		_say("throwing is still unlocked", YardGames.perk("throw"))
+		_say("what it unlocks is still there", YardGames.perk(str(games.def_of(id).get("perk", ""))))
 		return _end()
 	var def: Dictionary = games.def_of(id)
 	if def.is_empty():
@@ -53,6 +54,10 @@ func _go() -> void:
 	if int(def["site"]) > 0:
 		_say("flown to site %d" % int(def["site"]), await OrbitSites.of(world).hop_to(int(def["site"])))
 		await _seconds(6.0)
+	if DevHooks.has("game-level"):  # the base as it is when the board goes up: woken
+		HubPlan.state(int(def["site"]))["woken"] = true
+		so.globe.site_manager.set_level(int(def["site"]), int(DevHooks.get_f("game-level", 2.0)))
+		await _seconds(4.0)
 	print("[game] its ground: %d hexes, %d under trash" % [games.cells(def).size(), games.trash_left(def)])
 	for c: int in games.cells(def):
 		(world.get("field") as SphereField).force_clean(c)
