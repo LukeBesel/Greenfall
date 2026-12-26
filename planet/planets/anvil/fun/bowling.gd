@@ -21,6 +21,7 @@ const BUILD_MS: float = 2.0    # of a frame, while looking for the ground
 const UNSEEN_M: float = 48.0
 const CLEAR_M: float = 9.0    # from the landmark and the spots of others
 const PAY_WAIT_S: float = 1.4
+const HOW_TO: String = "Move to aim, step back for power"  # l10n
 
 var lane: Lane
 var _busy: bool = false
@@ -170,11 +171,17 @@ func _build(i: int) -> void:
 	var cfg: Dictionary = _cfg(i)
 	on_use(made.get_node("Rack") as Node3D, 2.0, tr(str(cfg["take"]["prompt"])), made.take, made.can_take)
 	on_use(made, 2.4, tr(str(cfg["set"]["prompt"])), made.set_down, made.can_set)
-	on_use(made, float(cfg["pull"]["far"]) + 1.1, tr(str(cfg["go"]["prompt"])), made.go, made.can_go)
+	on_use(made, float(cfg["pull"]["far"]) + 1.1, _go_words.bind(made), made.go, made.can_go)
 	made.rolled.connect(_on_rolled.bind(i))
 	made.round_over.connect(_on_round.bind(i))
 	made.spoiled.connect(func() -> void: _remark(i, "touched"))
 	print("[bowling] lane at site %d, legs %.2f m" % [i, float(mine.get("deep", 1.0))])
+
+
+## Nothing about the rail says that his own place aims it: through the first round here the prompt does.
+func _go_words(made: Lane) -> String:
+	var words: String = tr(str(made.cfg["go"]["prompt"]))
+	return words if int(made.keep["best"]) > 0 else words + "   ·   " + tr(HOW_TO)
 
 
 ## The heaps on it go, and what lies loose under it: nobody could pick that up any more, and its

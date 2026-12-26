@@ -2061,7 +2061,11 @@ msgstr ""
 "\n"
 "Noite 1.307. Trem montado pela metade. Mandaram eu ficar na mesa e contar. Ainda levo a locomotiva até lá fora e de volta, para as rodas continuarem redondas. Para quem achar isto: terra, água, mudas, vidro. Obrigado."
 
-#: planet/planets/anvil/fun/bowling_lane.gd:773 ui/bench_lists.gd:19 ui/juno_hub.gd:534
+#: planet/planets/anvil/fun/bowling.gd:24
+msgid "Move to aim, step back for power"
+msgstr "Mova-se para mirar, recue para mais força"
+
+#: planet/planets/anvil/fun/bowling_lane.gd:785 ui/bench_lists.gd:19 ui/juno_hub.gd:534
 #: ui/key_hints.gd:128 ui/photo_mode.gd:370 ui/photo_mode.gd:416
 #: ui/settings_panel.gd:1356 ui/upgrades_panel.gd:32
 msgid "Lumi"
