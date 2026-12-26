@@ -1,8 +1,13 @@
 Requested by Lucas
 
-NOT READY yet: every animal still has to be seen in a picture. Reviewed by a second helper (what the review changed is below).
+This work is in `team/update-one` already (PR 440). What is left on this branch is one more check in a test and this text.
 
 > 25 Dec, later: taken into `team/animals-anvil-looks`, where every animal here has a new sculpted body (docs/art/FAUNA.md), the marked lizard is a sculpted model instead of code (`loft()` and `LATE` are gone) and the slag terraces call their own herd of goats (`AnvilFauna.with_tip_herd`).
+
+**Looked through once more after that merge** (read, not run)
+- All of Anvil's animals use the new way of building bodies. Each model has its joints, the skins' pictures are imported like the others', and those that walk stand on the ground to within 2 mm.
+- The goats move with the walk and gallop of their old skeleton at the right speeds. They have no action for lying down, so a sleeping goat still sinks into the ground up to its belly, as before.
+- New check in `tests/test_fauna_baked.gd`: the ready-made file of each planet names the same skin pictures as the models. Without them an animal would be drawn in the colours of its masks, and no test looked at that.
 
 # Anvil gets animals of its own: goats, jackdaws, kestrels, hares, bats, toads and moths
 
@@ -21,11 +26,11 @@ Nothing on legs walks over lava or hot metal any more. That holds for the pigeon
 This is `team/planet-animals-anvil` (PR 383), brought to the newest update in the same way as the animals of the other four planets.
 
 **What changed**
-- New: `fauna/planets/anvil_life.gd` (what these animals do), `fauna/models/anvil.gd` (the model list, and the marked lizard in code), the models in `art/models/fauna/`, `tests/test_fauna_anvil.gd`, `tools/anvil_fauna_shots.gd` (pictures), `tools/words/new/playtest-anvil-animals.json` (35 texts in six languages).
+- New: `fauna/planets/anvil_life.gd` (what these animals do), `fauna/models/anvil.gd` (the model list), the models in `art/models/fauna/`, `tests/test_fauna_anvil.gd`, `tools/anvil_fauna_shots.gd` (pictures), `tools/words/new/playtest-anvil-animals.json` (35 texts in six languages).
 - `data/planets/anvil/fauna.json`: the seven animals, and the lizard's other model.
 - `planet/planets/anvil/anvil_kit.gd`, `anvil_sites.gd`, `anvil_hubs.gd`, `cast_fire_props.gd`: chimneys, lamps, terraces, lava and the casting moulds are only marked for the animals. Nothing looks different.
 - `fauna/fauna.gd`, small hooks and nothing else: `PERCH_LIKE` (jackdaw), two calls of `AnvilFauna.add_hot`, a few lines each in `_spawn`, `_update`, `_draw_pass` and `_batch`, `sight_m` in `_sightings`, `body_m` in `_body_size`. `fauna/fauna_space.gd` is the update's.
-- `fauna/fauna_mesh.gd`: `loft()`, a body made of rings that can be painted ring by ring. `fauna/fauna_models.gd`: a planet may have light models that are built while it loads (`LATE`). `fauna/fauna_rules.gd`: a planet's look may name another model.
+- `fauna/fauna_rules.gd`: a planet's look may name another model (the lizard's).
 - `docs/ASSET_SOURCES.md`: the models are our own work, no outside files.
 - Saves need no migration.
 
@@ -52,7 +57,7 @@ Start flags for all: `--fixed-fps 10 -- --fresh --orbit --orbit-planet=anvil --n
 Not run yet: the tests are asked for (test_fauna_anvil, the other animal tests, test_side_content, the tests of Anvil's bases, slag and casting yard), no result so far.
 
 **UNTESTED**
-- No picture was made: every animal, and the lizard's markings, still has to be seen, with the flags above. The picture tool itself has not been run since its repair.
+- No picture was made on this branch: every animal, and the lizard's markings, still has to be seen here, with the flags above.
 - By hand in the game, and an exported build.
 - How the seven look and run on Low.
 - The voices named in the data (`fauna_anvil_jackdaw` and four more) have no sound files yet, as on Rime and Ochre. These animals are silent.
