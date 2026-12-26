@@ -1,5 +1,5 @@
 {
-  "_doc": "What people left at Ochre's bases: one thing at each of sites 3 to 7, then one more at every site (Sam's three at sites 0 to 2 are in data/treasures.json). Same fields as there; owner = whose it was, for the label. kind = the model (story/things/ochre.gd, ochre_more.gd). near = [x, z] metres from the pad: the corner it is looked for in first. lumi or juno = what Lumi thinks or Juno says when it is picked up. New ones go at the end: the order is part of where a new game hides them. Text is English data; tr() at display.",
+  "_doc": "What people left at Ochre's bases: one thing at each of sites 3 to 7, then one more at every site (Sam's three at sites 0 to 2 are in data/treasures.json). Same fields as there; owner = whose it was, for the label. kind = the model (story/things/ochre.gd, ochre_more.gd). near = [x, z] metres from the pad: the corner it is looked for in first. lumi or juno = what Lumi thinks or Juno says when it is picked up. New ones go at the end: the order is part of where a new game hides them. The spare bolt at site 1 uses trinkets_a.gd and appears after the story. Text is English data; tr() at display.",
   "treasures": [
     {
       "id": "peach_windmill",
@@ -159,6 +159,20 @@
       "note": "From the mast the flats look like water. So I built a boat, in case.",
       "lumi": "It has never been wet. It still looks ready.",
       "hint": "Under the trash at Sun-Glass Flats."
+    },
+    {
+      "id": "wheel_spare_bolt",
+      "site": 1,
+      "kind": "golden_bolt",
+      "after_story": true,
+      "reveal": "clean",
+      "max_m": 100.0,
+      "near": [42, 64],
+      "owner": "The little digger's builder",
+      "name": "Spare Digger Bolt",
+      "note": "Too small for the big digger. Too big for the little one. I've started drawing a third.",
+      "lumi": "I could drive the middle one.",
+      "hint": "After Ochre's story, look in the sand at the Fallen Wheel."
     }
   ]
 }

@@ -1,0 +1,82 @@
+{
+ "The little digger's builder": {
+  "de": "Wer den kleinen Bagger gebaut hat",
+  "es": "Quien construyó la excavadora pequeña",
+  "fr": "La personne qui a construit la petite pelleteuse",
+  "ja": "小さい掘削機を作った人",
+  "pt_BR": "Quem construiu a escavadeira pequena",
+  "zh_CN": "造小挖掘机的人"
+ },
+ "Spare Digger Bolt": {
+  "de": "Ersatzschraube für den Bagger",
+  "es": "Tornillo de repuesto para la excavadora",
+  "fr": "Boulon de rechange pour pelleteuse",
+  "ja": "掘削機の予備のボルト",
+  "pt_BR": "Parafuso reserva da escavadeira",
+  "zh_CN": "挖掘机的备用螺栓"
+ },
+ "Too small for the big digger. Too big for the little one. I've started drawing a third.": {
+  "de": "Für den großen Bagger zu klein. Für den kleinen zu groß. Ich zeichne schon einen dritten.",
+  "es": "Demasiado pequeño para la excavadora grande. Demasiado grande para la pequeña. Ya empecé a dibujar una tercera.",
+  "fr": "Trop petit pour la grande pelleteuse. Trop gros pour la petite. J'ai commencé à en dessiner une troisième.",
+  "ja": "大きい掘削機には小さすぎる。小さいのには大きすぎる。3台目の図面を描き始めた。",
+  "pt_BR": "Pequeno demais para a escavadeira grande. Grande demais para a pequena. Já comecei a desenhar uma terceira.",
+  "zh_CN": "大挖掘机嫌它太小，小挖掘机嫌它太大。我已经开始画第三台的图纸了。"
+ },
+ "I could drive the middle one.": {
+  "de": "Den mittleren könnte ich fahren.",
+  "es": "Yo podría conducir la mediana.",
+  "fr": "Je pourrais conduire la moyenne.",
+  "ja": "まんなかのなら、ぼくにも運転できそう。",
+  "pt_BR": "Eu poderia dirigir a do meio.",
+  "zh_CN": "中间那台我应该能开。"
+ },
+ "After Ochre's story, look in the sand at the Fallen Wheel.": {
+  "de": "Wenn die Geschichte auf Ochre zu Ende ist, such im Sand am Gefallenen Rad.",
+  "es": "Cuando termine la historia de Ochre, busca en la arena de la Rueda Caída.",
+  "fr": "Une fois l'histoire d'Ochre terminée, fouille le sable à la Roue tombée.",
+  "ja": "Ochreの物語が終わったら、倒れた大車輪のそばの砂を探そう。",
+  "pt_BR": "Quando a história de Ochre terminar, procure na areia da Roda Caída.",
+  "zh_CN": "Ochre的故事结束后，去倒下的巨轮旁的沙地里找找。"
+ },
+ "The cannery kitchen": {
+  "de": "Die Küche der Konservenfabrik",
+  "es": "La cocina de la conservera",
+  "fr": "La cuisine de la conserverie",
+  "ja": "缶詰工場の調理場",
+  "pt_BR": "A cozinha da fábrica de conservas",
+  "zh_CN": "罐头厂的厨房"
+ },
+ "Mouse's Lifeboat": {
+  "de": "Rettungsboot der Maus",
+  "es": "Bote salvavidas del ratón",
+  "fr": "Canot de sauvetage de la souris",
+  "ja": "ネズミの救命ボート",
+  "pt_BR": "Bote salva-vidas do camundongo",
+  "zh_CN": "老鼠的救生艇"
+ },
+ "The tide was up to line two. I folded my lunch ticket into a boat. The mouse went first.": {
+  "de": "Die Flut stand schon an Band zwei. Ich faltete aus meiner Essensmarke ein Boot. Die Maus fuhr zuerst.",
+  "es": "La marea llegó a la línea dos. Doblé mi vale de comida para hacer un barco. El ratón fue el primero en subir.",
+  "fr": "La marée atteignait la ligne deux. J'ai plié mon ticket repas en bateau. La souris est partie la première.",
+  "ja": "潮が2番ラインまで来た。食券を折って舟を作った。先に乗ったのはネズミだ。",
+  "pt_BR": "A maré chegou à linha dois. Dobrei meu vale-refeição e fiz um barco. O camundongo embarcou primeiro.",
+  "zh_CN": "潮水涨到二号线了。我用饭票折了只小船。老鼠先上了船。"
+ },
+ "After Tidewell's story, look by the water at Sunk Pier.": {
+  "de": "Wenn die Geschichte auf Tidewell zu Ende ist, such am Versunkenen Steg direkt am Wasser.",
+  "es": "Cuando termine la historia de Tidewell, busca junto al agua en el Muelle Hundido.",
+  "fr": "Une fois l'histoire de Tidewell terminée, cherche au bord de l'eau à la Jetée Engloutie.",
+  "ja": "Tidewellの物語が終わったら、沈んだ桟橋の水ぎわを探そう。",
+  "pt_BR": "Quando a história de Tidewell terminar, procure perto da água no Píer Submerso.",
+  "zh_CN": "Tidewell的故事结束后，到沉没的栈桥水边找找。"
+ },
+ "There was room for the mouse. What about the bed?": {
+  "de": "Die Maus hatte Platz. Aber wo blieb das Bett?",
+  "es": "El ratón cabía. ¿Y la cama?",
+  "fr": "La souris tenait dedans. Et le lit ?",
+  "ja": "ネズミは乗れたね。ベッドはどうしたんだろう。",
+  "pt_BR": "O camundongo coube. E a cama?",
+  "zh_CN": "老鼠坐得下。那张床呢？"
+ }
+}

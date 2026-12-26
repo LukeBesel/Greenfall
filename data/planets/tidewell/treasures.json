@@ -1,5 +1,5 @@
 {
-  "_doc": "What somebody left at Tidewell's later bases: one thing at each of sites 3 to 11, then a second one at each of sites 4 to 11 (story/treasures.gd reads it after data/treasures.json, same entry shape; a new one goes to the end, so that the others stay where they are). Ruth's three lie at sites 0 to 2. kind = the model in story/things/tidewell.gd or tidewell_more.gd; owner = whose it was, as a label shows it. by = what it lies by (story/treasure_places.gd): shore or high; juno = what he says when Lumi picks it up. Text is English data; tr() at display.",
+  "_doc": "What somebody left at Tidewell's later bases: one thing at each of sites 3 to 11, then a second one at each of sites 4 to 11 (story/treasures.gd reads it after data/treasures.json, same entry shape; a new one goes to the end, so that the others stay where they are). Ruth's three lie at sites 0 to 2. kind = the model in story/things/tidewell.gd or tidewell_more.gd; owner = whose it was, as a label shows it. by = what it lies by (story/treasure_places.gd): shore or high; juno = what he says when Lumi picks it up. The lifeboat at site 10 uses trinkets_a.gd and appears after the story. Text is English data; tr() at display.",
   "treasures": [
     {
       "id": "borrowed_teapot",
@@ -203,6 +203,20 @@
       "note": "I hung it on the rail every night at seven. If a boat comes, say the soup is hot.",
       "hint": "Under the trash on higher ground at Far Rig.",
       "juno": "The soup is cold by now, Lumi. But somebody did come."
+    },
+    {
+      "id": "mouse_lifeboat",
+      "site": 10,
+      "kind": "paper_boat",
+      "after_story": true,
+      "reveal": "clean",
+      "by": "shore",
+      "max_m": 120.0,
+      "owner": "The cannery kitchen",
+      "name": "Mouse's Lifeboat",
+      "note": "The tide was up to line two. I folded my lunch ticket into a boat. The mouse went first.",
+      "hint": "After Tidewell's story, look by the water at Sunk Pier.",
+      "juno": "There was room for the mouse. What about the bed?"
     }
   ]
 }
