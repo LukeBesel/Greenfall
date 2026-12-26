@@ -123,6 +123,35 @@ static func level() -> int:
 	return int(state().get("level", 1))
 
 
+## The best level Lumi has reached on any planet: his own level starts at 1 on each, what it has opened
+## at the workbench stays open (Economy.lumi_level_for). Kept in the campaign's profile.
+static func best() -> int:
+	return maxi(level(), int(CradleMode.profile.get(BEST, 0)))
+
+
+const BEST: String = "lumi_best"
+
+
+static func _note_best() -> void:
+	if not CradleMode.profile.is_empty() and SaveManager.slot == int(CradleMode.current_world().get("slot", -1)):
+		CradleMode.profile[BEST] = best()
+
+
+## A profile from before this was kept: the levels stand in the saves of the planets left behind.
+static func recall_best() -> void:
+	if CradleMode.profile.is_empty() or CradleMode.profile.has(BEST) or SaveManager.slot != int(CradleMode.current_world().get("slot", -1)):
+		return
+	var top: int = level()
+	for i: int in CradleMode.worlds().size():
+		if i == CradleMode.current_index():
+			continue
+		var kept: Variant = SaveManager.read_world_head(SaveManager.slot_path(int(CradleMode.worlds()[i].get("slot", -1)))).get("flags")
+		var lumi: Variant = kept.get("lumi") if kept is Dictionary else null
+		if lumi is Dictionary and SaveManager._number(lumi.get("level")):
+			top = maxi(top, int(lumi["level"]))
+	CradleMode.profile[BEST] = mini(top, int(cfg().get("max_level", 999)))
+
+
 ## 0..1 progress inside the current level.
 static func progress() -> float:
 	var st: Dictionary = state()
@@ -134,6 +163,7 @@ static func progress() -> float:
 func _ready() -> void:
 	_start_ms = Time.get_ticks_msec()
 	add_to_group("persist")
+	recall_best()
 	_local_stats = GameState.stats
 	# Counts already in a legacy save earned their XP in that session.
 	# Only a recorded gap belongs to the first poll after Continue.
@@ -223,14 +253,19 @@ func add(source: String, amount: int = -1) -> void:
 		return
 	var ups: Array[int] = apply_xp(state(), n)
 	xp_gained.emit(n, source)
+	if not ups.is_empty():
+		_note_best.call_deferred()  # after the news of what each level opens
 	for lv: int in ups:
 		_granting = true
+		var opens: Array[String] = Economy.opened_by(lv) if lv > int(CradleMode.profile.get(BEST, 0)) else ([] as Array[String])
 		var text: String = _grant(lv)
 		_granting = false
 		GameState.inc_stat("lumi_levels")
 		if DevHooks.has("autoplay"):
 			print("[lumi] level %d at %.1f min (%s)" % [lv, float(GameState.stats.get("time_played", 0.0)) / 60.0, text])
 		leveled.emit(lv, text)
+		if not opens.is_empty():
+			EventBus.toast.emit(tr("Level %d! The workbench can take these further: %s") % [lv, ", ".join(opens)], "info")
 
 
 ## Pays the reward for reaching `lv`; returns a short summary ("+340 cubes  +1 Rare Coil").

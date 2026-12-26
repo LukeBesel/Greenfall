@@ -208,15 +208,45 @@ func _chart_lock(u: Dictionary, level: int) -> String:
 	return ""
 
 
+## The Lumi level that the next level of a tool waits for, 0 when nothing holds it ("lumi_levels" in
+## data/upgrades.json: from this tool level on, this Lumi level). The best level Lumi has reached on
+## any planet counts, and what is bought stays bought.
+func lumi_level_for(id: String, next_level: int) -> int:
+	var out: int = 0
+	for gate: Array in upgrade_defs[id].get("lumi_levels", []):
+		if next_level >= int(gate[0]):
+			out = maxi(out, int(gate[1]))
+	return out
+
+
+func _lumi_locked(id: String, next_level: int) -> bool:
+	var needed: int = lumi_level_for(id, next_level)
+	return needed > 0 and next_level <= upgrade_max(id) and LumiLevel.best() < needed
+
+
+## The tools (their names) with levels that open when Lumi reaches `lumi_level`.
+func opened_by(lumi_level: int) -> Array[String]:
+	var out: Array[String] = []
+	for id: String in upgrade_order:
+		for gate: Array in upgrade_defs[id].get("lumi_levels", []):
+			if int(gate[1]) == lumi_level and not is_maxed(id):
+				out.append(tr(str(upgrade_defs[id]["name"])))
+	return out
+
+
 ## The workbench counter and Buy Max can include only levels open on this route.
 func available_levels(id: String) -> int:
 	if _automation_locked(id):
 		return GameState.level_of(id)
 	var u: Dictionary = upgrade_defs[id]
 	var cap: int = upgrade_max(id)
+	var lv: int = GameState.level_of(id)
+	if u.has("lumi_levels"):
+		while lv < cap and not _lumi_locked(id, lv + 1):
+			lv += 1
+		return lv
 	if not u.has("chart_levels"):
 		return cap
-	var lv: int = GameState.level_of(id)
 	while lv < cap and _chart_lock(u, lv) == "":
 		lv += 1
 	return lv
@@ -246,6 +276,8 @@ func is_unlocked(id: String) -> bool:
 	if u.get("retired", false):
 		return false
 	if u.has("chart_levels") and _chart_lock(u, GameState.level_of(id)) != "":
+		return false
+	if _lumi_locked(id, GameState.level_of(id) + 1):
 		return false
 	# [camp] Machine upgrades (Belt Drive, Baler Hydraulics, Recycler Yield) need their machine
 	# built first: they used to sell with nothing in the yard to show for it.
@@ -279,6 +311,8 @@ func lock_reason(id: String) -> String:
 	for rid: String in req:
 		if GameState.level_of(rid) < int(req[rid]) and upgrade_defs.has(rid):
 			return tr("Needs %s Lv %d") % [tr(str(upgrade_defs[rid].get("name", rid))), int(req[rid])]
+	if _lumi_locked(id, GameState.level_of(id) + 1):
+		return tr("Needs level %d") % lumi_level_for(id, GameState.level_of(id) + 1)
 	var rr: String = str(u.get("requires_research", ""))
 	if rr != "" and not Research.has(rr):
 		return tr("Needs research: %s") % tr(str(Research.def(rr).get("name", rr)))

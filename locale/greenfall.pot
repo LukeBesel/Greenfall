@@ -44,23 +44,27 @@ msgstr ""
 msgid "Wake a base on %s"
 msgstr ""
 
-#: autoload/Economy.gd:272 data/radio.json:songs[ochre_sunbaked].hint
+#: autoload/Economy.gd:304 data/radio.json:songs[ochre_sunbaked].hint
 msgid "Land on Ochre"
 msgstr ""
 
-#: autoload/Economy.gd:281
+#: autoload/Economy.gd:313
 msgid "Needs %s Lv %d"
 msgstr ""
 
-#: autoload/Economy.gd:284 ui/list_detail.gd:747
+#: autoload/Economy.gd:315
+msgid "Needs level %d"
+msgstr ""
+
+#: autoload/Economy.gd:318 ui/list_detail.gd:747
 msgid "Needs research: %s"
 msgstr ""
 
-#: autoload/Economy.gd:287 systems/research.gd:256
+#: autoload/Economy.gd:321 systems/research.gd:256
 msgid "Needs base level %d"
 msgstr ""
 
-#: autoload/Economy.gd:453 data/robots.json:tiers[0].name
+#: autoload/Economy.gd:487 data/robots.json:tiers[0].name
 msgid "Mk I"
 msgstr ""
 
@@ -9695,19 +9699,19 @@ msgstr ""
 msgid "The save on {planet} is damaged and could not be opened. It is kept. You continue on {other}."
 msgstr ""
 
-#: systems/cradle_mode.gd:601
+#: systems/cradle_mode.gd:603
 msgid "Heirloom unlocked: %s, level %d. It travels with Lumi to every world."
 msgstr ""
 
-#: systems/cradle_mode.gd:658 systems/cradle_mode.gd:664
+#: systems/cradle_mode.gd:660 systems/cradle_mode.gd:666
 msgid "Fully grown"
 msgstr ""
 
-#: systems/cradle_mode.gd:665
+#: systems/cradle_mode.gd:667
 msgid "Restore a planet to choose one. Next to unlock by itself: %s, at %d restoration"
 msgstr ""
 
-#: systems/cradle_mode.gd:678
+#: systems/cradle_mode.gd:680
 msgid "Heirloom: %s, level %d. It travels with Lumi to every world."
 msgstr ""
 
@@ -9870,7 +9874,7 @@ msgstr ""
 msgid "north-west"
 msgstr ""
 
-#: systems/events.gd:679 systems/lumi_level.gd:251
+#: systems/events.gd:679 systems/lumi_level.gd:286
 msgid "+%d seeds"
 msgstr ""
 
@@ -10246,6 +10250,10 @@ msgstr ""
 
 #: systems/late_director.gd:151
 msgid "Cradle Mode is open. Pause > Ark Bridge to seed a new world or see the Heirlooms you have unlocked. Garden Mode ({open_juno}) is open too."
+msgstr ""
+
+#: systems/lumi_level.gd:268
+msgid "Level %d! The workbench can take these further: %s"
 msgstr ""
 
 #: systems/lumi_style.gd:437

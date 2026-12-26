@@ -45,23 +45,27 @@ msgstr "Kartiere %s"
 msgid "Wake a base on %s"
 msgstr "Weck eine Basis auf %s"
 
-#: autoload/Economy.gd:272 data/radio.json:songs[ochre_sunbaked].hint
+#: autoload/Economy.gd:304 data/radio.json:songs[ochre_sunbaked].hint
 msgid "Land on Ochre"
 msgstr "Lande auf Ochre"
 
-#: autoload/Economy.gd:281
+#: autoload/Economy.gd:313
 msgid "Needs %s Lv %d"
 msgstr "Benötigt %s St. %d"
 
-#: autoload/Economy.gd:284 ui/list_detail.gd:747
+#: autoload/Economy.gd:315
+msgid "Needs level %d"
+msgstr "Benötigt Stufe %d"
+
+#: autoload/Economy.gd:318 ui/list_detail.gd:747
 msgid "Needs research: %s"
 msgstr "Benötigt Forschung: %s"
 
-#: autoload/Economy.gd:287 systems/research.gd:256
+#: autoload/Economy.gd:321 systems/research.gd:256
 msgid "Needs base level %d"
 msgstr "Benötigt Basisstufe %d"
 
-#: autoload/Economy.gd:453 data/robots.json:tiers[0].name
+#: autoload/Economy.gd:487 data/robots.json:tiers[0].name
 msgid "Mk I"
 msgstr "Mk I"
 
@@ -10120,19 +10124,19 @@ msgstr "Dein Profil war beschädigt und ließ sich nicht allen deinen Planeten z
 msgid "The save on {planet} is damaged and could not be opened. It is kept. You continue on {other}."
 msgstr "Der Spielstand auf {planet} ist beschädigt und ließ sich nicht öffnen. Er bleibt erhalten. Du spielst auf {other} weiter."
 
-#: systems/cradle_mode.gd:601
+#: systems/cradle_mode.gd:603
 msgid "Heirloom unlocked: %s, level %d. It travels with Lumi to every world."
 msgstr "Erbstück freigeschaltet: %s, Stufe %d. Es reist mit Lumi auf jede Welt."
 
-#: systems/cradle_mode.gd:658 systems/cradle_mode.gd:664
+#: systems/cradle_mode.gd:660 systems/cradle_mode.gd:666
 msgid "Fully grown"
 msgstr "Voll ausgebaut"
 
-#: systems/cradle_mode.gd:665
+#: systems/cradle_mode.gd:667
 msgid "Restore a planet to choose one. Next to unlock by itself: %s, at %d restoration"
 msgstr "Stell einen Planeten wieder her, um eins zu wählen. Von selbst schaltet sich als Nächstes frei: %s (bei %d Wiederherstellung)"
 
-#: systems/cradle_mode.gd:678
+#: systems/cradle_mode.gd:680
 msgid "Heirloom: %s, level %d. It travels with Lumi to every world."
 msgstr "Erbstück: %s, Stufe %d. Es reist mit Lumi auf jede Welt."
 
@@ -10295,7 +10299,7 @@ msgstr "westlich"
 msgid "north-west"
 msgstr "nordwestlich"
 
-#: systems/events.gd:679 systems/lumi_level.gd:251
+#: systems/events.gd:679 systems/lumi_level.gd:286
 msgid "+%d seeds"
 msgstr "+%d Samen"
 
@@ -10672,6 +10676,10 @@ msgstr "Pause > Archenbrücke zeigt die Erbstücke, die deine Wiederherstellung 
 #: systems/late_director.gd:151
 msgid "Cradle Mode is open. Pause > Ark Bridge to seed a new world or see the Heirlooms you have unlocked. Garden Mode ({open_juno}) is open too."
 msgstr "Der Cradle-Modus ist offen. Unter Pause > Archenbrücke kannst du eine neue Welt besäen oder deine freigeschalteten Erbstücke ansehen. Der Gartenmodus ({open_juno}) ist auch offen."
+
+#: systems/lumi_level.gd:268
+msgid "Level %d! The workbench can take these further: %s"
+msgstr "Stufe %d! Die Werkbank kann jetzt mehr aus dir herausholen: %s"
 
 #: systems/lumi_style.gd:437
 msgid "Reach Lumi Level %d"

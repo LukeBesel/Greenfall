@@ -421,6 +421,8 @@ static func from_dict(d: Dictionary) -> Dictionary:
 			p[k] = d[k]
 	if d.get("travel_upgrades") is Dictionary:
 		p["travel_upgrades"] = d["travel_upgrades"].duplicate(true)
+	if SaveManager._number(d.get(LumiLevel.BEST)):
+		p[LumiLevel.BEST] = clampi(int(d[LumiLevel.BEST]), 1, 999)
 	if d.get(Homeward.PAID_DRIVE) is Dictionary:
 		p[Homeward.PAID_DRIVE] = d[Homeward.PAID_DRIVE].duplicate(true)
 	var wallet := CampaignParts.receipt(d)
