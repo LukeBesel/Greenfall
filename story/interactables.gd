@@ -116,8 +116,18 @@ func prompt(pos: Vector3, bill: Dictionary = {}) -> String:
 		return ""
 	if e.has("price"):
 		bill.merge(e.price.call())
+	return _line(e)
+
+
+static func _line(e: Dictionary) -> String:
 	var p: Variant = e["prompt"]
 	return str((p as Callable).call()) if p is Callable else str(p)
+
+
+## Whether E does something at an entry now. No words, or only a line to read ("~ ", no key): it does not.
+static func wants_e(e: Dictionary) -> bool:
+	var line: String = _line(e)
+	return line != "" and not line.begins_with("~ ")
 
 
 ## Uses the nearest entry; returns true if something was used.
