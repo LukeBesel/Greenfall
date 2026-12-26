@@ -109,6 +109,15 @@ func _launch_status(m: SystemMap) -> String:
 	return (panel.get_child(0).get_child(2) as Label).text
 
 
+func _launch_line_count(m: SystemMap, line: String) -> int:
+	var panel: PanelContainer = autofree(m._info_panel())
+	var found := 0
+	for item in panel.find_children("*", "Label", true, false):
+		if item.text == line:
+			found += 1
+	return found
+
+
 func test_first_launch_briefing_keeps_the_drill_on_the_ready_card() -> void:
 	_set_pct({"verdance": 0.15})
 	var m := _map()
@@ -122,12 +131,7 @@ func test_first_launch_briefing_keeps_the_drill_on_the_ready_card() -> void:
 			Homeward.state().drive = 5
 		if phase == 2:
 			Homeward.make_planet_world(1)
-		var panel: PanelContainer = autofree(m._info_panel())
-		var found := 0
-		for item in panel.find_children("*", "Label", true, false):
-			if item.text == label:
-				found += 1
-		assert_eq(found, int(phase == 1), "only on the first ready launch")
+		assert_eq(_launch_line_count(m, label), int(phase == 1), "only on the first ready launch")
 
 
 func test_first_ochre_launch_explains_the_return_after_blockers_and_cargo() -> void:
@@ -149,10 +153,46 @@ func test_first_ochre_launch_explains_the_return_after_blockers_and_cargo() -> v
 	yard.patch = autofree(Patch.new())
 	m.world = yard
 	yard.patch.compartment.reserve(1.875)
-	assert_eq(_launch_status(m), tr("Your load stays on %s. Parts travel with you.") % Homeward.planet_name(0))
+	assert_eq(_launch_status(m), tr("Your load stays on %s.") % Homeward.planet_name(0))
 	m.world = null
 	Homeward.make_planet_world(1)
 	assert_eq(_launch_status(m), tr("Ready to launch"), "regular visits keep the launch status")
+
+
+func test_parts_notice_only_on_a_ready_first_flight_with_or_without_cargo() -> void:
+	var m := _map()
+	m.selected = 1
+	m.travel = true
+	var note := tr("New planets start with no Parts.")
+	_set_pct({"verdance": 0.15})
+	assert_eq(_launch_line_count(m, note), 0, "drive missing")
+	Homeward.state().drive = 6
+	assert_eq(_launch_line_count(m, note), 1, "empty load")
+	m._locked = true
+	assert_eq(_launch_line_count(m, note), 0, "already in flight")
+	m._locked = false
+	m.travel = false
+	assert_eq(_launch_line_count(m, note), 0, "survey only")
+	m.travel = true
+	var yard: LaunchYard = autofree(LaunchYard.new())
+	yard.patch = autofree(Patch.new())
+	yard.patch.compartment.add("metal", 1.0)
+	m.world = yard
+	GameState.flags.erase(CradleMode.CampaignParts.OWN)
+	for k: int in range(1, Homeward.planets().size()):
+		var origin := Homeward.current_planet()
+		_set_pct({Homeward.planet_def(origin).id: Homeward.leave_pct(origin)})
+		(Homeward.state()["beats"] as Array).append(Homeward.leave_story_beat(origin))
+		m.selected = k
+		assert_eq(_launch_status(m), tr("Your load stays on %s.") % Homeward.planet_name(origin))
+		assert_eq(_launch_line_count(m, note), 1, Homeward.planet_name(k))
+		Homeward.make_planet_world(k)
+		assert_eq(_launch_line_count(m, note), 0, "already visited")
+		CradleMode.profile["current"] = Homeward.world_of(k)
+		GameState.flags[CradleMode.CampaignParts.OWN] = true
+	m.selected = 0
+	assert_eq(_launch_status(m), tr("Your load stays on %s.") % Homeward.planet_name(Homeward.current_planet()))
+	assert_eq(_launch_line_count(m, note), 0, "return to Verdance")
 
 
 func test_telescope_spots_only_the_next_planet() -> void:
