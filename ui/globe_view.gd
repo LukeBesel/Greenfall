@@ -1874,21 +1874,77 @@ func _draw_marks() -> void:
 	var cam: Camera3D = _world_cam if _handheld and _world_cam else _cam
 	if _here_dir == Vector3.ZERO or cam == null:
 		return
+	var grow: float = ReadableUI.drawn()
+	if _glyphs:
+		for g: Node in _glyphs.get_children():
+			if g.get_meta(&"dot", 0.0) > 0.01:
+				_draw_dot(cam.unproject_position((g as Node3D).global_position), str(g.get_meta(&"state", "")), g.get_meta(&"dot"), grow)
+	_draw_names()
 	var at3: Vector3 = _pivot.to_global(_here_dir * 1.004)
 	if cam.is_position_behind(at3) or not _in_view(at3, cam):
 		return
 	var spot: Vector2 = cam.unproject_position(at3)
-	var grow: float = ReadableUI.drawn()
 	var toward := Vector2.ZERO
 	var motor: Object = holder.get("sphere_motor") as Object if is_instance_valid(holder) else null
 	if motor:
 		var ahead: Vector3 = (motor.get("fwd") as Vector3).slide(_here_dir).normalized()
 		toward = cam.unproject_position(_pivot.to_global((_here_dir + ahead * 0.02).normalized() * 1.004)) - spot
-	var at: Vector2 = spot + Vector2(_lumi_side, 0.0) * grow
-	if _lumi_side != 0.0:  # beside a base's own mark: a fine line to the place itself
-		_marks.draw_line(spot, at + Vector2(LumiMark.R * grow, 0), Color(HoloFrame.EDGE, 0.8), 1.5 * grow, true)
-		_marks.draw_circle(spot, 2.5 * grow, HoloFrame.EDGE, true, -1.0, true)
-	LumiMark.draw(_marks, at, toward, 1.0, grow)
+	var near: float = nearness(_zoom)
+	if near < 1.0 and not Settings.reduced_motion:  # small as he is out here, a slow ring says where to look
+		var t: float = fposmod(Time.get_ticks_msec() / 2600.0, 1.0)
+		_marks.draw_arc(spot, (LumiMark.R_FAR + 16.0 * t) * grow, 0.0, TAU, 40, Color(HoloFrame.EDGE, 0.55 * (1.0 - t) * (1.0 - near)), 1.5 * grow, true)
+	LumiMark.draw(_marks, spot, toward, 1.0, grow, near)
+
+
+## Lucas, 26 Dec: "Thise icons even when zoomed out are way to big." With the whole globe in view
+## every place is a small point in the colour of its state; its icon comes as the player zooms in,
+## its name then too, or when it is pointed at.
+const POINT_AT_PX: float = 26.0  # round a place: pointing at it need not be exact
+const DOT_R: float = 3.2
+
+
+## 0 with the globe in view, 1 close by.
+static func nearness(zoom: float) -> float:
+	return 1.0 - smoothstep(1.5, 2.3, zoom)
+
+
+func _draw_dot(at: Vector2, state: String, alpha: float, grow: float) -> void:
+	var r: float = DOT_R * grow
+	_marks.draw_circle(at, r + 1.5 * grow, Color(0.0, 0.03, 0.05, 0.7 * alpha), true, -1.0, true)
+	match state:
+		"locked":
+			_marks.draw_arc(at, r - 0.6 * grow, 0.0, TAU, 20, Color(MapGlyphs.LOCKED, 0.9 * alpha), 1.2 * grow, true)
+		"sprout":
+			_marks.draw_circle(at, r, Color(MapGlyphs.LEAF, alpha), true, -1.0, true)
+		"progress":
+			_marks.draw_circle(at, r, Color(MapGlyphs.TEAL, alpha), true, -1.0, true)
+		"plume":
+			_marks.draw_circle(at, r, Color(MapGlyphs.EMBER, alpha), true, -1.0, true)
+		_:
+			_marks.draw_circle(at, r, Color(MapGlyphs.CREAM, alpha), true, -1.0, true)
+
+
+## The place the mouse is on, or with a controller the one nearest to the middle of the globe.
+func _pointed(cam: Camera3D) -> Sprite3D:
+	var grow: float = ReadableUI.drawn()
+	var at: Vector2 = _marks.get_local_mouse_position()
+	var reach: float = POINT_AT_PX * grow
+	if Settings.last_input_pad:
+		var middle: Vector3 = _pivot.global_position
+		at = cam.unproject_position(middle + (cam.global_position - middle).normalized() * _pivot.global_basis.x.length())
+		reach *= 2.0
+	elif _drag or _on_ui(at):
+		return null
+	var best: Sprite3D = null
+	for g: Node in _glyphs.get_children():
+		var sp := g as Sprite3D
+		if sp == _plume or not _in_view(sp.global_position, cam):
+			continue
+		var d: float = cam.unproject_position(sp.global_position).distance_to(at)
+		if d < reach:
+			reach = d
+			best = sp
+	return best
 
 
 ## [v5text] Lumi, the start hub's sprout and the pod's plume all stand on the start hub, and the
@@ -1896,9 +1952,9 @@ func _draw_marks() -> void:
 ## screen at any zoom; a glyph steps aside (a whole glyph width, not half) only while it really
 ## shares its spot with another one; and zoomed far out the plume, the least important of the
 ## three, is hidden. Priority: Lumi, then hubs, then the pod.
-const PLUME_HIDE_ZOOM: float = 4.3
-const LUMI_SIDE_PX: float = -44.0  # beside a base's mark, on screen
+const PLUME_HIDE_ZOOM: float = 1.9
 const PLUME_SIDE_PX: float = 66.0
+const ICON_K: float = 0.8  # the icons at their largest, close by
 
 
 ## Glyph size factor that keeps a glyph about as big on screen as at the default zoom (3.2). The
@@ -1916,87 +1972,103 @@ static func glyphs_touch(a: Vector3, b: Vector3, scale: float) -> bool:
 	return a.angle_to(b) < MapGlyphs.SIZE * GLYPH_PX * scale * 0.8
 
 
-## The side nudges (px) and plume visibility for Lumi at `lumi`, hubs at `hubs`, the pod at `pod`
-## (Vector3.ZERO for none). Returns {lumi_px, plume_px, plume_visible}.
+## What stands where Lumi at `lumi`, hubs at `hubs` and the pod at `pod` (Vector3.ZERO for none) share
+## a spot: Lumi keeps the place, the hub under him gives way (its name stays), and the pod's plume
+## steps aside, or is hidden from further off. Returns {under: the hub under Lumi or -1, plume_px,
+## plume_visible}.
 static func glyph_layout(lumi: Vector3, hubs: Array, pod: Vector3, zoom: float, handheld: bool = false) -> Dictionary:
 	var sc: float = glyph_scale(zoom, handheld)
-	var lumi_near_hub: bool = false
+	var under: int = -1
 	var pod_near_hub: bool = false
-	for h: Vector3 in hubs:
-		lumi_near_hub = lumi_near_hub or (lumi != Vector3.ZERO and glyphs_touch(lumi, h.normalized(), sc))
-		pod_near_hub = pod_near_hub or (pod != Vector3.ZERO and glyphs_touch(pod, h.normalized(), sc))
-	var lumi_near_pod: bool = lumi != Vector3.ZERO and pod != Vector3.ZERO and glyphs_touch(lumi, pod, sc)
+	for i: int in hubs.size():
+		var h: Vector3 = (hubs[i] as Vector3).normalized()
+		if under < 0 and lumi != Vector3.ZERO and glyphs_touch(lumi, h, sc):
+			under = i
+		pod_near_hub = pod_near_hub or (pod != Vector3.ZERO and glyphs_touch(pod, h, sc))
+	var crowded: bool = pod_near_hub or (lumi != Vector3.ZERO and pod != Vector3.ZERO and glyphs_touch(lumi, pod, sc))
 	return {
-		"lumi_px": LUMI_SIDE_PX if lumi_near_hub or lumi_near_pod else 0.0,
-		"plume_px": PLUME_SIDE_PX if pod_near_hub or lumi_near_pod else 0.0,
-		"plume_visible": pod != Vector3.ZERO and (zoom <= PLUME_HIDE_ZOOM or not (pod_near_hub or lumi_near_pod)),
+		"under": under,
+		"plume_px": PLUME_SIDE_PX if crowded else 0.0,
+		"plume_visible": pod != Vector3.ZERO and (zoom <= PLUME_HIDE_ZOOM or not crowded),
 	}
 
 
 func _declutter(lumi_dir: Vector3) -> void:
-	var sc: float = glyph_scale(_zoom, _handheld) * (1.0 if _handheld else FULL_GLYPH)
+	if _glyphs == null:
+		return
+	var near: float = nearness(_zoom)
+	var sc: float = glyph_scale(_zoom, _handheld) * (1.0 if _handheld else FULL_GLYPH) * ICON_K
 	var lay: Dictionary = glyph_layout(lumi_dir, _hub_dirs, _pod_dir, _zoom, _handheld)
-	_lumi_side = float(lay["lumi_px"])
-	# A billboard that stands beside its anchor reaches into the globe on the side toward the
-	# globe's middle, and the depth test cut it away (the plume never showed; sprouts lost a leaf).
-	# So glyphs skip the depth test, and the far side is hidden here instead.
+	# A billboard reaches into the globe on the side toward the globe's middle, and the depth test cut
+	# it away. So glyphs skip the depth test, and the far side is hidden here instead.
 	var cam: Camera3D = _world_cam if _handheld and _world_cam else _cam
-	if _glyphs:
-		for g: Node in _glyphs.get_children():
-			var sp: Sprite3D = g as Sprite3D
-			sp.pixel_size = GLYPH_PX * sc
-			for l: Node in sp.get_children():  # [v10ui] a base's name keeps its size on screen too (tiny zoomed out, huge zoomed in)
-				if l is Label3D:
-					(l as Label3D).pixel_size = GLYPH_PX * sc
-			sp.no_depth_test = true
-			sp.visible = cam == null or _in_view(sp.global_position, cam)
+	var pointed: Sprite3D = _pointed(cam) if cam and _marks else null
+	for i: int in _glyphs.get_child_count():
+		var sp: Sprite3D = _glyphs.get_child(i) as Sprite3D
+		sp.pixel_size = GLYPH_PX * sc
+		sp.no_depth_test = true
+		var seen: bool = cam == null or _in_view(sp.global_position, cam)
+		if sp == _plume:
+			sp.offset = Vector2(float(lay["plume_px"]), 34.0 if float(lay["plume_px"]) > 0.0 else 0.0)  # and up, clear of the name
+			seen = seen and bool(lay["plume_visible"])
+		var icon: bool = seen and i != int(lay["under"])
+		# The icon goes, its name may stay: the picture alone turns clear.
+		sp.visible = seen
+		sp.modulate.a = near if icon else 0.0
+		sp.set_meta(&"dot", 1.0 - near if icon else 0.0)
+		for l: Node in sp.get_children():
+			if l is Label3D:
+				l.set_meta(&"wanted", near > 0.35 or sp == pointed)
 	_declutter_names(cam, lumi_dir)
 	if _spot_marks and is_instance_valid(_spot_marks):  # the dots on the last patches lie on the ground: larger closer by, up to a point
 		for g: Node in _spot_marks.get_children():
 			(g as Sprite3D).pixel_size = SPOT_PX * clampf(sqrt(glyph_scale(_zoom, _handheld)), 0.0, 1.0)
-	if _plume and is_instance_valid(_plume):
-		_plume.offset = Vector2(float(lay["plume_px"]), MapGlyphs.SIZE * 0.5)
-		_plume.visible = _plume.visible and bool(lay["plume_visible"])
 
 
 ## [v15qa] Play-test: "Landing Yard" and "Garden Row" lay over each other. Names are placed in the
 ## order of their base's distance from Lumi; a name whose box on screen would touch one already
-## placed is not drawn (its sprout stays; turning or zooming the globe brings it out).
+## placed is not drawn (its mark stays; turning or zooming the globe brings it out). They are drawn on
+## the screen (_draw_names): a name standing on the globe was cut from a larger picture of itself.
 func _declutter_names(cam: Camera3D, lumi_dir: Vector3) -> void:
+	_names.clear()
 	if _glyphs == null or cam == null:
 		return
 	var order: Array = []
 	for g: Node in _glyphs.get_children():
 		var sp: Sprite3D = g as Sprite3D
 		for l: Node in sp.get_children():
-			if l is Label3D:
+			if l is Label3D and sp.visible and l.get_meta(&"wanted", true):
 				order.append([(sp.position.normalized() - lumi_dir).length() if lumi_dir != Vector3.ZERO else 0.0, sp, l])
 	order.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
-	var placed: Array[Rect2] = []
 	for e: Array in order:
-		var sp: Sprite3D = e[1]
-		var l: Label3D = e[2]
-		if not sp.visible:
-			l.visible = false
-			continue
-		var box: Rect2 = name_box(cam, sp.global_position, l)
+		var box: Rect2 = name_box(cam.unproject_position((e[1] as Sprite3D).global_position), (e[2] as Label3D).text)
 		var free: bool = true
-		for r: Rect2 in placed:
-			if r.intersects(box):
+		for n: Dictionary in _names:
+			if (n["box"] as Rect2).intersects(box):
 				free = false
-		l.visible = free
 		if free:
-			placed.append(box)
+			_names.append({"box": box, "text": (e[2] as Label3D).text})
 
 
-## The screen box of a base's name (a billboard Label3D under its sprout), a little padded.
-static func name_box(cam: Camera3D, at: Vector3, l: Label3D) -> Rect2:
-	var c: Vector2 = cam.unproject_position(at)
-	var px: float = (cam.unproject_position(at + cam.global_basis.x * l.pixel_size) - c).length()  # screen px per font px
-	var w: float = l.text.length() * l.font_size * 0.56 * px
-	var h: float = l.font_size * 1.25 * px
-	var mid: Vector2 = c + Vector2(l.offset.x, -l.offset.y) * px
-	return Rect2(mid - Vector2(w, h) * 0.5, Vector2(w, h)).grow(4.0)
+const NAME_PX: int = 14
+var _names: Array[Dictionary] = []  # what is written now: {box, text}
+
+
+## The screen box of a base's name, under its mark.
+static func name_box(at: Vector2, text: String) -> Rect2:
+	var fs: int = roundi(NAME_PX * ReadableUI.drawn())
+	var size: Vector2 = UITheme.face("semibold").get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs)
+	return Rect2(at + Vector2(-size.x * 0.5, 15.0 * ReadableUI.drawn()), size).grow(3.0)
+
+
+func _draw_names() -> void:
+	var fs: int = roundi(NAME_PX * ReadableUI.drawn())
+	var font: Font = UITheme.face("semibold")
+	for n: Dictionary in _names:
+		var box: Rect2 = (n["box"] as Rect2).grow(-3.0)
+		var at: Vector2 = (box.position + Vector2(0, font.get_ascent(fs))).round()
+		_marks.draw_multiline_string_outline(font, at, n["text"], HORIZONTAL_ALIGNMENT_CENTER, box.size.x, fs, -1, 5, Color(0.02, 0.05, 0.06, 0.9))
+		_marks.draw_multiline_string(font, at, n["text"], HORIZONTAL_ALIGNMENT_CENTER, box.size.x, fs, -1, Color(1.0, 0.97, 0.88))
 
 
 ## Whether a glyph anchored at `from_centre` (from the globe's middle) is on the side the camera sees.
@@ -2010,9 +2082,6 @@ func _in_view(at: Vector3, cam: Camera3D) -> bool:
 	var centre: Vector3 = _pivot.global_position
 	var off: Vector3 = cam.global_position - centre
 	return faces_camera(at - centre, off.normalized(), _pivot.global_basis.x.length() / maxf(off.length(), 0.001))
-
-
-var _lumi_side: float = 0.0
 
 
 ## Glyph size on a unit globe (texture px -> units): about 0.2 tall, readable hand-held.
@@ -2054,24 +2123,16 @@ func _place_glyphs() -> void:
 			var label := str(_placed_names[hi]) if hi < _placed_names.size() else ""
 			var g: Sprite3D = MapGlyphs.sprite(state_glyph(_named_state(label)) if areas_fn.is_valid() else "sprout", GLYPH_PX)
 			g.position = d.normalized() * 1.006
+			g.offset = Vector2.ZERO
+			g.set_meta(&"state", state_glyph(_named_state(label)) if areas_fn.is_valid() else "sprout")
 			_glyphs.add_child(g)
 			if hi < _placed_names.size() and str(_placed_names[hi]) != "":  # [v6hubs] the hub's name under its sprout
-				var l := Label3D.new()
+				var l := Label3D.new()  # holds the name; _draw_names() writes it
+				l.visible = false
 				l.text = str(_placed_names[hi])
-				l.font_size = 30
-				l.outline_size = 14
-				l.modulate = Color(1.0, 0.97, 0.88)
-				l.outline_modulate = Color(0.02, 0.05, 0.06)
-				l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-				l.no_depth_test = true
-				l.pixel_size = GLYPH_PX * 1.0  # [v7look] was 0.55: about 8 px tall at 1280x720, unreadable
-				l.offset = Vector2(0, -62)
 				var left := int(_placed_left[hi]) if hi < _placed_left.size() else 0
 				if left > 0:
 					l.text += "\n" + tr_n("%s hex left", "%s hexes left", left) % _num(left)
-					l.offset.y = -82
-				l.render_priority = 3
-				l.outline_render_priority = 2  # the default (-1) drew the outline under the globe, so names had none
 				g.add_child(l)
 	if pod_dir.is_valid():
 		var pd: Vector3 = pod_dir.call()
@@ -2081,6 +2142,8 @@ func _place_glyphs() -> void:
 			_pod_dir = pd.normalized()
 			_plume = g
 			g.position = _pod_dir * 1.006
+			g.offset = Vector2.ZERO
+			g.set_meta(&"state", "plume")
 			_glyphs.add_child(g)
 
 

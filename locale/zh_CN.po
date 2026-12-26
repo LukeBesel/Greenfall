@@ -13146,7 +13146,7 @@ msgstr "新地图      %s"
 msgid "Land %d%% clean  ·  %s %d%% restored"
 msgstr "地表已清理 %d%%  ·  %s 已恢复 %d%%"
 
-#: ui/globe_view.gd:876 ui/globe_view.gd:2071
+#: ui/globe_view.gd:876 ui/globe_view.gd:2135
 msgid "%s hex left"
 msgid_plural "%s hexes left"
 msgstr[0] "还剩 %s 个六角格"

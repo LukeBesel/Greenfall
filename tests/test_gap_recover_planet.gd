@@ -25,9 +25,12 @@ func test_a_planet_the_profile_forgot_comes_back_as_it_was() -> void:
 	save()
 	var old := SaveManager.read_dict(CradleMode.profile_path())
 	play_on(1, 512.0)
-	assert_true(Homeward.travel_to_planet(0, null))
+	GameState.add_currency("parts", BigNum.from_float(7.0))
 	save()
 	var parts := have("parts")
+	assert_true(Homeward.travel_to_planet(0, null))
+	save()
+	assert_eq(have("parts"), 23.0, "home has its own Parts")
 	lose("profile.")
 	assert_true(SaveManager.write_dict(CradleMode.profile_path(), old), "the profile from before the flight")
 	start_game()
@@ -45,6 +48,8 @@ func test_a_planet_the_profile_forgot_comes_back_as_it_was() -> void:
 	assert_true(Homeward.travel_to_planet(1, null))
 	assert_eq(have("cubes"), 512.0, "all is there")
 	assert_eq(have("parts"), parts, "Parts are counted once, without a second arrival kit")
+	assert_true(Homeward.travel_to_planet(0, null))
+	assert_eq(have("parts"), 23.0, "and home kept its own")
 
 
 func test_a_save_of_another_game_is_not_offered() -> void:

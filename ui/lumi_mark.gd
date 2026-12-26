@@ -5,7 +5,8 @@ extends RefCounted
 ## and a small point on the rim for the way he looks. Drawn in screen pixels, so it keeps its size
 ## however close the player zooms.
 
-const R: float = 15.0
+const R: float = 11.0
+const R_FAR: float = 6.0  # with the whole globe in view he is a bright point: no face fits in there
 const GLASS := Color(0.034, 0.107, 0.16, 0.8)
 const INK := Color(0.0, 0.02, 0.04, 0.45)
 ## Lumi's head in ui/pictures/lumi.png, antenna included.
@@ -30,23 +31,29 @@ static func face() -> Texture2D:
 
 
 ## `ci` needs a texture filter with mipmaps. `toward`: the way he looks on screen (ZERO: no point).
-static func draw(ci: CanvasItem, at: Vector2, toward: Vector2, alpha: float = 1.0, grow: float = 1.0) -> void:
+## `near`: 1 his face, 0 the bright point.
+static func draw(ci: CanvasItem, at: Vector2, toward: Vector2, alpha: float = 1.0, grow: float = 1.0, near: float = 1.0) -> void:
 	if alpha <= 0.01:
 		return
-	var r: float = R * grow
-	ci.draw_circle(at, r + 2.5 * grow, Color(INK, INK.a * alpha), true, -1.0, true)
+	var r: float = lerpf(R_FAR, R, near) * grow
+	var line: float = 1.5 * grow
+	ci.draw_circle(at, r + 2.0 * grow, Color(INK, INK.a * alpha), true, -1.0, true)
 	ci.draw_circle(at, r, Color(GLASS, GLASS.a * alpha), true, -1.0, true)
-	var side: float = r * 1.62
-	ci.draw_texture_rect(face(), Rect2(at - Vector2(side * 0.5, side * 0.53), Vector2(side, side)), false, Color(1, 1, 1, alpha))
-	ci.draw_arc(at, r, 0.0, TAU, 40, Color(HoloFrame.EDGE, 0.9 * alpha), 1.5 * grow, true)
+	if near < 1.0:
+		ci.draw_circle(at, R_FAR * 0.5 * grow, Color(1, 1, 1, alpha * (1.0 - near)), true, -1.0, true)
+	if near > 0.0:
+		var side: float = r * 1.62
+		ci.draw_texture_rect(face(), Rect2(at - Vector2(side * 0.5, side * 0.53), Vector2(side, side)), false, Color(1, 1, 1, alpha * near))
+	ci.draw_arc(at, r, 0.0, TAU, 40, Color(HoloFrame.EDGE, 0.95 * alpha), line, true)
 	if toward.length_squared() < 0.0001:
 		return
 	var d: Vector2 = toward.normalized()
 	var n: Vector2 = d.orthogonal()
-	var tip: Vector2 = at + d * (r + 8.5 * grow)
-	var base: Vector2 = at + d * (r + 2.5 * grow)
-	ci.draw_colored_polygon(PackedVector2Array([tip + d * 2.0 * grow, base + n * 6.5 * grow - d * grow, base - n * 6.5 * grow - d * grow]), Color(INK, 0.7 * alpha))
-	ci.draw_colored_polygon(PackedVector2Array([tip, base + n * 4.5 * grow, base - n * 4.5 * grow]), Color(HoloFrame.EDGE, alpha))
+	var k: float = lerpf(0.65, 0.85, near) * grow
+	var tip: Vector2 = at + d * (r + 8.0 * k)
+	var base: Vector2 = at + d * (r + 2.5 * k)
+	ci.draw_colored_polygon(PackedVector2Array([tip + d * 2.0 * k, base + (n * 6.5 - d) * k, base - (n * 6.5 + d) * k]), Color(INK, 0.7 * alpha))
+	ci.draw_colored_polygon(PackedVector2Array([tip, base + n * 4.5 * k, base - n * 4.5 * k]), Color(HoloFrame.EDGE, alpha))
 
 
 ## How much of the mark shows when Lumi himself is `px` pixels tall on screen: gone once he can be seen.
