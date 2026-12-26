@@ -24233,13 +24233,13 @@ msgstr "草坪椅上的电视还开着。调一调天线。"
 msgid "The Golden Cube"
 msgstr "金色方块"
 
-#: data/museum.json:exhibits[curiosities].hint data/story_reasons.json:goal_reasons
-msgid "Find every curiosity. Codex > Curiosities has the hints."
-msgstr "找到每一件奇物。提示在“图鉴 > 奇物”里。"
+#: data/museum.json:exhibits[curiosities].hint
+msgid "Squeeze the duck on the fire hydrant. The Curiosities page has a clue for every find."
+msgstr "捏捏消防栓上的小鸭子。每件奇物的线索都能在“奇物”页找到。"
 
 #: data/museum.json:exhibits[shards].hint
-msgid "Letters, notes and drawings surface as the ground is cleaned."
-msgstr "清理地面时，信件、便条和画会显露出来。"
+msgid "Clean up Verdance to uncover eight memories, from a crayon drawing to a till receipt."
+msgstr "清理 Verdance，找回八段回忆，其中有一幅蜡笔画，还有一张购物小票。"
 
 #: data/museum.json:exhibits[trinkets].name
 msgid "Trinkets and Curios"
@@ -24262,64 +24262,64 @@ msgid "Night Ferry Kit"
 msgstr "夜班渡船的物品"
 
 #: data/museum.json:exhibits[ferry].hint
-msgid "Look for mint lights along the Garden Row road."
-msgstr "沿着去花园街的路，找找薄荷绿的光。"
+msgid "Take the Garden Row road from Landing Yard. About 110 m out, look for mint lights."
+msgstr "从降落场沿着通往花园街的路走约 110 米，留意薄荷绿的灯光。"
 
 #: data/museum.json:exhibits[cds].name
 msgid "The CD Wall"
 msgstr "CD 墙"
 
 #: data/museum.json:exhibits[cds].hint
-msgid "CDs turn up in the rubble as the ground is cleaned."
-msgstr "清理地面时，废墟里会出现 CD。"
+msgid "Clear trash for CDs. In Old Town, thump the jukebox again and follow the lost cat posters."
+msgstr "垃圾下面藏着 CD。在老城区再敲一次点唱机，顺着寻猫启事找找看。"
 
 #: data/museum.json:exhibits[ochre_glass].hint
-msgid "Restore Ochre."
-msgstr "恢复 Ochre。"
+msgid "The wind turned a scrap of slag to glass. Clean up 100% of Ochre to see it."
+msgstr "风把一小块矿渣变成了玻璃。把 Ochre 的清理进度提升到 100%，就能看到了。"
 
 #: data/museum.json:exhibits[tidewell_pearl].hint
-msgid "Restore Tidewell."
-msgstr "恢复 Tidewell。"
+msgid "Clean up 100% of Tidewell to see the first pearl, still in its shell."
+msgstr "当 Tidewell 的清理进度达到 100%，你就能看见第一颗珍珠。它还在贝壳里呢。"
 
 #: data/museum.json:exhibits[rime_core].hint
-msgid "Restore Rime."
-msgstr "恢复 Rime。"
+msgid "Something warm glows inside this ice. Finish cleaning Rime to see it up close."
+msgstr "冰里有个暖暖的东西在发光。把 Rime 清理干净，就能凑近看看了。"
 
 #: data/museum.json:exhibits[anvil_ingot].hint
-msgid "Restore Anvil."
-msgstr "恢复 Anvil。"
+msgid "A seed is stamped into the last steel ring from the foundry. Finish cleaning Anvil to see it."
+msgstr "铸造厂最后一个钢环上印着一粒种子。把 Anvil 清理干净，就能看见它了。"
 
 #: data/museum.json:exhibits[things_ochre].name
 msgid "Left Behind on Ochre"
 msgstr "留在 Ochre 的东西"
 
 #: data/museum.json:exhibits[things_ochre].hint
-msgid "Every later base on Ochre hides something its people left. Clean the ground around it."
-msgstr "Ochre 后来的每座基地都藏着一件人们留下的东西。把周围清理干净。"
+msgid "Look under the trash at every base on Ochre. Bench Cut hides a windmill and a seashell."
+msgstr "翻翻 Ochre 每座基地的垃圾。台阶采面的垃圾底下藏着一架风车和一枚贝壳。"
 
 #: data/museum.json:exhibits[things_tidewell].name
 msgid "Left Behind on Tidewell"
 msgstr "留在 Tidewell 的东西"
 
 #: data/museum.json:exhibits[things_tidewell].hint
-msgid "Every later base on Tidewell hides something its people left. Clean the ground around it."
-msgstr "Tidewell 后来的每座基地都藏着一件人们留下的东西。把周围清理干净。"
+msgid "Clear the trash on the Ore Barge for a teapot. From Coral Reach on, each base hides two finds."
+msgstr "清理矿石驳船的垃圾，找出一把茶壶。从珊瑚水道开始，每座基地都藏着两件东西。"
 
 #: data/museum.json:exhibits[things_rime].name
 msgid "Left Behind on Rime"
 msgstr "留在 Rime 的东西"
 
 #: data/museum.json:exhibits[things_rime].hint
-msgid "Every later base on Rime hides something its people left. Clean the ground around it."
-msgstr "Rime 后来的每座基地都藏着一件人们留下的东西。把周围清理干净。"
+msgid "A fishing bell lies under the trash at Lantern Lake. Each base after it hides one more find."
+msgstr "灯笼湖的垃圾下面有个钓鱼铃。往后的每座基地还各藏着一件东西。"
 
 #: data/museum.json:exhibits[things_anvil].name
 msgid "Left Behind on Anvil"
 msgstr "留在 Anvil 的东西"
 
 #: data/museum.json:exhibits[things_anvil].hint
-msgid "Every later base on Anvil hides something its people left. Clean the ground around it."
-msgstr "Anvil 后来的每座基地都藏着一件人们留下的东西。把周围清理干净。"
+msgid "Search under the trash at each base from Tipple Junction on. The ore train flattened the first find."
+msgstr "从卸料枢纽开始，翻翻每座基地的垃圾。第一件东西已经被运矿列车压扁了。"
 
 #: data/objectives.json:wren_brief.lines
 msgid "Your light’s on aboard the Cradle. I want you home when the children wake, Lumi."
@@ -30651,9 +30651,13 @@ msgstr "定居者们在前往方舟的路上哼的歌。充满希望，又有点
 msgid "The Fall of LM-1"
 msgstr "The Fall of LM-1"
 
-#: data/songs.json:songs[fall_of_lm1].sleeve data/songs.json:songs[fall_of_lm1].desc
-msgid "LM-1 was a shooting star. Every rooftop in Old Town went dark for eleven seconds so everyone could see it."
-msgstr "LM-1 化作了一颗流星。为了让大家都能看见，老城区所有屋顶的灯都熄了十一秒。"
+#: data/songs.json:songs[fall_of_lm1].sleeve
+msgid "Every night, while the Settlers slept, Lumi sang to the seedlings. The whole garden fit on one tray."
+msgstr "每天夜里，定居者们沉睡时，Lumi 都会唱歌给幼苗听。一个托盘就装下了整座花园。"
+
+#: data/songs.json:songs[fall_of_lm1].desc
+msgid "From the opening film, as WREN releases Lumi's pod high above Verdance."
+msgstr "开场动画里，WREN 在 Verdance 上空释放 Lumi 的逃生舱时响起的音乐。"
 
 #: data/songs.json:songs[sprout_step].sleeve
 msgid "The garage steps were the band's lost and found. By Sunday the sprout had three yellow shoes."
@@ -32469,6 +32473,10 @@ msgid "Garden Mode ({open_juno}): place decorations to raise a base's charm."
 msgstr "花园模式（{open_juno}）：放置装饰，提升基地魅力。"
 
 #: data/story_reasons.json:goal_reasons
+msgid "Find every curiosity. Codex > Curiosities has the hints."
+msgstr "找到每一件奇物。提示在“图鉴 > 奇物”里。"
+
+#: data/story_reasons.json:goal_reasons
 msgid "Every piece you pick up is one less on Verdance."
 msgstr "你每捡起一件，Verdance 上的垃圾就少一件。"
 
@@ -33355,8 +33363,8 @@ msgid "Gran's Seed Tin"
 msgstr "奶奶的种子罐"
 
 #: data/treasures.json:planets.verdance.treasures[seed_tin].note
-msgid "Runner beans from Gran's garden. Plant them after it rains."
-msgstr "奶奶菜园里留下的豆种。下过雨再种。"
+msgid "After the rain, Gran made holes with her thumb. I put one bean in each. Sometimes two."
+msgstr "雨停了，奶奶用大拇指在地里按出一个个小坑。我往每个坑里放一颗豆子。有时候放两颗。"
 
 #: data/treasures.json:planets.verdance.treasures[seed_tin].hint
 msgid "Under the trash somewhere in Garden Row."
@@ -33379,8 +33387,8 @@ msgid "Hand Radio"
 msgstr "对讲机"
 
 #: data/treasures.json:planets.verdance.treasures[hand_radio].note
-msgid "Channel 4 is ours. Say \"over\" when you stop talking."
-msgstr "4 频道是我们的。说完话要说“完毕”。"
+msgid "I told Dad all about school on channel 4. Then I remembered the orange button."
+msgstr "我用 4 频道把学校里的事全讲给爸爸听了。讲完才想起那个橙色按钮。"
 
 #: data/treasures.json:planets.verdance.treasures[hand_radio].hint
 msgid "Under the trash somewhere in Signal Heights."
@@ -33511,8 +33519,8 @@ msgid "Wind west, rain, radio on. Same as yesterday. Same as tomorrow, I expect.
 msgstr "西风，有雨，电台开着。和昨天一样。我想明天也一样。"
 
 #: data/treasures.json:planets.tidewell.treasures[keeper_log].hint
-msgid "Under the trash near Tidewell's first base."
-msgstr "在 Tidewell 第一座基地附近的垃圾下面。"
+msgid "Clear the trash at Saltpan Landing. Ruth left her log open."
+msgstr "清理盐田着陆场的垃圾。露丝的日志还摊开着。"
 
 #: data/treasures.json:planets.tidewell.treasures[oil_can].name
 msgid "Lamp Oil Can"
@@ -33523,8 +33531,8 @@ msgid "The lamp takes a can a week. Two in a storm."
 msgstr "灯一周用一罐油。遇上风暴要两罐。"
 
 #: data/treasures.json:planets.tidewell.treasures[oil_can].hint
-msgid "Under the trash at Tidewell's second base."
-msgstr "在 Tidewell 第二座基地的垃圾下面。"
+msgid "Search under the trash at North Quay for a red oil can with a long spout."
+msgstr "北码头的垃圾下面有个红色的长嘴灯油罐。"
 
 #: data/treasures.json:planets.tidewell.treasures[headset].name
 msgid "Radio Headset"
@@ -33535,8 +33543,8 @@ msgid "Channel 9, every hour on the hour. Somebody might be listening."
 msgstr "9 频道，每个整点。也许有人在听。"
 
 #: data/treasures.json:planets.tidewell.treasures[headset].hint
-msgid "Under the trash at Tidewell's third base."
-msgstr "在 Tidewell 第三座基地的垃圾下面。"
+msgid "Ruth listened on channel 9. Look for her headset under the trash at Corran Rig."
+msgstr "露丝一直在收听 9 频道。去 Corran 平台的垃圾下面找找她的耳机。"
 
 #: data/treasures.json:planets.rime.owner
 msgid "Tomas Berg"
@@ -33647,8 +33655,8 @@ msgid "Adding Machine Roll"
 msgstr "计算器纸卷"
 
 #: data/treasures.json:planets.anvil.treasures[adding_roll].note
-msgid "Every world, added up. The total was always good."
-msgstr "每个世界的账，都加在一起。总数一直很好看。"
+msgid "Four worlds, one neat line under the figures. It took me thirty-one years to look past it."
+msgstr "四个世界的账目，数字下方一道笔直的横线。我花了三十一年，才肯往那条线以外看一眼。"
 
 #: data/treasures.json:planets.anvil.treasures[adding_roll].hint
 msgid "Under the trash at Coilworks on Anvil."
@@ -37030,8 +37038,8 @@ msgid "Upside-Down Umbrella"
 msgstr "倒过来的伞"
 
 #: data/planets/anvil/treasures.json:treasures[rain_umbrella].note
-msgid "First rain in two years. Everyone ran out with a pan. This was all I had."
-msgstr "两年来第一场雨。大家都端着锅跑出去。我只有这个。"
+msgid "First rain in two years. Everyone ran out with pans. I turned my umbrella upside down and caught more."
+msgstr "两年来头一场雨。大家端着锅跑出去接水。我把伞倒过来，接得比他们都多。"
 
 #: data/planets/anvil/treasures.json:treasures[rain_umbrella].hint
 msgid "Under the trash at Raincatch."
@@ -37158,8 +37166,8 @@ msgid "Plumb Bob"
 msgstr "铅锤"
 
 #: data/planets/anvil/treasures.json:treasures[plumb_bob].note
-msgid "I let go of it at the top. The stack is straight. The foreman's roof has a hole."
-msgstr "我在塔顶松了手。烟囱是直的。工头的屋顶多了个洞。"
+msgid "I dropped it from the top of the stack. Straight down. The paving stone came back up with it."
+msgstr "我从烟囱顶上把它掉了下去。落得笔直。往上拉时，连地砖都带上来了。"
 
 #: data/planets/anvil/treasures.json:treasures[plumb_bob].hint
 msgid "Under the trash at Tallstack."
@@ -37206,8 +37214,8 @@ msgid "Hard Hat"
 msgstr "安全帽"
 
 #: data/planets/anvil/treasures.json:treasures[sunday_hat].note
-msgid "The roof came down on a Sunday. My hat was at work. I was in bed."
-msgstr "屋顶是星期天塌的。我的帽子在上班。我在床上。"
+msgid "A brick landed on my hat one Sunday. I was home in bed. Now there's a little green shoot in the crack."
+msgstr "一个星期天，一块砖砸在我的安全帽上。我当时正躺在家里的床上。现在裂缝里冒出了一棵小绿芽。"
 
 #: data/planets/anvil/treasures.json:treasures[sunday_hat].hint
 msgid "Under the trash at Old Smelt."
@@ -39886,8 +39894,8 @@ msgid "Two shifts shared one hut and never met. The night shift began it, with t
 msgstr "两个班共用一间小屋，却从没见过面。先动手的是夜班，用的是白班最好的勺子。"
 
 #: data/planets/rime/finds.json:finds[ri_iced_spoon].hint
-msgid "Something shiny in a lump of ice. The crew wants a second opinion."
-msgstr "冰块里有个闪亮的东西。机器人们想听听你的意见。"
+msgid "A spoon stands up in the ice. The crew is still looking for the bowl."
+msgstr "冰里直挺挺地立着一把勺子。机器人们还在找碗。"
 
 #: data/planets/rime/finds.json:finds[ri_nailed_boot].name
 msgid "Left Boot"
@@ -39970,8 +39978,8 @@ msgid "Tomas held the thermometer. The night shift won by half a degree and poli
 msgstr "托马斯拿着温度计。夜班以半度之差获胜，把奖杯擦了整整一个星期。"
 
 #: data/planets/rime/finds.json:finds[ri_warm_trophy].hint
-msgid "A prize of some kind. The crew is standing up straight beside it."
-msgstr "某种奖品。机器人们在旁边站得笔直。"
+msgid "A gold mitten in a gold cup. What did second place get?"
+msgstr "金奖杯里放着一只金手套。第二名拿到的是什么呢？"
 
 #: data/planets/rime/finds.json:finds[ri_soup_tin].name
 msgid "Soup Tin"
@@ -39994,8 +40002,8 @@ msgid "One move a shift, chalked up on the way to bed. This game took five days.
 msgstr "每班下一步，睡前用粉笔画上。这一局下了五天。没人赢，于是又来了一局。"
 
 #: data/planets/rime/finds.json:finds[ri_slate_game].hint
-msgid "A game, left out. It looks like nobody is winning."
-msgstr "一盘留在那儿的棋。看样子没人占上风。"
+msgid "Nine chalk marks on a little slate. The crew has checked both diagonals."
+msgstr "小黑板上有九个粉笔记号。机器人们连两条对角线都检查过了。"
 
 #: data/planets/rime/finds.json:finds[ri_hat_cactus].name
 msgid "Cactus with Hat"
@@ -40026,8 +40034,8 @@ msgid "There was one good mug. The night shift gave it a second handle, so now e
 msgstr "好杯子只有一个。夜班给它加了第二个把手，这样每个班都有自己的了。"
 
 #: data/planets/rime/finds.json:finds[ri_shared_mug].hint
-msgid "A mug. The crew counted the handles twice."
-msgstr "一个马克杯。机器人们把把手数了两遍。"
+msgid "A sun on one side, a moon on the other. One handle each."
+msgstr "一面是太阳，一面是月亮。各有一个把手。"
 
 #: data/planets/rime/finds.json:finds[ri_hot_bottle].name
 msgid "Hot-Water Bottle"
@@ -40086,8 +40094,8 @@ msgid "Each shift iced its half. At forty below you cut cake with a saw. They us
 msgstr "每班给自己那一半抹了糖霜。零下四十度，切蛋糕得用锯子。用的就是锯椅子的那把。"
 
 #: data/planets/rime/finds.json:finds[ri_sawn_cake].hint
-msgid "It's a cake. It's very hard. There's a tool in it."
-msgstr "是个蛋糕。很硬。里面还插着一把工具。"
+msgid "White icing on one half, dark on the other. Who left the saw in it?"
+msgstr "一半是白色糖霜，一半是深色的。谁把锯子插在里面忘了拿？"
 
 #: data/planets/rime/finds.json:finds[ri_brass_sun].name
 msgid "Small Brass Sun"
@@ -41738,8 +41746,8 @@ msgid "Ice Tongs in Sleeves"
 msgstr "穿毛衣的冰钳"
 
 #: data/planets/rime/treasures.json:treasures[knitted_tongs].note
-msgid "The ice is cold and the tongs are colder. I had some wool left over."
-msgstr "冰很冷，钳子更冷。我正好剩了点毛线。"
+msgid "I had enough wool for one mitten. The tongs got two striped sleeves instead."
+msgstr "剩下的毛线只够织一只手套。我给冰钳织了两只条纹袖子。"
 
 #: data/planets/rime/treasures.json:treasures[knitted_tongs].hint
 msgid "Under the trash at Melt Works."
@@ -41770,8 +41778,8 @@ msgid "Coat Hanger"
 msgstr "衣架"
 
 #: data/planets/rime/treasures.json:treasures[coat_hanger].note
-msgid "My coat is out with the seedlings. This is keeping its place."
-msgstr "我的外套在外面陪幼苗。它先替外套占着位子。"
+msgid "The seedlings have my coat tonight. I've hung up the spare button."
+msgstr "今晚我的大衣给幼苗盖了。衣架上挂的是备用纽扣。"
 
 #: data/planets/rime/treasures.json:treasures[coat_hanger].hint
 msgid "Under the trash at Glasshouse Ridge."
@@ -41882,8 +41890,8 @@ msgid "Coffee Timer"
 msgstr "咖啡计时器"
 
 #: data/planets/rime/treasures.json:treasures[coffee_timer].note
-msgid "Four minutes. After that it isn't coffee, it's a complaint."
-msgstr "四分钟。再久就不是咖啡了，是投诉。"
+msgid "I filled it with ground coffee. Four minutes to the last grain. That's when you take the pot off."
+msgstr "我往里面装了咖啡粉。最后一粒落下正好四分钟，该把壶端下来了。"
 
 #: data/planets/rime/treasures.json:treasures[coffee_timer].hint
 msgid "Under the trash at Mess Hall."
@@ -47343,6 +47351,93 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "Letters, notes and drawings surface as the ground is cleaned."
+#~ msgstr "清理地面时，信件、便条和画会显露出来。"
+
+#~ msgid "Look for mint lights along the Garden Row road."
+#~ msgstr "沿着去花园街的路，找找薄荷绿的光。"
+
+#~ msgid "CDs turn up in the rubble as the ground is cleaned."
+#~ msgstr "清理地面时，废墟里会出现 CD。"
+
+#~ msgid "Restore Ochre."
+#~ msgstr "恢复 Ochre。"
+
+#~ msgid "Restore Tidewell."
+#~ msgstr "恢复 Tidewell。"
+
+#~ msgid "Restore Rime."
+#~ msgstr "恢复 Rime。"
+
+#~ msgid "Restore Anvil."
+#~ msgstr "恢复 Anvil。"
+
+#~ msgid "Every later base on Ochre hides something its people left. Clean the ground around it."
+#~ msgstr "Ochre 后来的每座基地都藏着一件人们留下的东西。把周围清理干净。"
+
+#~ msgid "Every later base on Tidewell hides something its people left. Clean the ground around it."
+#~ msgstr "Tidewell 后来的每座基地都藏着一件人们留下的东西。把周围清理干净。"
+
+#~ msgid "Every later base on Rime hides something its people left. Clean the ground around it."
+#~ msgstr "Rime 后来的每座基地都藏着一件人们留下的东西。把周围清理干净。"
+
+#~ msgid "Every later base on Anvil hides something its people left. Clean the ground around it."
+#~ msgstr "Anvil 后来的每座基地都藏着一件人们留下的东西。把周围清理干净。"
+
+#~ msgid "LM-1 was a shooting star. Every rooftop in Old Town went dark for eleven seconds so everyone could see it."
+#~ msgstr "LM-1 化作了一颗流星。为了让大家都能看见，老城区所有屋顶的灯都熄了十一秒。"
+
+#~ msgid "Runner beans from Gran's garden. Plant them after it rains."
+#~ msgstr "奶奶菜园里留下的豆种。下过雨再种。"
+
+#~ msgid "Channel 4 is ours. Say \"over\" when you stop talking."
+#~ msgstr "4 频道是我们的。说完话要说“完毕”。"
+
+#~ msgid "Under the trash near Tidewell's first base."
+#~ msgstr "在 Tidewell 第一座基地附近的垃圾下面。"
+
+#~ msgid "Under the trash at Tidewell's second base."
+#~ msgstr "在 Tidewell 第二座基地的垃圾下面。"
+
+#~ msgid "Under the trash at Tidewell's third base."
+#~ msgstr "在 Tidewell 第三座基地的垃圾下面。"
+
+#~ msgid "Every world, added up. The total was always good."
+#~ msgstr "每个世界的账，都加在一起。总数一直很好看。"
+
+#~ msgid "First rain in two years. Everyone ran out with a pan. This was all I had."
+#~ msgstr "两年来第一场雨。大家都端着锅跑出去。我只有这个。"
+
+#~ msgid "I let go of it at the top. The stack is straight. The foreman's roof has a hole."
+#~ msgstr "我在塔顶松了手。烟囱是直的。工头的屋顶多了个洞。"
+
+#~ msgid "The roof came down on a Sunday. My hat was at work. I was in bed."
+#~ msgstr "屋顶是星期天塌的。我的帽子在上班。我在床上。"
+
+#~ msgid "Something shiny in a lump of ice. The crew wants a second opinion."
+#~ msgstr "冰块里有个闪亮的东西。机器人们想听听你的意见。"
+
+#~ msgid "A prize of some kind. The crew is standing up straight beside it."
+#~ msgstr "某种奖品。机器人们在旁边站得笔直。"
+
+#~ msgid "A game, left out. It looks like nobody is winning."
+#~ msgstr "一盘留在那儿的棋。看样子没人占上风。"
+
+#~ msgid "A mug. The crew counted the handles twice."
+#~ msgstr "一个马克杯。机器人们把把手数了两遍。"
+
+#~ msgid "It's a cake. It's very hard. There's a tool in it."
+#~ msgstr "是个蛋糕。很硬。里面还插着一把工具。"
+
+#~ msgid "The ice is cold and the tongs are colder. I had some wool left over."
+#~ msgstr "冰很冷，钳子更冷。我正好剩了点毛线。"
+
+#~ msgid "My coat is out with the seedlings. This is keeping its place."
+#~ msgstr "我的外套在外面陪幼苗。它先替外套占着位子。"
+
+#~ msgid "Four minutes. After that it isn't coffee, it's a complaint."
+#~ msgstr "四分钟。再久就不是咖啡了，是投诉。"
 
 #~ msgid "Rime has no bell and no horn. They have put a lamp in every window instead."
 #~ msgstr "Rime 没有钟，也没有喇叭。他们就在每扇窗里放了一盏灯。"

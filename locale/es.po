@@ -24267,13 +24267,13 @@ msgstr "Un televisor sobre una silla de jardín sigue encendido. Ajusta la anten
 msgid "The Golden Cube"
 msgstr "El Cubo Dorado"
 
-#: data/museum.json:exhibits[curiosities].hint data/story_reasons.json:goal_reasons
-msgid "Find every curiosity. Codex > Curiosities has the hints."
-msgstr "Encuentra todas las curiosidades. Las pistas están en Códice > Curiosidades."
+#: data/museum.json:exhibits[curiosities].hint
+msgid "Squeeze the duck on the fire hydrant. The Curiosities page has a clue for every find."
+msgstr "Aprieta el pato de la boca de incendios. En Curiosidades hay una pista para cada hallazgo."
 
 #: data/museum.json:exhibits[shards].hint
-msgid "Letters, notes and drawings surface as the ground is cleaned."
-msgstr "Cartas, notas y dibujos salen a la luz al limpiar el suelo."
+msgid "Clean up Verdance to uncover eight memories, from a crayon drawing to a till receipt."
+msgstr "Limpia Verdance y descubre ocho recuerdos, desde un dibujo a la cera hasta un tique de compra."
 
 #: data/museum.json:exhibits[trinkets].name
 msgid "Trinkets and Curios"
@@ -24296,64 +24296,64 @@ msgid "Night Ferry Kit"
 msgstr "Equipo del ferri nocturno"
 
 #: data/museum.json:exhibits[ferry].hint
-msgid "Look for mint lights along the Garden Row road."
-msgstr "Busca luces de color verde menta a lo largo del camino a la Calle de los Jardines."
+msgid "Take the Garden Row road from Landing Yard. About 110 m out, look for mint lights."
+msgstr "Desde el Patio de aterrizaje, toma la carretera hacia la Calle de los Jardines. A unos 110 m, busca luces de color menta."
 
 #: data/museum.json:exhibits[cds].name
 msgid "The CD Wall"
 msgstr "El muro de CD"
 
 #: data/museum.json:exhibits[cds].hint
-msgid "CDs turn up in the rubble as the ground is cleaned."
-msgstr "Los CD aparecen entre los escombros al limpiar el suelo."
+msgid "Clear trash for CDs. In Old Town, thump the jukebox again and follow the lost cat posters."
+msgstr "Busca CD bajo la basura. En el Casco Antiguo, vuelve a golpear la gramola y sigue los carteles del gato perdido."
 
 #: data/museum.json:exhibits[ochre_glass].hint
-msgid "Restore Ochre."
-msgstr "Restaura Ochre."
+msgid "The wind turned a scrap of slag to glass. Clean up 100% of Ochre to see it."
+msgstr "El viento convirtió un trozo de escoria en vidrio. Limpia el 100 % de Ochre para verlo."
 
 #: data/museum.json:exhibits[tidewell_pearl].hint
-msgid "Restore Tidewell."
-msgstr "Restaura Tidewell."
+msgid "Clean up 100% of Tidewell to see the first pearl, still in its shell."
+msgstr "Limpia el 100 % de Tidewell para ver la primera perla, todavía en su concha."
 
 #: data/museum.json:exhibits[rime_core].hint
-msgid "Restore Rime."
-msgstr "Restaura Rime."
+msgid "Something warm glows inside this ice. Finish cleaning Rime to see it up close."
+msgstr "Algo cálido brilla dentro del hielo. Termina de limpiar Rime para verlo de cerca."
 
 #: data/museum.json:exhibits[anvil_ingot].hint
-msgid "Restore Anvil."
-msgstr "Restaura Anvil."
+msgid "A seed is stamped into the last steel ring from the foundry. Finish cleaning Anvil to see it."
+msgstr "El último aro de acero de la fundición lleva grabada una semilla. Termina de limpiar Anvil para verla."
 
 #: data/museum.json:exhibits[things_ochre].name
 msgid "Left Behind on Ochre"
 msgstr "Lo que quedó en Ochre"
 
 #: data/museum.json:exhibits[things_ochre].hint
-msgid "Every later base on Ochre hides something its people left. Clean the ground around it."
-msgstr "Cada nueva base de Ochre esconde algo que dejó su gente. Limpia el suelo a su alrededor."
+msgid "Look under the trash at every base on Ochre. Bench Cut hides a windmill and a seashell."
+msgstr "Busca bajo la basura en todas las bases de Ochre. El Corte en Terrazas esconde un molino de viento y una concha."
 
 #: data/museum.json:exhibits[things_tidewell].name
 msgid "Left Behind on Tidewell"
 msgstr "Lo que quedó en Tidewell"
 
 #: data/museum.json:exhibits[things_tidewell].hint
-msgid "Every later base on Tidewell hides something its people left. Clean the ground around it."
-msgstr "Cada nueva base de Tidewell esconde algo que dejó su gente. Limpia el suelo a su alrededor."
+msgid "Clear the trash on the Ore Barge for a teapot. From Coral Reach on, each base hides two finds."
+msgstr "Retira la basura de la Barcaza de Mineral para dar con una tetera. A partir del Canal de Coral, cada base esconde dos objetos."
 
 #: data/museum.json:exhibits[things_rime].name
 msgid "Left Behind on Rime"
 msgstr "Lo que quedó en Rime"
 
 #: data/museum.json:exhibits[things_rime].hint
-msgid "Every later base on Rime hides something its people left. Clean the ground around it."
-msgstr "Cada nueva base de Rime esconde algo que dejó su gente. Limpia el suelo a su alrededor."
+msgid "A fishing bell lies under the trash at Lantern Lake. Each base after it hides one more find."
+msgstr "Bajo la basura del Lago de los Faroles hay una campanilla de pesca. Cada base a partir de ahí esconde otro objeto."
 
 #: data/museum.json:exhibits[things_anvil].name
 msgid "Left Behind on Anvil"
 msgstr "Lo que quedó en Anvil"
 
 #: data/museum.json:exhibits[things_anvil].hint
-msgid "Every later base on Anvil hides something its people left. Clean the ground around it."
-msgstr "Cada nueva base de Anvil esconde algo que dejó su gente. Limpia el suelo a su alrededor."
+msgid "Search under the trash at each base from Tipple Junction on. The ore train flattened the first find."
+msgstr "Busca bajo la basura de cada base a partir del Cruce de Descarga. El tren de mineral aplastó el primer objeto."
 
 #: data/objectives.json:wren_brief.lines
 msgid "Your light’s on aboard the Cradle. I want you home when the children wake, Lumi."
@@ -30685,9 +30685,13 @@ msgstr "La canción que tarareaban los Colonos camino del arca. Esperanzada, un 
 msgid "The Fall of LM-1"
 msgstr "The Fall of LM-1"
 
-#: data/songs.json:songs[fall_of_lm1].sleeve data/songs.json:songs[fall_of_lm1].desc
-msgid "LM-1 was a shooting star. Every rooftop in Old Town went dark for eleven seconds so everyone could see it."
-msgstr "LM-1 era una estrella fugaz. En el Casco Antiguo, las luces de todos los tejados se apagaron once segundos para que nadie se la perdiera."
+#: data/songs.json:songs[fall_of_lm1].sleeve
+msgid "Every night, while the Settlers slept, Lumi sang to the seedlings. The whole garden fit on one tray."
+msgstr "Cada noche, mientras los Colonos dormían, Lumi les cantaba a los brotes. El jardín entero cabía en una bandeja."
+
+#: data/songs.json:songs[fall_of_lm1].desc
+msgid "From the opening film, as WREN releases Lumi's pod high above Verdance."
+msgstr "La música de la escena inicial, cuando WREN suelta la cápsula de Lumi sobre Verdance."
 
 #: data/songs.json:songs[sprout_step].sleeve
 msgid "The garage steps were the band's lost and found. By Sunday the sprout had three yellow shoes."
@@ -32503,6 +32507,10 @@ msgid "Garden Mode ({open_juno}): place decorations to raise a base's charm."
 msgstr "Modo jardín ({open_juno}): coloca decoraciones para aumentar el encanto de una base."
 
 #: data/story_reasons.json:goal_reasons
+msgid "Find every curiosity. Codex > Curiosities has the hints."
+msgstr "Encuentra todas las curiosidades. Las pistas están en Códice > Curiosidades."
+
+#: data/story_reasons.json:goal_reasons
 msgid "Every piece you pick up is one less on Verdance."
 msgstr "Cada trozo que recoges es uno menos en Verdance."
 
@@ -33389,8 +33397,8 @@ msgid "Gran's Seed Tin"
 msgstr "Lata de semillas de la abuela"
 
 #: data/treasures.json:planets.verdance.treasures[seed_tin].note
-msgid "Runner beans from Gran's garden. Plant them after it rains."
-msgstr "Judías del huerto de la abuela. Plántalas después de que llueva."
+msgid "After the rain, Gran made holes with her thumb. I put one bean in each. Sometimes two."
+msgstr "Después de la lluvia, la abuela hacía hoyitos con el pulgar. Yo ponía una judía en cada uno. A veces dos."
 
 #: data/treasures.json:planets.verdance.treasures[seed_tin].hint
 msgid "Under the trash somewhere in Garden Row."
@@ -33413,8 +33421,8 @@ msgid "Hand Radio"
 msgstr "Radio de mano"
 
 #: data/treasures.json:planets.verdance.treasures[hand_radio].note
-msgid "Channel 4 is ours. Say \"over\" when you stop talking."
-msgstr "El canal 4 es el nuestro. Di «cambio» cuando termines de hablar."
+msgid "I told Dad all about school on channel 4. Then I remembered the orange button."
+msgstr "Le conté a papá todo lo del cole por el canal 4. Luego me acordé del botón naranja."
 
 #: data/treasures.json:planets.verdance.treasures[hand_radio].hint
 msgid "Under the trash somewhere in Signal Heights."
@@ -33545,8 +33553,8 @@ msgid "Wind west, rain, radio on. Same as yesterday. Same as tomorrow, I expect.
 msgstr "Viento del oeste, lluvia, radio encendida. Igual que ayer. Igual que mañana, supongo."
 
 #: data/treasures.json:planets.tidewell.treasures[keeper_log].hint
-msgid "Under the trash near Tidewell's first base."
-msgstr "Bajo la basura, cerca de la primera base de Tidewell."
+msgid "Clear the trash at Saltpan Landing. Ruth left her log open."
+msgstr "Retira la basura del Embarcadero de las Salinas. Ruth dejó abierto su diario."
 
 #: data/treasures.json:planets.tidewell.treasures[oil_can].name
 msgid "Lamp Oil Can"
@@ -33557,8 +33565,8 @@ msgid "The lamp takes a can a week. Two in a storm."
 msgstr "La lámpara gasta una lata a la semana. Dos si hay tormenta."
 
 #: data/treasures.json:planets.tidewell.treasures[oil_can].hint
-msgid "Under the trash at Tidewell's second base."
-msgstr "Bajo la basura, en la segunda base de Tidewell."
+msgid "Search under the trash at North Quay for a red oil can with a long spout."
+msgstr "Busca bajo la basura del Muelle Norte una aceitera roja de pico largo."
 
 #: data/treasures.json:planets.tidewell.treasures[headset].name
 msgid "Radio Headset"
@@ -33569,8 +33577,8 @@ msgid "Channel 9, every hour on the hour. Somebody might be listening."
 msgstr "Canal 9, cada hora en punto. Puede que alguien esté escuchando."
 
 #: data/treasures.json:planets.tidewell.treasures[headset].hint
-msgid "Under the trash at Tidewell's third base."
-msgstr "Bajo la basura, en la tercera base de Tidewell."
+msgid "Ruth listened on channel 9. Look for her headset under the trash at Corran Rig."
+msgstr "Ruth escuchaba el canal 9. Busca sus auriculares bajo la basura de la Plataforma de Corran."
 
 #: data/treasures.json:planets.rime.owner
 msgid "Tomas Berg"
@@ -33681,8 +33689,8 @@ msgid "Adding Machine Roll"
 msgstr "Rollo de sumadora"
 
 #: data/treasures.json:planets.anvil.treasures[adding_roll].note
-msgid "Every world, added up. The total was always good."
-msgstr "Todos los mundos, sumados. El total siempre salía bien."
+msgid "Four worlds, one neat line under the figures. It took me thirty-one years to look past it."
+msgstr "Cuatro mundos y una raya perfecta bajo las cifras. Tardé treinta y un años en mirar más allá."
 
 #: data/treasures.json:planets.anvil.treasures[adding_roll].hint
 msgid "Under the trash at Coilworks on Anvil."
@@ -37064,8 +37072,8 @@ msgid "Upside-Down Umbrella"
 msgstr "Paraguas del revés"
 
 #: data/planets/anvil/treasures.json:treasures[rain_umbrella].note
-msgid "First rain in two years. Everyone ran out with a pan. This was all I had."
-msgstr "La primera lluvia en dos años. Todos salieron corriendo con una olla. Yo solo tenía esto."
+msgid "First rain in two years. Everyone ran out with pans. I turned my umbrella upside down and caught more."
+msgstr "Primera lluvia en dos años. Todos salieron con cazuelas. Yo puse el paraguas al revés y recogí más agua."
 
 #: data/planets/anvil/treasures.json:treasures[rain_umbrella].hint
 msgid "Under the trash at Raincatch."
@@ -37192,8 +37200,8 @@ msgid "Plumb Bob"
 msgstr "Plomada"
 
 #: data/planets/anvil/treasures.json:treasures[plumb_bob].note
-msgid "I let go of it at the top. The stack is straight. The foreman's roof has a hole."
-msgstr "Se me soltó arriba del todo. La chimenea está recta. El tejado del capataz tiene un agujero."
+msgid "I dropped it from the top of the stack. Straight down. The paving stone came back up with it."
+msgstr "Se me cayó desde lo alto de la chimenea. Fue en línea recta. Al recogerlo me traje también el adoquín."
 
 #: data/planets/anvil/treasures.json:treasures[plumb_bob].hint
 msgid "Under the trash at Tallstack."
@@ -37240,8 +37248,8 @@ msgid "Hard Hat"
 msgstr "Casco de obra"
 
 #: data/planets/anvil/treasures.json:treasures[sunday_hat].note
-msgid "The roof came down on a Sunday. My hat was at work. I was in bed."
-msgstr "El techo se vino abajo un domingo. Mi casco estaba en el trabajo. Yo, en la cama."
+msgid "A brick landed on my hat one Sunday. I was home in bed. Now there's a little green shoot in the crack."
+msgstr "Un domingo cayó un ladrillo en mi casco. Yo estaba en casa, en la cama. Ahora sale un brote verde de la grieta."
 
 #: data/planets/anvil/treasures.json:treasures[sunday_hat].hint
 msgid "Under the trash at Old Smelt."
@@ -39920,8 +39928,8 @@ msgid "Two shifts shared one hut and never met. The night shift began it, with t
 msgstr "Dos turnos compartían cabaña y nunca se vieron. Empezó el de noche, con la mejor cuchara del de día."
 
 #: data/planets/rime/finds.json:finds[ri_iced_spoon].hint
-msgid "Something shiny in a lump of ice. The crew wants a second opinion."
-msgstr "Algo brillante en un trozo de hielo. El equipo quiere una segunda opinión."
+msgid "A spoon stands up in the ice. The crew is still looking for the bowl."
+msgstr "Una cuchara se sostiene de pie en el hielo. El equipo sigue buscando el cuenco."
 
 #: data/planets/rime/finds.json:finds[ri_nailed_boot].name
 msgid "Left Boot"
@@ -40004,8 +40012,8 @@ msgid "Tomas held the thermometer. The night shift won by half a degree and poli
 msgstr "Tomas sostenía el termómetro. El turno de noche ganó por medio grado y pasó una semana puliendo la copa."
 
 #: data/planets/rime/finds.json:finds[ri_warm_trophy].hint
-msgid "A prize of some kind. The crew is standing up straight beside it."
-msgstr "Una especie de premio. El equipo está muy tieso a su lado."
+msgid "A gold mitten in a gold cup. What did second place get?"
+msgstr "Una manopla de oro en una copa de oro. ¿Qué se llevaría el segundo?"
 
 #: data/planets/rime/finds.json:finds[ri_soup_tin].name
 msgid "Soup Tin"
@@ -40028,8 +40036,8 @@ msgid "One move a shift, chalked up on the way to bed. This game took five days.
 msgstr "Una jugada por turno, con tiza, antes de acostarse. Duró cinco días. No ganó nadie y volvieron a jugar."
 
 #: data/planets/rime/finds.json:finds[ri_slate_game].hint
-msgid "A game, left out. It looks like nobody is winning."
-msgstr "Un juego a medias. Parece que no gana nadie."
+msgid "Nine chalk marks on a little slate. The crew has checked both diagonals."
+msgstr "Nueve marcas de tiza en una pizarrita. El equipo ha repasado las dos diagonales."
 
 #: data/planets/rime/finds.json:finds[ri_hat_cactus].name
 msgid "Cactus with Hat"
@@ -40060,8 +40068,8 @@ msgid "There was one good mug. The night shift gave it a second handle, so now e
 msgstr "Solo había una taza buena. El turno de noche le puso otra asa, y así cada turno tiene la suya."
 
 #: data/planets/rime/finds.json:finds[ri_shared_mug].hint
-msgid "A mug. The crew counted the handles twice."
-msgstr "Una taza. El equipo contó las asas dos veces."
+msgid "A sun on one side, a moon on the other. One handle each."
+msgstr "Un sol a un lado y una luna al otro. Un asa para cada uno."
 
 #: data/planets/rime/finds.json:finds[ri_hot_bottle].name
 msgid "Hot-Water Bottle"
@@ -40120,8 +40128,8 @@ msgid "Each shift iced its half. At forty below you cut cake with a saw. They us
 msgstr "Cada turno decoró su mitad. A cuarenta bajo cero, la tarta se corta con sierra. Usaron la de la silla."
 
 #: data/planets/rime/finds.json:finds[ri_sawn_cake].hint
-msgid "It's a cake. It's very hard. There's a tool in it."
-msgstr "Es una tarta. Está muy dura. Tiene una herramienta dentro."
+msgid "White icing on one half, dark on the other. Who left the saw in it?"
+msgstr "Glaseado blanco en una mitad y oscuro en la otra. ¿Quién se dejó la sierra clavada?"
 
 #: data/planets/rime/finds.json:finds[ri_brass_sun].name
 msgid "Small Brass Sun"
@@ -41772,8 +41780,8 @@ msgid "Ice Tongs in Sleeves"
 msgstr "Pinzas de hielo con mangas"
 
 #: data/planets/rime/treasures.json:treasures[knitted_tongs].note
-msgid "The ice is cold and the tongs are colder. I had some wool left over."
-msgstr "El hielo está frío y las pinzas, más. Me sobraba algo de lana."
+msgid "I had enough wool for one mitten. The tongs got two striped sleeves instead."
+msgstr "Tenía lana para una sola manopla. Al final les tejí dos mangas de rayas a las pinzas."
 
 #: data/planets/rime/treasures.json:treasures[knitted_tongs].hint
 msgid "Under the trash at Melt Works."
@@ -41804,8 +41812,8 @@ msgid "Coat Hanger"
 msgstr "Percha"
 
 #: data/planets/rime/treasures.json:treasures[coat_hanger].note
-msgid "My coat is out with the seedlings. This is keeping its place."
-msgstr "Mi abrigo está fuera, con los plantones. Esta le guarda el sitio."
+msgid "The seedlings have my coat tonight. I've hung up the spare button."
+msgstr "Esta noche mi abrigo arropa a los brotes. He colgado el botón de repuesto."
 
 #: data/planets/rime/treasures.json:treasures[coat_hanger].hint
 msgid "Under the trash at Glasshouse Ridge."
@@ -41916,8 +41924,8 @@ msgid "Coffee Timer"
 msgstr "Reloj del café"
 
 #: data/planets/rime/treasures.json:treasures[coffee_timer].note
-msgid "Four minutes. After that it isn't coffee, it's a complaint."
-msgstr "Cuatro minutos. A partir de ahí ya no es café, es una queja."
+msgid "I filled it with ground coffee. Four minutes to the last grain. That's when you take the pot off."
+msgstr "Lo llené de café molido. El último grano cae a los cuatro minutos. Ahí es cuando se retira la cafetera."
 
 #: data/planets/rime/treasures.json:treasures[coffee_timer].hint
 msgid "Under the trash at Mess Hall."
@@ -47377,6 +47385,93 @@ msgstr "Creo que esa flor acaba de mirarte."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Entonces me pondré bien derecho."
+
+#~ msgid "Letters, notes and drawings surface as the ground is cleaned."
+#~ msgstr "Cartas, notas y dibujos salen a la luz al limpiar el suelo."
+
+#~ msgid "Look for mint lights along the Garden Row road."
+#~ msgstr "Busca luces de color verde menta a lo largo del camino a la Calle de los Jardines."
+
+#~ msgid "CDs turn up in the rubble as the ground is cleaned."
+#~ msgstr "Los CD aparecen entre los escombros al limpiar el suelo."
+
+#~ msgid "Restore Ochre."
+#~ msgstr "Restaura Ochre."
+
+#~ msgid "Restore Tidewell."
+#~ msgstr "Restaura Tidewell."
+
+#~ msgid "Restore Rime."
+#~ msgstr "Restaura Rime."
+
+#~ msgid "Restore Anvil."
+#~ msgstr "Restaura Anvil."
+
+#~ msgid "Every later base on Ochre hides something its people left. Clean the ground around it."
+#~ msgstr "Cada nueva base de Ochre esconde algo que dejó su gente. Limpia el suelo a su alrededor."
+
+#~ msgid "Every later base on Tidewell hides something its people left. Clean the ground around it."
+#~ msgstr "Cada nueva base de Tidewell esconde algo que dejó su gente. Limpia el suelo a su alrededor."
+
+#~ msgid "Every later base on Rime hides something its people left. Clean the ground around it."
+#~ msgstr "Cada nueva base de Rime esconde algo que dejó su gente. Limpia el suelo a su alrededor."
+
+#~ msgid "Every later base on Anvil hides something its people left. Clean the ground around it."
+#~ msgstr "Cada nueva base de Anvil esconde algo que dejó su gente. Limpia el suelo a su alrededor."
+
+#~ msgid "LM-1 was a shooting star. Every rooftop in Old Town went dark for eleven seconds so everyone could see it."
+#~ msgstr "LM-1 era una estrella fugaz. En el Casco Antiguo, las luces de todos los tejados se apagaron once segundos para que nadie se la perdiera."
+
+#~ msgid "Runner beans from Gran's garden. Plant them after it rains."
+#~ msgstr "Judías del huerto de la abuela. Plántalas después de que llueva."
+
+#~ msgid "Channel 4 is ours. Say \"over\" when you stop talking."
+#~ msgstr "El canal 4 es el nuestro. Di «cambio» cuando termines de hablar."
+
+#~ msgid "Under the trash near Tidewell's first base."
+#~ msgstr "Bajo la basura, cerca de la primera base de Tidewell."
+
+#~ msgid "Under the trash at Tidewell's second base."
+#~ msgstr "Bajo la basura, en la segunda base de Tidewell."
+
+#~ msgid "Under the trash at Tidewell's third base."
+#~ msgstr "Bajo la basura, en la tercera base de Tidewell."
+
+#~ msgid "Every world, added up. The total was always good."
+#~ msgstr "Todos los mundos, sumados. El total siempre salía bien."
+
+#~ msgid "First rain in two years. Everyone ran out with a pan. This was all I had."
+#~ msgstr "La primera lluvia en dos años. Todos salieron corriendo con una olla. Yo solo tenía esto."
+
+#~ msgid "I let go of it at the top. The stack is straight. The foreman's roof has a hole."
+#~ msgstr "Se me soltó arriba del todo. La chimenea está recta. El tejado del capataz tiene un agujero."
+
+#~ msgid "The roof came down on a Sunday. My hat was at work. I was in bed."
+#~ msgstr "El techo se vino abajo un domingo. Mi casco estaba en el trabajo. Yo, en la cama."
+
+#~ msgid "Something shiny in a lump of ice. The crew wants a second opinion."
+#~ msgstr "Algo brillante en un trozo de hielo. El equipo quiere una segunda opinión."
+
+#~ msgid "A prize of some kind. The crew is standing up straight beside it."
+#~ msgstr "Una especie de premio. El equipo está muy tieso a su lado."
+
+#~ msgid "A game, left out. It looks like nobody is winning."
+#~ msgstr "Un juego a medias. Parece que no gana nadie."
+
+#~ msgid "A mug. The crew counted the handles twice."
+#~ msgstr "Una taza. El equipo contó las asas dos veces."
+
+#~ msgid "It's a cake. It's very hard. There's a tool in it."
+#~ msgstr "Es una tarta. Está muy dura. Tiene una herramienta dentro."
+
+#~ msgid "The ice is cold and the tongs are colder. I had some wool left over."
+#~ msgstr "El hielo está frío y las pinzas, más. Me sobraba algo de lana."
+
+#~ msgid "My coat is out with the seedlings. This is keeping its place."
+#~ msgstr "Mi abrigo está fuera, con los plantones. Esta le guarda el sitio."
+
+#~ msgid "Four minutes. After that it isn't coffee, it's a complaint."
+#~ msgstr "Cuatro minutos. A partir de ahí ya no es café, es una queja."
 
 #~ msgid "Rime has no bell and no horn. They have put a lamp in every window instead."
 #~ msgstr "Rime no tiene campana ni bocina. En su lugar han puesto una lámpara en cada ventana."

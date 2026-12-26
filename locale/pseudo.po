@@ -24264,13 +24264,13 @@ msgstr "[À ŢV ôñ à ļàŵñ çĥàîŕ îš šţîļļ ôñ. Àðĵûšţ �
 msgid "The Golden Cube"
 msgstr "[Ţĥé Ĝôļðéñ Çûbé ~~]"
 
-#: data/museum.json:exhibits[curiosities].hint data/story_reasons.json:goal_reasons
-msgid "Find every curiosity. Codex > Curiosities has the hints."
-msgstr "[Fîñð évéŕý çûŕîôšîţý. Çôðéx > Çûŕîôšîţîéš ĥàš ţĥé ĥîñţš. ~~~~~~~~~~~~~~~~~]"
+#: data/museum.json:exhibits[curiosities].hint
+msgid "Squeeze the duck on the fire hydrant. The Curiosities page has a clue for every find."
+msgstr "[Šqûééžé ţĥé ðûçķ ôñ ţĥé ƒîŕé ĥýðŕàñţ. Ţĥé Çûŕîôšîţîéš þàĝé ĥàš à çļûé ƒôŕ évéŕý ƒîñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/museum.json:exhibits[shards].hint
-msgid "Letters, notes and drawings surface as the ground is cleaned."
-msgstr "[Ļéţţéŕš, ñôţéš àñð ðŕàŵîñĝš šûŕƒàçé àš ţĥé ĝŕôûñð îš çļéàñéð. ~~~~~~~~~~~~~~~~~~]"
+msgid "Clean up Verdance to uncover eight memories, from a crayon drawing to a till receipt."
+msgstr "[Çļéàñ ûþ Véŕðàñçé ţô ûñçôvéŕ éîĝĥţ mémôŕîéš, ƒŕôm à çŕàýôñ ðŕàŵîñĝ ţô à ţîļļ ŕéçéîþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/museum.json:exhibits[trinkets].name
 msgid "Trinkets and Curios"
@@ -24293,64 +24293,64 @@ msgid "Night Ferry Kit"
 msgstr "[Ñîĝĥţ Féŕŕý Ķîţ ~~]"
 
 #: data/museum.json:exhibits[ferry].hint
-msgid "Look for mint lights along the Garden Row road."
-msgstr "[Ļôôķ ƒôŕ mîñţ ļîĝĥţš àļôñĝ ţĥé Ĝàŕðéñ Ŕôŵ ŕôàð. ~~~~~~~~~~~~~]"
+msgid "Take the Garden Row road from Landing Yard. About 110 m out, look for mint lights."
+msgstr "[Ţàķé ţĥé Ĝàŕðéñ Ŕôŵ ŕôàð ƒŕôm Ļàñðîñĝ Ýàŕð. Àbôûţ 110 m ôûţ, ļôôķ ƒôŕ mîñţ ļîĝĥţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/museum.json:exhibits[cds].name
 msgid "The CD Wall"
 msgstr "[Ţĥé ÇÐ Ŵàļļ ~]"
 
 #: data/museum.json:exhibits[cds].hint
-msgid "CDs turn up in the rubble as the ground is cleaned."
-msgstr "[ÇÐš ţûŕñ ûþ îñ ţĥé ŕûbbļé àš ţĥé ĝŕôûñð îš çļéàñéð. ~~~~~~~~~~~~~~~]"
+msgid "Clear trash for CDs. In Old Town, thump the jukebox again and follow the lost cat posters."
+msgstr "[Çļéàŕ ţŕàšĥ ƒôŕ ÇÐš. Îñ Ôļð Ţôŵñ, ţĥûmþ ţĥé ĵûķébôx àĝàîñ àñð ƒôļļôŵ ţĥé ļôšţ çàţ þôšţéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/museum.json:exhibits[ochre_glass].hint
-msgid "Restore Ochre."
-msgstr "[Ŕéšţôŕé Ôçĥŕé. ~~]"
+msgid "The wind turned a scrap of slag to glass. Clean up 100% of Ochre to see it."
+msgstr "[Ţĥé ŵîñð ţûŕñéð à šçŕàþ ôƒ šļàĝ ţô ĝļàšš. Çļéàñ ûþ 100% oƒ Ôçĥŕé ţô šéé îţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/museum.json:exhibits[tidewell_pearl].hint
-msgid "Restore Tidewell."
-msgstr "[Ŕéšţôŕé Ţîðéŵéļļ. ~~~]"
+msgid "Clean up 100% of Tidewell to see the first pearl, still in its shell."
+msgstr "[Çļéàñ ûþ 100% oƒ Ţîðéŵéļļ ţô šéé ţĥé ƒîŕšţ þéàŕļ, šţîļļ îñ îţš šĥéļļ. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/museum.json:exhibits[rime_core].hint
-msgid "Restore Rime."
-msgstr "[Ŕéšţôŕé Ŕîmé. ~~]"
+msgid "Something warm glows inside this ice. Finish cleaning Rime to see it up close."
+msgstr "[Šôméţĥîñĝ ŵàŕm ĝļôŵš îñšîðé ţĥîš îçé. Fîñîšĥ çļéàñîñĝ Ŕîmé ţô šéé îţ ûþ çļôšé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/museum.json:exhibits[anvil_ingot].hint
-msgid "Restore Anvil."
-msgstr "[Ŕéšţôŕé Àñvîļ. ~~]"
+msgid "A seed is stamped into the last steel ring from the foundry. Finish cleaning Anvil to see it."
+msgstr "[À šééð îš šţàmþéð îñţô ţĥé ļàšţ šţééļ ŕîñĝ ƒŕôm ţĥé ƒôûñðŕý. Fîñîšĥ çļéàñîñĝ Àñvîļ ţô šéé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/museum.json:exhibits[things_ochre].name
 msgid "Left Behind on Ochre"
 msgstr "[Ļéƒţ Béĥîñð ôñ Ôçĥŕé ~~~~]"
 
 #: data/museum.json:exhibits[things_ochre].hint
-msgid "Every later base on Ochre hides something its people left. Clean the ground around it."
-msgstr "[Évéŕý ļàţéŕ bàšé ôñ Ôçĥŕé ĥîðéš šôméţĥîñĝ îţš þéôþļé ļéƒţ. Çļéàñ ţĥé ĝŕôûñð àŕôûñð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Look under the trash at every base on Ochre. Bench Cut hides a windmill and a seashell."
+msgstr "[Ļôôķ ûñðéŕ ţĥé ţŕàšĥ àţ évéŕý bàšé ôñ Ôçĥŕé. Béñçĥ Çûţ ĥîðéš à ŵîñðmîļļ àñð à šéàšĥéļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/museum.json:exhibits[things_tidewell].name
 msgid "Left Behind on Tidewell"
 msgstr "[Ļéƒţ Béĥîñð ôñ Ţîðéŵéļļ ~~~~~]"
 
 #: data/museum.json:exhibits[things_tidewell].hint
-msgid "Every later base on Tidewell hides something its people left. Clean the ground around it."
-msgstr "[Évéŕý ļàţéŕ bàšé ôñ Ţîðéŵéļļ ĥîðéš šôméţĥîñĝ îţš þéôþļé ļéƒţ. Çļéàñ ţĥé ĝŕôûñð àŕôûñð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Clear the trash on the Ore Barge for a teapot. From Coral Reach on, each base hides two finds."
+msgstr "[Çļéàŕ ţĥé ţŕàšĥ ôñ ţĥé Ôŕé Bàŕĝé ƒôŕ à ţéàþôţ. Fŕôm Çôŕàļ Ŕéàçĥ ôñ, éàçĥ bàšé ĥîðéš ţŵô ƒîñðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/museum.json:exhibits[things_rime].name
 msgid "Left Behind on Rime"
 msgstr "[Ļéƒţ Béĥîñð ôñ Ŕîmé ~~~~]"
 
 #: data/museum.json:exhibits[things_rime].hint
-msgid "Every later base on Rime hides something its people left. Clean the ground around it."
-msgstr "[Évéŕý ļàţéŕ bàšé ôñ Ŕîmé ĥîðéš šôméţĥîñĝ îţš þéôþļé ļéƒţ. Çļéàñ ţĥé ĝŕôûñð àŕôûñð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "A fishing bell lies under the trash at Lantern Lake. Each base after it hides one more find."
+msgstr "[À ƒîšĥîñĝ béļļ ļîéš ûñðéŕ ţĥé ţŕàšĥ àţ Ļàñţéŕñ Ļàķé. Éàçĥ bàšé àƒţéŕ îţ ĥîðéš ôñé môŕé ƒîñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/museum.json:exhibits[things_anvil].name
 msgid "Left Behind on Anvil"
 msgstr "[Ļéƒţ Béĥîñð ôñ Àñvîļ ~~~~]"
 
 #: data/museum.json:exhibits[things_anvil].hint
-msgid "Every later base on Anvil hides something its people left. Clean the ground around it."
-msgstr "[Évéŕý ļàţéŕ bàšé ôñ Àñvîļ ĥîðéš šôméţĥîñĝ îţš þéôþļé ļéƒţ. Çļéàñ ţĥé ĝŕôûñð àŕôûñð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Search under the trash at each base from Tipple Junction on. The ore train flattened the first find."
+msgstr "[Šéàŕçĥ ûñðéŕ ţĥé ţŕàšĥ àţ éàçĥ bàšé ƒŕôm Ţîþþļé Ĵûñçţîôñ ôñ. Ţĥé ôŕé ţŕàîñ ƒļàţţéñéð ţĥé ƒîŕšţ ƒîñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/objectives.json:wren_brief.lines
 msgid "Your light’s on aboard the Cradle. I want you home when the children wake, Lumi."
@@ -30682,9 +30682,13 @@ msgstr "[Ţĥé šôñĝ ţĥé Šéţţļéŕš ĥûmméð ôñ ţĥé ŵàý �
 msgid "The Fall of LM-1"
 msgstr "[Ţĥé Fàļļ ôƒ ĻM-1 ~~~]"
 
-#: data/songs.json:songs[fall_of_lm1].sleeve data/songs.json:songs[fall_of_lm1].desc
-msgid "LM-1 was a shooting star. Every rooftop in Old Town went dark for eleven seconds so everyone could see it."
-msgstr "[ĻM-1 ŵàš à šĥôôţîñĝ šţàŕ. Évéŕý ŕôôƒţôþ îñ Ôļð Ţôŵñ ŵéñţ ðàŕķ ƒôŕ éļévéñ šéçôñðš šô évéŕýôñé çôûļð šéé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+#: data/songs.json:songs[fall_of_lm1].sleeve
+msgid "Every night, while the Settlers slept, Lumi sang to the seedlings. The whole garden fit on one tray."
+msgstr "[Évéŕý ñîĝĥţ, ŵĥîļé ţĥé Šéţţļéŕš šļéþţ, Ļûmî šàñĝ ţô ţĥé šééðļîñĝš. Ţĥé ŵĥôļé ĝàŕðéñ ƒîţ ôñ ôñé ţŕàý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/songs.json:songs[fall_of_lm1].desc
+msgid "From the opening film, as WREN releases Lumi's pod high above Verdance."
+msgstr "[Fŕôm ţĥé ôþéñîñĝ ƒîļm, àš ŴŔÉÑ ŕéļéàšéš Ļûmî'š þôð ĥîĝĥ àbôvé Véŕðàñçé. ~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/songs.json:songs[sprout_step].sleeve
 msgid "The garage steps were the band's lost and found. By Sunday the sprout had three yellow shoes."
@@ -32500,6 +32504,10 @@ msgid "Garden Mode ({open_juno}): place decorations to raise a base's charm."
 msgstr "[Ĝàŕðéñ Môðé ({open_juno}): þļàçé ðéçôŕàţîôñš ţô ŕàîšé à bàšé'š çĥàŕm. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_reasons.json:goal_reasons
+msgid "Find every curiosity. Codex > Curiosities has the hints."
+msgstr "[Fîñð évéŕý çûŕîôšîţý. Çôðéx > Çûŕîôšîţîéš ĥàš ţĥé ĥîñţš. ~~~~~~~~~~~~~~~~~]"
+
+#: data/story_reasons.json:goal_reasons
 msgid "Every piece you pick up is one less on Verdance."
 msgstr "[Évéŕý þîéçé ýôû þîçķ ûþ îš ôñé ļéšš ôñ Véŕðàñçé. ~~~~~~~~~~~~~~]"
 
@@ -33386,8 +33394,8 @@ msgid "Gran's Seed Tin"
 msgstr "[Ĝŕàñ'š Šééð Ţîñ ~~]"
 
 #: data/treasures.json:planets.verdance.treasures[seed_tin].note
-msgid "Runner beans from Gran's garden. Plant them after it rains."
-msgstr "[Ŕûññéŕ béàñš ƒŕôm Ĝŕàñ'š ĝàŕðéñ. Þļàñţ ţĥém àƒţéŕ îţ ŕàîñš. ~~~~~~~~~~~~~~~~~~]"
+msgid "After the rain, Gran made holes with her thumb. I put one bean in each. Sometimes two."
+msgstr "[Àƒţéŕ ţĥé ŕàîñ, Ĝŕàñ màðé ĥôļéš ŵîţĥ ĥéŕ ţĥûmb. Î þûţ ôñé béàñ îñ éàçĥ. Šôméţîméš ţŵô. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/treasures.json:planets.verdance.treasures[seed_tin].hint
 msgid "Under the trash somewhere in Garden Row."
@@ -33410,8 +33418,8 @@ msgid "Hand Radio"
 msgstr "[Ĥàñð Ŕàðîô ~]"
 
 #: data/treasures.json:planets.verdance.treasures[hand_radio].note
-msgid "Channel 4 is ours. Say \"over\" when you stop talking."
-msgstr "[Çĥàññéļ 4 îš ôûŕš. Šàý \"ôvéŕ\" ŵĥéñ ýôû šţôþ ţàļķîñĝ. ~~~~~~~~~~~~~~~]"
+msgid "I told Dad all about school on channel 4. Then I remembered the orange button."
+msgstr "[Î ţôļð Ðàð àļļ àbôûţ šçĥôôļ ôñ çĥàññéļ 4. Ţĥéñ Î ŕémémbéŕéð ţĥé ôŕàñĝé bûţţôñ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/treasures.json:planets.verdance.treasures[hand_radio].hint
 msgid "Under the trash somewhere in Signal Heights."
@@ -33542,8 +33550,8 @@ msgid "Wind west, rain, radio on. Same as yesterday. Same as tomorrow, I expect.
 msgstr "[Ŵîñð ŵéšţ, ŕàîñ, ŕàðîô ôñ. Šàmé àš ýéšţéŕðàý. Šàmé àš ţômôŕŕôŵ, Î éxþéçţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/treasures.json:planets.tidewell.treasures[keeper_log].hint
-msgid "Under the trash near Tidewell's first base."
-msgstr "[Ûñðéŕ ţĥé ţŕàšĥ ñéàŕ Ţîðéŵéļļ'š ƒîŕšţ bàšé. ~~~~~~~~~~~~]"
+msgid "Clear the trash at Saltpan Landing. Ruth left her log open."
+msgstr "[Çļéàŕ ţĥé ţŕàšĥ àţ Šàļţþàñ Ļàñðîñĝ. Ŕûţĥ ļéƒţ ĥéŕ ļôĝ ôþéñ. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/treasures.json:planets.tidewell.treasures[oil_can].name
 msgid "Lamp Oil Can"
@@ -33554,8 +33562,8 @@ msgid "The lamp takes a can a week. Two in a storm."
 msgstr "[Ţĥé ļàmþ ţàķéš à çàñ à ŵééķ. Ţŵô îñ à šţôŕm. ~~~~~~~~~~~~]"
 
 #: data/treasures.json:planets.tidewell.treasures[oil_can].hint
-msgid "Under the trash at Tidewell's second base."
-msgstr "[Ûñðéŕ ţĥé ţŕàšĥ àţ Ţîðéŵéļļ'š šéçôñð bàšé. ~~~~~~~~~~~~]"
+msgid "Search under the trash at North Quay for a red oil can with a long spout."
+msgstr "[Šéàŕçĥ ûñðéŕ ţĥé ţŕàšĥ àţ Ñôŕţĥ Qûàý ƒôŕ à ŕéð ôîļ çàñ ŵîţĥ à ļôñĝ šþôûţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/treasures.json:planets.tidewell.treasures[headset].name
 msgid "Radio Headset"
@@ -33566,8 +33574,8 @@ msgid "Channel 9, every hour on the hour. Somebody might be listening."
 msgstr "[Çĥàññéļ 9, évéŕý ĥôûŕ ôñ ţĥé ĥôûŕ. Šômébôðý mîĝĥţ bé ļîšţéñîñĝ. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/treasures.json:planets.tidewell.treasures[headset].hint
-msgid "Under the trash at Tidewell's third base."
-msgstr "[Ûñðéŕ ţĥé ţŕàšĥ àţ Ţîðéŵéļļ'š ţĥîŕð bàšé. ~~~~~~~~~~~]"
+msgid "Ruth listened on channel 9. Look for her headset under the trash at Corran Rig."
+msgstr "[Ŕûţĥ ļîšţéñéð ôñ çĥàññéļ 9. Ļôôķ ƒôŕ ĥéŕ ĥéàðšéţ ûñðéŕ ţĥé ţŕàšĥ àţ Çôŕŕàñ Ŕîĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/treasures.json:planets.rime.owner
 msgid "Tomas Berg"
@@ -33678,8 +33686,8 @@ msgid "Adding Machine Roll"
 msgstr "[Àððîñĝ Màçĥîñé Ŕôļļ ~~~~]"
 
 #: data/treasures.json:planets.anvil.treasures[adding_roll].note
-msgid "Every world, added up. The total was always good."
-msgstr "[Évéŕý ŵôŕļð, àððéð ûþ. Ţĥé ţôţàļ ŵàš àļŵàýš ĝôôð. ~~~~~~~~~~~~~~]"
+msgid "Four worlds, one neat line under the figures. It took me thirty-one years to look past it."
+msgstr "[Fôûŕ ŵôŕļðš, ôñé ñéàţ ļîñé ûñðéŕ ţĥé ƒîĝûŕéš. Îţ ţôôķ mé ţĥîŕţý-ôñé ýéàŕš ţô ļôôķ þàšţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/treasures.json:planets.anvil.treasures[adding_roll].hint
 msgid "Under the trash at Coilworks on Anvil."
@@ -37061,8 +37069,8 @@ msgid "Upside-Down Umbrella"
 msgstr "[Ûþšîðé-Ðôŵñ Ûmbŕéļļà ~~~~]"
 
 #: data/planets/anvil/treasures.json:treasures[rain_umbrella].note
-msgid "First rain in two years. Everyone ran out with a pan. This was all I had."
-msgstr "[Fîŕšţ ŕàîñ îñ ţŵô ýéàŕš. Évéŕýôñé ŕàñ ôûţ ŵîţĥ à þàñ. Ţĥîš ŵàš àļļ Î ĥàð. ~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "First rain in two years. Everyone ran out with pans. I turned my umbrella upside down and caught more."
+msgstr "[Fîŕšţ ŕàîñ îñ ţŵô ýéàŕš. Évéŕýôñé ŕàñ ôûţ ŵîţĥ þàñš. Î ţûŕñéð mý ûmbŕéļļà ûþšîðé ðôŵñ àñð çàûĝĥţ môŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/anvil/treasures.json:treasures[rain_umbrella].hint
 msgid "Under the trash at Raincatch."
@@ -37189,8 +37197,8 @@ msgid "Plumb Bob"
 msgstr "[Þļûmb Bôb ~]"
 
 #: data/planets/anvil/treasures.json:treasures[plumb_bob].note
-msgid "I let go of it at the top. The stack is straight. The foreman's roof has a hole."
-msgstr "[Î ļéţ ĝô ôƒ îţ àţ ţĥé ţôþ. Ţĥé šţàçķ îš šţŕàîĝĥţ. Ţĥé ƒôŕémàñ'š ŕôôƒ ĥàš à ĥôļé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "I dropped it from the top of the stack. Straight down. The paving stone came back up with it."
+msgstr "[Î ðŕôþþéð îţ ƒŕôm ţĥé ţôþ ôƒ ţĥé šţàçķ. Šţŕàîĝĥţ ðôŵñ. Ţĥé þàvîñĝ šţôñé çàmé bàçķ ûþ ŵîţĥ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/anvil/treasures.json:treasures[plumb_bob].hint
 msgid "Under the trash at Tallstack."
@@ -37237,8 +37245,8 @@ msgid "Hard Hat"
 msgstr "[Ĥàŕð Ĥàţ ~]"
 
 #: data/planets/anvil/treasures.json:treasures[sunday_hat].note
-msgid "The roof came down on a Sunday. My hat was at work. I was in bed."
-msgstr "[Ţĥé ŕôôƒ çàmé ðôŵñ ôñ à Šûñðàý. Mý ĥàţ ŵàš àţ ŵôŕķ. Î ŵàš îñ béð. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "A brick landed on my hat one Sunday. I was home in bed. Now there's a little green shoot in the crack."
+msgstr "[À bŕîçķ ļàñðéð ôñ mý ĥàţ ôñé Šûñðàý. Î ŵàš ĥômé îñ béð. Ñôŵ ţĥéŕé'š à ļîţţļé ĝŕééñ šĥôôţ îñ ţĥé çŕàçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/anvil/treasures.json:treasures[sunday_hat].hint
 msgid "Under the trash at Old Smelt."
@@ -39917,8 +39925,8 @@ msgid "Two shifts shared one hut and never met. The night shift began it, with t
 msgstr "[Ţŵô šĥîƒţš šĥàŕéð ôñé ĥûţ àñð ñévéŕ méţ. Ţĥé ñîĝĥţ šĥîƒţ béĝàñ îţ, ŵîţĥ ţĥé ðàý šĥîƒţ'š béšţ šþôôñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/finds.json:finds[ri_iced_spoon].hint
-msgid "Something shiny in a lump of ice. The crew wants a second opinion."
-msgstr "[Šôméţĥîñĝ šĥîñý îñ à ļûmþ ôƒ îçé. Ţĥé çŕéŵ ŵàñţš à šéçôñð ôþîñîôñ. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "A spoon stands up in the ice. The crew is still looking for the bowl."
+msgstr "[À šþôôñ šţàñðš ûþ îñ ţĥé îçé. Ţĥé çŕéŵ îš šţîļļ ļôôķîñĝ ƒôŕ ţĥé bôŵļ. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/finds.json:finds[ri_nailed_boot].name
 msgid "Left Boot"
@@ -40001,8 +40009,8 @@ msgid "Tomas held the thermometer. The night shift won by half a degree and poli
 msgstr "[Ţômàš ĥéļð ţĥé ţĥéŕmôméţéŕ. Ţĥé ñîĝĥţ šĥîƒţ ŵôñ bý ĥàļƒ à ðéĝŕéé àñð þôļîšĥéð ţĥé çûþ ƒôŕ à ŵééķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/finds.json:finds[ri_warm_trophy].hint
-msgid "A prize of some kind. The crew is standing up straight beside it."
-msgstr "[À þŕîžé ôƒ šômé ķîñð. Ţĥé çŕéŵ îš šţàñðîñĝ ûþ šţŕàîĝĥţ béšîðé îţ. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "A gold mitten in a gold cup. What did second place get?"
+msgstr "[À ĝôļð mîţţéñ îñ à ĝôļð çûþ. Ŵĥàţ ðîð šéçôñð þļàçé ĝéţ? ~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/finds.json:finds[ri_soup_tin].name
 msgid "Soup Tin"
@@ -40025,8 +40033,8 @@ msgid "One move a shift, chalked up on the way to bed. This game took five days.
 msgstr "[Ôñé môvé à šĥîƒţ, çĥàļķéð ûþ ôñ ţĥé ŵàý ţô béð. Ţĥîš ĝàmé ţôôķ ƒîvé ðàýš. Ñôbôðý ŵôñ, šô ţĥéý þļàýéð àĝàîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/finds.json:finds[ri_slate_game].hint
-msgid "A game, left out. It looks like nobody is winning."
-msgstr "[À ĝàmé, ļéƒţ ôûţ. Îţ ļôôķš ļîķé ñôbôðý îš ŵîññîñĝ. ~~~~~~~~~~~~~~~]"
+msgid "Nine chalk marks on a little slate. The crew has checked both diagonals."
+msgstr "[Ñîñé çĥàļķ màŕķš ôñ à ļîţţļé šļàţé. Ţĥé çŕéŵ ĥàš çĥéçķéð bôţĥ ðîàĝôñàļš. ~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/finds.json:finds[ri_hat_cactus].name
 msgid "Cactus with Hat"
@@ -40057,8 +40065,8 @@ msgid "There was one good mug. The night shift gave it a second handle, so now e
 msgstr "[Ţĥéŕé ŵàš ôñé ĝôôð mûĝ. Ţĥé ñîĝĥţ šĥîƒţ ĝàvé îţ à šéçôñð ĥàñðļé, šô ñôŵ éàçĥ šĥîƒţ ĥàš îţš ôŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/finds.json:finds[ri_shared_mug].hint
-msgid "A mug. The crew counted the handles twice."
-msgstr "[À mûĝ. Ţĥé çŕéŵ çôûñţéð ţĥé ĥàñðļéš ţŵîçé. ~~~~~~~~~~~~]"
+msgid "A sun on one side, a moon on the other. One handle each."
+msgstr "[À šûñ ôñ ôñé šîðé, à môôñ ôñ ţĥé ôţĥéŕ. Ôñé ĥàñðļé éàçĥ. ~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/finds.json:finds[ri_hot_bottle].name
 msgid "Hot-Water Bottle"
@@ -40117,8 +40125,8 @@ msgid "Each shift iced its half. At forty below you cut cake with a saw. They us
 msgstr "[Éàçĥ šĥîƒţ îçéð îţš ĥàļƒ. Àţ ƒôŕţý béļôŵ ýôû çûţ çàķé ŵîţĥ à šàŵ. Ţĥéý ûšéð ţĥé ôñé ƒŕôm ţĥé çĥàîŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/finds.json:finds[ri_sawn_cake].hint
-msgid "It's a cake. It's very hard. There's a tool in it."
-msgstr "[Îţ'š à çàķé. Îţ'š véŕý ĥàŕð. Ţĥéŕé'š à ţôôļ îñ îţ. ~~~~~~~~~~~~~~~]"
+msgid "White icing on one half, dark on the other. Who left the saw in it?"
+msgstr "[Ŵĥîţé îçîñĝ ôñ ôñé ĥàļƒ, ðàŕķ ôñ ţĥé ôţĥéŕ. Ŵĥô ļéƒţ ţĥé šàŵ îñ îţ? ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/finds.json:finds[ri_brass_sun].name
 msgid "Small Brass Sun"
@@ -41769,8 +41777,8 @@ msgid "Ice Tongs in Sleeves"
 msgstr "[Îçé Ţôñĝš îñ Šļéévéš ~~~~]"
 
 #: data/planets/rime/treasures.json:treasures[knitted_tongs].note
-msgid "The ice is cold and the tongs are colder. I had some wool left over."
-msgstr "[Ţĥé îçé îš çôļð àñð ţĥé ţôñĝš àŕé çôļðéŕ. Î ĥàð šômé ŵôôļ ļéƒţ ôvéŕ. ~~~~~~~~~~~~~~~~~~~~~]"
+msgid "I had enough wool for one mitten. The tongs got two striped sleeves instead."
+msgstr "[Î ĥàð éñôûĝĥ ŵôôļ ƒôŕ ôñé mîţţéñ. Ţĥé ţôñĝš ĝôţ ţŵô šţŕîþéð šļéévéš îñšţéàð. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/treasures.json:treasures[knitted_tongs].hint
 msgid "Under the trash at Melt Works."
@@ -41801,8 +41809,8 @@ msgid "Coat Hanger"
 msgstr "[Çôàţ Ĥàñĝéŕ ~]"
 
 #: data/planets/rime/treasures.json:treasures[coat_hanger].note
-msgid "My coat is out with the seedlings. This is keeping its place."
-msgstr "[Mý çôàţ îš ôûţ ŵîţĥ ţĥé šééðļîñĝš. Ţĥîš îš ķééþîñĝ îţš þļàçé. ~~~~~~~~~~~~~~~~~~]"
+msgid "The seedlings have my coat tonight. I've hung up the spare button."
+msgstr "[Ţĥé šééðļîñĝš ĥàvé mý çôàţ ţôñîĝĥţ. Î'vé ĥûñĝ ûþ ţĥé šþàŕé bûţţôñ. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/treasures.json:treasures[coat_hanger].hint
 msgid "Under the trash at Glasshouse Ridge."
@@ -41913,8 +41921,8 @@ msgid "Coffee Timer"
 msgstr "[Çôƒƒéé Ţîméŕ ~]"
 
 #: data/planets/rime/treasures.json:treasures[coffee_timer].note
-msgid "Four minutes. After that it isn't coffee, it's a complaint."
-msgstr "[Fôûŕ mîñûţéš. Àƒţéŕ ţĥàţ îţ îšñ'ţ çôƒƒéé, îţ'š à çômþļàîñţ. ~~~~~~~~~~~~~~~~~~]"
+msgid "I filled it with ground coffee. Four minutes to the last grain. That's when you take the pot off."
+msgstr "[Î ƒîļļéð îţ ŵîţĥ ĝŕôûñð çôƒƒéé. Fôûŕ mîñûţéš ţô ţĥé ļàšţ ĝŕàîñ. Ţĥàţ'š ŵĥéñ ýôû ţàķé ţĥé þôţ ôƒƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/treasures.json:treasures[coffee_timer].hint
 msgid "Under the trash at Mess Hall."

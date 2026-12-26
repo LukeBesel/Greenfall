@@ -185,7 +185,7 @@
   {
    "id": "fall_of_lm1",
    "title": "The Fall of LM-1",
-   "sleeve": "LM-1 was a shooting star. Every rooftop in Old Town went dark for eleven seconds so everyone could see it.",
+   "sleeve": "Every night, while the Settlers slept, Lumi sang to the seedlings. The whole garden fit on one tray.",
    "artist": "farewell",
    "group": "story",
    "kind": "cinematic",
@@ -193,7 +193,7 @@
    "bpm": 90,
    "unlock": "cd",
    "found_on": "verdance",
-   "desc": "LM-1 was a shooting star. Every rooftop in Old Town went dark for eleven seconds so everyone could see it.",
+   "desc": "From the opening film, as WREN releases Lumi's pod high above Verdance.",
    "moments": [
     "title",
     "intro"

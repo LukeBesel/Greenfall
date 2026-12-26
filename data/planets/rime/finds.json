@@ -11,7 +11,7 @@
       "kind": "iced_spoon",
       "name": "Frozen Spoon",
       "note": "Two shifts shared one hut and never met. The night shift began it, with the day shift's best spoon.",
-      "hint": "Something shiny in a lump of ice. The crew wants a second opinion.",
+      "hint": "A spoon stands up in the ice. The crew is still looking for the bowl.",
       "reveal": "crew",
       "at": 0.015
     },
@@ -74,7 +74,7 @@
       "kind": "warm_trophy",
       "name": "Warmest Hands Cup",
       "note": "Tomas held the thermometer. The night shift won by half a degree and polished the cup for a week.",
-      "hint": "A prize of some kind. The crew is standing up straight beside it.",
+      "hint": "A gold mitten in a gold cup. What did second place get?",
       "reveal": "crew",
       "at": 0.3
     },
@@ -92,7 +92,7 @@
       "kind": "slate_game",
       "name": "Noughts and Crosses",
       "note": "One move a shift, chalked up on the way to bed. This game took five days. Nobody won, so they played again.",
-      "hint": "A game, left out. It looks like nobody is winning.",
+      "hint": "Nine chalk marks on a little slate. The crew has checked both diagonals.",
       "reveal": "crew",
       "at": 0.42
     },
@@ -119,7 +119,7 @@
       "kind": "shared_mug",
       "name": "Mug for Two",
       "note": "There was one good mug. The night shift gave it a second handle, so now each shift has its own.",
-      "hint": "A mug. The crew counted the handles twice.",
+      "hint": "A sun on one side, a moon on the other. One handle each.",
       "reveal": "crew",
       "at": 0.6
     },
@@ -164,7 +164,7 @@
       "kind": "sawn_cake",
       "name": "Birthday Cake",
       "note": "Each shift iced its half. At forty below you cut cake with a saw. They used the one from the chair.",
-      "hint": "It's a cake. It's very hard. There's a tool in it.",
+      "hint": "White icing on one half, dark on the other. Who left the saw in it?",
       "reveal": "crew",
       "at": 0.89
     },

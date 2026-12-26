@@ -24233,13 +24233,13 @@ msgstr "ガーデンチェアの上のテレビがまだついている。アン
 msgid "The Golden Cube"
 msgstr "黄金のキューブ"
 
-#: data/museum.json:exhibits[curiosities].hint data/story_reasons.json:goal_reasons
-msgid "Find every curiosity. Codex > Curiosities has the hints."
-msgstr "すべての珍品を見つけよう。ヒントは図鑑の「珍品」に。"
+#: data/museum.json:exhibits[curiosities].hint
+msgid "Squeeze the duck on the fire hydrant. The Curiosities page has a clue for every find."
+msgstr "消火栓の上のアヒルを押してみよう。ほかの珍品のヒントも「珍品」のページにあるよ。"
 
 #: data/museum.json:exhibits[shards].hint
-msgid "Letters, notes and drawings surface as the ground is cleaned."
-msgstr "地面がきれいになると、手紙やメモや絵が出てくる。"
+msgid "Clean up Verdance to uncover eight memories, from a crayon drawing to a till receipt."
+msgstr "Verdanceを掃除すると、クレヨンの絵やレシートなど、8つの思い出が見つかるよ。"
 
 #: data/museum.json:exhibits[trinkets].name
 msgid "Trinkets and Curios"
@@ -24262,64 +24262,64 @@ msgid "Night Ferry Kit"
 msgstr "夜行フェリーの道具"
 
 #: data/museum.json:exhibits[ferry].hint
-msgid "Look for mint lights along the Garden Row road."
-msgstr "ガーデン通りへの道沿いで、薄緑の光を探そう。"
+msgid "Take the Garden Row road from Landing Yard. About 110 m out, look for mint lights."
+msgstr "着陸ヤードからガーデン通りへ向かう道を110 mほど進んで、ミント色の明かりを探そう。"
 
 #: data/museum.json:exhibits[cds].name
 msgid "The CD Wall"
 msgstr "CDの壁"
 
 #: data/museum.json:exhibits[cds].hint
-msgid "CDs turn up in the rubble as the ground is cleaned."
-msgstr "地面をきれいにすると、がれきからCDが見つかる。"
+msgid "Clear trash for CDs. In Old Town, thump the jukebox again and follow the lost cat posters."
+msgstr "ゴミの下にCDがある。旧市街ではジュークボックスをもう一度たたいて、迷い猫のポスターをたどろう。"
 
 #: data/museum.json:exhibits[ochre_glass].hint
-msgid "Restore Ochre."
-msgstr "Ochreを再生する。"
+msgid "The wind turned a scrap of slag to glass. Clean up 100% of Ochre to see it."
+msgstr "風がスラグのかけらをガラスに変えた。Ochreの掃除を100%まで進めて、見てみよう。"
 
 #: data/museum.json:exhibits[tidewell_pearl].hint
-msgid "Restore Tidewell."
-msgstr "Tidewellを再生する。"
+msgid "Clean up 100% of Tidewell to see the first pearl, still in its shell."
+msgstr "Tidewellの掃除を100%まで進めよう。最初の真珠が今も貝の中にあるよ。"
 
 #: data/museum.json:exhibits[rime_core].hint
-msgid "Restore Rime."
-msgstr "Rimeを再生する。"
+msgid "Something warm glows inside this ice. Finish cleaning Rime to see it up close."
+msgstr "氷の中で温かい何かが光っている。Rimeを全部きれいにして、近くで見てみよう。"
 
 #: data/museum.json:exhibits[anvil_ingot].hint
-msgid "Restore Anvil."
-msgstr "Anvilを再生する。"
+msgid "A seed is stamped into the last steel ring from the foundry. Finish cleaning Anvil to see it."
+msgstr "鋳造所で最後に作った鋼の輪に、種の印がある。Anvilを全部きれいにして、見てみよう。"
 
 #: data/museum.json:exhibits[things_ochre].name
 msgid "Left Behind on Ochre"
 msgstr "Ochreの忘れもの"
 
 #: data/museum.json:exhibits[things_ochre].hint
-msgid "Every later base on Ochre hides something its people left. Clean the ground around it."
-msgstr "Ochreのこの先の基地には、どこも住んでいた人の忘れものが隠れている。まわりの地面をきれいにしよう。"
+msgid "Look under the trash at every base on Ochre. Bench Cut hides a windmill and a seashell."
+msgstr "Ochreのどの基地にもゴミの下に何かある。ベンチカットには風車と貝殻が隠れているよ。"
 
 #: data/museum.json:exhibits[things_tidewell].name
 msgid "Left Behind on Tidewell"
 msgstr "Tidewellの忘れもの"
 
 #: data/museum.json:exhibits[things_tidewell].hint
-msgid "Every later base on Tidewell hides something its people left. Clean the ground around it."
-msgstr "Tidewellのこの先の基地には、どこも住んでいた人の忘れものが隠れている。まわりの地面をきれいにしよう。"
+msgid "Clear the trash on the Ore Barge for a teapot. From Coral Reach on, each base hides two finds."
+msgstr "鉱石運搬船のゴミの下にはティーポットがある。サンゴの瀬からは、各基地で2つずつ見つかるよ。"
 
 #: data/museum.json:exhibits[things_rime].name
 msgid "Left Behind on Rime"
 msgstr "Rimeの忘れもの"
 
 #: data/museum.json:exhibits[things_rime].hint
-msgid "Every later base on Rime hides something its people left. Clean the ground around it."
-msgstr "Rimeのこの先の基地には、どこも住んでいた人の忘れものが隠れている。まわりの地面をきれいにしよう。"
+msgid "A fishing bell lies under the trash at Lantern Lake. Each base after it hides one more find."
+msgstr "ランタン湖のゴミの下に釣り用の鈴がある。その先の基地にも1つずつ、何かが隠れているよ。"
 
 #: data/museum.json:exhibits[things_anvil].name
 msgid "Left Behind on Anvil"
 msgstr "Anvilの忘れもの"
 
 #: data/museum.json:exhibits[things_anvil].hint
-msgid "Every later base on Anvil hides something its people left. Clean the ground around it."
-msgstr "Anvilのこの先の基地には、どこも住んでいた人の忘れものが隠れている。まわりの地面をきれいにしよう。"
+msgid "Search under the trash at each base from Tipple Junction on. The ore train flattened the first find."
+msgstr "荷下ろし分岐駅から先は、各基地のゴミの下を探そう。最初の1つは鉱石列車にひかれてぺたんこだよ。"
 
 #: data/objectives.json:wren_brief.lines
 msgid "Your light’s on aboard the Cradle. I want you home when the children wake, Lumi."
@@ -30651,9 +30651,13 @@ msgstr "入植者たちが箱舟へ向かう道で口ずさんだ歌。希望に
 msgid "The Fall of LM-1"
 msgstr "The Fall of LM-1"
 
-#: data/songs.json:songs[fall_of_lm1].sleeve data/songs.json:songs[fall_of_lm1].desc
-msgid "LM-1 was a shooting star. Every rooftop in Old Town went dark for eleven seconds so everyone could see it."
-msgstr "LM-1は流れ星だった。みんなに見えるように、旧市街の屋上の明かりが一斉に十一秒間消えた。"
+#: data/songs.json:songs[fall_of_lm1].sleeve
+msgid "Every night, while the Settlers slept, Lumi sang to the seedlings. The whole garden fit on one tray."
+msgstr "入植者たちが眠る間、Lumiは毎晩、苗に歌を聞かせていた。庭はまるごとトレイ1枚に収まった。"
+
+#: data/songs.json:songs[fall_of_lm1].desc
+msgid "From the opening film, as WREN releases Lumi's pod high above Verdance."
+msgstr "Verdanceの上空でWRENがLumiのポッドを切り離す場面に流れる、オープニングの曲。"
 
 #: data/songs.json:songs[sprout_step].sleeve
 msgid "The garage steps were the band's lost and found. By Sunday the sprout had three yellow shoes."
@@ -32469,6 +32473,10 @@ msgid "Garden Mode ({open_juno}): place decorations to raise a base's charm."
 msgstr "ガーデンモード（{open_juno}）：飾りを置いて基地の魅力を上げよう。"
 
 #: data/story_reasons.json:goal_reasons
+msgid "Find every curiosity. Codex > Curiosities has the hints."
+msgstr "すべての珍品を見つけよう。ヒントは図鑑の「珍品」に。"
+
+#: data/story_reasons.json:goal_reasons
 msgid "Every piece you pick up is one less on Verdance."
 msgstr "ひとつ拾うたびに、Verdanceのゴミがひとつ減る。"
 
@@ -33355,8 +33363,8 @@ msgid "Gran's Seed Tin"
 msgstr "おばあちゃんの種の缶"
 
 #: data/treasures.json:planets.verdance.treasures[seed_tin].note
-msgid "Runner beans from Gran's garden. Plant them after it rains."
-msgstr "おばあちゃんの畑のインゲン豆。雨がふったあとにうえてね。"
+msgid "After the rain, Gran made holes with her thumb. I put one bean in each. Sometimes two."
+msgstr "雨のあと、おばあちゃんが親指で土に穴をあけた。そこに豆を1つずつ入れるのが私の役目。たまに2つ。"
 
 #: data/treasures.json:planets.verdance.treasures[seed_tin].hint
 msgid "Under the trash somewhere in Garden Row."
@@ -33379,8 +33387,8 @@ msgid "Hand Radio"
 msgstr "トランシーバー"
 
 #: data/treasures.json:planets.verdance.treasures[hand_radio].note
-msgid "Channel 4 is ours. Say \"over\" when you stop talking."
-msgstr "4チャンネルはわたしたちの。話しおわったら「どうぞ」って言ってね。"
+msgid "I told Dad all about school on channel 4. Then I remembered the orange button."
+msgstr "4チャンネルで学校のことを全部お父さんに話したの。それからオレンジのボタンのことを思い出した。"
 
 #: data/treasures.json:planets.verdance.treasures[hand_radio].hint
 msgid "Under the trash somewhere in Signal Heights."
@@ -33511,8 +33519,8 @@ msgid "Wind west, rain, radio on. Same as yesterday. Same as tomorrow, I expect.
 msgstr "西の風、雨、無線オン。昨日と同じ。たぶん、明日とも同じ。"
 
 #: data/treasures.json:planets.tidewell.treasures[keeper_log].hint
-msgid "Under the trash near Tidewell's first base."
-msgstr "Tidewellの1つ目の基地の近く、ゴミの下。"
+msgid "Clear the trash at Saltpan Landing. Ruth left her log open."
+msgstr "塩田の船着き場のゴミを片づけよう。ルースが日誌を開いたままにしているよ。"
 
 #: data/treasures.json:planets.tidewell.treasures[oil_can].name
 msgid "Lamp Oil Can"
@@ -33523,8 +33531,8 @@ msgid "The lamp takes a can a week. Two in a storm."
 msgstr "ランプは1週間に1缶使います。嵐のときは2缶。"
 
 #: data/treasures.json:planets.tidewell.treasures[oil_can].hint
-msgid "Under the trash at Tidewell's second base."
-msgstr "Tidewellの2つ目の基地、ゴミの下。"
+msgid "Search under the trash at North Quay for a red oil can with a long spout."
+msgstr "北の岸壁のゴミの下に、注ぎ口の長い赤いランプ油の缶があるよ。"
 
 #: data/treasures.json:planets.tidewell.treasures[headset].name
 msgid "Radio Headset"
@@ -33535,8 +33543,8 @@ msgid "Channel 9, every hour on the hour. Somebody might be listening."
 msgstr "9チャンネル、毎時ちょうどに。誰かが聞いているかもしれないから。"
 
 #: data/treasures.json:planets.tidewell.treasures[headset].hint
-msgid "Under the trash at Tidewell's third base."
-msgstr "Tidewellの3つ目の基地、ゴミの下。"
+msgid "Ruth listened on channel 9. Look for her headset under the trash at Corran Rig."
+msgstr "ルースが聞いていたのは9チャンネル。Corranのリグのゴミの下でヘッドセットを探そう。"
 
 #: data/treasures.json:planets.rime.owner
 msgid "Tomas Berg"
@@ -33647,8 +33655,8 @@ msgid "Adding Machine Roll"
 msgstr "計算機のロール紙"
 
 #: data/treasures.json:planets.anvil.treasures[adding_roll].note
-msgid "Every world, added up. The total was always good."
-msgstr "すべての星を足し合わせたもの。合計はいつも良い数字でした。"
+msgid "Four worlds, one neat line under the figures. It took me thirty-one years to look past it."
+msgstr "4つの星の数字の下に、きちんと線を1本。その先に目を向けるまでに31年かかった。"
 
 #: data/treasures.json:planets.anvil.treasures[adding_roll].hint
 msgid "Under the trash at Coilworks on Anvil."
@@ -37030,8 +37038,8 @@ msgid "Upside-Down Umbrella"
 msgstr "さかさまの傘"
 
 #: data/planets/anvil/treasures.json:treasures[rain_umbrella].note
-msgid "First rain in two years. Everyone ran out with a pan. This was all I had."
-msgstr "2年ぶりの雨。みんな鍋を持って飛び出した。うちにはこれしかなかった。"
+msgid "First rain in two years. Everyone ran out with pans. I turned my umbrella upside down and caught more."
+msgstr "2年ぶりの雨。みんな鍋を持って飛び出した。私は傘を逆さにして、みんなよりたくさん集めた。"
 
 #: data/planets/anvil/treasures.json:treasures[rain_umbrella].hint
 msgid "Under the trash at Raincatch."
@@ -37158,8 +37166,8 @@ msgid "Plumb Bob"
 msgstr "下げ振り"
 
 #: data/planets/anvil/treasures.json:treasures[plumb_bob].note
-msgid "I let go of it at the top. The stack is straight. The foreman's roof has a hole."
-msgstr "てっぺんで手を離した。煙突はまっすぐ。監督の家の屋根には穴。"
+msgid "I dropped it from the top of the stack. Straight down. The paving stone came back up with it."
+msgstr "煙突のてっぺんから落とした。まっすぐ下に。引き上げたら敷石も一緒についてきた。"
 
 #: data/planets/anvil/treasures.json:treasures[plumb_bob].hint
 msgid "Under the trash at Tallstack."
@@ -37206,8 +37214,8 @@ msgid "Hard Hat"
 msgstr "ヘルメット"
 
 #: data/planets/anvil/treasures.json:treasures[sunday_hat].note
-msgid "The roof came down on a Sunday. My hat was at work. I was in bed."
-msgstr "屋根が落ちたのは日曜だった。ヘルメットは職場に、おれは布団にいた。"
+msgid "A brick landed on my hat one Sunday. I was home in bed. Now there's a little green shoot in the crack."
+msgstr "ある日曜、ヘルメットにレンガが落ちた。私は家で寝ていた。今はひびから小さな緑の芽が出ている。"
 
 #: data/planets/anvil/treasures.json:treasures[sunday_hat].hint
 msgid "Under the trash at Old Smelt."
@@ -39886,8 +39894,8 @@ msgid "Two shifts shared one hut and never met. The night shift began it, with t
 msgstr "日勤と夜勤は同じ小屋を使い、一度も会わなかった。始めたのは夜勤。日勤のいちばんいいスプーンで。"
 
 #: data/planets/rime/finds.json:finds[ri_iced_spoon].hint
-msgid "Something shiny in a lump of ice. The crew wants a second opinion."
-msgstr "氷のかたまりの中に光るもの。クルーが意見を聞きたいって。"
+msgid "A spoon stands up in the ice. The crew is still looking for the bowl."
+msgstr "氷の中にスプーンが立っている。クルーはまだ器を探しているよ。"
 
 #: data/planets/rime/finds.json:finds[ri_nailed_boot].name
 msgid "Left Boot"
@@ -39970,8 +39978,8 @@ msgid "Tomas held the thermometer. The night shift won by half a degree and poli
 msgstr "温度計を持ったのはトマス。夜勤が0.5度差で勝ち、1週間カップを磨いていた。"
 
 #: data/planets/rime/finds.json:finds[ri_warm_trophy].hint
-msgid "A prize of some kind. The crew is standing up straight beside it."
-msgstr "何かの賞らしい。クルーが横で背筋をのばしている。"
+msgid "A gold mitten in a gold cup. What did second place get?"
+msgstr "金のカップに金のミトン。2位の賞品は何だったんだろう？"
 
 #: data/planets/rime/finds.json:finds[ri_soup_tin].name
 msgid "Soup Tin"
@@ -39994,8 +40002,8 @@ msgid "One move a shift, chalked up on the way to bed. This game took five days.
 msgstr "寝る前に、チョークで1手ずつ。この勝負は5日かかった。引き分けだったので、もう1回。"
 
 #: data/planets/rime/finds.json:finds[ri_slate_game].hint
-msgid "A game, left out. It looks like nobody is winning."
-msgstr "置きっぱなしのゲーム。誰も勝っていないみたい。"
+msgid "Nine chalk marks on a little slate. The crew has checked both diagonals."
+msgstr "小さな黒板にチョークで9つの印。クルーは斜めの2列も確認したよ。"
 
 #: data/planets/rime/finds.json:finds[ri_hat_cactus].name
 msgid "Cactus with Hat"
@@ -40026,8 +40034,8 @@ msgid "There was one good mug. The night shift gave it a second handle, so now e
 msgstr "いいマグカップは1つだけ。夜勤が取っ手をもう1つ付けたので、いまは1つずつある。"
 
 #: data/planets/rime/finds.json:finds[ri_shared_mug].hint
-msgid "A mug. The crew counted the handles twice."
-msgstr "マグカップ。クルーは取っ手を2回数えた。"
+msgid "A sun on one side, a moon on the other. One handle each."
+msgstr "表に太陽、裏に月。取っ手もちゃんと2つあるよ。"
 
 #: data/planets/rime/finds.json:finds[ri_hot_bottle].name
 msgid "Hot-Water Bottle"
@@ -40086,8 +40094,8 @@ msgid "Each shift iced its half. At forty below you cut cake with a saw. They us
 msgstr "半分ずつ飾りつけた。氷点下40度では、ケーキはのこぎりで切る。使ったのは、椅子を切ったあれ。"
 
 #: data/planets/rime/finds.json:finds[ri_sawn_cake].hint
-msgid "It's a cake. It's very hard. There's a tool in it."
-msgstr "ケーキだ。とても硬い。道具が刺さっている。"
+msgid "White icing on one half, dark on the other. Who left the saw in it?"
+msgstr "半分は白いアイシング、もう半分は黒。のこぎりを刺したままにしたのは誰だろう？"
 
 #: data/planets/rime/finds.json:finds[ri_brass_sun].name
 msgid "Small Brass Sun"
@@ -41738,8 +41746,8 @@ msgid "Ice Tongs in Sleeves"
 msgstr "そでつきの氷ばさみ"
 
 #: data/planets/rime/treasures.json:treasures[knitted_tongs].note
-msgid "The ice is cold and the tongs are colder. I had some wool left over."
-msgstr "氷は冷たい。氷ばさみはもっと冷たい。毛糸が少し余っていたので。"
+msgid "I had enough wool for one mitten. The tongs got two striped sleeves instead."
+msgstr "毛糸はミトン片手分しかなかった。だから氷ばさみに、しましまのそでを2つ編んだ。"
 
 #: data/planets/rime/treasures.json:treasures[knitted_tongs].hint
 msgid "Under the trash at Melt Works."
@@ -41770,8 +41778,8 @@ msgid "Coat Hanger"
 msgstr "ハンガー"
 
 #: data/planets/rime/treasures.json:treasures[coat_hanger].note
-msgid "My coat is out with the seedlings. This is keeping its place."
-msgstr "私のコートは苗といっしょに外出中。これは席取りです。"
+msgid "The seedlings have my coat tonight. I've hung up the spare button."
+msgstr "今夜は苗にコートを貸した。予備のボタンだけ、ハンガーにかけておいた。"
 
 #: data/planets/rime/treasures.json:treasures[coat_hanger].hint
 msgid "Under the trash at Glasshouse Ridge."
@@ -41882,8 +41890,8 @@ msgid "Coffee Timer"
 msgstr "コーヒータイマー"
 
 #: data/planets/rime/treasures.json:treasures[coffee_timer].note
-msgid "Four minutes. After that it isn't coffee, it's a complaint."
-msgstr "4分。それを過ぎたらコーヒーじゃない。苦情だ。"
+msgid "I filled it with ground coffee. Four minutes to the last grain. That's when you take the pot off."
+msgstr "砂の代わりにひいたコーヒーを入れた。最後のひと粒が落ちるまで4分。そこでポットを火から下ろす。"
 
 #: data/planets/rime/treasures.json:treasures[coffee_timer].hint
 msgid "Under the trash at Mess Hall."
@@ -47343,6 +47351,93 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "Letters, notes and drawings surface as the ground is cleaned."
+#~ msgstr "地面がきれいになると、手紙やメモや絵が出てくる。"
+
+#~ msgid "Look for mint lights along the Garden Row road."
+#~ msgstr "ガーデン通りへの道沿いで、薄緑の光を探そう。"
+
+#~ msgid "CDs turn up in the rubble as the ground is cleaned."
+#~ msgstr "地面をきれいにすると、がれきからCDが見つかる。"
+
+#~ msgid "Restore Ochre."
+#~ msgstr "Ochreを再生する。"
+
+#~ msgid "Restore Tidewell."
+#~ msgstr "Tidewellを再生する。"
+
+#~ msgid "Restore Rime."
+#~ msgstr "Rimeを再生する。"
+
+#~ msgid "Restore Anvil."
+#~ msgstr "Anvilを再生する。"
+
+#~ msgid "Every later base on Ochre hides something its people left. Clean the ground around it."
+#~ msgstr "Ochreのこの先の基地には、どこも住んでいた人の忘れものが隠れている。まわりの地面をきれいにしよう。"
+
+#~ msgid "Every later base on Tidewell hides something its people left. Clean the ground around it."
+#~ msgstr "Tidewellのこの先の基地には、どこも住んでいた人の忘れものが隠れている。まわりの地面をきれいにしよう。"
+
+#~ msgid "Every later base on Rime hides something its people left. Clean the ground around it."
+#~ msgstr "Rimeのこの先の基地には、どこも住んでいた人の忘れものが隠れている。まわりの地面をきれいにしよう。"
+
+#~ msgid "Every later base on Anvil hides something its people left. Clean the ground around it."
+#~ msgstr "Anvilのこの先の基地には、どこも住んでいた人の忘れものが隠れている。まわりの地面をきれいにしよう。"
+
+#~ msgid "LM-1 was a shooting star. Every rooftop in Old Town went dark for eleven seconds so everyone could see it."
+#~ msgstr "LM-1は流れ星だった。みんなに見えるように、旧市街の屋上の明かりが一斉に十一秒間消えた。"
+
+#~ msgid "Runner beans from Gran's garden. Plant them after it rains."
+#~ msgstr "おばあちゃんの畑のインゲン豆。雨がふったあとにうえてね。"
+
+#~ msgid "Channel 4 is ours. Say \"over\" when you stop talking."
+#~ msgstr "4チャンネルはわたしたちの。話しおわったら「どうぞ」って言ってね。"
+
+#~ msgid "Under the trash near Tidewell's first base."
+#~ msgstr "Tidewellの1つ目の基地の近く、ゴミの下。"
+
+#~ msgid "Under the trash at Tidewell's second base."
+#~ msgstr "Tidewellの2つ目の基地、ゴミの下。"
+
+#~ msgid "Under the trash at Tidewell's third base."
+#~ msgstr "Tidewellの3つ目の基地、ゴミの下。"
+
+#~ msgid "Every world, added up. The total was always good."
+#~ msgstr "すべての星を足し合わせたもの。合計はいつも良い数字でした。"
+
+#~ msgid "First rain in two years. Everyone ran out with a pan. This was all I had."
+#~ msgstr "2年ぶりの雨。みんな鍋を持って飛び出した。うちにはこれしかなかった。"
+
+#~ msgid "I let go of it at the top. The stack is straight. The foreman's roof has a hole."
+#~ msgstr "てっぺんで手を離した。煙突はまっすぐ。監督の家の屋根には穴。"
+
+#~ msgid "The roof came down on a Sunday. My hat was at work. I was in bed."
+#~ msgstr "屋根が落ちたのは日曜だった。ヘルメットは職場に、おれは布団にいた。"
+
+#~ msgid "Something shiny in a lump of ice. The crew wants a second opinion."
+#~ msgstr "氷のかたまりの中に光るもの。クルーが意見を聞きたいって。"
+
+#~ msgid "A prize of some kind. The crew is standing up straight beside it."
+#~ msgstr "何かの賞らしい。クルーが横で背筋をのばしている。"
+
+#~ msgid "A game, left out. It looks like nobody is winning."
+#~ msgstr "置きっぱなしのゲーム。誰も勝っていないみたい。"
+
+#~ msgid "A mug. The crew counted the handles twice."
+#~ msgstr "マグカップ。クルーは取っ手を2回数えた。"
+
+#~ msgid "It's a cake. It's very hard. There's a tool in it."
+#~ msgstr "ケーキだ。とても硬い。道具が刺さっている。"
+
+#~ msgid "The ice is cold and the tongs are colder. I had some wool left over."
+#~ msgstr "氷は冷たい。氷ばさみはもっと冷たい。毛糸が少し余っていたので。"
+
+#~ msgid "My coat is out with the seedlings. This is keeping its place."
+#~ msgstr "私のコートは苗といっしょに外出中。これは席取りです。"
+
+#~ msgid "Four minutes. After that it isn't coffee, it's a complaint."
+#~ msgstr "4分。それを過ぎたらコーヒーじゃない。苦情だ。"
 
 #~ msgid "Rime has no bell and no horn. They have put a lamp in every window instead."
 #~ msgstr "Rimeには鐘も警笛もない。かわりに、窓という窓にランプを置いたんだ。"
