@@ -35975,7 +35975,7 @@ msgstr "Recoge toda la basura del hexágono marcado."
 
 #: data/planets/anvil/route.json:objectives[tower].desc
 msgid "Workbench, under Base. WREN can't reach Anvil until it stands."
-msgstr "Banco de trabajo, en Base. WREN no puede contactar con Anvil hasta que esté en pie."
+msgstr "Banco de trabajo, en Base. WREN no puede contactar con Anvil hasta que la torre esté en pie."
 
 #: data/planets/anvil/route.json:objectives[tower].hint data/planets/ochre/route.json:objectives[tower].hint data/planets/rime/route.json:objectives[tower].hint
 #: data/planets/tidewell/route.json:objectives[tower].hint
@@ -42881,7 +42881,7 @@ msgstr "Construye la torre"
 
 #: data/planets/tidewell/route.json:objectives[tower].desc
 msgid "Workbench, under Base. WREN can't reach Tidewell without it."
-msgstr "Banco de trabajo, en Base. Sin ella, WREN no llega a Tidewell."
+msgstr "Banco de trabajo, en Base. Sin la torre, WREN no llega a Tidewell."
 
 #: data/planets/tidewell/route.json:objectives[tower].lines
 msgid "Raise a tower by the salt pans, Lumi. I want to hear that radio too."

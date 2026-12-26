@@ -42881,7 +42881,7 @@ msgstr "Construa a torre"
 
 #: data/planets/tidewell/route.json:objectives[tower].desc
 msgid "Workbench, under Base. WREN can't reach Tidewell without it."
-msgstr "Bancada, em Base. Sem ela, o WREN não alcança Tidewell."
+msgstr "Bancada, em Base. Sem a torre, o WREN não alcança Tidewell."
 
 #: data/planets/tidewell/route.json:objectives[tower].lines
 msgid "Raise a tower by the salt pans, Lumi. I want to hear that radio too."

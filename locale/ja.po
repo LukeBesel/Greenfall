@@ -24468,7 +24468,7 @@ msgstr "掃除を続けよう。WRENがHaul Bugの設計図を探している。
 
 #: data/objectives.json:objectives[haul].lines
 msgid "Build a Haul Bug. It will burn bales while we are away."
-msgstr "Haul Bugを作ろう。わたしたちの留守に、ベールを燃やしてくれるよ。"
+msgstr "Haul Bugを作ろう。留守の間もベールを燃やしてくれるよ。"
 
 #: data/objectives.json:objectives[base2].text
 msgid "Rebuild the base to level 2"
@@ -35941,7 +35941,7 @@ msgstr "印のあるヘックスの中のゴミを全部拾おう。"
 
 #: data/planets/anvil/route.json:objectives[tower].desc
 msgid "Workbench, under Base. WREN can't reach Anvil until it stands."
-msgstr "作業台の「基地」。これが建つまで、WRENの声はAnvilに届かない。"
+msgstr "作業台の「基地」。信号塔が建つまで、WRENの声はAnvilに届かない。"
 
 #: data/planets/anvil/route.json:objectives[tower].hint data/planets/ochre/route.json:objectives[tower].hint data/planets/rime/route.json:objectives[tower].hint
 #: data/planets/tidewell/route.json:objectives[tower].hint
@@ -42847,11 +42847,11 @@ msgstr "塔を建てる"
 
 #: data/planets/tidewell/route.json:objectives[tower].desc
 msgid "Workbench, under Base. WREN can't reach Tidewell without it."
-msgstr "作業台の「基地」。これがないとWRENの声はTidewellに届かない。"
+msgstr "作業台の「基地」。信号塔がないとWRENの声はTidewellに届かない。"
 
 #: data/planets/tidewell/route.json:objectives[tower].lines
 msgid "Raise a tower by the salt pans, Lumi. I want to hear that radio too."
-msgstr "塩田のそばに塔を建てて、Lumi。わたしもあの無線を聞きたいんだ。"
+msgstr "塩田のそばに塔を建てて、Lumi。ぼくもあの無線を聞きたいんだ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_salt].text
 msgid "Burn three bales for Salt"

@@ -1,0 +1,71 @@
+{
+ "words": {
+  "de": [
+   {
+    "id": "Workbench, under Base. WREN can't reach Anvil until it stands.",
+    "was": "Werkbank, unter „Basis“. Erst wenn er steht, erreicht WREN Anvil.",
+    "now": "Werkbank, unter „Basis“. Erst wenn der Funkturm steht, erreicht WREN Anvil."
+   },
+   {
+    "id": "Workbench, under Base. WREN can't reach Tidewell without it.",
+    "was": "Werkbank, unter „Basis“. Ohne ihn erreicht WREN Tidewell nicht.",
+    "now": "Werkbank, unter „Basis“. Ohne Funkturm erreicht WREN Tidewell nicht."
+   }
+  ],
+  "es": [
+   {
+    "id": "Workbench, under Base. WREN can't reach Anvil until it stands.",
+    "was": "Banco de trabajo, en Base. WREN no puede contactar con Anvil hasta que esté en pie.",
+    "now": "Banco de trabajo, en Base. WREN no puede contactar con Anvil hasta que la torre esté en pie."
+   },
+   {
+    "id": "Workbench, under Base. WREN can't reach Tidewell without it.",
+    "was": "Banco de trabajo, en Base. Sin ella, WREN no llega a Tidewell.",
+    "now": "Banco de trabajo, en Base. Sin la torre, WREN no llega a Tidewell."
+   }
+  ],
+  "fr": [
+   {
+    "id": "Workbench, under Base. WREN can't reach Tidewell without it.",
+    "was": "Établi, sous Base. Sans elle, WREN ne peut pas joindre Tidewell.",
+    "now": "Établi, sous Base. Sans la tour radio, WREN ne peut pas joindre Tidewell."
+   }
+  ],
+  "ja": [
+   {
+    "id": "Build a Haul Bug. It will burn bales while we are away.",
+    "was": "Haul Bugを作ろう。わたしたちの留守に、ベールを燃やしてくれるよ。",
+    "now": "Haul Bugを作ろう。留守の間もベールを燃やしてくれるよ。"
+   },
+   {
+    "id": "Workbench, under Base. WREN can't reach Anvil until it stands.",
+    "was": "作業台の「基地」。これが建つまで、WRENの声はAnvilに届かない。",
+    "now": "作業台の「基地」。信号塔が建つまで、WRENの声はAnvilに届かない。"
+   },
+   {
+    "id": "Workbench, under Base. WREN can't reach Tidewell without it.",
+    "was": "作業台の「基地」。これがないとWRENの声はTidewellに届かない。",
+    "now": "作業台の「基地」。信号塔がないとWRENの声はTidewellに届かない。"
+   },
+   {
+    "id": "Raise a tower by the salt pans, Lumi. I want to hear that radio too.",
+    "was": "塩田のそばに塔を建てて、Lumi。わたしもあの無線を聞きたいんだ。",
+    "now": "塩田のそばに塔を建てて、Lumi。ぼくもあの無線を聞きたいんだ。"
+   }
+  ],
+  "pt_BR": [
+   {
+    "id": "Workbench, under Base. WREN can't reach Tidewell without it.",
+    "was": "Bancada, em Base. Sem ela, o WREN não alcança Tidewell.",
+    "now": "Bancada, em Base. Sem a torre, o WREN não alcança Tidewell."
+   }
+  ],
+  "zh_CN": [
+   {
+    "id": "Workbench, under Base. WREN can't reach Tidewell without it.",
+    "was": "工作台，“基地”分类。没有它，WREN 就联系不上 Tidewell。",
+    "now": "工作台，“基地”分类。没有信号塔，WREN 就联系不上 Tidewell。"
+   }
+  ]
+ }
+}

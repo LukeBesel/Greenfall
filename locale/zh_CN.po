@@ -42847,7 +42847,7 @@ msgstr "建造信号塔"
 
 #: data/planets/tidewell/route.json:objectives[tower].desc
 msgid "Workbench, under Base. WREN can't reach Tidewell without it."
-msgstr "工作台，“基地”分类。没有它，WREN 就联系不上 Tidewell。"
+msgstr "工作台，“基地”分类。没有信号塔，WREN 就联系不上 Tidewell。"
 
 #: data/planets/tidewell/route.json:objectives[tower].lines
 msgid "Raise a tower by the salt pans, Lumi. I want to hear that radio too."
