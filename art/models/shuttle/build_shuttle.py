@@ -1164,6 +1164,40 @@ def grime_at(p, n):
 	return min(1.0, g + 0.06 * random.random())
 
 
+# Packed flight hardware comes from docs/bakeoff/codex/flight/fittings.mjs.
+# Append to the existing material AFTER finishing so the original decal UVs, split
+# normals and AO stay stable. Hard edge normals are per triangle on the stamped lips.
+with open(os.path.join(HERE, "flight_fittings.json"), encoding="utf-8") as f:
+	FLIGHT = json.load(f)
+
+
+def append_fittings(name, bm, out):
+	pivot = PIVOT.get(name, (0, 0, 0))
+	for mat, label, wear, mm, triangles in FLIGHT.get(name, []):
+		pos, nrm, col, uv, idx, _ = out[mat]
+		points = [[x / 1000 for x in p] for p in mm]
+		if os.environ.get("PREVIEW"):
+			verts = [bm.verts.new(p) for p in points]
+		for face in triangles:
+			a, b, c = [points[j] for j in face]
+			u, v = ([p[i] - a[i] for i in range(3)] for p in (b, c))
+			n = [u[i-2] * v[i-1] - u[i-1] * v[i-2] for i in range(3)]
+			length = math.sqrt(sum(x*x for x in n))
+			assert length > 1e-9, (name, label)
+			n = [x / length for x in n]
+			# Down-facing flanges sit in a pocket of shadow. Bare steel uses A for heat.
+			rgba = (154 if n[1] < -0.35 else 211 if n[1] < 0.35 else 238,
+				62 if abs(n[1]) < 0.95 else 12, 26 if n[1] < 0 else 5, wear)
+			if os.environ.get("PREVIEW"):
+				bm.faces.new([verts[j] for j in face]).material_index = MI[mat]
+			for j in face:
+				idx.append(len(pos) // 3)
+				pos.extend(points[j][i] - pivot[i] for i in range(3))
+				nrm.extend(n)
+				col.extend(x / 255 for x in rgba)
+				uv.extend((0.0, 0.0))
+
+
 def finish(name, bm):
 	"""Vertex colours and split normals; returns {material: (pos, nrm, col, uv, idx)}."""
 	bmesh.ops.remove_doubles(bm, verts=[v for v in bm.verts if not any(f.material_index == MI["decal"] for f in v.link_faces)], dist=2e-4)
@@ -1255,6 +1289,7 @@ def finish(name, bm):
 			tri.append(k)
 		for i in range(1, len(tri) - 1):
 			idx.extend((tri[0], tri[i], tri[i + 1]))
+	append_fittings(name, bm, out)
 	return out
 
 
@@ -1301,7 +1336,7 @@ def write_glb(path):
 		pv = PIVOT.get(name, Vector((0, 0, 0)))
 		nodes.append({"name": name, "mesh": len(meshes) - 1, "translation": [pv.x, pv.y, pv.z]})
 		print("part %-18s %6d tris  %s" % (name, sum(len(surf[m][4]) for m in surf) // 3, ",".join(m for m in MATS if m in surf)))
-	gltf = {"asset": {"version": "2.0", "generator": "build_shuttle.py"}, "scene": 0, "scenes": [{"nodes": list(range(len(nodes)))}], "nodes": nodes,
+	gltf = {"asset": {"version": "2.0", "generator": "build_shuttle.py + flight_fittings.json"}, "scene": 0, "scenes": [{"nodes": list(range(len(nodes)))}], "nodes": nodes,
 		"meshes": meshes, "materials": materials, "accessors": accessors, "bufferViews": views, "buffers": [{"byteLength": len(bin_data)}]}
 	js = json.dumps(gltf, separators=(",", ":")).encode()
 	while len(js) % 4:
