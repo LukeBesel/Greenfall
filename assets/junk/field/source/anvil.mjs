@@ -124,9 +124,44 @@ function castingFlask(m) {
   m.box([197,151,-131],[115,20,26],pine,0,[0,-16,0]);
 }
 
+function liftChain(m) {
+  // Five oval lift links. The outer end still carries a red clevis and
+  // a corroded pin. Alternate links roll towards the ground under load.
+  const links=[[-216,0,-32,-24],[-109,1,7,-14],[2,0,25,2],[109,1,1,19],[209,0,-53,34]];
+  if(m.far){
+    for (const [x,t,z,a] of links)
+      m.box([x,t?47:23,z],[152,t?84:46,t?41:110],t?rust:steel,0,[0,a,0]);
+    m.box([-297,48,-78],[105,75,116],red,0,[0,-24,0]);
+    return;
+  }
+  for(const [i,[x,t,z,a]] of links.entries()){
+    const tilt=[-4,61,6,-64,1][i], h=[19,51,20,52,17][i];
+    const len=m.near?10:m.low?6:8,thick=m.choose(0,3,4,5);
+    m.at([x,h,z],[tilt,a,0],()=>{
+      m.tube(ring(len,(c,s)=>[c*53+Math.tanh(4*c)*22,0,s*41]),
+        18,thick,[burn,steel,hot,iron,steel][i],true);
+      if(m.near&&i%2===0)m.drum([0,0,-39],19,28,5,iron,axle);
+    });
+  }
+  m.at([-293,42,-75],[0,-24,0],()=>{
+    if(m.low){
+      m.box([0,0,0],[91,83,144],red);
+      m.box([0,0,64],[55,53,52],steel);
+      return;
+    }
+    m.tube([[4,0,-56],[-47,0,-55],[-86,-9,-26],[-83,-16,28],
+      [-54,-5,52],[4,0,56]],22,5,red);
+    m.drum([0,0,0],18,166,6,cut,front);
+    for(const s of pair)m.drum([0,0,54*s],32,37,7,red,front,oxide);
+    m.drum([0,0,82],25,24,6,brass,front);
+    if(m.near)m.stamp([0,0,95],31,31,ink.bolt,iron);
+  });
+}
+
 const parts={
   anvil_crucible: crucible,
-  anvil_flask: castingFlask
+  anvil_flask: castingFlask,
+  anvil_lift_chain: liftChain
 };
 
 const pack = models(parts);

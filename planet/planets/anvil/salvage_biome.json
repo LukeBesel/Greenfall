@@ -10,5 +10,11 @@
       "field_model": "anvil_flask",
       "field_lie": 0
     }
+  ],
+  "tire_pump": [
+    {
+      "field_model": "anvil_lift_chain",
+      "field_lie": 0
+    }
   ]
 }
