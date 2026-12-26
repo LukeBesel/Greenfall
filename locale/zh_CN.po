@@ -40978,8 +40978,8 @@ msgid "Rime was cold on top and warm underneath. On clear nights the lake steame
 msgstr "Rime 表面寒冷，地下温暖。晴朗的夜里，湖面冒着热气，森林一直长到湖边。"
 
 #: data/planets/rime/visions.json:visions[rime_lake].wren
-msgid "So that is what a lake sounds like. I had always wondered."
-msgstr "原来湖是这样的声音。我一直很想知道。"
+msgid "Did you see the steam rising off the lake, Lumi?"
+msgstr "Lumi，你看到湖面上升起的热气了吗？"
 
 #: data/planets/rime/visions.json:visions[rime_snow].name
 msgid "The first snow"
@@ -46383,6 +46383,9 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "So that is what a lake sounds like. I had always wondered."
+#~ msgstr "原来湖是这样的声音。我一直很想知道。"
 
 #~ msgid "Look for room at another Bot Bay if this crew is full."
 #~ msgstr "这支队伍满了就去别的机器人舱看看有没有空位。"

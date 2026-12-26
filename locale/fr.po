@@ -41012,8 +41012,8 @@ msgid "Rime was cold on top and warm underneath. On clear nights the lake steame
 msgstr "Sur Rime, il faisait froid en surface et chaud en dessous. Les nuits claires, le lac fumait, et la forêt descendait jusqu'à sa rive."
 
 #: data/planets/rime/visions.json:visions[rime_lake].wren
-msgid "So that is what a lake sounds like. I had always wondered."
-msgstr "Alors c'est ça, le bruit d'un lac. Je me l'étais toujours demandé."
+msgid "Did you see the steam rising off the lake, Lumi?"
+msgstr "Tu as vu la vapeur qui montait du lac, Lumi ?"
 
 #: data/planets/rime/visions.json:visions[rime_snow].name
 msgid "The first snow"
@@ -46417,6 +46417,9 @@ msgstr "Je crois que cette fleur vient de te regarder."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Alors je vais me tenir droit."
+
+#~ msgid "So that is what a lake sounds like. I had always wondered."
+#~ msgstr "Alors c'est ça, le bruit d'un lac. Je me l'étais toujours demandé."
 
 #~ msgid "Look for room at another Bot Bay if this crew is full."
 #~ msgstr "Si l’équipe est au complet, cherche de la place dans une autre baie à robots."

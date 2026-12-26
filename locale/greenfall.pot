@@ -40195,7 +40195,7 @@ msgid "Rime was cold on top and warm underneath. On clear nights the lake steame
 msgstr ""
 
 #: data/planets/rime/visions.json:visions[rime_lake].wren
-msgid "So that is what a lake sounds like. I had always wondered."
+msgid "Did you see the steam rising off the lake, Lumi?"
 msgstr ""
 
 #: data/planets/rime/visions.json:visions[rime_snow].name
