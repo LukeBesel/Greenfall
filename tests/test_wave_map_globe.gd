@@ -83,6 +83,8 @@ func test_the_picture_of_a_side_town_follows_its_state() -> void:
 	g.hub_names = func() -> Array: return ["Main", "Side"]
 	g.pod_dir = func() -> Vector3: return Vector3.BACK
 	add_child_autofree(g)
+	g._marks = Control.new()  # Lumi stands on the globe: from then on its pictures are placed
+	g.add_child(g._marks)
 	g._refresh_text()
 	for step: Array in [[0, "dirty"], [2, "progress"], [4, "sprout"]]:
 		town["ok"] = step[0]

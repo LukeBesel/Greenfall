@@ -294,6 +294,7 @@ func test_four_notes_come_before_the_story_ends() -> void:
 		assert_eq(open, want, ids[step])
 	_world.objectives.step = 2
 	_arrive("lamps")
+	_press(Favours.NOTE)
 	for k: int in MOVES["lamps"]:
 		_press(k)
 	assert_true(_piece._done(), "and it can be finished then")
