@@ -12,12 +12,14 @@ const WANT: Dictionary = {
 	"anvil": {"name": "Ingots", "short": "INGOTS", "unit": "ingots", "icon": "ingot", "color": "#b9a89a"},
 }
 
+var _format: int
 var _locale: String
 var _planet: String
 var _profile: Dictionary
 
 
 func before_each() -> void:
+	_format = Settings.number_format
 	_locale = TranslationServer.get_locale()
 	_planet = PlanetCfg.current
 	_profile = CradleMode.profile
@@ -25,6 +27,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	Settings.number_format = _format
 	TranslationServer.set_locale(_locale)
 	PlanetCfg.current = _planet
 	CradleMode.profile = _profile
@@ -143,12 +146,82 @@ func test_small_balance_and_shortage_use_only_spendable_local_units() -> void:
 
 
 func test_rounded_corner_has_an_exact_workbench_number_for_each_side_of_a_price() -> void:
-	assert_eq(Currencies.have_text(1199999.0), Currencies.have_text(1200000.0))
+	Settings.number_format = BigNum.Format.SHORT
+	assert_eq(Currencies.have_text(1199999.0), "1.19M")
+	assert_eq(Currencies.have_text(1200000.0), "1.2M")
 	assert_eq(Currencies.exact_text(1199999.99999), "1\u00a0199\u00a0999")
 	assert_eq(Currencies.exact_text(1200000.0), "1\u00a0200\u00a0000")
 	assert_eq(Currencies.price_units(1200000.00001), 1200001.0)
 	assert_eq(Currencies.price_units(0.00001), 1.0)
 	assert_eq(Currencies.have_units(99.99 + 0.01), 100.0)
+
+
+func test_compact_boundaries_in_every_language_and_number_format() -> void:
+	var rows := [
+		[999.0, ["999", "999", "999"], ["999", "999", "999"]],
+		[1000.0, ["1K", "1.0e3", "1.0e3"], ["1K", "1.0e3", "1.0e3"]],
+		[999999.0, ["999.99K", "9.99e5", "999.99e3"], ["1M", "1.0e6", "1.0e6"]],
+		[1.0e15, ["1Qa", "1.0e15", "1.0e15"], ["1Qa", "1.0e15", "1.0e15"]],
+	]
+	for locale: String in ["en", "de", "es", "fr", "ja", "pt_BR", "zh_CN"]:
+		TranslationServer.set_locale(locale)
+		for fmt: int in [BigNum.Format.SHORT, BigNum.Format.SCIENTIFIC, BigNum.Format.ENGINEERING]:
+			Settings.number_format = fmt
+			for row: Array in rows:
+				var value: float = row[0]
+				var held: String = row[1][fmt]
+				var due: String = row[2][fmt]
+				assert_eq(Currencies.have_text(value), held, locale)
+				assert_eq(CodexScreen._amount({"type": "cubes_earned"}, value), held, locale)
+				assert_eq(Settings.fmt(BigNum.from_float(Currencies.display_price(value))), due, locale)
+				assert_true(L10nFmt.amount("parts", value, true).contains(held), locale)
+				for pid: String in WANT:
+					PlanetCfg.current = pid
+					assert_true(Currencies.cost_text({"cubes": value}).contains(due), locale + " " + pid)
+
+
+func test_compact_numbers_do_not_disguise_a_refused_purchase() -> void:
+	var old := GameState.currencies
+	GameState.currencies = {}
+	var pairs := [
+		[1499.0, 1500.0],
+		[1199999.0, 1200000.0],
+		[1200000.0, 1200001.0],
+		[1198000.0, 1199100.0],
+		[1200000.0, 1200000.00001],
+		[6.0e14 - 1.0, 6.0e14],
+		[6.0e14, 6.0e14 + 1.0],
+		[1.0e15, 1.0e15 + 10.0],
+		[1.2e15 - 10.0, 1.2e15],
+	]
+	for fmt: int in [BigNum.Format.SHORT, BigNum.Format.SCIENTIFIC, BigNum.Format.ENGINEERING]:
+		Settings.number_format = fmt
+		for pair: Array in pairs:
+			var balance: float = pair[0]
+			var price: float = pair[1]
+			GameState.currencies["cubes"] = BigNum.from_float(balance)
+			assert_false(GameState.can_afford("cubes", BigNum.from_float(price)), str(pair))
+			assert_lte(Currencies.display_balance(balance), balance, str(pair))
+			assert_gte(Currencies.display_price(price), price, str(pair))
+			assert_ne(Currencies.have_amount_text("cubes", true), Currencies.cost_text({"cubes": price}), str(pair))
+			assert_ne(Currencies.exact_text(balance), Currencies.exact_text(Currencies.price_units(price)), str(pair))
+	GameState.currencies = old
+
+
+func test_a_shortfall_is_a_cost_and_a_payment_is_a_gain() -> void:
+	Settings.number_format = BigNum.Format.SHORT
+	var old := GameState.currencies
+	GameState.currencies = {"parts": BigNum.zero()}
+	assert_eq(Currencies.missing_text("parts", 1200001.0), "1.21M")
+	assert_eq(Currencies.need_text({"parts": 1200001.0}), "You still need 1.21M Parts.")
+	assert_eq(Currencies.need_text({"parts": 1200001.0}, true), "You still need 1\u00a0200\u00a0001 Parts.")
+	assert_eq(L10nFmt.amount("parts", 1199999.0, true), "+1.19M Parts")
+	assert_eq(Currencies.display_balance(1200000.0), 1200000.0)
+	assert_eq(Currencies.display_price(1200000.0), 1200000.0)
+	assert_eq(Currencies.exact_text(9.999e17), "999.9Qa")
+	assert_eq(Currencies.have_text(1.0e300), Settings.fmt(BigNum.from_float(1.0e300)))
+	assert_eq(Currencies.display_price(1.0e300), 1.0e300)
+	GameState.currencies = old
 
 
 func test_the_words_translate() -> void:
