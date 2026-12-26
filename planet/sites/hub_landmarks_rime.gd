@@ -13,11 +13,22 @@ class Mount:
 	var origin: Vector3
 	var axes: Basis
 
-	func box(b: KitMesh.Builder, finish: String, p: Vector3, size: Vector3, tilt := Vector3.ZERO) -> void:
+	func box(b: KitMesh.Builder, finish: String, p: Vector3, size: Vector3, tilt: Vector3 = Vector3.ZERO) -> void:
 		TideProps.box(b, origin, axes, p, size, TideProps.m(null, finish), tilt)
 
 	func pipe(b: KitMesh.Builder, finish: String, a: Vector3, c: Vector3, radius: float, sides: int = 8) -> void:
 		TideProps.pipe(b, origin, axes, a, c, radius, TideProps.m(null, finish), sides)
+
+	# Open on both ends. The inside has its own normals so the mouth
+	# stays legible looking into the wind, without a two-sided material.
+	func sleeve(b: KitMesh.Builder, finish: String, a: Vector3, c: Vector3, r0: float, r1: float) -> void:
+		var h: float = a.distance_to(c)
+		var xf := KitMesh.look_y(origin + axes * a, axes * (c - a))
+		var key: String = TideProps.m(null, finish)
+		var outer := PackedVector3Array([Vector3(r0, 0, 0), Vector3(r1, h, 0)])
+		var inner := PackedVector3Array([Vector3(r1 - 0.022, h, 0), Vector3(r0 - 0.022, 0, 0)])
+		b.add(key, KitMesh.lathe(outer, 12), xf)
+		b.add(key, KitMesh.lathe(inner, 12), xf)
 
 
 static func dress(site: RimeHubSite, fixed: KitMesh.Builder, frozen: KitMesh.Builder,
@@ -79,6 +90,9 @@ static func dress(site: RimeHubSite, fixed: KitMesh.Builder, frozen: KitMesh.Bui
 		"hub_ferry":
 			m.axes = Basis.IDENTITY
 			_ferry(m)
+		"hub_weather":
+			m.axes = Basis.IDENTITY
+			_weather(m)
 
 
 ## Camp Mast. Two directional arrays fold at their clevises in a whiteout.
@@ -495,3 +509,26 @@ static func _ferry(m: Mount) -> void:
 	m.box(m.fixed, "cream", Vector3(0, 5.31, -0.852), Vector3(0.545, 1.69, 0.071))
 	m.pipe(m.fixed, "navy", Vector3(0, 5.31, -0.9925), Vector3(0, 5.31, -0.8475), 0.28, 12)
 	m.pipe(m.awake, "lamp_warm", Vector3(0, 5.31, -1.029), Vector3(0, 5.31, -0.961), 0.17, 12)
+
+
+## Weather Mast. A five-panel windsock hangs limp in the ice, then fills when the station wakes.
+static func _weather(m: Mount) -> void:
+	m.pipe(m.fixed, "steel", Vector3(0, 18.1, 0), Vector3(0, 18.56, 0), 0.37, 10)
+	m.pipe(m.fixed, "dark", Vector3(0, 18.39, 0), Vector3(-1.07, 18.39, 0), 0.088)
+	m.pipe(m.fixed, "steel", Vector3(0, 17.72, 0), Vector3(-0.95, 18.39, 0), 0.061, 6)
+	m.pipe(m.fixed, "ledger", Vector3(-0.99, 18.39, 0), Vector3(-1.15, 18.39, 0), 0.15)
+	m.pipe(m.frozen, "rope", Vector3(-1.07, 18.39, 0), Vector3(-1.425, 17.7, -0.576), 0.038, 5)
+	m.pipe(m.frozen, "rope", Vector3(-1.07, 18.39, 0), Vector3(-1.425, 17.7, 0.576), 0.038, 5)
+	m.sleeve(m.frozen, "orange", Vector3(-1.425, 17.7, 0), Vector3(-1.78, 17.01, 0), 0.58, 0.503)
+	m.sleeve(m.frozen, "cream", Vector3(-1.78, 17.01, 0), Vector3(-2.135, 16.32, 0), 0.503, 0.426)
+	m.sleeve(m.frozen, "orange", Vector3(-2.135, 16.32, 0), Vector3(-2.49, 15.63, 0), 0.426, 0.349)
+	m.sleeve(m.frozen, "cream", Vector3(-2.49, 15.63, 0), Vector3(-2.845, 14.94, 0), 0.349, 0.272)
+	m.sleeve(m.frozen, "orange", Vector3(-2.845, 14.94, 0), Vector3(-3.2, 14.25, 0), 0.272, 0.195)
+	m.pipe(m.awake, "rope", Vector3(-1.07, 18.39, 0), Vector3(-1.9, 18.264, -0.576), 0.038, 5)
+	m.pipe(m.awake, "rope", Vector3(-1.07, 18.39, 0), Vector3(-1.9, 18.264, 0.576), 0.038, 5)
+	m.sleeve(m.awake, "orange", Vector3(-1.9, 18.264, 0), Vector3(-2.73, 18.138, 0), 0.58, 0.503)
+	m.sleeve(m.awake, "cream", Vector3(-2.73, 18.138, 0), Vector3(-3.56, 18.012, 0), 0.503, 0.426)
+	m.sleeve(m.awake, "orange", Vector3(-3.56, 18.012, 0), Vector3(-4.39, 17.886, 0), 0.426, 0.349)
+	m.sleeve(m.awake, "cream", Vector3(-4.39, 17.886, 0), Vector3(-5.22, 17.76, 0), 0.349, 0.272)
+	m.sleeve(m.awake, "orange", Vector3(-5.22, 17.76, 0), Vector3(-6.05, 17.634, 0), 0.272, 0.195)
+	m.pipe(m.future, "cream", Vector3(0, 18.49, 0), Vector3(0, 18.65, 0), 0.394, 10)
