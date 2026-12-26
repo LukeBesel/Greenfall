@@ -32689,8 +32689,8 @@ msgid "Clear marked hexes near any base. The crews you leave keep working."
 msgstr "[Çļéàŕ màŕķéð ĥéxéš ñéàŕ àñý bàšé. Ţĥé çŕéŵš ýôû ļéàvé ķééþ ŵôŕķîñĝ. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_2.why
-msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
-msgstr "[Çļéàŕ ţĥé Bûçķéţ Ŵĥééļ àñð ŵàķé îţ. Îţ ĝŕîñðš šļàĝ îñţô šàñð ƒôŕ ţĥé Šàñð Šîƒţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for Sand Sifters."
+msgstr "[Çļéàŕ ţĥé Bûçķéţ Ŵĥééļ àñð ŵàķé îţ. Îţ ĝŕîñðš šļàĝ îñţô šàñð ƒôŕ Šàñð Šîƒţéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_3.why
 msgid "Open the Spring Dome. Let the water down onto the terraces."
@@ -33245,8 +33245,8 @@ msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
 msgstr "[Ñôţĥîñĝ ðŕîþš ûþ ţĥéŕé, àš ƒàŕ àš Î ķñôŵ. Ţĥé Ţéļéšçôþé ŵîļļ ţéļļ ûš. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.juno
-msgid "I lost count of the drips. It's a lake now. Five Frost Plows will mind it."
-msgstr "[Î ļôšţ çôûñţ ôƒ ţĥé ðŕîþš. Îţ'š à ļàķé ñôŵ. Fîvé Fŕôšţ Þļôŵš ŵîļļ mîñð îţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "I lost count of the drips. It's a lake now. Frost Plows will mind it."
+msgstr "[Î ļôšţ çôûñţ ôƒ ţĥé ðŕîþš. Îţ'š à ļàķé ñôŵ. Fŕôšţ Þļôŵš ŵîļļ mîñð îţ. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.juno
 msgid "The whole moon drips in time, Lumi. Ten percent, and we can fly."

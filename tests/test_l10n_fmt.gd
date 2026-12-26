@@ -52,7 +52,7 @@ func test_part_name_word_order() -> void:
 	TranslationServer.set_locale("de")
 	assert_eq(L10nFmt.part_name(0, 0), "Rostig Fahrgestell")
 	TranslationServer.set_locale("fr")  # adjective after the noun
-	assert_eq(L10nFmt.part_name(0, 0), "Châssis Rouillé")
+	assert_eq(L10nFmt.part_name(0, 0), "Cadre du châssis Rouillé")
 	TranslationServer.set_locale("es")
 	assert_true(L10nFmt.part_name(0, 0).begins_with("Bastidor"), L10nFmt.part_name(0, 0))
 	assert_eq(L10nFmt.part_label("", "Battery"), "Battery", "no rarity, no join")

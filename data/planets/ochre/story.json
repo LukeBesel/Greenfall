@@ -82,7 +82,7 @@
   },
   "steps": {
     "hub_wake_2": {
-      "why": "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
+      "why": "Clear the Bucket Wheel and wake it. It grinds slag into sand for Sand Sifters."
     },
     "hub_wake_3": {
       "why": "Open the Spring Dome. Let the water down onto the terraces."

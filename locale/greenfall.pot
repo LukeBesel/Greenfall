@@ -31904,7 +31904,7 @@ msgid "Clear marked hexes near any base. The crews you leave keep working."
 msgstr ""
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_2.why
-msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
+msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for Sand Sifters."
 msgstr ""
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_3.why
@@ -32460,7 +32460,7 @@ msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
 msgstr ""
 
 #: data/story_arc.json:planets.rime.juno
-msgid "I lost count of the drips. It's a lake now. Five Frost Plows will mind it."
+msgid "I lost count of the drips. It's a lake now. Frost Plows will mind it."
 msgstr ""
 
 #: data/story_arc.json:planets.rime.juno

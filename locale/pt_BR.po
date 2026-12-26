@@ -32692,7 +32692,7 @@ msgid "Clear marked hexes near any base. The crews you leave keep working."
 msgstr "Limpe hexágonos marcados perto de qualquer base. As equipes que você deixa continuam trabalhando."
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_2.why
-msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
+msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for Sand Sifters."
 msgstr "Limpe a Roda de caçambas e desperte-a. Ela mói a escória até virar areia que um Sand Sifter consegue limpar."
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_3.why
@@ -33248,7 +33248,7 @@ msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
 msgstr "Que eu saiba, lá em cima nada pinga. O Telescópio vai nos dizer."
 
 #: data/story_arc.json:planets.rime.juno
-msgid "I lost count of the drips. It's a lake now. Five Frost Plows will mind it."
+msgid "I lost count of the drips. It's a lake now. Frost Plows will mind it."
 msgstr "Perdi a conta dos pingos. Agora é um lago. Cinco Frost Plows vão cuidar dele."
 
 #: data/story_arc.json:planets.rime.juno
@@ -49360,6 +49360,12 @@ msgstr "Acho que aquela flor acabou de olhar para você."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Então vou ficar bem retinho."
+
+#~ msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
+#~ msgstr "Limpe a Roda de caçambas e desperte-a. Ela mói a escória até virar areia que um Sand Sifter consegue limpar."
+
+#~ msgid "I lost count of the drips. It's a lake now. Five Frost Plows will mind it."
+#~ msgstr "Perdi a conta dos pingos. Agora é um lago. Cinco Frost Plows vão cuidar dele."
 
 #~ msgid "Some old TVs still flicker in the junk. Tune them in."
 #~ msgstr "Algumas TVs antigas ainda piscam no meio do lixo. Sintonize-as."

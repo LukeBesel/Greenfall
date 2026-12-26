@@ -32658,7 +32658,7 @@ msgid "Clear marked hexes near any base. The crews you leave keep working."
 msgstr "清理任意基地附近标记的六角格。你留下的队伍会继续工作。"
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_2.why
-msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
+msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for Sand Sifters."
 msgstr "清理斗轮，然后唤醒它。它会把矿渣磨成 Sand Sifter 能清理的沙子。"
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_3.why
@@ -33214,7 +33214,7 @@ msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
 msgstr "据我所知，天上没有滴水。造一台望远镜，看看就知道了。"
 
 #: data/story_arc.json:planets.rime.juno
-msgid "I lost count of the drips. It's a lake now. Five Frost Plows will mind it."
+msgid "I lost count of the drips. It's a lake now. Frost Plows will mind it."
 msgstr "水滴多得数不清了。现在它是一片湖。五台 Frost Plow 会照看它。"
 
 #: data/story_arc.json:planets.rime.juno
@@ -49326,6 +49326,12 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
+#~ msgstr "清理斗轮，然后唤醒它。它会把矿渣磨成 Sand Sifter 能清理的沙子。"
+
+#~ msgid "I lost count of the drips. It's a lake now. Five Frost Plows will mind it."
+#~ msgstr "水滴多得数不清了。现在它是一片湖。五台 Frost Plow 会照看它。"
 
 #~ msgid "Some old TVs still flicker in the junk. Tune them in."
 #~ msgstr "垃圾里还有几台老电视在闪烁。把它们调好吧。"

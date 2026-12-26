@@ -32658,7 +32658,7 @@ msgid "Clear marked hexes near any base. The crews you leave keep working."
 msgstr "どの基地の近くでも、印の付いたヘックスを片づけよう。残してきたクルーも働き続ける。"
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_2.why
-msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
+msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for Sand Sifters."
 msgstr "バケットホイールを片づけて起こそう。鉱さいを砂にひいて、Sand Sifterが掃除できるようにしてくれる。"
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_3.why
@@ -33214,7 +33214,7 @@ msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
 msgstr "ぼくの知るかぎり、空の上ではしずくは落ちない。望遠鏡で確かめよう。"
 
 #: data/story_arc.json:planets.rime.juno
-msgid "I lost count of the drips. It's a lake now. Five Frost Plows will mind it."
+msgid "I lost count of the drips. It's a lake now. Frost Plows will mind it."
 msgstr "しずくはもう数えきれない。もう湖だからね。Frost Plowが5台あれば見ていられるよ。"
 
 #: data/story_arc.json:planets.rime.juno
@@ -49326,6 +49326,12 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
+#~ msgstr "バケットホイールを片づけて起こそう。鉱さいを砂にひいて、Sand Sifterが掃除できるようにしてくれる。"
+
+#~ msgid "I lost count of the drips. It's a lake now. Five Frost Plows will mind it."
+#~ msgstr "しずくはもう数えきれない。もう湖だからね。Frost Plowが5台あれば見ていられるよ。"
 
 #~ msgid "Some old TVs still flicker in the junk. Tune them in."
 #~ msgstr "ゴミの中で、古いテレビがいくつかまだちらついている。合わせてみよう。"
