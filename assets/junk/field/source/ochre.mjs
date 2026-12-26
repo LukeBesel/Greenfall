@@ -198,10 +198,10 @@ function pitHelmet(m) {
 function brokenAxle(m) {
   // A half shaft from a quarry hauler. It rests on the sheared coupling
   // and the outside of the brake drum. A section of brake line hangs loose.
-  m.at([0,0,0],[0,0,m.choose(10.94,11.12,11.39,11.11)],()=>{
+  m.at([0,0,0],[0,0,m.choose(9.5072,9.741,10.5183,10.4698)],()=>{
     if(m.far){
       m.turn([0,0,0],[[-458,72],[-370,72],[-362,51],[115,58],[116,183],[249,183]],6,
-        [iron,steel,paint,track,rust],axle,steel);
+        [iron,steel,paint,track,rust],[0,30,-90],steel);
       m.box([95,133,4],[139,107,150],faded);
       return;
     }
@@ -211,7 +211,7 @@ function brokenAxle(m) {
       m.mid?[steel,iron,rust,paint,teal,iron]:[iron,rust,paint],axle);
     const drum=m.mid?[[99,125],[118,185],[168,185],[175,180],[184,185],[235,181],[244,158],[231,140]]:
       [[107,184],[217,185],[243,156]];
-    m.turn([0,0,0],drum,hubN,m.mid?[iron,steel,track,iron,steel,rust,tin]:[steel,rust],axle,iron);
+    m.turn([0,0,0],drum,hubN,m.mid?[iron,steel,track,iron,steel,rust,tin]:[steel,rust],[0,180/hubN,-90],iron);
     m.turn([0,0,0],m.mid?[[224,101],[259,97],[264,63],[301,59]]:[[222,78],[289,65]],
       hubN,m.mid?[rust,paint,iron]:rust,axle,teal);
     m.box([91,148,4],[131,98,148],faded,m.mid?19:0);
@@ -393,6 +393,58 @@ function radiator(m) {
   }
 }
 
+function cabLight(m) {
+  // A matched work light and amber marker on a torn mounting shoe. The
+  // main reflector has lost its lens. A bent wire crosses the open socket.
+  const amber="ab64d22",glass="g8eada9";
+  if(m.far) {
+    m.plate([0,0,0],[[-211,21],[201,21],[191,211],[-208,224]],195,blue);
+    m.box([-11,23,-17],[377,46,222],steel);
+    m.drum([-78,121,106],96,69,7,tin,front);
+    m.drum([106,121,106],68,69,6,amber,front);
+    m.box([-8,215,23],[381,28,211],paint);
+    return;
+  }
+  m.shell([0,0,0],[[28,368,176,31],[58,422,217,31],[184,422,217,31],
+    [209,393,199,29,-8,0]],m.mid?[iron,blue,track]:blue,[],iron);
+  m.box([-11,26,-5],[352,44,199],steel);
+  m.box([-6,212,26],[409,25,219],paint,m.mid?24:0,[0,0,-2]);
+  for(const [i,x] of [-76,106].entries()) {
+    const r=i===0?94:67;
+    const profile=m.mid?[[0,r],[31,r],[42,r-8],[42,r-15],[15,r-24]]:[[0,r],[39,r-8]];
+    m.turn([x,121,99],profile,m.low?8:m.near?10:8,m.mid?[tire,worn,tin,steel]:iron,front,i?amber:tire);
+    if(!m.mid)continue;
+    if(!i) {
+      // Stepped silver parabolic cup with a blackened bulb still inside.
+      m.turn([x,121,112],[[0,56],[11,52],[11,45],[6,22]],7,[tin,worn,iron],front,pitch);
+      m.drum([x,121,121],19,26,5,glass,front);
+    } else {
+      m.turn([x,121,112],[[0,48],[22,42],[32,28]],7,[amber,"ad68028"],front,"ae0982a");
+      if(m.near) {
+        for(const y of [-17,0,17])
+          m.box([x,121+y,144],[39,5,8],"ae2a04c");
+      }
+    }
+  }
+  if(m.low) {
+    m.box([-6,119,145],[283,24,21],steel);
+    return;
+  }
+  for(const s of pair){
+    m.plate([s*186,0,0],[[-106,0],[97,0],[156,45],[135,61],[-89,39]],26,iron,[0,-90,0]);
+    m.drum([s*206,93,6],33,27,6,track,axle,steel);
+    m.stamp([s*221,93,6],36,36,ink.bolt,steel,[0,s*90,0]);
+    m.tube([[-182,183,83],[-178,148,143],[-153,114,156],[-72,91,166],
+      [1,91,146],[8,107,88]].filter((p,i)=>m.near||i!==1&&i!==4).map(([x,y,z])=>[x,121+s*(y-121),z]),6,4,steel);
+  }
+  m.stamp([0,120,-110],137,94,ink.vents,blue,[0,180,0]);
+  if(!m.near)return;
+  m.tube([[-139,122,-81],[-139,115,-148],[-105,69,-167],[-37,42,-160],[31,33,-132]],12,5,tire);
+  m.box([32,35,-131],[49,42,63],red,6,[0,-18,0]);
+  m.stamp([83,223,34],99,63,ink.tag,kraft,[-90,0,-2]);
+  for(const x of [-124,104])m.box([x,24,97],[54,29,32],rust);
+}
+
 const parts={
   ochre_ore_skip: oreSkip,
   ochre_haul_reel: haulReel,
@@ -401,7 +453,8 @@ const parts={
   ochre_broken_axle: brokenAxle,
   ochre_digging_point: point,
   ochre_sample_sack: sampleSack,
-  ochre_radiator: radiator
+  ochre_radiator: radiator,
+  ochre_cab_light: cabLight
 };
 
 const pack = models(parts);
