@@ -922,7 +922,7 @@ msgstr "[Ţĥéŕé àŕé ŕôçķéţ þàŕţš ôñ bôţĥ bàñķš. Šţ�
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "[Çŕôšš ţĥé bŕîðĝé, Ļûmî. Ýôûŕ çŕéŵ çàñ bŕîñĝ ţĥé bàļéš bàçķ. ~~~~~~~~~~~~~~~~~~]"
 
-#: planet/bellford/bellford.gd:361 story/objectives.gd:2924 systems/glim/glim_guide.gd:587
+#: planet/bellford/bellford.gd:361 story/objectives.gd:2924 systems/glim/glim_guide.gd:654
 msgid "Let your crew lift heavy trash or buy Lift Strength II at the workbench."
 msgstr "[Ļéţ ýôûŕ çŕéŵ ļîƒţ ĥéàvý ţŕàšĥ ôŕ bûý Ļîƒţ Šţŕéñĝţĥ ÎÎ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -9451,11 +9451,11 @@ msgstr " [m/š ~]"
 msgid "Bales carried"
 msgstr "[Bàļéš çàŕŕîéð ~~]"
 
-#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:1030 data/robots.json:types[scoopie].upgrades[1].name
+#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:1097 data/robots.json:types[scoopie].upgrades[1].name
 msgid "Pick-up speed"
 msgstr "[Þîçķ-ûþ šþééð ~~]"
 
-#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:1047
+#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:1114
 msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "[Ţŕý %s àţ ţĥé Bôţ Bàý. Îţ šþééðš ûþ évéŕý Šçôôþîé. ~~~~~~~~~~~~~~~]"
 
@@ -9500,7 +9500,7 @@ msgstr "[Ôţĥéŕ þļàñéţš ~~]"
 msgid "Back to %s"
 msgstr "[Bàçķ ţô %s ~]"
 
-#: story/objectives.gd:617 systems/glim/glim_guide.gd:210
+#: story/objectives.gd:617 systems/glim/glim_guide.gd:223
 msgid "We could fly to %s and start a crew there."
 msgstr "[Ŵé çôûļð ƒļý ţô %s àñð šţàŕţ à çŕéŵ ţĥéŕé. ~~~~~~~~~~~~]"
 
@@ -9547,7 +9547,7 @@ msgid "Find Parts in trash to build the Bot Bay."
 msgstr "[Fîñð Þàŕţš îñ ţŕàšĥ ţô bûîļð ţĥé Bôţ Bàý. ~~~~~~~~~~~]"
 
 #: story/objectives.gd:821 story/objectives.gd:1109 story/objectives.gd:1860
-#: systems/glim/glim_guide.gd:278
+#: systems/glim/glim_guide.gd:291
 msgid "Carry bales to the scale by the bin for %s."
 msgstr "[Çàŕŕý bàļéš ţô ţĥé šçàļé bý ţĥé bîñ ƒôŕ %s. ~~~~~~~~~~~~]"
 
@@ -9555,8 +9555,8 @@ msgstr "[Çàŕŕý bàļéš ţô ţĥé šçàļé bý ţĥé bîñ ƒôŕ %s.
 msgid "Fly to %s. Open Upgrades at the workbench."
 msgstr "[Fļý ţô %s. Ôþéñ Ûþĝŕàðéš àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~]"
 
-#: story/objectives.gd:874 systems/glim/glim_guide.gd:497 systems/glim/glim_guide.gd:822
-#: systems/glim/glim_guide.gd:1019
+#: story/objectives.gd:874 systems/glim/glim_guide.gd:564 systems/glim/glim_guide.gd:889
+#: systems/glim/glim_guide.gd:1086
 msgid "Add a Haul Bug here to carry the crew’s bales to the bin."
 msgstr "[Àðð à Ĥàûļ Bûĝ ĥéŕé ţô çàŕŕý ţĥé çŕéŵ’š bàļéš ţô ţĥé bîñ. ~~~~~~~~~~~~~~~~~]"
 
@@ -9607,7 +9607,7 @@ msgstr "[ñééð %s ~]"
 
 #: story/objectives.gd:1108 story/objectives.gd:1169 story/objectives.gd:1206
 #: story/objectives.gd:1862 story/objectives.gd:4440 story/survey_route.gd:299
-#: systems/glim/glim_guide.gd:279 ui/objective_card.gd:574
+#: systems/glim/glim_guide.gd:292 ui/objective_card.gd:574
 msgid "Carry bales to the scale by the bin for cubes."
 msgstr "[Çàŕŕý bàļéš ţô ţĥé šçàļé bý ţĥé bîñ ƒôŕ çûbéš. ~~~~~~~~~~~~~]"
 
@@ -9630,7 +9630,7 @@ msgstr "[Çļéàñ ñéŵ ĥéxéš ƒôŕ Þàŕţš. Bûŕñ bàļéš ƒôŕ
 
 #: story/objectives.gd:1145 story/objectives.gd:1148 story/objectives.gd:1153
 #: story/objectives.gd:1171 story/objectives.gd:1210 story/objectives.gd:1296
-#: story/objectives.gd:4346 story/survey_route.gd:318 systems/glim/glim_guide.gd:263
+#: story/objectives.gd:4346 story/survey_route.gd:318 systems/glim/glim_guide.gd:276
 #: ui/objective_card.gd:476
 msgid "Clean new hexes for Parts."
 msgstr "[Çļéàñ ñéŵ ĥéxéš ƒôŕ Þàŕţš. ~~~~~~]"
@@ -9648,7 +9648,7 @@ msgstr "[Ýôû çàñ bûîļð à šéçôñð Šçôôþîé àţ ţĥé Bô�
 msgid "Scoopie"
 msgstr "[Šçôôþîé ~]"
 
-#: story/objectives.gd:1208 story/objectives.gd:4344 systems/glim/glim_guide.gd:261
+#: story/objectives.gd:1208 story/objectives.gd:4344 systems/glim/glim_guide.gd:274
 msgid "Scoop up scrap metal for Parts."
 msgstr "[Šçôôþ ûþ šçŕàþ méţàļ ƒôŕ Þàŕţš. ~~~~~~~~]"
 
@@ -9688,7 +9688,7 @@ msgstr "[Bûŕñ ƒûļļ bàļéš ţô þàý ƒôŕ ţĥé Ôŕbîţàļ ðŕ
 msgid "Build the Request Board at the workbench to earn cubes."
 msgstr "[Bûîļð ţĥé Ŕéqûéšţ Bôàŕð àţ ţĥé ŵôŕķbéñçĥ ţô éàŕñ çûbéš. ~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1339 systems/glim/glim_guide.gd:853
+#: story/objectives.gd:1339 systems/glim/glim_guide.gd:920
 msgid "Upgrade %s at the workbench while your crew cleans."
 msgstr "[Ûþĝŕàðé %s àţ ţĥé ŵôŕķbéñçĥ ŵĥîļé ýôûŕ çŕéŵ çļéàñš. ~~~~~~~~~~~~~~~]"
 
@@ -9713,7 +9713,7 @@ msgid "%s ready! Release it at the Bot Bay."
 msgstr "[%s ŕéàðý! Ŕéļéàšé îţ àţ ţĥé Bôţ Bàý. ~~~~~~~~~~]"
 
 #: story/objectives.gd:1842 story/survey_route.gd:316 story/survey_route.gd:323
-#: systems/glim/glim_guide.gd:790 ui/system_map.gd:989
+#: systems/glim/glim_guide.gd:857 ui/system_map.gd:989
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "[Ñéxţ šţôþ, %s. Þîçķ îţ àţ ţĥé ŕôçķéţ. ~~~~~~~~~~]"
 
@@ -9793,7 +9793,7 @@ msgstr "[Šţàçķ àñôţĥéŕ bàļé ôŕ ţàķé ţĥîš ôñé ţô ţ
 msgid "Carry your bale to the scale by the bin."
 msgstr "[Çàŕŕý ýôûŕ bàļé ţô ţĥé šçàļé bý ţĥé bîñ. ~~~~~~~~~~~]"
 
-#: story/objectives.gd:4462
+#: story/objectives.gd:4462 systems/glim/glim_guide.gd:329
 msgid "Build the trash bin first. Its scale takes your bales."
 msgstr "[Bûîļð ţĥé ţŕàšĥ bîñ ƒîŕšţ. Îţš šçàļé ţàķéš ýôûŕ bàļéš. ~~~~~~~~~~~~~~~~]"
 
@@ -9822,6 +9822,7 @@ msgid "Your chest is full. Bring it to the bin."
 msgstr "[Ýôûŕ çĥéšţ îš ƒûļļ. Bŕîñĝ îţ ţô ţĥé bîñ. ~~~~~~~~~~~]"
 
 #: story/objectives.gd:4528 story/objectives.gd:4562 story/objectives.gd:4575
+#: systems/glim/glim_guide.gd:335
 msgid "Build the workbench on its marked spot first."
 msgstr "[Bûîļð ţĥé ŵôŕķbéñçĥ ôñ îţš màŕķéð šþôţ ƒîŕšţ. ~~~~~~~~~~~~~]"
 
@@ -11895,260 +11896,272 @@ msgstr "[Ôñļý bîĝ þîéçéš ļéƒţ. ~~~~]"
 msgid "Juno is still scanning. Try again in a moment."
 msgstr "[Ĵûñô îš šţîļļ šçàññîñĝ. Ţŕý àĝàîñ îñ à môméñţ. ~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:107 systems/glim/glim_guide.gd:193
+#: systems/glim/glim_guide.gd:112 systems/glim/glim_guide.gd:206
 msgid "Let's fly back to the workbench at home."
 msgstr "[Ļéţ'š ƒļý bàçķ ţô ţĥé ŵôŕķbéñçĥ àţ ĥômé. ~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:166
+#: systems/glim/glim_guide.gd:171
 msgid "Lumi! Follow my light. For music, open %s."
 msgstr "[Ļûmî! Fôļļôŵ mý ļîĝĥţ. Fôŕ mûšîç, ôþéñ %s. ~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:187
+#: systems/glim/glim_guide.gd:198
 msgid "I'll lead you to the scale. Bring that bale!"
 msgstr "[Î'ļļ ļéàð ýôû ţô ţĥé šçàļé. Bŕîñĝ ţĥàţ bàļé! ~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:189
+#: systems/glim/glim_guide.gd:202
 msgid "Full chest? Let's empty it at the bin."
 msgstr "[Fûļļ çĥéšţ? Ļéţ'š émþţý îţ àţ ţĥé bîñ. ~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:199
+#: systems/glim/glim_guide.gd:212
 msgid "Your builder is ready. Start it at the Bot Bay."
 msgstr "[Ýôûŕ bûîļðéŕ îš ŕéàðý. Šţàŕţ îţ àţ ţĥé Bôţ Bàý. ~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:204
+#: systems/glim/glim_guide.gd:217
 msgid "Some robots have nothing left to do. Switch on the free Crew shuttle at the Bot Bay. It takes them where there is work."
 msgstr "[Šômé ŕôbôţš ĥàvé ñôţĥîñĝ ļéƒţ ţô ðô. Šŵîţçĥ ôñ ţĥé ƒŕéé Çŕéŵ šĥûţţļé àţ ţĥé Bôţ Bàý. Îţ ţàķéš ţĥém ŵĥéŕé ţĥéŕé îš ŵôŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:220
+#: systems/glim/glim_guide.gd:233
 msgid "Press %s and choose Scan. I'll light up what's left. My upgrades are there too."
 msgstr "[Þŕéšš %s àñð çĥôôšé Šçàñ. Î'ļļ ļîĝĥţ ûþ ŵĥàţ'š ļéƒţ. Mý ûþĝŕàðéš àŕé ţĥéŕé ţôô. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:226
+#: systems/glim/glim_guide.gd:239
 msgid "Press %s and choose Robots. Pick a dirty hex to send Scoopie there first."
 msgstr "[Þŕéšš %s àñð çĥôôšé Ŕôbôţš. Þîçķ à ðîŕţý ĥéx ţô šéñð Šçôôþîé ţĥéŕé ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:245
+#: systems/glim/glim_guide.gd:258
 msgid "Press %s and choose Scan. Diamonds mark metal for Parts."
 msgstr "[Þŕéšš %s àñð çĥôôšé Šçàñ. Ðîàmôñðš màŕķ méţàļ ƒôŕ Þàŕţš. ~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:258
+#: systems/glim/glim_guide.gd:271
 msgid "Save Parts for the Workshop. Your bales will be worth more."
 msgstr "[Šàvé Þàŕţš ƒôŕ ţĥé Ŵôŕķšĥôþ. Ýôûŕ bàļéš ŵîļļ bé ŵôŕţĥ môŕé. ~~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:275
+#: systems/glim/glim_guide.gd:288
 msgid "Press bales. Your Haul Bug burns them for %s."
 msgstr "[Þŕéšš bàļéš. Ýôûŕ Ĥàûļ Bûĝ bûŕñš ţĥém ƒôŕ %s. ~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:276
+#: systems/glim/glim_guide.gd:289
 msgid "Press bales. Your Haul Bug burns them for cubes."
 msgstr "[Þŕéšš bàļéš. Ýôûŕ Ĥàûļ Bûĝ bûŕñš ţĥém ƒôŕ çûbéš. ~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:282
+#: systems/glim/glim_guide.gd:295
 msgid "We can afford the Depot at the home workbench. Bales are worth more with it."
 msgstr "[Ŵé çàñ àƒƒôŕð ţĥé Ðéþôţ àţ ţĥé ĥômé ŵôŕķbéñçĥ. Bàļéš àŕé ŵôŕţĥ môŕé ŵîţĥ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:290
+#: systems/glim/glim_guide.gd:303
 msgid "Want a robot that builds robots? Look under Base."
 msgstr "[Ŵàñţ à ŕôbôţ ţĥàţ bûîļðš ŕôbôţš? Ļôôķ ûñðéŕ Bàšé. ~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:541
+#: systems/glim/glim_guide.gd:330
+msgid "Let's build the trash bin, Lumi. You can empty your chest there."
+msgstr "[Ļéţ'š bûîļð ţĥé ţŕàšĥ bîñ, Ļûmî. Ýôû çàñ émþţý ýôûŕ çĥéšţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~]"
+
+#: systems/glim/glim_guide.gd:341
+msgid "We can buy a signal tower, Lumi. Look under Base at the workbench."
+msgstr "[Ŵé çàñ bûý à šîĝñàļ ţôŵéŕ, Ļûmî. Ļôôķ ûñðéŕ Bàšé àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: systems/glim/glim_guide.gd:344
+msgid "Empty your chest at the bin to earn money for the tower."
+msgstr "[Émþţý ýôûŕ çĥéšţ àţ ţĥé bîñ ţô éàŕñ môñéý ƒôŕ ţĥé ţôŵéŕ. ~~~~~~~~~~~~~~~~~]"
+
+#: systems/glim/glim_guide.gd:608
 msgid "Until we have a Haul Bug, press [%s] by a bale and carry it to the scale."
 msgstr "[Ûñţîļ ŵé ĥàvé à Ĥàûļ Bûĝ, þŕéšš [%s] bý à bàļé àñð çàŕŕý îţ ţô ţĥé šçàļé. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:554
+#: systems/glim/glim_guide.gd:621
 msgid "Press [%s] to pick up Scoopie's bale. Take it to the scale to reach %d burned!"
 msgstr "[Þŕéšš [%s] ţô þîçķ ûþ Šçôôþîé'š bàļé. Ţàķé îţ ţô ţĥé šçàļé ţô ŕéàçĥ %d bûŕñéð! ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:556
+#: systems/glim/glim_guide.gd:623
 msgid "Scoopie made a bale! Press [%s] beside it and take it to the scale."
 msgstr "[Šçôôþîé màðé à bàļé! Þŕéšš [%s] béšîðé îţ àñð ţàķé îţ ţô ţĥé šçàļé. ~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:562
+#: systems/glim/glim_guide.gd:629
 msgid "This way to %s. I'll stay close."
 msgstr "[Ţĥîš ŵàý ţô %s. Î'ļļ šţàý çļôšé. ~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:571
+#: systems/glim/glim_guide.gd:638
 msgid "This way to %s. Double-tap [%s] to boost."
 msgstr "[Ţĥîš ŵàý ţô %s. Ðôûbļé-ţàþ [%s] ţô bôôšţ. ~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:574
+#: systems/glim/glim_guide.gd:641
 msgid "This way to %s. Click and hold [%s] to boost."
 msgstr "[Ţĥîš ŵàý ţô %s. Çļîçķ àñð ĥôļð [%s] ţô bôôšţ. ~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:575
+#: systems/glim/glim_guide.gd:642
 msgid "This way to %s. Hold [%s] to boost."
 msgstr "[Ţĥîš ŵàý ţô %s. Ĥôļð [%s] ţô bôôšţ. ~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:584 data/story_arc.json:planets.ochre.ways data/story_arc.json:planets.tidewell.ways
+#: systems/glim/glim_guide.gd:651 data/story_arc.json:planets.ochre.ways data/story_arc.json:planets.tidewell.ways
 #: data/story_arc.json:planets.rime.ways data/story_arc.json:planets.anvil.ways
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "[Môŕé ţôŵñš ñééð šûþþļîéš. Ļéţ'š ûþĝŕàðé ţĥé ŕôçķéţ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:589 ui/list_detail.gd:1045
+#: systems/glim/glim_guide.gd:656 ui/list_detail.gd:1045
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "[Šçôôþ Šîžé ÎÎ ĝŕàbš ûþ ţô ţĥŕéé þîéçéš àţ ôñçé. ~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:596
+#: systems/glim/glim_guide.gd:663
 msgid "Follow my light to the east bank."
 msgstr "[Fôļļôŵ mý ļîĝĥţ ţô ţĥé éàšţ bàñķ. ~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:598
+#: systems/glim/glim_guide.gd:665
 msgid "Help the crew clear the east bank for rocket parts."
 msgstr "[Ĥéļþ ţĥé çŕéŵ çļéàŕ ţĥé éàšţ bàñķ ƒôŕ ŕôçķéţ þàŕţš. ~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:600
+#: systems/glim/glim_guide.gd:667
 msgid "Repair this outpost for %s to shorten the drive."
 msgstr "[Ŕéþàîŕ ţĥîš ôûţþôšţ ƒôŕ %s ţô šĥôŕţéñ ţĥé ðŕîvé. ~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:602
+#: systems/glim/glim_guide.gd:669
 msgid "Clear this bank for rocket parts. I'll light the way."
 msgstr "[Çļéàŕ ţĥîš bàñķ ƒôŕ ŕôçķéţ þàŕţš. Î'ļļ ļîĝĥţ ţĥé ŵàý. ~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:615
+#: systems/glim/glim_guide.gd:682
 msgid "Pick %s at the rocket. I'm riding inside this time!"
 msgstr "[Þîçķ %s àţ ţĥé ŕôçķéţ. Î'm ŕîðîñĝ îñšîðé ţĥîš ţîmé! ~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:635
+#: systems/glim/glim_guide.gd:702
 msgid "Keep cleaning or fly to {base}. Wake it to earn {reward}."
 msgstr "[Ķééþ çļéàñîñĝ ôŕ ƒļý ţô {base}. Ŵàķé îţ ţô éàŕñ {reward}. ~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:649
+#: systems/glim/glim_guide.gd:716
 msgid "I flew down every street, Lumi. They're clear in all ten towns!"
 msgstr "[Î ƒļéŵ ðôŵñ évéŕý šţŕééţ, Ļûmî. Ţĥéý'ŕé çļéàŕ îñ àļļ ţéñ ţôŵñš! ~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:651
+#: systems/glim/glim_guide.gd:718
 msgid "All ten towns are clear, Lumi! Ochre's drill gets us past 68%."
 msgstr "[Àļļ ţéñ ţôŵñš àŕé çļéàŕ, Ļûmî! Ôçĥŕé'š ðŕîļļ ĝéţš ûš þàšţ 68%. ~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:691
+#: systems/glim/glim_guide.gd:758
 msgid "Let's build a Bot Bay at the workbench. I could use a hand."
 msgstr "[Ļéţ'š bûîļð à Bôţ Bàý àţ ţĥé ŵôŕķbéñçĥ. Î çôûļð ûšé à ĥàñð. ~~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:693
+#: systems/glim/glim_guide.gd:760
 msgid "The Bot Bay is ready. Let's make our first robot!"
 msgstr "[Ţĥé Bôţ Bàý îš ŕéàðý. Ļéţ'š màķé ôûŕ ƒîŕšţ ŕôbôţ! ~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:695
+#: systems/glim/glim_guide.gd:762
 msgid "Look at it go! Let's clear three hexes together."
 msgstr "[Ļôôķ àţ îţ ĝô! Ļéţ'š çļéàŕ ţĥŕéé ĥéxéš ţôĝéţĥéŕ. ~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:695
+#: systems/glim/glim_guide.gd:762
 msgid "Let's clear three hexes. Scoopie's work counts too."
 msgstr "[Ļéţ'š çļéàŕ ţĥŕéé ĥéxéš. Šçôôþîé'š ŵôŕķ çôûñţš ţôô. ~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:700
+#: systems/glim/glim_guide.gd:767
 msgid "Haul the crew’s bales while they clear the next hex."
 msgstr "[Ĥàûļ ţĥé çŕéŵ’š bàļéš ŵĥîļé ţĥéý çļéàŕ ţĥé ñéxţ ĥéx. ~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:702 data/objectives.json:objectives[hex10].lines
+#: systems/glim/glim_guide.gd:769 data/objectives.json:objectives[hex10].lines
 msgid "Let's clear five hexes. I'll count the crew's, too."
 msgstr "[Ļéţ'š çļéàŕ ƒîvé ĥéxéš. Î'ļļ çôûñţ ţĥé çŕéŵ'š, ţôô. ~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:712
+#: systems/glim/glim_guide.gd:779
 msgid "Your tools came along. Burn bales at the scale for %d%% more %s."
 msgstr "[Ýôûŕ ţôôļš çàmé àļôñĝ. Bûŕñ bàļéš àţ ţĥé šçàļé ƒôŕ %d%% môŕé %s. ~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:714
+#: systems/glim/glim_guide.gd:781
 msgid "Your tools came along, Lumi. Burn bales at the scale for %s."
 msgstr "[Ýôûŕ ţôôļš çàmé àļôñĝ, Ļûmî. Bûŕñ bàļéš àţ ţĥé šçàļé ƒôŕ %s. ~~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:716
+#: systems/glim/glim_guide.gd:783
 msgid "Three hexes, Lumi. Let's see where those tracks go."
 msgstr "[Ţĥŕéé ĥéxéš, Ļûmî. Ļéţ'š šéé ŵĥéŕé ţĥôšé ţŕàçķš ĝô. ~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:719
+#: systems/glim/glim_guide.gd:786
 msgid "We found the coil! Build the rocket on Garden Row's pad."
 msgstr "[Ŵé ƒôûñð ţĥé çôîļ! Bûîļð ţĥé ŕôçķéţ ôñ Ĝàŕðéñ Ŕôŵ'š þàð. ~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:721
+#: systems/glim/glim_guide.gd:788
 msgid "Build our rocket on the marked pad at Garden Row."
 msgstr "[Bûîļð ôûŕ ŕôçķéţ ôñ ţĥé màŕķéð þàð àţ Ĝàŕðéñ Ŕôŵ. ~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:772
+#: systems/glim/glim_guide.gd:839
 msgid "Press bales. What our Haul Bug burns will help fund %s."
 msgstr "[Þŕéšš bàļéš. Ŵĥàţ ôûŕ Ĥàûļ Bûĝ bûŕñš ŵîļļ ĥéļþ ƒûñð %s. ~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:776 systems/glim/glim_guide.gd:848
+#: systems/glim/glim_guide.gd:843 systems/glim/glim_guide.gd:915
 msgid "For %s, a Bot Bay and Haul Bug can burn our bales here."
 msgstr "[Fôŕ %s, à Bôţ Bàý àñð Ĥàûļ Bûĝ çàñ bûŕñ ôûŕ bàļéš ĥéŕé. ~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:777
+#: systems/glim/glim_guide.gd:844
 msgid "Bales pay more! Clean the marked hex and burn bales at the scale to fund %s."
 msgstr "[Bàļéš þàý môŕé! Çļéàñ ţĥé màŕķéð ĥéx àñð bûŕñ bàļéš àţ ţĥé šçàļé ţô ƒûñð %s. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:785
+#: systems/glim/glim_guide.gd:852
 msgid "Pick %s at the rocket. We need that star chart."
 msgstr "[Þîçķ %s àţ ţĥé ŕôçķéţ. Ŵé ñééð ţĥàţ šţàŕ çĥàŕţ. ~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:787
+#: systems/glim/glim_guide.gd:854
 msgid "Fly to %s. The Big Wheel has a fuel cell."
 msgstr "[Fļý ţô %s. Ţĥé Bîĝ Ŵĥééļ ĥàš à ƒûéļ çéļļ. ~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:789
+#: systems/glim/glim_guide.gd:856
 msgid "Fly to %s for the thrusters. Let's beat gravity!"
 msgstr "[Fļý ţô %s ƒôŕ ţĥé ţĥŕûšţéŕš. Ļéţ'š béàţ ĝŕàvîţý! ~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:834
+#: systems/glim/glim_guide.gd:901
 msgid "Help the crew clear the yard for the crane."
 msgstr "[Ĥéļþ ţĥé çŕéŵ çļéàŕ ţĥé ýàŕð ƒôŕ ţĥé çŕàñé. ~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:836
+#: systems/glim/glim_guide.gd:903
 msgid "Help the crew clear the streets below the mast."
 msgstr "[Ĥéļþ ţĥé çŕéŵ çļéàŕ ţĥé šţŕééţš béļôŵ ţĥé màšţ. ~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:838
+#: systems/glim/glim_guide.gd:905
 msgid "Let's help the crew. I want to see that wheel turn!"
 msgstr "[Ļéţ'š ĥéļþ ţĥé çŕéŵ. Î ŵàñţ ţô šéé ţĥàţ ŵĥééļ ţûŕñ! ~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:840
+#: systems/glim/glim_guide.gd:907
 msgid "Six crews! Let's clear the last hexes for the thrusters."
 msgstr "[Šîx çŕéŵš! Ļéţ'š çļéàŕ ţĥé ļàšţ ĥéxéš ƒôŕ ţĥé ţĥŕûšţéŕš. ~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:849
+#: systems/glim/glim_guide.gd:916
 msgid "Clear the hexes around the %s."
 msgstr "[Çļéàŕ ţĥé ĥéxéš àŕôûñð ţĥé %s. ~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:851
+#: systems/glim/glim_guide.gd:918
 msgid "The crew can help us clear the rest of this patch."
 msgstr "[Ţĥé çŕéŵ çàñ ĥéļþ ûš çļéàŕ ţĥé ŕéšţ ôƒ ţĥîš þàţçĥ. ~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:855
+#: systems/glim/glim_guide.gd:922
 msgid "I see Garden Row's Windpump! Clear one hex for our crew."
 msgstr "[Î šéé Ĝàŕðéñ Ŕôŵ'š Ŵîñðþûmþ! Çļéàŕ ôñé ĥéx ƒôŕ ôûŕ çŕéŵ. ~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:857
+#: systems/glim/glim_guide.gd:924
 msgid "I'm still with you, Lumi. Clear one hex for our repair crew."
 msgstr "[Î'm šţîļļ ŵîţĥ ýôû, Ļûmî. Çļéàŕ ôñé ĥéx ƒôŕ ôûŕ ŕéþàîŕ çŕéŵ. ~~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:859
+#: systems/glim/glim_guide.gd:926
 msgid "Let's clear a spot for our crew at %s."
 msgstr "[Ļéţ'š çļéàŕ à šþôţ ƒôŕ ôûŕ çŕéŵ àţ %s. ~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:865
+#: systems/glim/glim_guide.gd:932
 msgid "Let's clear the marked hex so we can repair the outpost."
 msgstr "[Ļéţ'š çļéàŕ ţĥé màŕķéð ĥéx šô ŵé çàñ ŕéþàîŕ ţĥé ôûţþôšţ. ~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:867
+#: systems/glim/glim_guide.gd:934
 msgid "This outpost needs repairs. Follow me!"
 msgstr "[Ţĥîš ôûţþôšţ ñééðš ŕéþàîŕš. Fôļļôŵ mé! ~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:869
+#: systems/glim/glim_guide.gd:936
 msgid "Nothing is set up here. Let's build the trash bin first."
 msgstr "[Ñôţĥîñĝ îš šéţ ûþ ĥéŕé. Ļéţ'š bûîļð ţĥé ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:870
+#: systems/glim/glim_guide.gd:937
 msgid "I've marked a spot for the %s."
 msgstr "[Î'vé màŕķéð à šþôţ ƒôŕ ţĥé %s. ~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:874
+#: systems/glim/glim_guide.gd:941
 msgid "Wake the crane. Let's get those plates on our rocket."
 msgstr "[Ŵàķé ţĥé çŕàñé. Ļéţ'š ĝéţ ţĥôšé þļàţéš ôñ ôûŕ ŕôçķéţ. ~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:879
+#: systems/glim/glim_guide.gd:946
 msgid "Wake the Windpump and every bale makes %s× as much!"
 msgstr "[Ŵàķé ţĥé Ŵîñðþûmþ àñð évéŕý bàļé màķéš %s× àš mûçĥ! ~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:881
+#: systems/glim/glim_guide.gd:948
 msgid "Time to wake the %s. Right this way!"
 msgstr "[Ţîmé ţô ŵàķé ţĥé %s. Ŕîĝĥţ ţĥîš ŵàý! ~~~~~~~~~~]"
 

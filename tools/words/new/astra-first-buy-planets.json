@@ -1,0 +1,26 @@
+{
+  "Let's build the trash bin, Lumi. You can empty your chest there.": {
+    "de": "Bauen wir die Mülltonne, Lumi. Da kannst du dein Brustfach leeren.",
+    "es": "Construyamos el contenedor, Lumi. Ahí podrás vaciar tu cofre.",
+    "fr": "Construisons la poubelle, Lumi. Tu pourras y vider ton coffre.",
+    "ja": "Lumi、ゴミ箱を建てよう。そこで収納を空にできるよ。",
+    "pt_BR": "Vamos construir a lixeira, Lumi. Lá você pode esvaziar o baú.",
+    "zh_CN": "Lumi，咱们先建个垃圾桶吧。你可以在那里清空胸舱。"
+  },
+  "We can buy a signal tower, Lumi. Look under Base at the workbench.": {
+    "de": "Der Funkturm ist drin, Lumi. Schau an der Werkbank unter „Basis“.",
+    "es": "Ya podemos pagar la torre, Lumi. Busca «Base» en el banco de trabajo.",
+    "fr": "On a assez pour la tour, Lumi. Regarde sous « Base » à l’établi.",
+    "ja": "Lumi、信号塔が買えるよ。作業台の「基地」を見てみて。",
+    "pt_BR": "Já dá para comprar a torre de sinal, Lumi. Veja Base na bancada.",
+    "zh_CN": "Lumi，咱们买得起信号塔了。去工作台的“基地”里看看吧。"
+  },
+  "Empty your chest at the bin to earn money for the tower.": {
+    "de": "Leer dein Brustfach an der Mülltonne. So sparst du für den Turm.",
+    "es": "Vacía el cofre en el contenedor. Así ahorrarás para la torre.",
+    "fr": "Vide ton coffre dans la poubelle pour gagner de quoi payer la tour.",
+    "ja": "ゴミ箱で収納を空にして、信号塔の代金を稼ごう。",
+    "pt_BR": "Esvazie o baú na lixeira e junte dinheiro para a torre.",
+    "zh_CN": "到垃圾桶旁清空胸舱，就能攒钱建信号塔了。"
+  }
+}
