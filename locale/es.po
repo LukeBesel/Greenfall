@@ -24926,6 +24926,126 @@ msgstr "Módulo sensor"
 msgid "Special Module"
 msgstr "Módulo especial"
 
+#: data/planet_news.json:planets.verdance[news_verdance_1].text
+msgid "Both suns are up on Ochre. Every dune has two shadows."
+msgstr "Ya han salido los dos soles de Ochre. Cada duna tiene dos sombras."
+
+#: data/planet_news.json:planets.verdance[news_verdance_2].text
+msgid "The wind dropped on Ochre. I can see the old road to the pit."
+msgstr "Ha amainado el viento en Ochre. Veo el viejo camino a la mina."
+
+#: data/planet_news.json:planets.verdance[news_verdance_3].text
+msgid "The tide is out on Tidewell. Two islands are touching, Lumi."
+msgstr "Ha bajado la marea en Tidewell. Dos islas se tocan, Lumi."
+
+#: data/planet_news.json:planets.verdance[news_verdance_4].text
+msgid "A ribbon of green light curled over Rime. I watched it fade."
+msgstr "Una cinta de luz verde ondulaba sobre Rime. La vi apagarse."
+
+#: data/planet_news.json:planets.verdance[news_verdance_5].text
+msgid "I recorded a minute of waves on Tidewell. I kept it for myself."
+msgstr "Grabé un minuto de olas en Tidewell. Me lo guardé para mí."
+
+#: data/planet_news.json:planets.verdance[news_verdance_6].text
+msgid "The rails on Anvil caught the sun. I could trace every bend."
+msgstr "El sol dio en las vías de Anvil. Pude seguir cada curva."
+
+#: data/planet_news.json:planets.ochre[news_ochre_1].text
+msgid "It rained on Verdance. The river is wider under the bridge."
+msgstr "Ha llovido en Verdance. El río es más ancho bajo el puente."
+
+#: data/planet_news.json:planets.ochre[news_ochre_2].text
+msgid "A shoal turned off Tidewell. The water went silver all at once."
+msgstr "Un banco de peces giró frente a Tidewell. De golpe, el mar era de plata."
+
+#: data/planet_news.json:planets.ochre[news_ochre_3].text
+msgid "Dusk on Verdance, Lumi. The lights come on one bank at a time."
+msgstr "Anochece en Verdance, Lumi. Se ilumina una orilla y luego la otra."
+
+#: data/planet_news.json:planets.ochre[news_ochre_4].text
+msgid "The sky cleared over Rime. The shadows on the ice are blue."
+msgstr "Se ha despejado el cielo de Rime. Las sombras en el hielo son azules."
+
+#: data/planet_news.json:planets.ochre[news_ochre_5].text
+msgid "The wind on Anvil is blowing straight down the old rail cut."
+msgstr "En Anvil el viento sigue el viejo tajo por donde pasaba el tren."
+
+#: data/planet_news.json:planets.ochre[news_ochre_6].text
+msgid "Your tower on Verdance came through clearly in the rain, Lumi."
+msgstr "Me llegó clara la señal de tu torre en Verdance, aun con la lluvia, Lumi."
+
+#: data/planet_news.json:planets.tidewell[news_tidewell_1].text
+msgid "One sun has set on Ochre. The rim of the pit is still gold."
+msgstr "Se ha puesto un sol en Ochre. El borde de la mina sigue dorado."
+
+#: data/planet_news.json:planets.tidewell[news_tidewell_2].text
+msgid "Fog on Verdance. Only the top of your tower shows."
+msgstr "Niebla en Verdance. Solo se ve la punta de tu torre."
+
+#: data/planet_news.json:planets.tidewell[news_tidewell_3].text
+msgid "I heard the ice shift on Rime. A low note, almost a hum."
+msgstr "Oí moverse el hielo de Rime. Una nota grave, casi un zumbido."
+
+#: data/planet_news.json:planets.tidewell[news_tidewell_4].text
+msgid "Tiny tracks cross the sand on Ochre. They stop at a warm rock."
+msgstr "Huellas diminutas en la arena de Ochre. Acaban junto a una roca tibia."
+
+#: data/planet_news.json:planets.tidewell[news_tidewell_5].text
+msgid "Night on Anvil. A line of stars above the old canal."
+msgstr "Es de noche en Anvil. Una hilera de estrellas sobre el viejo canal."
+
+#: data/planet_news.json:planets.tidewell[news_tidewell_6].text
+msgid "A gap in the clouds on Verdance let the sun into your garden."
+msgstr "Se abrió un claro en Verdance. El sol entró en tu jardín."
+
+#: data/planet_news.json:planets.rime[news_rime_1].text
+msgid "Something surfaced on Tidewell. I saw the ripples spread."
+msgstr "Algo salió a la superficie en Tidewell. Vi crecer las ondas."
+
+#: data/planet_news.json:planets.rime[news_rime_2].text
+msgid "A gust swept a mirror clean on Ochre. The flash reached me here."
+msgstr "Una ráfaga limpió un espejo en Ochre. El destello me llegó hasta aquí."
+
+#: data/planet_news.json:planets.rime[news_rime_3].text
+msgid "I found the first picture of Verdance, Lumi. You were so small."
+msgstr "Encontré la primera foto de Verdance, Lumi. Eras tan pequeño."
+
+#: data/planet_news.json:planets.rime[news_rime_4].text
+msgid "I picked up a low whistle from Anvil. Wind in the furnace pipes."
+msgstr "Capté un silbido grave de Anvil. El viento en los tubos del horno."
+
+#: data/planet_news.json:planets.rime[news_rime_5].text
+msgid "Rain is crossing Tidewell. It reached the lighthouse first."
+msgstr "La lluvia cruza Tidewell. Llegó primero al faro."
+
+#: data/planet_news.json:planets.rime[news_rime_6].text
+msgid "Birds crossed the river on Verdance. I waited for the last one."
+msgstr "Unas aves cruzaron el río en Verdance. Esperé a la última."
+
+#: data/planet_news.json:planets.anvil[news_anvil_1].text
+msgid "A blue line winds through the ice on Rime. It looks like a river."
+msgstr "Una línea azul serpentea por el hielo de Rime. Parece un río."
+
+#: data/planet_news.json:planets.anvil[news_anvil_2].text
+msgid "Two terns over Tidewell, Lumi. Neither has moved a wing in ages."
+msgstr "Dos charranes sobre Tidewell, Lumi. Llevan un buen rato sin aletear."
+
+#: data/planet_news.json:planets.anvil[news_anvil_3].text
+msgid "The shadows of the mirrors on Ochre just joined up."
+msgstr "Las sombras de los espejos de Ochre acaban de juntarse."
+
+#: data/planet_news.json:planets.anvil[news_anvil_4].text
+msgid "I hear leaves on Verdance. I remember when there was only one."
+msgstr "Oigo las hojas en Verdance. Me acuerdo de cuando solo había una."
+
+#: data/planet_news.json:planets.anvil[news_anvil_5].text
+msgid "It's dawn on Rime. For a minute the whole lake was pink."
+msgstr "Amanece en Rime. Durante un minuto, todo el lago fue de color rosa."
+
+#: data/planet_news.json:planets.anvil[news_anvil_6].text
+msgid "The tide has turned on Tidewell. The boats are facing home."
+msgstr "La marea ha cambiado en Tidewell. Los barcos apuntan a casa."
+
 #: data/planet_words.json:all
 msgid "First Green Ground"
 msgstr "Primer verdor"

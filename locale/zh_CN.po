@@ -24892,6 +24892,126 @@ msgstr "传感器模块"
 msgid "Special Module"
 msgstr "特殊模块"
 
+#: data/planet_news.json:planets.verdance[news_verdance_1].text
+msgid "Both suns are up on Ochre. Every dune has two shadows."
+msgstr "Ochre的两个太阳都升起来了。每座沙丘都有两道影子。"
+
+#: data/planet_news.json:planets.verdance[news_verdance_2].text
+msgid "The wind dropped on Ochre. I can see the old road to the pit."
+msgstr "Ochre的风停了。我看见了通往矿坑的老路。"
+
+#: data/planet_news.json:planets.verdance[news_verdance_3].text
+msgid "The tide is out on Tidewell. Two islands are touching, Lumi."
+msgstr "Tidewell退潮了。两座岛连在一起了，Lumi。"
+
+#: data/planet_news.json:planets.verdance[news_verdance_4].text
+msgid "A ribbon of green light curled over Rime. I watched it fade."
+msgstr "一道绿光像丝带一样在Rime上空飘动。我看着它慢慢消失。"
+
+#: data/planet_news.json:planets.verdance[news_verdance_5].text
+msgid "I recorded a minute of waves on Tidewell. I kept it for myself."
+msgstr "我录了一分钟Tidewell的海浪声。留给自己听。"
+
+#: data/planet_news.json:planets.verdance[news_verdance_6].text
+msgid "The rails on Anvil caught the sun. I could trace every bend."
+msgstr "阳光落在Anvil的铁轨上。每一道弯我都看得清。"
+
+#: data/planet_news.json:planets.ochre[news_ochre_1].text
+msgid "It rained on Verdance. The river is wider under the bridge."
+msgstr "Verdance下过雨了。桥下的河面宽了些。"
+
+#: data/planet_news.json:planets.ochre[news_ochre_2].text
+msgid "A shoal turned off Tidewell. The water went silver all at once."
+msgstr "Tidewell近海的鱼群转了个弯。海面一下子变成了银色。"
+
+#: data/planet_news.json:planets.ochre[news_ochre_3].text
+msgid "Dusk on Verdance, Lumi. The lights come on one bank at a time."
+msgstr "Verdance天快黑了，Lumi。河这边亮起了灯，接着是对岸。"
+
+#: data/planet_news.json:planets.ochre[news_ochre_4].text
+msgid "The sky cleared over Rime. The shadows on the ice are blue."
+msgstr "Rime天晴了。冰上的影子是蓝色的。"
+
+#: data/planet_news.json:planets.ochre[news_ochre_5].text
+msgid "The wind on Anvil is blowing straight down the old rail cut."
+msgstr "Anvil的风正沿着老铁路穿过山口。"
+
+#: data/planet_news.json:planets.ochre[news_ochre_6].text
+msgid "Your tower on Verdance came through clearly in the rain, Lumi."
+msgstr "Lumi，隔着雨幕，你在Verdance建的塔传来的信号依然清晰。"
+
+#: data/planet_news.json:planets.tidewell[news_tidewell_1].text
+msgid "One sun has set on Ochre. The rim of the pit is still gold."
+msgstr "Ochre的一个太阳落山了。矿坑边缘还是金色的。"
+
+#: data/planet_news.json:planets.tidewell[news_tidewell_2].text
+msgid "Fog on Verdance. Only the top of your tower shows."
+msgstr "Verdance起雾了。只能看到你那座塔的塔尖。"
+
+#: data/planet_news.json:planets.tidewell[news_tidewell_3].text
+msgid "I heard the ice shift on Rime. A low note, almost a hum."
+msgstr "我听见Rime的冰在移动。声音很低，像在轻声哼唱。"
+
+#: data/planet_news.json:planets.tidewell[news_tidewell_4].text
+msgid "Tiny tracks cross the sand on Ochre. They stop at a warm rock."
+msgstr "一串小脚印穿过Ochre的沙地，到一块温热的石头旁就停了。"
+
+#: data/planet_news.json:planets.tidewell[news_tidewell_5].text
+msgid "Night on Anvil. A line of stars above the old canal."
+msgstr "Anvil入夜了。老运河上方，星星排成了一行。"
+
+#: data/planet_news.json:planets.tidewell[news_tidewell_6].text
+msgid "A gap in the clouds on Verdance let the sun into your garden."
+msgstr "Verdance的云开了一道缝，阳光照进了你的花园。"
+
+#: data/planet_news.json:planets.rime[news_rime_1].text
+msgid "Something surfaced on Tidewell. I saw the ripples spread."
+msgstr "Tidewell有什么浮出了水面。我看着波纹一圈圈散开。"
+
+#: data/planet_news.json:planets.rime[news_rime_2].text
+msgid "A gust swept a mirror clean on Ochre. The flash reached me here."
+msgstr "一阵风吹净了Ochre的一面镜子。那道闪光一直照到了我这里。"
+
+#: data/planet_news.json:planets.rime[news_rime_3].text
+msgid "I found the first picture of Verdance, Lumi. You were so small."
+msgstr "Lumi，我找到了Verdance的第一张照片。那时你真小。"
+
+#: data/planet_news.json:planets.rime[news_rime_4].text
+msgid "I picked up a low whistle from Anvil. Wind in the furnace pipes."
+msgstr "我收到了Anvil传来的低哨声。是风吹过炉子的管道。"
+
+#: data/planet_news.json:planets.rime[news_rime_5].text
+msgid "Rain is crossing Tidewell. It reached the lighthouse first."
+msgstr "雨正掠过Tidewell，最先落在灯塔上。"
+
+#: data/planet_news.json:planets.rime[news_rime_6].text
+msgid "Birds crossed the river on Verdance. I waited for the last one."
+msgstr "Verdance有一群鸟飞过河。我等到了最后一只。"
+
+#: data/planet_news.json:planets.anvil[news_anvil_1].text
+msgid "A blue line winds through the ice on Rime. It looks like a river."
+msgstr "Rime的冰层里有一条弯弯的蓝线。看着像条河。"
+
+#: data/planet_news.json:planets.anvil[news_anvil_2].text
+msgid "Two terns over Tidewell, Lumi. Neither has moved a wing in ages."
+msgstr "Lumi，Tidewell上空有两只燕鸥。它们好久都没动一下翅膀了。"
+
+#: data/planet_news.json:planets.anvil[news_anvil_3].text
+msgid "The shadows of the mirrors on Ochre just joined up."
+msgstr "Ochre上那些镜子的影子刚刚连在了一起。"
+
+#: data/planet_news.json:planets.anvil[news_anvil_4].text
+msgid "I hear leaves on Verdance. I remember when there was only one."
+msgstr "我听见了Verdance的树叶声。我还记得只有一片叶子的时候。"
+
+#: data/planet_news.json:planets.anvil[news_anvil_5].text
+msgid "It's dawn on Rime. For a minute the whole lake was pink."
+msgstr "Rime天亮了。刚才有那么一分钟，整个湖都是粉色的。"
+
+#: data/planet_news.json:planets.anvil[news_anvil_6].text
+msgid "The tide has turned on Tidewell. The boats are facing home."
+msgstr "Tidewell的潮水换了方向。船头都朝着家的方向。"
+
 #: data/planet_words.json:all
 msgid "First Green Ground"
 msgstr "第一片绿意"
