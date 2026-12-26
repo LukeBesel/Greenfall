@@ -5,6 +5,7 @@ extends GutTest
 ## four ids the code names; the chapters cover the chain; Juno has a line for every step; the
 ## goals are sound. Text rules: money is Ingots, never cubes, and the word "dig" is not used.
 
+const GUIDE := preload("res://systems/glim/glim_guide.gd")
 const ROUTE: String = "res://data/planets/anvil/route.json"
 const DIR: String = "res://data/planets/anvil/"
 
@@ -222,14 +223,27 @@ func test_every_step_and_goal_is_in_a_chapter() -> void:
 
 
 func test_juno_has_a_line_for_every_step() -> void:
-	var juno: Dictionary = Economy.read_json(DIR + "story.json")["juno"]
-	for id: String in _ids():
-		if id.begins_with("hub_wake_") or id.begins_with("rocket_tier_"):
-			continue  # he reads the live repair there (systems/glim/glim_guide.gd)
-		assert_ne(str(juno.get(id, "")), "", "Juno has a line for %s" % id)
-		assert_lt(str(juno.get(id, "")).length(), 70, "%s: Juno is brief" % id)
-	for id: String in juno:
-		assert_true(_ids().has(id), "%s is a step on the card" % id)
+	var story: Dictionary = Economy.read_json(DIR + "story.json")
+	var juno: Dictionary = story["juno"]
+	var ways: Dictionary = story["ways"]
+	var ids := _ids()
+	for channel: Dictionary in [juno, ways]:
+		for id: String in channel:
+			assert_true(ids.has(id), "%s is a step on the card" % id)
+	for step: Dictionary in _chain():
+		var id := str(step["id"])
+		if not juno.has(id) and not ways.has(id):
+			# Only live repairs and rocket upgrades can use generated guidance.
+			assert_true(id.begins_with("hub_wake_") or id.begins_with("rocket_tier_"), "No Juno line for %s" % id)
+			continue
+		assert_false(juno.has(id) and ways.has(id), "%s: choose one channel" % id)
+		var asked := ways.has(id)
+		var line: String = ways[id] if asked else juno[id]
+		assert_ne(line.strip_edges(), "", "Juno has a line for %s" % id)
+		assert_lt(line.length(), 70, "%s: Juno is brief" % id)
+		var spoken := Objectives.glyphs(tr(line))
+		assert_eq(GUIDE._planet_line(step), "" if asked else spoken, "%s: spontaneous" % id)
+		assert_eq(GUIDE._planet_line(step, "ways"), spoken if asked else "", "%s: when asked" % id)
 
 
 func test_goals_are_sound() -> void:
