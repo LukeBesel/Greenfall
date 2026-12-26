@@ -139,6 +139,8 @@ var _area_rows: VBoxContainer
 var _area_sig: String = ""
 var _legend: VBoxContainer
 var _legend_line: Control
+var _state_keys: Dictionary[String, TextureRect] = {}
+var _point_key := false
 var _bar_full: bool = false
 var _world_line: Control
 var _shown_bases: int = 0  # bases the card shows: a row each, or a lock each for the ones not found yet
@@ -297,7 +299,10 @@ func _ready() -> void:
 			RoleMark.Swatch.on(entry)  # trash is hatched on the globe too
 	var states := _legend_row()
 	for key: Array in [["dirty", tr("Dirty")], ["progress", tr("In progress")], ["sprout", tr("Restored")]]:
-		states.add_child(_legend_entry(_glyph_rect(key[0], 16.0), key[1]))
+		var pic := _glyph_rect(key[0], 16.0)
+		_state_keys[key[0]] = pic
+		states.add_child(_legend_entry(pic, key[1]))
+	_sync_point_key(nearness(_zoom))
 	b1.add_child(_legend)
 	_rows = VBoxContainer.new()
 	_rows.add_theme_constant_override("separation", 4)
@@ -1908,9 +1913,30 @@ static func nearness(zoom: float) -> float:
 	return 1.0 - smoothstep(1.5, 2.3, zoom)
 
 
+## A locked place is already hollow. The pod keeps the solid dot.
+static func _point_mark(state: String) -> Texture2D:
+	if Settings.show_shapes() and state in ["dirty", "progress", "sprout"]:
+		return MapGlyphs.texture("point_" + state)
+	return null
+
+
+## The key names the more visible of the two pictures during the zoom.
+func _sync_point_key(near: float) -> void:
+	var points := near < 0.5 and Settings.show_shapes()
+	if points == _point_key:
+		return
+	_point_key = points
+	for state: String in _state_keys:
+		_state_keys[state].texture = _point_mark(state) if points else MapGlyphs.texture(state)
+
+
 func _draw_dot(at: Vector2, state: String, alpha: float, grow: float) -> void:
 	var r: float = DOT_R * grow
 	_marks.draw_circle(at, r + 1.5 * grow, Color(0.0, 0.03, 0.05, 0.7 * alpha), true, -1.0, true)
+	var mark := _point_mark(state)
+	if mark:
+		_marks.draw_texture_rect(mark, Rect2(at - Vector2.ONE * r, Vector2.ONE * (2.0 * r)), false, Color(Color.WHITE, alpha))
+		return
 	match state:
 		"locked":
 			_marks.draw_arc(at, r - 0.6 * grow, 0.0, TAU, 20, Color(MapGlyphs.LOCKED, 0.9 * alpha), 1.2 * grow, true)
@@ -1997,6 +2023,7 @@ func _declutter(lumi_dir: Vector3) -> void:
 	if _glyphs == null:
 		return
 	var near: float = nearness(_zoom)
+	_sync_point_key(near)
 	var sc: float = glyph_scale(_zoom, _handheld) * (1.0 if _handheld else FULL_GLYPH) * ICON_K
 	var lay: Dictionary = glyph_layout(lumi_dir, _hub_dirs, _pod_dir, _zoom, _handheld)
 	# A billboard reaches into the globe on the side toward the globe's middle, and the depth test cut
@@ -2162,6 +2189,7 @@ func focus_on(cell: int, at_once: bool = true) -> void:
 ## Legend / bar colour for a cell state (colour-blind palette aware).
 ## The map has its own colour-blind palette: its legend and its globe take it as soon as it is picked.
 func _follow_palette() -> void:
+	_sync_point_key(nearness(_zoom))
 	if _blind == UITheme.colorblind():
 		return
 	_blind = UITheme.colorblind()

@@ -45,6 +45,7 @@ var _panel: PanelContainer
 ## action -> [keyboard Button, pad Button]
 var _bind_buttons: Dictionary = {}
 var _bind_warning: Label
+var _binding_marks := false
 var _capture_action: String = ""
 var _capture_pad: bool = false
 var _capture_t: float = 0.0
@@ -177,6 +178,7 @@ func _ready() -> void:
 	_fit()
 	get_viewport().size_changed.connect(_fit)
 	Settings.input_device_changed.connect(_on_device)
+	Settings.changed.connect(_sync_binding_marks)
 	_panel.minimum_size_changed.connect(_fit)  # wrapped text finds its height after the first layout
 
 
@@ -737,13 +739,24 @@ func _binding_row(p: VBoxContainer, action: String, title: String) -> void:
 	_bind_buttons[action] = btns
 
 
+## Controls keeps its rows while the player changes the look on Accessibility.
+func _sync_binding_marks() -> void:
+	if _binding_marks != Settings.show_shapes():
+		_refresh_bindings()
+
+
 func _refresh_bindings() -> void:
+	_binding_marks = Settings.show_shapes()
 	var conf: Dictionary = Settings.conflicts()
 	for action: String in _bind_buttons:
 		var btns: Array = _bind_buttons[action]
 		for k: int in 2:
 			var b: Button = btns[k]
 			var pad: bool = k == 1
+			# Start fresh even during capture. A previous underline must not stay when pressed.
+			Inst.tab(b, false)
+			b.add_theme_stylebox_override("focus", FocusRing.empty_box())
+			b.set_meta("own_focus_ring", true)
 			if action == _capture_action and pad == _capture_pad:
 				b.text = "%s  %d" % [tr("press a button…") if pad else tr("press a key…"), _capture_left()]
 				_ink(b, UITheme.GOLD)
@@ -751,9 +764,6 @@ func _refresh_bindings() -> void:
 				b.add_theme_stylebox_override("hover", b.get_theme_stylebox("normal"))
 				b.tooltip_text = ""
 				continue
-			Inst.tab(b, false)
-			b.add_theme_stylebox_override("focus", FocusRing.empty_box())
-			b.set_meta("own_focus_ring", true)
 			var ev: InputEvent = Settings.binding(action, pad)
 			b.text = _input_name(ev, pad)  # [deck]
 			# Alternatives (e.g. arrow keys next to WASD) in the tooltip.
@@ -767,8 +777,17 @@ func _refresh_bindings() -> void:
 				for o: InputEvent in InputMap.action_get_events(action):
 					if Settings.is_pad_event(o) == pad and Settings.find_conflict(action, o) == other:
 						clash = true
-			var col: Color = ColorblindPalette.DANGER if clash else (UITheme.CHOSEN_INK if _is_own(action, ev, pad) else UITheme.CREAM)
+			var own := _is_own(action, ev, pad)
+			var col: Color = ColorblindPalette.DANGER if clash else (UITheme.CHOSEN_INK if own else UITheme.CREAM)
 			_ink(b, col)
+			if _binding_marks and (own or clash):
+				# Inst.tab gives each button fresh boxes. Pressed shares hover.
+				for frame: String in ["normal", "hover"]:
+					var box := b.get_theme_stylebox(frame) as StyleBoxFlat
+					box.border_color = col
+					box.border_width_bottom = 3
+					if clash:
+						box.border_width_top = 3
 	if _bind_warning:
 		var lines: Array[String] = []
 		var seen: Dictionary = {}

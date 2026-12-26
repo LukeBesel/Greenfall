@@ -389,9 +389,11 @@ func _update_banner(delta: float) -> void:
 	_b_hint.visible = _b_hint.text != "" and not short
 	_b_prog.text = "" if shower else str(a.get("progress", ""))
 	_b_prog.visible = _b_prog.text != "" and not short
+	var urgent := left <= TASK_LAST_S
 	@warning_ignore("integer_division")
-	_b_time.text = "%d:%02d" % [int(left) / 60, int(left) % 60]
-	_ink(_b_time, UITheme.MUTED if left > 20.0 else Color(1.0, 0.55, 0.35))
+	var clock := "%d:%02d" % [int(left) / 60, int(left) % 60]
+	_b_time.text = ("! " if urgent and Settings.show_shapes() else "") + clock
+	_ink(_b_time, Color(1.0, 0.55, 0.35) if urgent else UITheme.MUTED)
 
 
 func _task_is_short(left: float) -> bool:
