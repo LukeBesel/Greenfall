@@ -57,7 +57,7 @@ func _process(_delta: float) -> void:
 
 func _w() -> Node3D:
 	var sc: Node = get_tree().current_scene
-	return sc as Node3D if sc and sc.get("patch") != null and not bool(sc.get("building")) else null
+	return sc as Node3D if sc and sc.get("patch") != null and sc.get("building") != true else null
 
 
 func _so() -> SliceOrbit:
@@ -475,7 +475,10 @@ func _planet() -> void:
 
 
 func _arrived() -> void:
-	await _until(func() -> bool: return not StoryScene.busy(_w()) and not bool(_w().get("launching")) and WalkOpening._input_on(), 90.0, "Lumi has the controls")
+	var landed := func() -> bool:
+		var w := _w()
+		return w != null and not StoryScene.busy(w) and w.get("launching") != true and WalkOpening._input_on()
+	await _until(landed, 90.0, "Lumi has the controls")
 
 
 func _title() -> void:

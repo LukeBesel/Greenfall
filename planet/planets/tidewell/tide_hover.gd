@@ -144,7 +144,7 @@ func _collect_robots() -> void:
 		return
 	for rb: Node in fl.robots():
 		var vis: Object = rb.get("visual")
-		var floaty: bool = vis != null and (bool(vis.get("hover")) or bool(vis.get("floats")))
+		var floaty: bool = vis != null and (vis.get("hover") == true or vis.get("floats") == true)
 		if floaty or (rb.has_method("role") and str(rb.role()) == "skim"):
 			_robot_wakes.append(rb)
 

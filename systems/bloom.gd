@@ -393,7 +393,7 @@ func play_finale(force: bool = false) -> void:
 	if Homeward.ends_here() and not force:
 		_finale_pending = false
 		return
-	if world == null or (world.has_method("any_modal_open") and world.any_modal_open()) or bool(world.get("launching")) or _busy_story():
+	if world == null or (world.has_method("any_modal_open") and world.any_modal_open()) or world.get("launching") == true or _busy_story():
 		_finale_pending = not Homeward.ends_here()  # [end] there the director asks again once Lumi is home and it is quiet
 		return
 	_finale_pending = false

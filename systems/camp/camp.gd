@@ -418,7 +418,8 @@ func _apply_builds() -> void:
 ## Whether the slice's own ruin pass would show this bit (hub level 2+, or Old Town).
 func _was_shown(k: String) -> bool:
 	var hub: Hub = world.get("hub") as Hub
-	var ruined: bool = (hub.level if hub else 1) <= 1 and int(world.get("hub_index")) != 0
+	var index: Variant = world.get("hub_index")
+	var ruined: bool = (hub.level if hub else 1) <= 1 and index != null and int(index) != 0
 	return not (ruined and k in ["side", "lamp", "bulb", "street_light"])
 
 

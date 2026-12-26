@@ -608,7 +608,7 @@ func _cab_side() -> Vector3:
 
 func _hopping() -> bool:
 	var sites: OrbitSites = OrbitSites.of(world)
-	return bool(world.get("launching")) or (sites != null and sites.hop != null and sites.hop.flying)
+	return world.get("launching") == true or (sites != null and sites.hop != null and sites.hop.flying)
 
 
 # --- What comes next ----------------------------------------------------------------------------------

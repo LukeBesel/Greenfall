@@ -58,7 +58,7 @@ func reason(at: Vector3 = Vector3.INF) -> String:
 		return tr("You are riding it.")
 	if flying or _wait > 0.0:
 		return tr("The hover-sled is on its way.")
-	if sites.hop != null and sites.hop.flying or bool(sites.so.w.get("launching")) or lumi.cine_hold:
+	if sites.hop != null and sites.hop.flying or sites.so.w.get("launching") == true or lumi.cine_hold:
 		return tr("Not now.")
 	var want: Vector3 = lumi.global_position if at == Vector3.INF else at
 	if sled.global_position.distance_to(want) < float(cfg().get("min_m", 12.0)):

@@ -228,7 +228,7 @@ func _first_page() -> String:
 ## Nothing else has the screen, and Lumi is not in the air.
 func can_open() -> bool:
 	var so := _so()
-	if is_open or so == null or so.layers == null or so.any_screen_open() or bool(world.get("launching")):
+	if is_open or so == null or so.layers == null or so.any_screen_open() or world.get("launching") == true:
 		return false
 	var late := LateDirector.of(world)
 	if late and late.placer and late.placer.is_open:

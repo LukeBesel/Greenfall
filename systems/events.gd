@@ -224,7 +224,7 @@ func _paused() -> bool:
 	# the crew and the Bay stand still; a saved event keeps its time left and none starts.
 	if Loader.active:
 		return true
-	if bool(world.get("launching")):
+	if world.get("launching") == true:
 		return true
 	if StoryScene.busy(world):  # a story film: an event ran out unseen behind the ending
 		return true

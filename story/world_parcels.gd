@@ -216,7 +216,7 @@ func _process(delta: float) -> void:
 
 func tick(dt: float) -> void:
 	var sites: OrbitSites = OrbitSites.of(world)
-	if sites == null or sites.sm == null or sites.purpose == null or bool(world.get("launching")) or sites.hop.flying:
+	if sites == null or sites.sm == null or sites.purpose == null or world.get("launching") == true or sites.hop.flying:
 		offer = false
 		_landed = 0.0
 		return

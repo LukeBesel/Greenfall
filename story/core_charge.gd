@@ -248,7 +248,7 @@ func _quiet() -> bool:
 	var orb: Variant = world.get("orbit")
 	if orb is SliceOrbit and (orb as SliceOrbit).overlay_open() or StoryScene.juno_open(world):
 		return false
-	if bool(world.get("launching")):
+	if world.get("launching") == true:
 		return false
 	# Not during a rocket flight between bases: a beat's film took the camera with Lumi in the air,
 	# and he landed with his controls still held (all-bases walk, Stack Works -> Crane Court).

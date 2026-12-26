@@ -61,7 +61,7 @@ static func census(sm: SiteManager, i: int) -> void:
 static func run_dev(so: SliceOrbit) -> void:
 	var tree: SceneTree = so.w.get_tree()
 	await tree.create_timer(DevHooks.get_f("target-reach", 3.0)).timeout
-	while so.hub_frame == null or bool(so.w.get("building")):  # [v6qa] a slow load (busy box) outlasted the 3 s timer: hub_frame was still null
+	while so.hub_frame == null or so.w.get("building") == true:  # [v6qa] a slow load (busy box) outlasted the 3 s timer: hub_frame was still null
 		await tree.process_frame
 	var sm: SiteManager = so.globe.site_manager
 	SiteManager.probe_at_once = true  # [v15qa] see site_settled

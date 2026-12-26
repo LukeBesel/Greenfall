@@ -133,7 +133,7 @@ func _refresh() -> void:
 func _covered() -> bool:
 	var so := _so()
 	return so == null or get_tree().paused or so.any_modal_open() or so.overlay_open() or StoryScene.busy(world) \
-		or bool(world.get("launching")) or (so.sites != null and so.sites.hop != null and so.sites.hop.flying)
+		or world.get("launching") == true or (so.sites != null and so.sites.hop != null and so.sites.hop.flying)
 
 
 func _process(_delta: float) -> void:

@@ -1324,7 +1324,7 @@ func _arc(p: Patch) -> bool:
 	var os_: OrbitSites = OrbitSites.of(world)
 	if os_ == null or os_.sm == null or _exit_done:
 		return _exit_done
-	if os_.hop.flying or bool(world.get("launching")):
+	if os_.hop.flying or world.get("launching") == true:
 		return true
 	if not _far_picked_up and os_.purpose != null:  # a save made at a far base: carry on with that base
 		_far_wait += _dt
@@ -1718,7 +1718,7 @@ func _manage(p: Patch) -> void:
 
 ## [beat] The whole-game layer: frontier chores and rocket trips (tools/autoplay_campaign.gd).
 func _campaign(_p: Patch) -> void:
-	if bool(world.get("launching")):
+	if world.get("launching") == true:
 		return
 	var kid: String = AutoplayCampaign.frontier_kid(world)
 	if kid != "":

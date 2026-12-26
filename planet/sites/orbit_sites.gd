@@ -256,7 +256,7 @@ func _wire_survey() -> void:
 	picker.name = "RocketPicker"
 	so.w.add_child(picker)
 	picker.entries_fn = _picker_destinations
-	picker.blocker_fn = func() -> String: return tr("The rocket is in flight.") if hop.flying or bool(so.w.get("launching")) else ""
+	picker.blocker_fn = func() -> String: return tr("The rocket is in flight.") if hop.flying or so.w.get("launching") == true else ""
 	picker.planets_open = func() -> bool: return Homeward.system_open()
 	picker.open_planets = _open_planets
 	picker.home_ready = func() -> bool: return HomewardDirector.home_ready(so.w)
@@ -713,7 +713,7 @@ func launch_planet(target: int) -> bool:
 	var k: int = Homeward.PLANET_BASE - target
 	if k < 0 or k >= Homeward.planets().size() or k == Homeward.current_planet():
 		return false
-	if sm == null or hop.flying or bool(so.w.get("launching")) or not Homeward.first_launch_allowed(k):
+	if sm == null or hop.flying or so.w.get("launching") == true or not Homeward.first_launch_allowed(k):
 		return false
 	EndingWatch.leaving()  # before the pad save: nothing is written once the rocket is off
 	if not _begin_launch():
@@ -743,7 +743,7 @@ func launch_planet(target: int) -> bool:
 ## Prepare free play under the veil as the ship leaves the planet. No landing
 ## thud, controller rumble or climb-out should play over the ascent to the Cradle.
 func launch_home() -> bool:
-	if sm == null or hop.flying or Homecoming.playing or bool(so.w.get("launching")):
+	if sm == null or hop.flying or Homecoming.playing or so.w.get("launching") == true:
 		return false
 	# Preserve the manual last seed if the player quits during takeoff.
 	if not _begin_launch():
@@ -765,7 +765,7 @@ func launch_home() -> bool:
 func _arrive() -> void:
 	# OrbitSites attaches before the saved position, drive and camera
 	# are restored. Resolve those first, including a return to Verdance.
-	if bool(so.w.get("building")):
+	if so.w.get("building") == true:
 		await so.w.built
 	arriving_from_orbit = true
 	var ok: bool = await hop.arrive_with(sm, so.w.get("patch"), so.cam, so.globe.terrain, 0)
@@ -1034,7 +1034,7 @@ static func _pay_fare(fare: float) -> float:
 
 ## Rocket hop to hub i from the nearest one.
 func hop_to(i: int, passenger: Dictionary = {}) -> bool:
-	if sm == null or hop.flying or bool(so.w.get("launching")) or grounded():
+	if sm == null or hop.flying or so.w.get("launching") == true or grounded():
 		return false
 	var from_i: int = sm.nearest if sm.nearest >= 0 else 0
 	var to_i: int = clampi(i, 0, sm.sites.size() - 1)

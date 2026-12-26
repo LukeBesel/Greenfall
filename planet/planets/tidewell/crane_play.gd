@@ -418,7 +418,7 @@ func _process(delta: float) -> void:
 	if _beam != null:
 		_beam.rotation.y = _t * 0.5
 	if _aboard:
-		if bool(world.get("launching")) or lumi.global_position.distance_to(_crane.global_position) > 12.0:
+		if world.get("launching") == true or lumi.global_position.distance_to(_crane.global_position) > 12.0:
 			return _leave()
 		if _bot_t >= 0.0:
 			_bot_t += delta

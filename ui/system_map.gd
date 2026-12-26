@@ -1124,7 +1124,7 @@ func _hand_to_globe() -> void:
 		g.focus_on(world.planet_cell_at(world.patch.global_position))
 	g.closed.connect(func() -> void:
 		g.holder = holder
-		if world and is_instance_valid(world) and not bool(world.get("launching")):
+		if world and is_instance_valid(world) and world.get("launching") != true:
 			open_map(true), CONNECT_ONE_SHOT)
 
 

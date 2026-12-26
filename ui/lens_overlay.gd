@@ -60,7 +60,7 @@ func _draw_frame() -> void:
 
 
 func _process(_delta: float) -> void:
-	var on: bool = cam != null and bool(cam.get("lens_view"))  # [orbE]
+	var on: bool = cam != null and cam.get("lens_view") == true  # [orbE]
 	if on and not _root.visible:
 		_leave.set_template(tr("%s  close") % "{open_juno}")
 	_root.visible = on
