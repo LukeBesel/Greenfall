@@ -19377,6 +19377,86 @@ msgstr "Warum ist die Schornsteinbrücke so weit oben?"
 msgid "The chimneys wanted to hold hands."
 msgstr "Die Schornsteine wollten Händchen halten."
 
+#: data/banter.json:moments[place_verdance_2].beats[0].juno
+msgid "Tall enough for the Big Wheel?"
+msgstr "Bist du groß genug fürs Riesenrad?"
+
+#: data/banter.json:moments[place_verdance_2].beats[1].lumi
+msgid "If I hover."
+msgstr "Wenn ich schwebe."
+
+#: data/banter.json:moments[place_verdance_6].beats[0].lumi
+msgid "I outstared the Lighthouse."
+msgstr "Der Leuchtturm hat zuerst geblinzelt."
+
+#: data/banter.json:moments[place_verdance_6].beats[1].juno
+msgid "It gets paid to blink."
+msgstr "Dafür wird er bezahlt."
+
+#: data/banter.json:moments[place_ochre_1].beats[0].juno
+msgid "A tooth off the Bucket Wheel!"
+msgstr "Ein Zahn vom Schaufelrad!"
+
+#: data/banter.json:moments[place_ochre_1].beats[1].lumi
+msgid "Get a big pillow."
+msgstr "Hol ein großes Kissen."
+
+#: data/banter.json:moments[place_ochre_4].beats[0].lumi
+msgid "See me in the Sun Mirrors?"
+msgstr "Siehst du mich in den Sonnenspiegeln?"
+
+#: data/banter.json:moments[place_ochre_4].beats[1].juno
+msgid "Which one of you?"
+msgstr "Welchen von euch?"
+
+#: data/banter.json:moments[place_tidewell_1].beats[0].lumi
+msgid "A Quay Pump by the sea?"
+msgstr "Eine Kaipumpe am Meer?"
+
+#: data/banter.json:moments[place_tidewell_1].beats[1].juno
+msgid "In case we run out."
+msgstr "Falls uns das Wasser ausgeht."
+
+#: data/banter.json:moments[place_tidewell_11].beats[0].juno
+msgid "Is that the Far Crane?"
+msgstr "Das ist der Ferne Kran?"
+
+#: data/banter.json:moments[place_tidewell_11].beats[1].lumi
+msgid "It was."
+msgstr "Eben noch."
+
+#: data/banter.json:moments[place_rime_7].beats[0].juno
+msgid "Does the Last Snowcat bite?"
+msgstr "Beißt die Letzte Schneeraupe?"
+
+#: data/banter.json:moments[place_rime_7].beats[1].lumi
+msgid "Only tow ropes."
+msgstr "Nur Abschleppseile."
+
+#: data/banter.json:moments[place_rime_10].beats[0].lumi
+msgid "Mess Hall. Want a spoon?"
+msgstr "Kantine. Willst du einen Löffel?"
+
+#: data/banter.json:moments[place_rime_10].beats[1].juno
+msgid "I brought a pump."
+msgstr "Ich hab eine Pumpe dabei."
+
+#: data/banter.json:moments[place_anvil_17].beats[0].juno
+msgid "Where's the Roundhouse exit?"
+msgstr "Wo geht’s aus dem Ringlokschuppen raus?"
+
+#: data/banter.json:moments[place_anvil_17].beats[1].lumi
+msgid "It'll come round."
+msgstr "Der Ausgang kommt gleich vorbei."
+
+#: data/banter.json:moments[place_anvil_18].beats[0].lumi
+msgid "What grows in Pipe Orchard?"
+msgstr "Was wächst im Rohrgarten?"
+
+#: data/banter.json:moments[place_anvil_18].beats[1].juno
+msgid "Elbows."
+msgstr "Rohrbögen."
+
 #: data/bloom.json:milestones[first_meadow].desc
 msgid "25 Thriving hexes anywhere on Verdance."
 msgstr "25 blühende Hexfelder irgendwo auf Verdance."

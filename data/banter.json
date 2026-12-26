@@ -107,6 +107,16 @@
     {"id": "place_rime_5", "when": ["juno", "near_rime_5"], "react": true, "beats": [{"lumi": "The Borehole just swallowed a bolt."}, {"juno": "How deep is it?"}, {"lumi": "I'm still listening."}]},
     {"id": "place_rime_14", "when": ["juno", "near_rime_14"], "react": true, "beats": [{"juno": "The Weather Hut kept a log. Cold. Cold. Cold."}, {"lumi": "They could've used a stamp."}]},
     {"id": "place_anvil_11", "when": ["juno", "near_anvil_11"], "react": true, "beats": [{"lumi": "The Great Funnel would make a good hat."}, {"juno": "Until it rains."}]},
-    {"id": "place_anvil_14", "when": ["juno", "near_anvil_14"], "react": true, "beats": [{"lumi": "Why build the Flue Bridge so high up?"}, {"juno": "The chimneys wanted to hold hands."}]}
+    {"id": "place_anvil_14", "when": ["juno", "near_anvil_14"], "react": true, "beats": [{"lumi": "Why build the Flue Bridge so high up?"}, {"juno": "The chimneys wanted to hold hands."}]},
+    {"id": "place_verdance_2", "when": ["juno", "near_verdance_2"], "react": true, "beats": [{"juno": "Tall enough for the Big Wheel?"}, {"lumi": "If I hover."}]},
+    {"id": "place_verdance_6", "when": ["juno", "near_verdance_6"], "react": true, "beats": [{"lumi": "I outstared the Lighthouse."}, {"juno": "It gets paid to blink."}]},
+    {"id": "place_ochre_1", "when": ["juno", "near_ochre_1"], "react": true, "beats": [{"juno": "A tooth off the Bucket Wheel!"}, {"lumi": "Get a big pillow."}]},
+    {"id": "place_ochre_4", "when": ["juno", "near_ochre_4"], "react": true, "beats": [{"lumi": "See me in the Sun Mirrors?"}, {"juno": "Which one of you?"}]},
+    {"id": "place_tidewell_1", "when": ["juno", "near_tidewell_1"], "react": true, "beats": [{"lumi": "A Quay Pump by the sea?"}, {"juno": "In case we run out."}]},
+    {"id": "place_tidewell_11", "when": ["juno", "near_tidewell_11"], "react": true, "beats": [{"juno": "Is that the Far Crane?"}, {"lumi": "It was."}]},
+    {"id": "place_rime_7", "when": ["juno", "near_rime_7"], "react": true, "beats": [{"juno": "Does the Last Snowcat bite?"}, {"lumi": "Only tow ropes."}]},
+    {"id": "place_rime_10", "when": ["juno", "near_rime_10"], "react": true, "beats": [{"lumi": "Mess Hall. Want a spoon?"}, {"juno": "I brought a pump."}]},
+    {"id": "place_anvil_17", "when": ["juno", "near_anvil_17"], "react": true, "beats": [{"juno": "Where's the Roundhouse exit?"}, {"lumi": "It'll come round."}]},
+    {"id": "place_anvil_18", "when": ["juno", "near_anvil_18"], "react": true, "beats": [{"lumi": "What grows in Pipe Orchard?"}, {"juno": "Elbows."}]}
   ]
 }

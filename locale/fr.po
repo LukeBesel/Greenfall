@@ -19377,6 +19377,86 @@ msgstr "Pourquoi construire le pont des cheminées si haut ?"
 msgid "The chimneys wanted to hold hands."
 msgstr "Les cheminées voulaient se tenir la main."
 
+#: data/banter.json:moments[place_verdance_2].beats[0].juno
+msgid "Tall enough for the Big Wheel?"
+msgstr "T’es assez grand pour la Grande roue ?"
+
+#: data/banter.json:moments[place_verdance_2].beats[1].lumi
+msgid "If I hover."
+msgstr "Si je flotte, oui."
+
+#: data/banter.json:moments[place_verdance_6].beats[0].lumi
+msgid "I outstared the Lighthouse."
+msgstr "J’ai battu le Phare au jeu du regard."
+
+#: data/banter.json:moments[place_verdance_6].beats[1].juno
+msgid "It gets paid to blink."
+msgstr "On le paie pour cligner de l’œil."
+
+#: data/banter.json:moments[place_ochre_1].beats[0].juno
+msgid "A tooth off the Bucket Wheel!"
+msgstr "Une dent de la Roue à godets !"
+
+#: data/banter.json:moments[place_ochre_1].beats[1].lumi
+msgid "Get a big pillow."
+msgstr "Va chercher un gros oreiller."
+
+#: data/banter.json:moments[place_ochre_4].beats[0].lumi
+msgid "See me in the Sun Mirrors?"
+msgstr "Tu me vois dans les Miroirs solaires ?"
+
+#: data/banter.json:moments[place_ochre_4].beats[1].juno
+msgid "Which one of you?"
+msgstr "Lequel de vous ?"
+
+#: data/banter.json:moments[place_tidewell_1].beats[0].lumi
+msgid "A Quay Pump by the sea?"
+msgstr "Une Pompe du quai au bord de la mer ?"
+
+#: data/banter.json:moments[place_tidewell_1].beats[1].juno
+msgid "In case we run out."
+msgstr "Si jamais on manque d’eau."
+
+#: data/banter.json:moments[place_tidewell_11].beats[0].juno
+msgid "Is that the Far Crane?"
+msgstr "C’est ça, la Grue du large ?"
+
+#: data/banter.json:moments[place_tidewell_11].beats[1].lumi
+msgid "It was."
+msgstr "Avant qu’on arrive."
+
+#: data/banter.json:moments[place_rime_7].beats[0].juno
+msgid "Does the Last Snowcat bite?"
+msgstr "La Dernière chenillette mord ?"
+
+#: data/banter.json:moments[place_rime_7].beats[1].lumi
+msgid "Only tow ropes."
+msgstr "Juste les câbles de remorquage."
+
+#: data/banter.json:moments[place_rime_10].beats[0].lumi
+msgid "Mess Hall. Want a spoon?"
+msgstr "Le Réfectoire. Une cuillère ?"
+
+#: data/banter.json:moments[place_rime_10].beats[1].juno
+msgid "I brought a pump."
+msgstr "J’ai pris une pompe."
+
+#: data/banter.json:moments[place_anvil_17].beats[0].juno
+msgid "Where's the Roundhouse exit?"
+msgstr "La sortie de la Rotonde, c’est où ?"
+
+#: data/banter.json:moments[place_anvil_17].beats[1].lumi
+msgid "It'll come round."
+msgstr "Elle va repasser."
+
+#: data/banter.json:moments[place_anvil_18].beats[0].lumi
+msgid "What grows in Pipe Orchard?"
+msgstr "Que pousse-t-il au Verger de Tuyaux ?"
+
+#: data/banter.json:moments[place_anvil_18].beats[1].juno
+msgid "Elbows."
+msgstr "Des coudes."
+
 #: data/bloom.json:milestones[first_meadow].desc
 msgid "25 Thriving hexes anywhere on Verdance."
 msgstr "25 hexagones florissants n'importe où sur Verdance."

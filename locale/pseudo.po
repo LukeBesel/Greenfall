@@ -19374,6 +19374,86 @@ msgstr "[Ŵĥý bûîļð ţĥé Fļûé Bŕîðĝé šô ĥîĝĥ ûþ? ~~~~~~~
 msgid "The chimneys wanted to hold hands."
 msgstr "[Ţĥé çĥîmñéýš ŵàñţéð ţô ĥôļð ĥàñðš. ~~~~~~~~~]"
 
+#: data/banter.json:moments[place_verdance_2].beats[0].juno
+msgid "Tall enough for the Big Wheel?"
+msgstr "[Ţàļļ éñôûĝĥ ƒôŕ ţĥé Bîĝ Ŵĥééļ? ~~~~~~~]"
+
+#: data/banter.json:moments[place_verdance_2].beats[1].lumi
+msgid "If I hover."
+msgstr "[Îƒ Î ĥôvéŕ. ~]"
+
+#: data/banter.json:moments[place_verdance_6].beats[0].lumi
+msgid "I outstared the Lighthouse."
+msgstr "[Î ôûţšţàŕéð ţĥé Ļîĝĥţĥôûšé. ~~~~~~]"
+
+#: data/banter.json:moments[place_verdance_6].beats[1].juno
+msgid "It gets paid to blink."
+msgstr "[Îţ ĝéţš þàîð ţô bļîñķ. ~~~~~]"
+
+#: data/banter.json:moments[place_ochre_1].beats[0].juno
+msgid "A tooth off the Bucket Wheel!"
+msgstr "[À ţôôţĥ ôƒƒ ţĥé Bûçķéţ Ŵĥééļ! ~~~~~~~]"
+
+#: data/banter.json:moments[place_ochre_1].beats[1].lumi
+msgid "Get a big pillow."
+msgstr "[Ĝéţ à bîĝ þîļļôŵ. ~~~]"
+
+#: data/banter.json:moments[place_ochre_4].beats[0].lumi
+msgid "See me in the Sun Mirrors?"
+msgstr "[Šéé mé îñ ţĥé Šûñ Mîŕŕôŕš? ~~~~~~]"
+
+#: data/banter.json:moments[place_ochre_4].beats[1].juno
+msgid "Which one of you?"
+msgstr "[Ŵĥîçĥ ôñé ôƒ ýôû? ~~~]"
+
+#: data/banter.json:moments[place_tidewell_1].beats[0].lumi
+msgid "A Quay Pump by the sea?"
+msgstr "[À Qûàý Þûmþ bý ţĥé šéà? ~~~~~]"
+
+#: data/banter.json:moments[place_tidewell_1].beats[1].juno
+msgid "In case we run out."
+msgstr "[Îñ çàšé ŵé ŕûñ ôûţ. ~~~~]"
+
+#: data/banter.json:moments[place_tidewell_11].beats[0].juno
+msgid "Is that the Far Crane?"
+msgstr "[Îš ţĥàţ ţĥé Fàŕ Çŕàñé? ~~~~~]"
+
+#: data/banter.json:moments[place_tidewell_11].beats[1].lumi
+msgid "It was."
+msgstr "[Îţ ŵàš. ~]"
+
+#: data/banter.json:moments[place_rime_7].beats[0].juno
+msgid "Does the Last Snowcat bite?"
+msgstr "[Ðôéš ţĥé Ļàšţ Šñôŵçàţ bîţé? ~~~~~~]"
+
+#: data/banter.json:moments[place_rime_7].beats[1].lumi
+msgid "Only tow ropes."
+msgstr "[Ôñļý ţôŵ ŕôþéš. ~~]"
+
+#: data/banter.json:moments[place_rime_10].beats[0].lumi
+msgid "Mess Hall. Want a spoon?"
+msgstr "[Méšš Ĥàļļ. Ŵàñţ à šþôôñ? ~~~~~]"
+
+#: data/banter.json:moments[place_rime_10].beats[1].juno
+msgid "I brought a pump."
+msgstr "[Î bŕôûĝĥţ à þûmþ. ~~~]"
+
+#: data/banter.json:moments[place_anvil_17].beats[0].juno
+msgid "Where's the Roundhouse exit?"
+msgstr "[Ŵĥéŕé'š ţĥé Ŕôûñðĥôûšé éxîţ? ~~~~~~~]"
+
+#: data/banter.json:moments[place_anvil_17].beats[1].lumi
+msgid "It'll come round."
+msgstr "[Îţ'ļļ çômé ŕôûñð. ~~~]"
+
+#: data/banter.json:moments[place_anvil_18].beats[0].lumi
+msgid "What grows in Pipe Orchard?"
+msgstr "[Ŵĥàţ ĝŕôŵš îñ Þîþé Ôŕçĥàŕð? ~~~~~~]"
+
+#: data/banter.json:moments[place_anvil_18].beats[1].juno
+msgid "Elbows."
+msgstr "[Éļbôŵš. ~]"
+
 #: data/bloom.json:milestones[first_meadow].desc
 msgid "25 Thriving hexes anywhere on Verdance."
 msgstr "[25 Ţĥŕîvîñĝ ĥéxéš àñýŵĥéŕé ôñ Véŕðàñçé. ~~~~~~~~~~~]"

@@ -19343,6 +19343,86 @@ msgstr "烟囱桥为什么架得那么高？"
 msgid "The chimneys wanted to hold hands."
 msgstr "两根烟囱想牵手。"
 
+#: data/banter.json:moments[place_verdance_2].beats[0].juno
+msgid "Tall enough for the Big Wheel?"
+msgstr "你够高，能坐摩天轮吗？"
+
+#: data/banter.json:moments[place_verdance_2].beats[1].lumi
+msgid "If I hover."
+msgstr "浮起来就够了。"
+
+#: data/banter.json:moments[place_verdance_6].beats[0].lumi
+msgid "I outstared the Lighthouse."
+msgstr "比谁先眨眼，我赢了灯塔！"
+
+#: data/banter.json:moments[place_verdance_6].beats[1].juno
+msgid "It gets paid to blink."
+msgstr "人家就靠眨眼吃饭。"
+
+#: data/banter.json:moments[place_ochre_1].beats[0].juno
+msgid "A tooth off the Bucket Wheel!"
+msgstr "斗轮掉了一颗牙！"
+
+#: data/banter.json:moments[place_ochre_1].beats[1].lumi
+msgid "Get a big pillow."
+msgstr "快拿大枕头来。"
+
+#: data/banter.json:moments[place_ochre_4].beats[0].lumi
+msgid "See me in the Sun Mirrors?"
+msgstr "聚光镜里能看到我吗？"
+
+#: data/banter.json:moments[place_ochre_4].beats[1].juno
+msgid "Which one of you?"
+msgstr "你说哪个你？"
+
+#: data/banter.json:moments[place_tidewell_1].beats[0].lumi
+msgid "A Quay Pump by the sea?"
+msgstr "海边还要码头水泵？"
+
+#: data/banter.json:moments[place_tidewell_1].beats[1].juno
+msgid "In case we run out."
+msgstr "万一水用完了呢。"
+
+#: data/banter.json:moments[place_tidewell_11].beats[0].juno
+msgid "Is that the Far Crane?"
+msgstr "那就是远海起重机？"
+
+#: data/banter.json:moments[place_tidewell_11].beats[1].lumi
+msgid "It was."
+msgstr "刚才还挺远。"
+
+#: data/banter.json:moments[place_rime_7].beats[0].juno
+msgid "Does the Last Snowcat bite?"
+msgstr "最后的雪地车会咬人吗？"
+
+#: data/banter.json:moments[place_rime_7].beats[1].lumi
+msgid "Only tow ropes."
+msgstr "只咬拖车绳。"
+
+#: data/banter.json:moments[place_rime_10].beats[0].lumi
+msgid "Mess Hall. Want a spoon?"
+msgstr "到食堂了。要勺子吗？"
+
+#: data/banter.json:moments[place_rime_10].beats[1].juno
+msgid "I brought a pump."
+msgstr "我带了水泵。"
+
+#: data/banter.json:moments[place_anvil_17].beats[0].juno
+msgid "Where's the Roundhouse exit?"
+msgstr "机车库的出口在哪儿？"
+
+#: data/banter.json:moments[place_anvil_17].beats[1].lumi
+msgid "It'll come round."
+msgstr "等会儿就转过来了。"
+
+#: data/banter.json:moments[place_anvil_18].beats[0].lumi
+msgid "What grows in Pipe Orchard?"
+msgstr "管道果园里长什么？"
+
+#: data/banter.json:moments[place_anvil_18].beats[1].juno
+msgid "Elbows."
+msgstr "弯头。"
+
 #: data/bloom.json:milestones[first_meadow].desc
 msgid "25 Thriving hexes anywhere on Verdance."
 msgstr "Verdance 上任意地方的 25 个繁茂六角格。"
