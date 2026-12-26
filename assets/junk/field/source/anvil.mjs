@@ -67,8 +67,66 @@ function crucible(m) {
   m.stamp([-52,202,-206],57,36,ink.tag,pale,[0,192,0]);
 }
 
+function castingFlask(m) {
+  // Lower half of an old two-part wooden sand mould. The pattern left a
+  // double boss and a narrow gate. One end is crumbling away by the riser.
+  if(m.far) {
+    m.box([0,72,0],[646,144,432],wood);
+    m.box([0,140,0],[593,36,351],sand);
+    for (const s of pair)m.drum([s*148,156,0],93,16,6,coke);
+    m.box([0,152,0],[317,19,71],slag);
+    return;
+  }
+  m.box([0,69,0],[584,123,356],oak);
+  for (const s of pair) {
+    m.box([s*305,81,0],[42,162,389],wood);
+    m.box([0,82,s*192],[664,152,41],s===1?pine:wood);
+    if(m.mid) {
+      m.stamp([0,160,s*192],493,27,ink.wood,pine,top);
+      m.box([s*332,89,0],[41,81,146],enamel);
+      m.box([s*355,107,0],[78,28,143],iron);
+      m.box([s*383,94,0],[32,38,165],bay);
+      for(const j of pair) {
+        m.box([s*261,85,j*208],[47,162,25],iron);
+        m.box([s*266,161,j*175],[51,19,90],steel);
+        m.stamp([s*266,172,j*192],29,27,ink.bolt,iron,top);
+      }
+    } else {
+      m.box([s*348,108,0],[91,51,164],enamel);
+      m.box([s*272,84,0],[45,161,440],iron);
+    }
+  }
+  m.box([0,134,0],[574,24,349],sand);
+  // The casting is still stuck in its runners, one side sheared under the feed.
+  const n=m.low?7:m.near?9:7;
+  for(const s of pair){
+    const r=s<0?82:99;
+    if (m.low)m.drum([s*148,146,0],r,32,n,slag,[],iron);
+    else m.turn([s*148,139,0],[[0,r+9],[24,r-7],[23,r*.62],
+      [36,r*.55],[38,r*.28],[17,r*.26]],n,[stain,iron,steel,burn,dark],[],slag);
+  }
+  m.box([-8,149,0],[217,19,61],iron);
+  m.box([-11,150,-84],[38,16,136],slag);
+  if(m.low)return;
+  m.drum([-9,154,-126],39,31,7,oxide,[],coke);
+  m.box([42,81,212],[144,85,16],blue,0,[0,0,-5]);
+  m.stamp([42,81,221],127,68,ink.tag,pale,[0,0,-5]);
+  if(!m.near)return;
+  for (const s of pair) {
+    m.box([s*312,166,76],[59,36,61],steel);
+    m.drum([s*311,190,77],17,49,6,iron,[],cut);
+    m.box([s*139,94,-211],[119,33,15],red,0,[0,0,-14]);
+  }
+  for(const [x,z,r] of [[-229,102,37],[-195,124,33],[-254,141,23],[-157,132,19]]){
+    m.turn([x,141,z],[[0,r],[23,r*.61]],5,fire,[6,x,11],sand);
+  }
+  m.beam([-205,162,167],[-127,137,74],23,9,oak);
+  m.box([197,151,-131],[115,20,26],pine,0,[0,-16,0]);
+}
+
 const parts={
-  anvil_crucible: crucible
+  anvil_crucible: crucible,
+  anvil_flask: castingFlask
 };
 
 const pack = models(parts);

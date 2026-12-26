@@ -4,5 +4,11 @@
       "field_model": "anvil_crucible",
       "field_lie": 0
     }
+  ],
+  "wooden_crate_02": [
+    {
+      "field_model": "anvil_flask",
+      "field_lie": 0
+    }
   ]
 }
