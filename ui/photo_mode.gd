@@ -847,20 +847,20 @@ func camera() -> Camera3D:
 
 
 func capture() -> String:
-	if not is_open or _capturing or _sv == null:
+	if not is_open or _capturing or not is_instance_valid(_sv):
 		return ""
 	_capturing = true
+	var view: int = _sv.get_instance_id()
 	var mult: int = 2 if int(values["res"]) == 1 else 1
 	var base: Vector2i = _base_size()
 	if mult != 1:
 		_sv.size = base * mult
 		for i: int in 8:  # let TAA / reprojection settle at the new size
 			await _frame()
-			if not is_open:
+			if not _same_view(view):
 				return ""
 	await _frame()
-	if not is_open or _sv == null:
-		_capturing = false
+	if not _same_view(view):
 		return ""
 	var img: Image = null if DisplayServer.get_name() == "headless" else _sv.get_texture().get_image()
 	if mult != 1:
@@ -892,6 +892,12 @@ func capture() -> String:
 	toast(tr("Saved  %s  (%dx%d)") % [abs_path, img.get_width(), img.get_height()])
 	captured.emit(abs_path)
 	return abs_path
+
+
+## A close and another open can happen within the same frame. The new shot owns its own lock.
+func _same_view(view: int) -> bool:
+	return is_open and is_instance_valid(_sv) and _sv.get_instance_id() == view \
+		and _sv.is_inside_tree() and not _sv.is_queued_for_deletion()
 
 
 func _frame() -> void:
