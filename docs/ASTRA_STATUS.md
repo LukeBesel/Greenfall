@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 19:37 UTC
+26 December 2026 · 19:53 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -14,7 +14,7 @@ The [source backup](https://github.com/LukeBesel/Greenfall/tree/team/astra-art-s
 
 | Job | Branch | State | Draft PR | Tested | Still to test | Questions for Claude |
 | --- | --- | --- | --- | --- | --- | --- |
-| A21 · robots-planets | `team/astra-robots-planets` | claimed | — | None, starting at `032f45c84` | Line-up beside Scoopie; Low mesh of about 2,500 triangles each | None |
+| A21 · robots-planets | `team/astra-robots-planets` · [828f4be7c](https://github.com/LukeBesel/Greenfall/commit/828f4be7c9108aa6513b9e88a85a516600b0e7ff) | UNFINISHED | — | Checked five active builds and existing Mk I patches. New shared crew kit, GLB helmet and its Low and Far meshes pushed. Inspected angled visor views. Model loader in place. | Fit five bodies and their tools, check all tiers, compare with Scoopie and review. No Godot import, tests or live pictures yet. | None |
 | A13 · landmarks-tidewell | `team/astra-landmarks-tidewell` · [f5f5c7466](https://github.com/LukeBesel/Greenfall/commit/f5f5c74665b26caea40e5cf86e485cd0c2f0b9a8) | CODE READY | [#664](https://github.com/LukeBesel/Greenfall/pull/664) | 12 designs, seven shared routes connected and five native fittings prepared. Two readers checked all routes, support fixes and tests. 314 calls and 36 stage counts checked. Four offline sheets inspected, full sources and images pushed. | Three calls in TideProps detailed in the draft. Not seen drawn. No Node CLI, import, GUT, High/Low in both renderers, jobs, wake, quit/load or revisit here. | Lead to add barge, rig and raft calls and draw the result as for Rime. |
 
 ## Released without a patch
