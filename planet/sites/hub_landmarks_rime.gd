@@ -76,6 +76,9 @@ static func dress(site: RimeHubSite, fixed: KitMesh.Builder, frozen: KitMesh.Bui
 		"hub_shaft":
 			m.axes = Basis.IDENTITY
 			_shaft(m)
+		"hub_ferry":
+			m.axes = Basis.IDENTITY
+			_ferry(m)
 
 
 ## Camp Mast. Two directional arrays fold at their clevises in a whiteout.
@@ -461,3 +464,34 @@ static func _shaft(m: Mount) -> void:
 	m.pipe(m.awake, "lamp_warm", Vector3(2.81, 13.01, 0.275), Vector3(2.81, 13.01, 0.355), 0.132, 14)
 	m.box(m.frozen, "snow", Vector3(4.19, 15.651, 0.122), Vector3(2.85, 0.149, 0.24), Vector3(0, 0, 32))
 	m.box(m.future, "cream", Vector3(2.81, 12.12, -0.26), Vector3(0.33, 0.85, 0.34))
+
+
+## Ferry Lantern. Twin foghorns and a diamond daymark face the ice crossing, away from the ladder.
+static func _ferry(m: Mount) -> void:
+	m.pipe(m.fixed, "navy", Vector3(-2.62, 7.16, -0.14), Vector3(2.62, 7.16, -0.14), 0.13)
+	m.pipe(m.fixed, "steel", Vector3(0, 5.68, 0), Vector3(0, 6.05, 0), 0.73, 16)
+	m.pipe(m.fixed, "steel", Vector3(-0.49, 5.86, -0.22), Vector3(-2.32, 7.18, -0.16), 0.074, 6)
+	m.box(m.fixed, "navy", Vector3(-2.23, 7.37, -0.13), Vector3(0.53, 0.42, 0.56))
+	m.pipe(m.fixed, "dark", Vector3(-2.4015, 7.69, -0.5278), Vector3(-2.077, 7.69, 0.4708), 0.289, 10)
+	m.pipe(m.fixed, "ledger", Vector3(-2.4454, 7.69, -0.6629), Vector3(-2.3712, 7.69, -0.4346), 0.398, 14)
+	m.pipe(m.fixed, "navy", Vector3(-2.4825, 7.69, -0.777), Vector3(-2.4374, 7.69, -0.6382), 0.492, 14)
+	m.pipe(m.fixed, "cream", Vector3(-2.5166, 7.69, -0.8821), Vector3(-2.473, 7.69, -0.748), 0.627, 14)
+	m.pipe(m.fixed, "dark", Vector3(-2.5219, 7.69, -0.8983), Vector3(-2.5098, 7.69, -0.8612), 0.515, 14)
+	m.pipe(m.fixed, "steel", Vector3(-2.5296, 7.69, -0.922), Vector3(-2.5151, 7.69, -0.8773), 0.094)
+	m.box(m.frozen, "snow", Vector3(-2.2733, 8.027, -0.1331), Vector3(0.43, 0.16, 0.64), Vector3(0, 18, 0))
+	m.pipe(m.future, "cream", Vector3(-2.1341, 7.69, 0.2953), Vector3(-2.0849, 7.69, 0.4465), 0.317, 12)
+	m.pipe(m.fixed, "steel", Vector3(0.49, 5.86, -0.22), Vector3(2.32, 7.18, -0.16), 0.074, 6)
+	m.box(m.fixed, "navy", Vector3(2.23, 7.37, -0.13), Vector3(0.53, 0.42, 0.56))
+	m.pipe(m.fixed, "dark", Vector3(2.4015, 7.69, -0.5278), Vector3(2.077, 7.69, 0.4708), 0.289, 10)
+	m.pipe(m.fixed, "ledger", Vector3(2.4454, 7.69, -0.6629), Vector3(2.3712, 7.69, -0.4346), 0.3264, 14)
+	m.pipe(m.fixed, "navy", Vector3(2.4825, 7.69, -0.777), Vector3(2.4374, 7.69, -0.6382), 0.4034, 14)
+	m.pipe(m.fixed, "cream", Vector3(2.5166, 7.69, -0.8821), Vector3(2.473, 7.69, -0.748), 0.5141, 14)
+	m.pipe(m.fixed, "dark", Vector3(2.5219, 7.69, -0.8983), Vector3(2.5098, 7.69, -0.8612), 0.4223, 14)
+	m.pipe(m.fixed, "steel", Vector3(2.5296, 7.69, -0.922), Vector3(2.5151, 7.69, -0.8773), 0.0771)
+	m.box(m.frozen, "snow", Vector3(2.2733, 8.027, -0.1331), Vector3(0.43, 0.16, 0.64), Vector3(0, -18, 0))
+	m.pipe(m.future, "cream", Vector3(2.1341, 7.69, 0.2953), Vector3(2.0849, 7.69, 0.4465), 0.317, 12)
+	m.box(m.fixed, "cream", Vector3(0, 5.31, -0.69), Vector3(2.04, 2.04, 0.17), Vector3(0, 0, 45))
+	m.box(m.fixed, "red", Vector3(0, 5.31, -0.796), Vector3(1.78, 1.78, 0.09), Vector3(0, 0, 45))
+	m.box(m.fixed, "cream", Vector3(0, 5.31, -0.852), Vector3(0.545, 1.69, 0.071))
+	m.pipe(m.fixed, "navy", Vector3(0, 5.31, -0.9925), Vector3(0, 5.31, -0.8475), 0.28, 12)
+	m.pipe(m.awake, "lamp_warm", Vector3(0, 5.31, -1.029), Vector3(0, 5.31, -0.961), 0.17, 12)
