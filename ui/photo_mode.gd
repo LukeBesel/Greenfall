@@ -221,7 +221,7 @@ func close() -> void:
 		_ui = null
 	_panel = null
 	tree.paused = _snap.get("paused", false)
-	Input.mouse_mode = _snap.get("mouse", Input.MOUSE_MODE_VISIBLE)
+	InputGuard.give_back(_snap.get("mouse", Input.MOUSE_MODE_VISIBLE))
 	if world and world.has_method("_on_modal_closed") and not tree.paused:
 		world.call("_on_modal_closed")
 	Audio.play("click", 0.9, -8.0)

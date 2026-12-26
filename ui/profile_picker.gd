@@ -411,7 +411,7 @@ func _recover(n: int) -> void:
 	for c: Dictionary in _recoverable():
 		var k := Homeward.planet_index(str(c["planet"]))
 		var f: Dictionary = c["facts"]
-		var when := Time.get_datetime_string_from_unix_time(int(f.get("saved_unix", 0.0)), true)
+		var when := Time.get_datetime_string_from_unix_time(L10nFmt.local_unix(float(f.get("saved_unix", 0.0))), true)
 		var text := tr("%s · saved %s · played %s") % [Homeward.planet_name(k), when, ProfileSlots.hours(float(f.get("time_played", 0.0)))]
 		if c["status"] == "tie":
 			text += "  " + tr("(another save claims this planet too)")

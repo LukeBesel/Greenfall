@@ -438,7 +438,7 @@ func _build_album() -> void:
 		else:
 			tr_.free()
 			right.add_child(_wrap(tr("No picture yet"), 15, UITheme.MUTED))
-		right.add_child(UITheme.label(Time.get_datetime_string_from_unix_time(int(float(p2.get("unix", 0.0))), true), 14, UITheme.MUTED))
+		right.add_child(UITheme.label(Time.get_datetime_string_from_unix_time(L10nFmt.local_unix(float(p2.get("unix", 0.0))), true), 14, UITheme.MUTED))
 		return
 	if _album_hub < 0:
 		right.add_child(_wrap(tr("No pictures yet."), 15, UITheme.MUTED))

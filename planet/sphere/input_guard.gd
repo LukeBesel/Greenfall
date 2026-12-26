@@ -94,11 +94,33 @@ func settling() -> bool:
 	return _settle_frames > 0 or Time.get_ticks_msec() < _settle_until_ms
 
 
+## Takes the mouse for the game: at the end of a load, or when a screen closes. Behind another window it
+## only asks (the pointer is hidden over the game, not held) and gets it once the window is in front:
+## Windows would pull the pointer out of the program the player is using and lock it into the game's
+## window. A screen that opens meanwhile shows the pointer, and that takes the request back.
+static func capture() -> void:
+	Input.mouse_mode = mode_for(DisplayServer.get_name() == "headless" or DisplayServer.window_is_focused())
+
+
+## A box or screen that remembered the mouse when it opened gives it back as it was.
+static func give_back(was: Input.MouseMode) -> void:
+	if was == Input.MOUSE_MODE_CAPTURED:
+		capture()
+	else:
+		Input.mouse_mode = was
+
+
+static func mode_for(in_front: bool) -> Input.MouseMode:
+	return Input.MOUSE_MODE_CAPTURED if in_front else Input.MOUSE_MODE_HIDDEN
+
+
 func _captured() -> bool:
 	return captured_override or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
 
 
 func _check_mode() -> void:
+	if Input.mouse_mode == Input.MOUSE_MODE_HIDDEN:
+		capture()  # asked for behind another window
 	var m: int = Input.mouse_mode
 	if m != _last_mode:
 		if m == Input.MOUSE_MODE_CAPTURED:

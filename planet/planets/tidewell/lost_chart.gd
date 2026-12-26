@@ -214,7 +214,7 @@ func pin_at() -> Vector2:
 
 func _give_back() -> void:
 	HoloFrame.show_hud(_hidden_hud)
-	Input.mouse_mode = _was_mouse
+	InputGuard.give_back(_was_mouse)
 	if is_inside_tree():
 		get_tree().paused = _was_paused
 
@@ -328,7 +328,7 @@ func _enter(state: int) -> void:
 			Sounds.play("chart_ruler", Audio.material_sound("wood"), 1.1, -16.0)
 		MARKING:
 			_hint.set_template(tr("{@move}[k]  or mouse[/k]   move the dividers        {interact}   mark the spot        {ui_cancel}   later"))
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			InputGuard.capture()
 		SETTLING:
 			_plate.visible = false
 			_hint.set_template("")

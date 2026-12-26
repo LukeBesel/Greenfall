@@ -115,7 +115,7 @@ func answer(i: int) -> void:
 	Audio.play("click", 1.0, -6.0)
 	if _hold:
 		get_tree().paused = _was_paused
-	Input.mouse_mode = _was_mouse
+	InputGuard.give_back(_was_mouse)
 	if is_instance_valid(_was_focus) and _was_focus.is_visible_in_tree():
 		_was_focus.grab_focus()
 	chosen.emit(i)

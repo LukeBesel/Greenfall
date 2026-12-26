@@ -595,4 +595,7 @@ func on_view(so: Node) -> void:
 	var w: Node = so.get("w")
 	if cam == null or w.get("bot") or DisplayServer.get_name() == "headless":
 		return
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if cam.view == "command" else Input.MOUSE_MODE_CAPTURED
+	if cam.view == "command":
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	else:
+		InputGuard.capture()

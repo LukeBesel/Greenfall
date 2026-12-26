@@ -10,6 +10,11 @@ static func _t(msg: String, ctx: String = "") -> String:
 	return TranslationServer.translate(msg, ctx)
 
 
+## A moment kept as unix time (UTC), moved to this computer's time zone: for Time.get_date/datetime_string_from_unix_time().
+static func local_unix(unix: float) -> int:
+	return int(unix) + int(Time.get_time_zone_from_system().get("bias", 0)) * 60
+
+
 ## "+N <currency>" for a reward dictionary key. [money] Only cubes, parts and seeds exist; a legacy
 ## id (bolts, data, ...) is shown as the currency it pays now, converted at its rate.
 ## [planets-money] Cubes are counted in planet `planet`'s money ("" = the current planet).

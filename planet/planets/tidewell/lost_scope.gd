@@ -259,7 +259,7 @@ func _ready() -> void:
 	_show_words(0.0)
 	StoryScene.set_input(_world, false)
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		InputGuard.capture()
 	Sounds.play("glass_open", "whoosh", 1.3, -14.0)
 
 

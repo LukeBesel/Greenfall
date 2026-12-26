@@ -119,14 +119,14 @@ func _through(e: VerdanceEnding, to_map: bool = false) -> Dictionary:
 
 
 ## The game has the screen back: not paused, Lumi's controls on, and the pointer matched to the
-## view since `syncs_before` (with a window: really captured).
+## view since `syncs_before` (with a window: really captured, or asked for behind another one).
 func _assert_handed_back(syncs_before: int, what: String) -> void:
 	assert_false(get_tree().paused, "%s: the game runs again" % what)
 	assert_true(((_world.get("patch") as Patch).input as PlayerInput).enabled, "%s: Lumi's controls are back" % what)
 	assert_true(_so().cam.input_enabled, "%s: the camera is back" % what)
 	assert_gt(_so().crews.view_syncs, syncs_before, "%s: the pointer was given back to the camera (OrbitCrews.on_view ran)" % what)
 	if _real():
-		assert_eq(Input.mouse_mode, Input.MOUSE_MODE_CAPTURED, "%s: the mouse is the camera's again" % what)
+		assert_eq(Input.mouse_mode, InputGuard.mode_for(DisplayServer.window_is_focused()), "%s: the mouse is the camera's again" % what)
 
 
 func test_the_cradle_ending_resumed_at_the_numbers_gives_the_pointer_back() -> void:
@@ -212,6 +212,6 @@ func test_closing_the_locker_gives_the_pointer_back() -> void:
 	assert_false(get_tree().paused, "the game runs again")
 	assert_gt(_so().crews.view_syncs, before, "the pointer was given back to the camera (OrbitCrews.on_view ran)")
 	if _real():
-		assert_eq(Input.mouse_mode, Input.MOUSE_MODE_CAPTURED, "the mouse is the camera's again")
+		assert_eq(Input.mouse_mode, InputGuard.mode_for(DisplayServer.window_is_focused()), "the mouse is the camera's again")
 	var id: int = cl.get_instance_id()  # (a lambda must not hold the layer: it is freed under it)
 	await _wait(func() -> bool: return not is_instance_id_valid(id), 5.0)

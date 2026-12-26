@@ -370,7 +370,7 @@ func build(p_world: Node3D) -> void:
 	if DevHooks.has("motion-shots"):
 		w.add_child(load("res://tools/motion_shots.gd").new())
 	if not w.get("bot") and DisplayServer.get_name() != "headless":
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		InputGuard.capture()
 	w.add_to_group("persist")
 	var g: OrbitPlanet = globe
 	print("[orbit] %s f=%d near ring: pieces=%d landmarks=%d mounds=%d" % [pid, g.grid.freq, g.field.piece_pos.size(), g.field.landmarks.size(), g.junk_view.mound_count()])

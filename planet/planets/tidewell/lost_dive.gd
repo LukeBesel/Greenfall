@@ -103,7 +103,7 @@ func open(world: Node, done: Array) -> void:
 	_hidden_hud = HoloFrame.hide_hud(get_tree(), layer)
 	get_tree().paused = true
 	_mouse_was = Input.mouse_mode
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	InputGuard.capture()
 	_aim = Vector2(2.6, 8.2)
 	_at = _aim
 	_drift = Vector2.ZERO
@@ -746,7 +746,7 @@ func _release() -> void:
 	_mats.clear()
 	_schools.clear()
 	HoloFrame.show_hud(_hidden_hud)
-	Input.mouse_mode = _mouse_was
+	InputGuard.give_back(_mouse_was)
 	_hear_water(false)
 	get_tree().paused = false
 

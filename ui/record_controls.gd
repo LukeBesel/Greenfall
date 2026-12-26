@@ -7,16 +7,25 @@ const ICE := UITheme.ICE
 const HONEY := UITheme.GOLD
 const WIDTH := 132.0
 const HEIGHT := 48.0
+const PLACES: Array[Key] = [KEY_BRACKETLEFT, KEY_BACKSLASH, KEY_BRACKETRIGHT]
 
 var latched := false
 var scratched := false
 var buttons: Array[Button] = []
+## The names of the keys for back, pause and next.
 var keys := ["[", "\\", "]"]
+## This keyboard types none of these signs without AltGr (German, French, Spanish), which key_step() must
+## leave alone: the three keys in the same places do it, under the names they have there.
+var by_place := false
 
 
 func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(WIDTH, HEIGHT)
+	var printed := PLACES.map(_key_name)
+	by_place = not printed.any(func(key: String) -> bool: return key in keys)
+	if by_place:
+		keys = printed
 	for step in [-1, 0, 1]:
 		var b := Button.new()
 		b.flat = true
@@ -61,11 +70,18 @@ func key_step(event: InputEvent) -> int:
 	if k.ctrl_pressed or k.meta_pressed or k.alt_pressed or k.shift_pressed:
 		return 2
 	var code := k.keycode if k.keycode != KEY_NONE else k.physical_keycode
+	if by_place and code not in [KEY_MEDIAPREVIOUS, KEY_MEDIAPLAY, KEY_MEDIANEXT]:
+		code = k.physical_keycode
 	match code:
 		KEY_BRACKETLEFT, KEY_MEDIAPREVIOUS: return -1
 		KEY_BACKSLASH, KEY_MEDIAPLAY: return 0
 		KEY_BRACKETRIGHT, KEY_MEDIANEXT: return 1
 	return 2
+
+
+## (Its own function: a test puts another keyboard here.)
+func _key_name(code: Key) -> String:
+	return KeyNames.label(Settings._key(code))
 
 
 func activate(step: int) -> bool:

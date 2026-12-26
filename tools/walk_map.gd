@@ -265,7 +265,7 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	var hud: Node = so.w.get("hud")
 	_check(hud == null or bool(hud.get("visible")), "the HUD is back")
 	if not headless and not so.w.get("bot"):
-		_check(Input.mouse_mode == Input.MOUSE_MODE_CAPTURED, "the mouse is the camera's again")
+		_check(Input.mouse_mode == InputGuard.mode_for(DisplayServer.window_is_focused()), "the mouse is the camera's again")
 	_check(is_equal_approx(so.cam.distance, dist0) and so.cam.lens_view == lens0, "the game's camera is as it was (%.2f m)" % so.cam.distance)
 	var stack: Node3D = p.get_node_or_null("Stack") as Node3D
 	_check(stack == null or stack.visible, "what Lumi carries shows again")

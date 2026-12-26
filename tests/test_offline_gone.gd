@@ -80,6 +80,7 @@ const CLOCK_READERS: Dictionary = {
 	"res://systems/extras/nursery.gd": "the date a robot retired",
 	"res://systems/pipeline_file.gd": "is the shader file on disk newer than the moment it was asked for",
 	"res://systems/remote_progress.gd": "the screenshot sample's 'last visit' stamp",
+	"res://systems/l10n_fmt.gd": "the time zone, for the date of a photo, an achievement and a save to recover",
 	"res://ui/main_menu.gd": "'last played' on the title screen",
 	"res://ui/photo_mode.gd": "a photo's file name",
 	"res://ui/telescope_view.gd": "'last visit N h ago' label",

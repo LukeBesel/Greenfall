@@ -6,7 +6,12 @@
 # the same. Exit 1 on a failure.
 cd "$(dirname "$0")/.."
 DIR="midload_$$"
-ROOT="${XDG_DATA_HOME:-$HOME/.local/share}/godot/app_userdata/Greenfall/saves_${DIR}_round"
+case "$(uname -s)" in  # where Godot keeps the player's files
+	Darwin) DATA="$HOME/Library/Application Support/Godot" ;;
+	MINGW* | MSYS* | CYGWIN*) DATA="$(cygpath -u "$APPDATA")/Godot" ;;
+	*) DATA="${XDG_DATA_HOME:-$HOME/.local/share}/godot" ;;
+esac
+ROOT="$DATA/app_userdata/Greenfall/saves_${DIR}_round"
 godot --headless --path . -- --fresh --orbit --no-intro --save-dir="$DIR" --orbit-reload=write 2>&1 | grep -E "^\[reload\]|SCRIPT ERROR"
 cp "$ROOT/p1/slot_0.save" "/tmp/midload_$$.save" || { echo "[midload] FAIL no save written at $ROOT"; exit 1; }
 godot --headless --path . res://tools/midload_save_probe.tscn -- --orbit --no-intro --save-dir="$DIR" --orbit-reload=read 2>&1 | grep -E "^\[reload\]|^\[probe\]|SCRIPT ERROR" | tee "/tmp/midload_$$.log"
