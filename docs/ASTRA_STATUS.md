@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 12:44 UTC
+26 December 2026 · 12:47 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -133,7 +133,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G140 · codex-tone | `team/astra-codex-tone` · [9fc68d5e1](https://github.com/LukeBesel/Greenfall/commit/9fc68d5e18cf8af6b1292f37fc4492bb100844da) | CODE READY | [#577](https://github.com/LukeBesel/Greenfall/pull/577) | 110 descriptions and surrounding catalogue reviewed. Byte-exact 15 substitutions, 90 translations, replay and stale-guard checks, glyphs and picture paths. Two readers. | Official Python and Godot suites, native-language review, in-game wrapping, High/Low, save/load and return. | None |
 | G141 · late-hands | `team/astra-late-hands` · [cb920fd7d](https://github.com/LukeBesel/Greenfall/commit/cb920fd7da71554919c65677128fa659a42f4ede) | CODE READY | [#582](https://github.com/LukeBesel/Greenfall/pull/582) | Three parsed routes retain all prior entries, 3 new IDs and 60 translations. Two readers, thresholds, writers, glyphs and old-save model. New paid-once case. | Import, GUT goal and route suites, Python word checks, translated cards, both renderer and quality settings, Continue and a return flight. | None |
 | G142 · aside-far-favour | `team/astra-aside-far-favour` · [fc374ffcd](https://github.com/LukeBesel/Greenfall/commit/fc374ffcd7d1c73a7a290d997a7c6d263f5662dd) | CODE READY | [#583](https://github.com/LukeBesel/Greenfall/pull/583) | Second read of two files and seven cases. 32 favour sites, 66 hubs, 45 goal records. JS model covered 118,098 states and 2,252,386 clock samples. | Godot import and GUT, both quality settings and renderers, interruptions, Continue and return. | The ten-minute gap is per card instance. No persisted timestamp. |
-| G121 · place-chats-two | `team/astra-place-chats-two` | claimed | — | None, starting at `ad30057f6` | tests/test_place_chat_reader.gd stays green | None |
+| G121 · place-chats-two | `team/astra-place-chats-two` · [3184f5d82](https://github.com/LukeBesel/Greenfall/commit/3184f5d820f9682995a8a9731fb731c90775932c) | CODE READY | [#586](https://github.com/LukeBesel/Greenfall/pull/586) | Two readers, checked 20 named places, 112 IDs, 294 unique beats, a 1,600-case gate model and 120 translations with the shipped fonts. | Godot import, both banter suites, official Python checks, live range, wrapping and once-only across Continue and return. | Extended the exact PLACES test table so all 20 sites have the same guard. |
 | G133 · favour-rewards-seen | `team/astra-favour-rewards-seen` | claimed | — | None, starting at `ad30057f6` | A table of all favours | None |
 | G135 · missing-tests-two | `team/astra-missing-tests-two` | claimed | — | None, starting at `c388e5221` | Each test fails when its rule is broken: say how you checked that by reading | None |
 | G118 · wake-camera | `team/astra-wake-camera` | claimed | — | None, starting at `c388e5221` | A table with the clear distance; repairs in the data only | None |
