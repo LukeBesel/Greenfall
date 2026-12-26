@@ -925,7 +925,7 @@ msgstr "An beiden Ufern liegen Raketenteile. Fang auf dieser Seite des Wend an."
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "Über die Brücke, Lumi. Dein Team kann die Ballen zurückbringen."
 
-#: planet/bellford/bellford.gd:361 story/objectives.gd:2924 systems/glim/glim_guide.gd:577
+#: planet/bellford/bellford.gd:361 story/objectives.gd:2924 systems/glim/glim_guide.gd:579
 msgid "Let your crew lift heavy trash or buy Lift Strength II at the workbench."
 msgstr "Überlass schweren Müll deinem Team oder kauf Hebekraft II an der Werkbank."
 
@@ -9138,11 +9138,11 @@ msgstr " m/s"
 msgid "Bales carried"
 msgstr "Ballen pro Fahrt"
 
-#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:1020 data/robots.json:types[scoopie].upgrades[1].name
+#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:1022 data/robots.json:types[scoopie].upgrades[1].name
 msgid "Pick-up speed"
 msgstr "Sammeltempo"
 
-#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:1037
+#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:1039
 msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "Probier „%s“ in der Bot-Bucht. Damit werden alle Scoopies schneller."
 
@@ -9187,7 +9187,7 @@ msgstr "Andere Planeten"
 msgid "Back to %s"
 msgstr "Zurück nach %s"
 
-#: story/objectives.gd:617 systems/glim/glim_guide.gd:208
+#: story/objectives.gd:617 systems/glim/glim_guide.gd:210
 msgid "We could fly to %s and start a crew there."
 msgstr "Wir könnten nach %s fliegen und dort ein Team aufstellen."
 
@@ -9234,7 +9234,7 @@ msgid "Find Parts in trash to build the Bot Bay."
 msgstr "Such im Müll nach Teilen für die Bot-Bucht."
 
 #: story/objectives.gd:821 story/objectives.gd:1109 story/objectives.gd:1860
-#: systems/glim/glim_guide.gd:276
+#: systems/glim/glim_guide.gd:278
 msgid "Carry bales to the scale by the bin for %s."
 msgstr "Trag Ballen zur Waage neben der Tonne. Das bringt %s."
 
@@ -9242,8 +9242,8 @@ msgstr "Trag Ballen zur Waage neben der Tonne. Das bringt %s."
 msgid "Fly to %s. Open Upgrades at the workbench."
 msgstr "Flieg nach %s. Öffne „Upgrades“ an der Werkbank."
 
-#: story/objectives.gd:874 systems/glim/glim_guide.gd:487 systems/glim/glim_guide.gd:812
-#: systems/glim/glim_guide.gd:1009
+#: story/objectives.gd:874 systems/glim/glim_guide.gd:489 systems/glim/glim_guide.gd:814
+#: systems/glim/glim_guide.gd:1011
 msgid "Add a Haul Bug here to carry the crew’s bales to the bin."
 msgstr "Bau hier einen Haul Bug. Er trägt die Ballen des Teams zur Tonne."
 
@@ -9294,7 +9294,7 @@ msgstr "noch %s"
 
 #: story/objectives.gd:1108 story/objectives.gd:1169 story/objectives.gd:1206
 #: story/objectives.gd:1862 story/objectives.gd:4421 story/survey_route.gd:299
-#: systems/glim/glim_guide.gd:277 ui/objective_card.gd:574
+#: systems/glim/glim_guide.gd:279 ui/objective_card.gd:574
 msgid "Carry bales to the scale by the bin for cubes."
 msgstr "Trag Ballen zur Waage neben der Tonne. Das bringt Würfel."
 
@@ -9317,7 +9317,7 @@ msgstr "Säubere neue Hexfelder für Teile. Verbrenn Ballen für Würfel."
 
 #: story/objectives.gd:1145 story/objectives.gd:1148 story/objectives.gd:1153
 #: story/objectives.gd:1171 story/objectives.gd:1210 story/objectives.gd:1296
-#: story/objectives.gd:4327 story/survey_route.gd:318 systems/glim/glim_guide.gd:261
+#: story/objectives.gd:4327 story/survey_route.gd:318 systems/glim/glim_guide.gd:263
 #: ui/objective_card.gd:476
 msgid "Clean new hexes for Parts."
 msgstr "Säubere neue Hexfelder für Teile."
@@ -9335,7 +9335,7 @@ msgstr "In der Bot-Bucht kannst du jetzt einen zweiten Scoopie bauen."
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:1208 story/objectives.gd:4325 systems/glim/glim_guide.gd:259
+#: story/objectives.gd:1208 story/objectives.gd:4325 systems/glim/glim_guide.gd:261
 msgid "Scoop up scrap metal for Parts."
 msgstr "Sammle Altmetall für Teile."
 
@@ -9375,7 +9375,7 @@ msgstr "Verbrenn volle Ballen, um den Orbitalantrieb zu bezahlen."
 msgid "Build the Request Board at the workbench to earn cubes."
 msgstr "Bau an der Werkbank das Auftragsbrett und verdiene Würfel."
 
-#: story/objectives.gd:1339 systems/glim/glim_guide.gd:843
+#: story/objectives.gd:1339 systems/glim/glim_guide.gd:845
 msgid "Upgrade %s at the workbench while your crew cleans."
 msgstr "Verbessere „%s“ an der Werkbank, während dein Team aufräumt."
 
@@ -9396,7 +9396,7 @@ msgid "Release %s"
 msgstr "%s losschicken"
 
 #: story/objectives.gd:1842 story/survey_route.gd:316 story/survey_route.gd:323
-#: systems/glim/glim_guide.gd:780 ui/system_map.gd:945
+#: systems/glim/glim_guide.gd:782 ui/system_map.gd:945
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "Nächster Halt: %s. Wähl das Ziel an der Rakete."
 
@@ -11555,260 +11555,260 @@ msgstr "Nur noch große Brocken."
 msgid "Juno is still scanning. Try again in a moment."
 msgstr "Juno scannt noch. Versuch es gleich noch mal."
 
-#: systems/glim/glim_guide.gd:105 systems/glim/glim_guide.gd:191
+#: systems/glim/glim_guide.gd:107 systems/glim/glim_guide.gd:193
 msgid "Let's fly back to the workbench at home."
 msgstr "Fliegen wir zurück zur Werkbank zu Hause."
 
-#: systems/glim/glim_guide.gd:164
+#: systems/glim/glim_guide.gd:166
 msgid "Lumi! Follow my light. For music, open %s."
 msgstr "Lumi! Folge meinem Licht. Musik findest du über %s."
 
-#: systems/glim/glim_guide.gd:185
+#: systems/glim/glim_guide.gd:187
 msgid "I'll lead you to the scale. Bring that bale!"
 msgstr "Ich zeig dir die Waage. Nimm den Ballen mit!"
 
-#: systems/glim/glim_guide.gd:187
+#: systems/glim/glim_guide.gd:189
 msgid "Full chest? Let's empty it at the bin."
 msgstr "Brustfach voll? Leeren wir es an der Tonne."
 
-#: systems/glim/glim_guide.gd:197
+#: systems/glim/glim_guide.gd:199
 msgid "Your builder is ready. Start it at the Bot Bay."
 msgstr "Dein Bot-Fabrikator ist bereit. Starte ihn in der Bot-Bucht."
 
-#: systems/glim/glim_guide.gd:202
+#: systems/glim/glim_guide.gd:204
 msgid "Some robots have nothing left to do. Switch on the free Crew shuttle at the Bot Bay. It takes them where there is work."
 msgstr "Manche Roboter haben nichts mehr zu tun. Schalte in der Bot-Bucht das kostenlose Team-Shuttle ein. Es bringt sie dorthin, wo es Arbeit gibt."
 
-#: systems/glim/glim_guide.gd:218
+#: systems/glim/glim_guide.gd:220
 msgid "Press %s and choose Scan. I'll light up what's left. My upgrades are there too."
 msgstr "Drück %s und wähl Scan. Ich zeige dir, was noch herumliegt. Dort sind auch meine Upgrades."
 
-#: systems/glim/glim_guide.gd:224
+#: systems/glim/glim_guide.gd:226
 msgid "Press %s and choose Robots. Pick a dirty hex to send Scoopie there first."
 msgstr "Drück %s und wähl „Roboter“. Wähl ein schmutziges Hexfeld, damit Scoopie dort anfängt."
 
-#: systems/glim/glim_guide.gd:243
+#: systems/glim/glim_guide.gd:245
 msgid "Press %s and choose Scan. Diamonds mark metal for Parts."
 msgstr "Drück %s und wähl Scan. Rauten zeigen Altmetall für Teile."
 
-#: systems/glim/glim_guide.gd:256
+#: systems/glim/glim_guide.gd:258
 msgid "Save Parts for the Workshop. Your bales will be worth more."
 msgstr "Spar Teile für die Werkstatt. Dann bringen deine Ballen mehr ein."
 
-#: systems/glim/glim_guide.gd:273
+#: systems/glim/glim_guide.gd:275
 msgid "Press bales. Your Haul Bug burns them for %s."
 msgstr "Press Ballen. Dein Haul Bug verbrennt sie für %s."
 
-#: systems/glim/glim_guide.gd:274
+#: systems/glim/glim_guide.gd:276
 msgid "Press bales. Your Haul Bug burns them for cubes."
 msgstr "Press Ballen. Dein Haul Bug verbrennt sie für Würfel."
 
-#: systems/glim/glim_guide.gd:280
+#: systems/glim/glim_guide.gd:282
 msgid "We can afford the Depot at the home workbench. Bales are worth more with it."
 msgstr "Wir können uns das Depot an der Werkbank zu Hause leisten. Damit bringen Ballen mehr ein."
 
-#: systems/glim/glim_guide.gd:288
+#: systems/glim/glim_guide.gd:290
 msgid "Want a robot that builds robots? Look under Base."
 msgstr "Lust auf einen Roboter, der Roboter baut? Schau unter „Basis“."
 
-#: systems/glim/glim_guide.gd:531
+#: systems/glim/glim_guide.gd:533
 msgid "Until we have a Haul Bug, press [%s] by a bale and carry it to the scale."
 msgstr "Bis wir einen Haul Bug haben, drück am Ballen [%s] und trag ihn zur Waage."
 
-#: systems/glim/glim_guide.gd:544
+#: systems/glim/glim_guide.gd:546
 msgid "Press [%s] to pick up Scoopie's bale. Take it to the scale to reach %d burned!"
 msgstr "Heb Scoopies Ballen mit [%s] auf. Bring ihn zur Waage, dann hast du %d verbrannt!"
 
-#: systems/glim/glim_guide.gd:546
+#: systems/glim/glim_guide.gd:548
 msgid "Scoopie made a bale! Press [%s] beside it and take it to the scale."
 msgstr "Scoopie hat einen Ballen gepresst! Drück am Ballen [%s] und trag ihn zur Waage."
 
-#: systems/glim/glim_guide.gd:552
+#: systems/glim/glim_guide.gd:554
 msgid "This way to %s. I'll stay close."
 msgstr "Hier geht’s nach %s. Ich bleibe bei dir."
 
-#: systems/glim/glim_guide.gd:561
+#: systems/glim/glim_guide.gd:563
 msgid "This way to %s. Double-tap [%s] to boost."
 msgstr "Hier geht’s nach %s. Tippe zweimal schnell auf [%s] für Schub."
 
-#: systems/glim/glim_guide.gd:564
+#: systems/glim/glim_guide.gd:566
 msgid "This way to %s. Click and hold [%s] to boost."
 msgstr "Hier geht’s nach %s. Drück den Stick [%s] für Schub ein und halt ihn."
 
-#: systems/glim/glim_guide.gd:565
+#: systems/glim/glim_guide.gd:567
 msgid "This way to %s. Hold [%s] to boost."
 msgstr "Hier geht’s nach %s. Halt [%s] für Schub gedrückt."
 
-#: systems/glim/glim_guide.gd:574 data/story_arc.json:planets.ochre.ways data/story_arc.json:planets.tidewell.ways
+#: systems/glim/glim_guide.gd:576 data/story_arc.json:planets.ochre.ways data/story_arc.json:planets.tidewell.ways
 #: data/story_arc.json:planets.rime.ways data/story_arc.json:planets.anvil.ways
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "Mehr Orte brauchen Vorräte. Verbessern wir die Rakete an der Werkbank."
 
-#: systems/glim/glim_guide.gd:579 ui/list_detail.gd:1045
+#: systems/glim/glim_guide.gd:581 ui/list_detail.gd:1045
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "Mit Schaufelgröße II sammelst du bis zu drei Teile auf einmal ein."
 
-#: systems/glim/glim_guide.gd:586
+#: systems/glim/glim_guide.gd:588
 msgid "Follow my light to the east bank."
 msgstr "Folge meinem Licht zum Ostufer."
 
-#: systems/glim/glim_guide.gd:588
+#: systems/glim/glim_guide.gd:590
 msgid "Help the crew clear the east bank for rocket parts."
 msgstr "Hilf dem Team, am Ostufer Raketenteile freizulegen."
 
-#: systems/glim/glim_guide.gd:590
+#: systems/glim/glim_guide.gd:592
 msgid "Repair this outpost for %s to shorten the drive."
 msgstr "Für %s kannst du diesen Außenposten reparieren und den Weg verkürzen."
 
-#: systems/glim/glim_guide.gd:592
+#: systems/glim/glim_guide.gd:594
 msgid "Clear this bank for rocket parts. I'll light the way."
 msgstr "Räum das Ufer frei für Raketenteile. Ich leuchte dir."
 
-#: systems/glim/glim_guide.gd:605
+#: systems/glim/glim_guide.gd:607
 msgid "Pick %s at the rocket. I'm riding inside this time!"
 msgstr "Wähl an der Rakete %s. Diesmal fliege ich drinnen mit!"
 
-#: systems/glim/glim_guide.gd:625
+#: systems/glim/glim_guide.gd:627
 msgid "Keep cleaning or fly to {base}. Wake it to earn {reward}."
 msgstr "Räum hier weiter auf oder flieg nach {base}. Weck die Basis und hol dir {reward}."
 
-#: systems/glim/glim_guide.gd:639
+#: systems/glim/glim_guide.gd:641
 msgid "I flew down every street, Lumi. They're clear in all ten towns!"
 msgstr "Ich bin jede Straße abgeflogen, Lumi. In allen zehn Orten ist alles frei!"
 
-#: systems/glim/glim_guide.gd:641
+#: systems/glim/glim_guide.gd:643
 msgid "All ten towns are clear, Lumi! Ochre's drill gets us past 68%."
 msgstr "Alle zehn Orte sind sauber, Lumi! Mit dem Bohrer aus Ochre kommen wir über 68 %."
 
-#: systems/glim/glim_guide.gd:681
+#: systems/glim/glim_guide.gd:683
 msgid "Let's build a Bot Bay at the workbench. I could use a hand."
 msgstr "Bauen wir an der Werkbank eine Bot-Bucht. Ich könnte Hilfe brauchen."
 
-#: systems/glim/glim_guide.gd:683
+#: systems/glim/glim_guide.gd:685
 msgid "The Bot Bay is ready. Let's make our first robot!"
 msgstr "Die Bot-Bucht steht. Bauen wir unseren ersten Roboter!"
 
-#: systems/glim/glim_guide.gd:685
+#: systems/glim/glim_guide.gd:687
 msgid "Look at it go! Let's clear three hexes together."
 msgstr "Schau, wie er loslegt! Säubern wir zusammen drei Hexfelder."
 
-#: systems/glim/glim_guide.gd:685
+#: systems/glim/glim_guide.gd:687
 msgid "Let's clear three hexes. Scoopie's work counts too."
 msgstr "Säubern wir drei Hexfelder. Scoopies Arbeit zählt mit."
 
-#: systems/glim/glim_guide.gd:690
+#: systems/glim/glim_guide.gd:692
 msgid "Haul the crew’s bales while they clear the next hex."
 msgstr "Trag die Ballen zur Waage, während dein Team das nächste Hexfeld säubert."
 
-#: systems/glim/glim_guide.gd:692 data/objectives.json:objectives[hex10].lines
+#: systems/glim/glim_guide.gd:694 data/objectives.json:objectives[hex10].lines
 msgid "Let's clear five hexes. I'll count the crew's, too."
 msgstr "Säubern wir fünf Hexfelder. Die vom Team zähle ich mit."
 
-#: systems/glim/glim_guide.gd:702
+#: systems/glim/glim_guide.gd:704
 msgid "Your tools came along. Burn bales at the scale for %d%% more %s."
 msgstr "Dein Werkzeug ist mitgekommen. Verbrenn Ballen an der Waage für %d %% mehr %s."
 
-#: systems/glim/glim_guide.gd:704
+#: systems/glim/glim_guide.gd:706
 msgid "Your tools came along, Lumi. Burn bales at the scale for %s."
 msgstr "Dein Werkzeug ist mitgekommen, Lumi. Verbrenn Ballen an der Waage für %s."
 
-#: systems/glim/glim_guide.gd:706
+#: systems/glim/glim_guide.gd:708
 msgid "Three hexes, Lumi. Let's see where those tracks go."
 msgstr "Drei Hexfelder, Lumi. Mal sehen, wohin die Spuren führen."
 
-#: systems/glim/glim_guide.gd:709
+#: systems/glim/glim_guide.gd:711
 msgid "We found the coil! Build the rocket on Garden Row's pad."
 msgstr "Wir haben die Spule! Bau die Rakete an der Startrampe in der Gartenzeile."
 
-#: systems/glim/glim_guide.gd:711
+#: systems/glim/glim_guide.gd:713
 msgid "Build our rocket on the marked pad at Garden Row."
 msgstr "Bau unsere Rakete an der markierten Startrampe in der Gartenzeile."
 
-#: systems/glim/glim_guide.gd:762
+#: systems/glim/glim_guide.gd:764
 msgid "Press bales. What our Haul Bug burns will help fund %s."
 msgstr "Press Ballen. Unser Haul Bug verbrennt sie, und wir sparen für %s."
 
-#: systems/glim/glim_guide.gd:766 systems/glim/glim_guide.gd:838
+#: systems/glim/glim_guide.gd:768 systems/glim/glim_guide.gd:840
 msgid "For %s, a Bot Bay and Haul Bug can burn our bales here."
 msgstr "Für %s bekommen wir hier eine Bot-Bucht und einen Haul Bug, der unsere Ballen verbrennt."
 
-#: systems/glim/glim_guide.gd:767
+#: systems/glim/glim_guide.gd:769
 msgid "Bales pay more! Clean the marked hex and burn bales at the scale to fund %s."
 msgstr "Ballen bringen mehr! Räum das markierte Hexfeld und verbrenn Ballen an der Waage. So sparen wir für %s."
 
-#: systems/glim/glim_guide.gd:775
+#: systems/glim/glim_guide.gd:777
 msgid "Pick %s at the rocket. We need that star chart."
 msgstr "Wähl bei der Rakete %s. Wir brauchen die Sternenkarte."
 
-#: systems/glim/glim_guide.gd:777
+#: systems/glim/glim_guide.gd:779
 msgid "Fly to %s. The Big Wheel has a fuel cell."
 msgstr "Flieg nach %s. Im Riesenrad steckt eine Brennstoffzelle."
 
-#: systems/glim/glim_guide.gd:779
+#: systems/glim/glim_guide.gd:781
 msgid "Fly to %s for the thrusters. Let's beat gravity!"
 msgstr "Hol die Triebwerke in %s. Besiegen wir die Schwerkraft!"
 
-#: systems/glim/glim_guide.gd:824
+#: systems/glim/glim_guide.gd:826
 msgid "Help the crew clear the yard for the crane."
 msgstr "Hilf dem Team, den Hof für den Kran zu räumen."
 
-#: systems/glim/glim_guide.gd:826
+#: systems/glim/glim_guide.gd:828
 msgid "Help the crew clear the streets below the mast."
 msgstr "Hilf dem Team, die Straßen unter dem Mast zu räumen."
 
-#: systems/glim/glim_guide.gd:828
+#: systems/glim/glim_guide.gd:830
 msgid "Let's help the crew. I want to see that wheel turn!"
 msgstr "Helfen wir dem Team. Ich will sehen, wie sich das Rad dreht!"
 
-#: systems/glim/glim_guide.gd:830
+#: systems/glim/glim_guide.gd:832
 msgid "Six crews! Let's clear the last hexes for the thrusters."
 msgstr "Sechs Teams! Räumen wir die letzten Hexfelder für die Triebwerke."
 
-#: systems/glim/glim_guide.gd:839
+#: systems/glim/glim_guide.gd:841
 msgid "Clear the hexes around the %s."
 msgstr "Räum die Hexfelder rund um „%s“."
 
-#: systems/glim/glim_guide.gd:841
+#: systems/glim/glim_guide.gd:843
 msgid "The crew can help us clear the rest of this patch."
 msgstr "Unser Team kann uns beim Rest dieser Fläche helfen."
 
-#: systems/glim/glim_guide.gd:845
+#: systems/glim/glim_guide.gd:847
 msgid "I see Garden Row's Windpump! Clear one hex for our crew."
 msgstr "Da ist die Windpumpe der Gartenzeile! Säubere ein Hexfeld für unser Team."
 
-#: systems/glim/glim_guide.gd:847
+#: systems/glim/glim_guide.gd:849
 msgid "I'm still with you, Lumi. Clear one hex for our repair crew."
 msgstr "Ich bin noch bei dir, Lumi. Säubere ein Hexfeld fürs Reparaturteam."
 
-#: systems/glim/glim_guide.gd:849
+#: systems/glim/glim_guide.gd:851
 msgid "Let's clear a spot for our crew at %s."
 msgstr "Schaffen wir in %s Platz für unser Team."
 
-#: systems/glim/glim_guide.gd:855
+#: systems/glim/glim_guide.gd:857
 msgid "Let's clear the marked hex so we can repair the outpost."
 msgstr "Säubern wir das markierte Hexfeld, dann können wir den Außenposten reparieren."
 
-#: systems/glim/glim_guide.gd:857
+#: systems/glim/glim_guide.gd:859
 msgid "This outpost needs repairs. Follow me!"
 msgstr "Dieser Außenposten braucht eine Reparatur. Folge mir!"
 
-#: systems/glim/glim_guide.gd:859
+#: systems/glim/glim_guide.gd:861
 msgid "Nothing is set up here. Let's build the trash bin first."
 msgstr "Hier steht noch nichts. Lass uns zuerst die Mülltonne bauen."
 
-#: systems/glim/glim_guide.gd:860
+#: systems/glim/glim_guide.gd:862
 msgid "I've marked a spot for the %s."
 msgstr "%s passt genau hierhin. Ich hab die Stelle markiert."
 
-#: systems/glim/glim_guide.gd:864
+#: systems/glim/glim_guide.gd:866
 msgid "Wake the crane. Let's get those plates on our rocket."
 msgstr "Weck den Kran. Bringen wir die Platten an unserer Rakete an."
 
-#: systems/glim/glim_guide.gd:869
+#: systems/glim/glim_guide.gd:871
 msgid "Wake the Windpump and every bale makes %s× as much!"
 msgstr "Weck die Windpumpe! Dann bringt jeder Ballen das %s-Fache."
 
-#: systems/glim/glim_guide.gd:871
+#: systems/glim/glim_guide.gd:873
 msgid "Time to wake the %s. Right this way!"
 msgstr "Zeit zum Aufwecken! Hier entlang zu „%s“."
 
@@ -11816,6 +11816,30 @@ msgstr "Zeit zum Aufwecken! Hier entlang zu „%s“."
 #: systems/glim/glim_hat_finds.gd:58
 msgid "Found %s for Juno. Try it on at the Locker."
 msgstr "%s für Juno gefunden. Probier es am Spind an."
+
+#: systems/glim/wind_down.gd:46
+msgid "You can replay the lights along the river from the pause menu."
+msgstr "Im Pausenmenü kannst du die Lichter am Fluss noch mal sehen."
+
+#: systems/glim/wind_down.gd:48
+msgid "Let's go back to Spring Terraces for sunset, Lumi."
+msgstr "Lumi, gehen wir zum Sonnenuntergang noch mal zu den Quellterrassen."
+
+#: systems/glim/wind_down.gd:50
+msgid "Fancy a walk along North Quay, Lumi?"
+msgstr "Lust auf einen Spaziergang am Nordkai, Lumi?"
+
+#: systems/glim/wind_down.gd:53
+msgid "The pause menu shows Rime the day we landed. Want a look?"
+msgstr "Im Pausenmenü siehst du Rime am Tag unserer Landung. Lust darauf?"
+
+#: systems/glim/wind_down.gd:55
+msgid "Want to see the last pour again? It's in the pause menu."
+msgstr "Willst du den letzten Abstich noch mal sehen? Im Pausenmenü geht das."
+
+#: systems/glim/wind_down.gd:57
+msgid "Let's look through our finds, Lumi. Try Codex in the pause menu."
+msgstr "Schauen wir uns unsere Funde an, Lumi. Im Pausenmenü ist der Kodex."
 
 #: systems/late/late_ride.gd:191
 msgid "E   Take a ride"

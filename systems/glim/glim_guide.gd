@@ -2,6 +2,7 @@ extends RefCounted
 ## Juno speaks the next useful action when it has settled. The mission and
 ## its target stay with Objectives. Only spoken cues enter the local save.
 
+const WindDown := preload("res://systems/glim/wind_down.gd")
 const CHECK_S := 0.35
 const SETTLE_S := 1.0
 const GAP_S := 11.0
@@ -37,16 +38,17 @@ func tick(delta: float, world: Node) -> String:
 	if tutorial and not tutorial.done():
 		return ""
 	var cue := next_cue(ob)
+	var said: Dictionary = GameState.flags.get("glim_guide", {})
+	cue = WindDown.offer(ob, cue, said)
 	var id := str(cue.get("id", ""))
 	var topic := str(cue.get("topic", id))
 	if topic != _candidate:
 		_candidate = topic
 		_stable = 0.0
-	var said: Dictionary = GameState.flags.get("glim_guide", {})
 	if id.is_empty() or said.has(id) or said.has(topic) or str(cue.get("text", "")).strip_edges().is_empty():
 		return ""
 	_stable += CHECK_S
-	if _stable < SETTLE_S:
+	if _stable < float(cue.get("settle_s", SETTLE_S)):
 		return ""
 	# Leave the timed press to the player. Keep a settled cue ready for
 	# the first quiet moment, provided the action is still available.
