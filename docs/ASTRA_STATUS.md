@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 05:58 UTC
+26 December 2026 · 06:01 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -21,7 +21,7 @@
 | G15 · marks-anvil | `team/astra-marks-anvil` · [2360a8cb3](https://github.com/LukeBesel/Greenfall/commit/2360a8cb3665eaebd122830391f300b1b80be71a) | CODE READY | [#458](https://github.com/LukeBesel/Greenfall/pull/458) | Second read of 41 files and follow-up. Verified 16 stages, nine thresholds, seven sites, 19 UIDs, 330 translations and ten sound keys. Added collision, relocation and late Coilworks tests. | Python, import, GUT, High/Low, real approach, save during handoff and planet return. Preview may require moving to relocated mark. | None |
 | G10 · evenings-tidewell | `team/astra-evenings-tidewell` · [89e7fd863](https://github.com/LukeBesel/Greenfall/commit/89e7fd863609371f4cb672355e59e5b347f0760e) | CODE READY | [#460](https://github.com/LukeBesel/Greenfall/pull/460) | All six files double-read, 12 placements, 409 sampled poses, 96 translations and CJK glyphs checked. Crab track supports corrected. | Claude to import, run Python, GUT, quit/Continue, return, High/Low on both renderers. Check deck, hats and caption wrapping. | None |
 | G11 · evenings-rime | `team/astra-evenings-rime` · [96c5c1c0b](https://github.com/LukeBesel/Greenfall/commit/96c5c1c0b6479fe8da3344072ab950df04054b50) | CODE READY | [#461](https://github.com/LukeBesel/Greenfall/pull/461) | Independent full read of 702 lines. Verified 4 hub IDs, 8 placements, 2,002 poses, 96 translations, two CJK cmaps and 2 UIDs. | Python, GUT, both renderers and qualities, captions, snow clearance, save/load, departure and return. | None |
-| G12 · evenings-anvil | `team/astra-evenings-anvil` | claimed | — | None, starting at `2bfecae1e` | Its own test like test_ochre_evenings.gd; a drawn picture of each evening | None |
+| G12 · evenings-anvil | `team/astra-evenings-anvil` · [e548eb48c](https://github.com/LukeBesel/Greenfall/commit/e548eb48c28c6b7bb3dba09cb6b27758113b5cd3) | UNFINISHED | [#463](https://github.com/LukeBesel/Greenfall/pull/463) | 6 files verified. 4 yards, timing, 96 translations and CJK coverage checked from source. 9 tests written. | Second read, import, Python checks, GUT, staging, save, return and renderer captures. | None |
 | G16 · goals-tidewell | `team/astra-goals-tidewell` | claimed | — | None, starting at `2bfecae1e` | Every goal can be reached, none is done by itself, pay has `pay_least` | None |
 | G17 · goals-ochre-anvil | `team/astra-goals-ochre-anvil` | claimed | — | None, starting at `2bfecae1e` | as above | None |
 | G39 · robot-talk | `team/astra-robot-talk` | claimed | — | None, starting at `2bfecae1e` | Never two at once, never during a film or a story line | None |
