@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 08:20 UTC
+26 December 2026 · 08:27 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -56,5 +56,7 @@
 | G75 · cd-card-waits | `team/astra-cd-card-waits` | claimed | — | None, starting at `304086876` | A test at 1280x720: both asked for in one frame, never both on screen in the same place, neither is lost | None |
 | G76 · museum-note-later | `team/astra-museum-note-later` | claimed | — | None, starting at `304086876` | A test: owed at the landing, said later, said once, kept over a save | None |
 | G77 · parts-flow | `team/astra-parts-flow` | claimed | — | None, starting at `304086876` | A table per planet: source, Parts an hour, by which rule and line; what there is to buy; the three smallest changes that would make a Part matter again | None |
+| G73 · ways-read | `team/astra-ways-read` | claimed | — | None, starting at `304086876` | A list of what changed and why. No direction repeats its card word for word | None |
+| G70 · autoplay-bridge | `team/astra-autoplay-bridge` | claimed | — | None, starting at `304086876` | A test: with 25 Parts and the bridge as the goal it goes there and presses; with fewer it keeps gathering | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
