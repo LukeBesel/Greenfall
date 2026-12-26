@@ -10,7 +10,8 @@
     {"id": "animals", "name": "Animals", "icon": "leaf"},
     {"id": "frontiers", "name": "Frontiers", "icon": "map", "hide": true},
     {"id": "homeward", "name": "Homeward", "icon": "map"},
-    {"id": "sightings", "name": "Sightings", "icon": "star"}
+    {"id": "sightings", "name": "Sightings", "icon": "star"},
+    {"id": "activities", "name": "Around Town", "icon": "map", "hide": true}
   ],
   "junk": {
     "metal": {"kg_per_unit": 2.4, "hint": "Rusty, clanky, everywhere.", "desc": "Food cans, paint tins and wheel rims. All of it was built to last, and it did. The soup didn't."},
@@ -135,5 +136,12 @@
   "_sightings_doc": "[scope] Seen through the Telescope (ui/telescope_view.gd).",
   "sightings": {
     "first_light": {"name": "First Light", "hint": "Build a Telescope and look through it.", "desc": "The first look across the system from your own observatory. Two suns, a handful of worlds, and somewhere down there, your crews still at work."}
+  },
+  "activities": {
+    "yard_games": {"name": "Yard Games", "hint": "Look for a painted board on clean ground.", "desc": "The Scoopies set up Trash Toss. They also volunteered to be the targets."},
+    "races": {"name": "Races", "hint": "Come close to a starting line.", "desc": "Race a robot through the gates. In a flag hunt, take the flags in any order and get back to the start before time runs out."},
+    "weather": {"name": "Changing Weather", "hint": "Watch what the wind brings.", "desc": "As Verdance turns green, the wind carries fewer scraps. Some days it brings seeds."},
+    "evenings": {"name": "Town Evenings", "hint": "Visit the crew after a good clean-up.", "desc": "The crew puts up bunting and waits for Lumi. After the party, the photo stays up. So does the bunting."},
+    "favours": {"name": "Small Favours", "hint": "See who could use a hand.", "desc": "The crew has a few small jobs for Lumi. Start one and leave it half done if you like. It can wait."}
   }
 }

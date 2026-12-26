@@ -19257,6 +19257,10 @@ msgstr "De vuelta a casa"
 msgid "Sightings"
 msgstr "Avistamientos"
 
+#: data/codex.json:categories[activities].name
+msgid "Around Town"
+msgstr "Por el pueblo"
+
 #: data/codex.json:junk.metal.hint
 msgid "Rusty, clanky, everywhere."
 msgstr "Oxidado, ruidoso, por todas partes."
@@ -20348,6 +20352,66 @@ msgstr "Construye un telescopio y mira a través de él."
 #: data/codex.json:sightings.first_light.desc
 msgid "The first look across the system from your own observatory. Two suns, a handful of worlds, and somewhere down there, your crews still at work."
 msgstr "El primer vistazo al sistema desde tu propio observatorio. Dos soles, un puñado de mundos y, en algún lugar ahí abajo, tus equipos aún trabajando."
+
+#: data/codex.json:activities.yard_games.name
+msgid "Yard Games"
+msgstr "Juegos de patio"
+
+#: data/codex.json:activities.yard_games.hint
+msgid "Look for a painted board on clean ground."
+msgstr "Busca un cartel pintado en una zona limpia."
+
+#: data/codex.json:activities.yard_games.desc
+msgid "The Scoopies set up Trash Toss. They also volunteered to be the targets."
+msgstr "Los Scoopies organizaron el Tiro de basura. También se ofrecieron a hacer de blancos."
+
+#: data/codex.json:activities.races.name
+msgid "Races"
+msgstr "Carreras"
+
+#: data/codex.json:activities.races.hint
+msgid "Come close to a starting line."
+msgstr "Acércate a una línea de salida."
+
+#: data/codex.json:activities.races.desc
+msgid "Race a robot through the gates. In a flag hunt, take the flags in any order and get back to the start before time runs out."
+msgstr "Compite con un robot pasando por las puertas. En la caza de banderas, recógelas en el orden que quieras y vuelve a la salida antes de que se acabe el tiempo."
+
+#: data/codex.json:activities.weather.name
+msgid "Changing Weather"
+msgstr "Cambios de tiempo"
+
+#: data/codex.json:activities.weather.hint
+msgid "Watch what the wind brings."
+msgstr "Fíjate en lo que trae el viento."
+
+#: data/codex.json:activities.weather.desc
+msgid "As Verdance turns green, the wind carries fewer scraps. Some days it brings seeds."
+msgstr "A medida que Verdance se vuelve verde, el viento arrastra menos basura. Hay días en que trae semillas."
+
+#: data/codex.json:activities.evenings.name
+msgid "Town Evenings"
+msgstr "Tardes en el pueblo"
+
+#: data/codex.json:activities.evenings.hint
+msgid "Visit the crew after a good clean-up."
+msgstr "Visita al equipo después de una buena limpieza."
+
+#: data/codex.json:activities.evenings.desc
+msgid "The crew puts up bunting and waits for Lumi. After the party, the photo stays up. So does the bunting."
+msgstr "El equipo cuelga banderines y espera a Lumi. Después de la fiesta, la foto se queda colgada. Los banderines también."
+
+#: data/codex.json:activities.favours.name
+msgid "Small Favours"
+msgstr "Pequeños favores"
+
+#: data/codex.json:activities.favours.hint
+msgid "See who could use a hand."
+msgstr "Mira quién necesita ayuda."
+
+#: data/codex.json:activities.favours.desc
+msgid "The crew has a few small jobs for Lumi. Start one and leave it half done if you like. It can wait."
+msgstr "El equipo tiene unos encargos para Lumi. Si quieres, puedes dejarlos a medias y volver luego. No hay prisa."
 
 #: data/cradle.json:heirlooms[green_thumb].name
 msgid "Green Thumb"

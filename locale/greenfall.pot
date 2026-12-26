@@ -18805,6 +18805,10 @@ msgstr ""
 msgid "Sightings"
 msgstr ""
 
+#: data/codex.json:categories[activities].name
+msgid "Around Town"
+msgstr ""
+
 #: data/codex.json:junk.metal.hint
 msgid "Rusty, clanky, everywhere."
 msgstr ""
@@ -19891,6 +19895,66 @@ msgstr ""
 
 #: data/codex.json:sightings.first_light.desc
 msgid "The first look across the system from your own observatory. Two suns, a handful of worlds, and somewhere down there, your crews still at work."
+msgstr ""
+
+#: data/codex.json:activities.yard_games.name
+msgid "Yard Games"
+msgstr ""
+
+#: data/codex.json:activities.yard_games.hint
+msgid "Look for a painted board on clean ground."
+msgstr ""
+
+#: data/codex.json:activities.yard_games.desc
+msgid "The Scoopies set up Trash Toss. They also volunteered to be the targets."
+msgstr ""
+
+#: data/codex.json:activities.races.name
+msgid "Races"
+msgstr ""
+
+#: data/codex.json:activities.races.hint
+msgid "Come close to a starting line."
+msgstr ""
+
+#: data/codex.json:activities.races.desc
+msgid "Race a robot through the gates. In a flag hunt, take the flags in any order and get back to the start before time runs out."
+msgstr ""
+
+#: data/codex.json:activities.weather.name
+msgid "Changing Weather"
+msgstr ""
+
+#: data/codex.json:activities.weather.hint
+msgid "Watch what the wind brings."
+msgstr ""
+
+#: data/codex.json:activities.weather.desc
+msgid "As Verdance turns green, the wind carries fewer scraps. Some days it brings seeds."
+msgstr ""
+
+#: data/codex.json:activities.evenings.name
+msgid "Town Evenings"
+msgstr ""
+
+#: data/codex.json:activities.evenings.hint
+msgid "Visit the crew after a good clean-up."
+msgstr ""
+
+#: data/codex.json:activities.evenings.desc
+msgid "The crew puts up bunting and waits for Lumi. After the party, the photo stays up. So does the bunting."
+msgstr ""
+
+#: data/codex.json:activities.favours.name
+msgid "Small Favours"
+msgstr ""
+
+#: data/codex.json:activities.favours.hint
+msgid "See who could use a hand."
+msgstr ""
+
+#: data/codex.json:activities.favours.desc
+msgid "The crew has a few small jobs for Lumi. Start one and leave it half done if you like. It can wait."
 msgstr ""
 
 #: data/cradle.json:heirlooms[green_thumb].name

@@ -19223,6 +19223,10 @@ msgstr "帰り道"
 msgid "Sightings"
 msgstr "目撃"
 
+#: data/codex.json:categories[activities].name
+msgid "Around Town"
+msgstr "町のあちこち"
+
 #: data/codex.json:junk.metal.hint
 msgid "Rusty, clanky, everywhere."
 msgstr "サビて、ガチャガチャ、どこにでもある。"
@@ -20314,6 +20318,66 @@ msgstr "望遠鏡を建てて、のぞいてみよう。"
 #: data/codex.json:sightings.first_light.desc
 msgid "The first look across the system from your own observatory. Two suns, a handful of worlds, and somewhere down there, your crews still at work."
 msgstr "自分の天文台から星系を初めて見渡した。ふたつの太陽、いくつかの世界、そしてどこか下の方では、クルーがまだ働いている。"
+
+#: data/codex.json:activities.yard_games.name
+msgid "Yard Games"
+msgstr "広場の遊び"
+
+#: data/codex.json:activities.yard_games.hint
+msgid "Look for a painted board on clean ground."
+msgstr "きれいになった地面で、色をぬった看板をさがそう。"
+
+#: data/codex.json:activities.yard_games.desc
+msgid "The Scoopies set up Trash Toss. They also volunteered to be the targets."
+msgstr "ごみ投げを始めたのはScoopieたち。自分たちで的になると言い出した。"
+
+#: data/codex.json:activities.races.name
+msgid "Races"
+msgstr "レース"
+
+#: data/codex.json:activities.races.hint
+msgid "Come close to a starting line."
+msgstr "スタートラインに近づこう。"
+
+#: data/codex.json:activities.races.desc
+msgid "Race a robot through the gates. In a flag hunt, take the flags in any order and get back to the start before time runs out."
+msgstr "ロボットとゲートを抜けて競走だ。旗あつめでは取る順番は自由。全部集めて、時間内にスタートに戻ろう。"
+
+#: data/codex.json:activities.weather.name
+msgid "Changing Weather"
+msgstr "変わる天気"
+
+#: data/codex.json:activities.weather.hint
+msgid "Watch what the wind brings."
+msgstr "風が運んでくるものを見てみよう。"
+
+#: data/codex.json:activities.weather.desc
+msgid "As Verdance turns green, the wind carries fewer scraps. Some days it brings seeds."
+msgstr "Verdanceに緑が戻ると、風に舞うごみが減っていく。種が飛んでくる日もある。"
+
+#: data/codex.json:activities.evenings.name
+msgid "Town Evenings"
+msgstr "町の夕べ"
+
+#: data/codex.json:activities.evenings.hint
+msgid "Visit the crew after a good clean-up."
+msgstr "ひとしきりそうじしたら、仲間に会いに行こう。"
+
+#: data/codex.json:activities.evenings.desc
+msgid "The crew puts up bunting and waits for Lumi. After the party, the photo stays up. So does the bunting."
+msgstr "仲間が旗をかざってLumiを待っている。お祭りのあとも写真はかざったまま。旗もそのまま。"
+
+#: data/codex.json:activities.favours.name
+msgid "Small Favours"
+msgstr "小さな頼みごと"
+
+#: data/codex.json:activities.favours.hint
+msgid "See who could use a hand."
+msgstr "手を貸せる相手をさがそう。"
+
+#: data/codex.json:activities.favours.desc
+msgid "The crew has a few small jobs for Lumi. Start one and leave it half done if you like. It can wait."
+msgstr "仲間からLumiに小さな頼みごと。途中で手を止めても、また続きから始められる。急ぐことはない。"
 
 #: data/cradle.json:heirlooms[green_thumb].name
 msgid "Green Thumb"

@@ -19223,6 +19223,10 @@ msgstr "归途"
 msgid "Sightings"
 msgstr "观测"
 
+#: data/codex.json:categories[activities].name
+msgid "Around Town"
+msgstr "镇上见闻"
+
 #: data/codex.json:junk.metal.hint
 msgid "Rusty, clanky, everywhere."
 msgstr "锈迹斑斑，哐当作响，到处都是。"
@@ -20314,6 +20318,66 @@ msgstr "建造一座望远镜，透过它看一看。"
 #: data/codex.json:sightings.first_light.desc
 msgid "The first look across the system from your own observatory. Two suns, a handful of worlds, and somewhere down there, your crews still at work."
 msgstr "从你自己的天文台第一次眺望星系。两颗太阳，几个世界，而在下面某处，你的队伍仍在工作。"
+
+#: data/codex.json:activities.yard_games.name
+msgid "Yard Games"
+msgstr "场地游戏"
+
+#: data/codex.json:activities.yard_games.hint
+msgid "Look for a painted board on clean ground."
+msgstr "在清理过的空地上找一块彩色的牌子。"
+
+#: data/codex.json:activities.yard_games.desc
+msgid "The Scoopies set up Trash Toss. They also volunteered to be the targets."
+msgstr "Scoopie 们办了一场扔垃圾比赛，还主动报名当了靶子。"
+
+#: data/codex.json:activities.races.name
+msgid "Races"
+msgstr "比赛"
+
+#: data/codex.json:activities.races.hint
+msgid "Come close to a starting line."
+msgstr "靠近一条起跑线。"
+
+#: data/codex.json:activities.races.desc
+msgid "Race a robot through the gates. In a flag hunt, take the flags in any order and get back to the start before time runs out."
+msgstr "和机器人比赛穿过一道道门。夺旗赛中，先拿哪面旗都行。集齐后，记得在时间用完前回到起点。"
+
+#: data/codex.json:activities.weather.name
+msgid "Changing Weather"
+msgstr "天气变化"
+
+#: data/codex.json:activities.weather.hint
+msgid "Watch what the wind brings."
+msgstr "看看风带来了什么。"
+
+#: data/codex.json:activities.weather.desc
+msgid "As Verdance turns green, the wind carries fewer scraps. Some days it brings seeds."
+msgstr "Verdance 越来越绿，风里飘的垃圾也越来越少。有时风还会带来种子。"
+
+#: data/codex.json:activities.evenings.name
+msgid "Town Evenings"
+msgstr "小镇之夜"
+
+#: data/codex.json:activities.evenings.hint
+msgid "Visit the crew after a good clean-up."
+msgstr "大扫除后，去看看大伙儿。"
+
+#: data/codex.json:activities.evenings.desc
+msgid "The crew puts up bunting and waits for Lumi. After the party, the photo stays up. So does the bunting."
+msgstr "大伙儿挂起彩旗，等着 Lumi。晚会结束后，照片一直挂着。彩旗也是。"
+
+#: data/codex.json:activities.favours.name
+msgid "Small Favours"
+msgstr "帮个小忙"
+
+#: data/codex.json:activities.favours.hint
+msgid "See who could use a hand."
+msgstr "看看谁需要帮忙。"
+
+#: data/codex.json:activities.favours.desc
+msgid "The crew has a few small jobs for Lumi. Start one and leave it half done if you like. It can wait."
+msgstr "大伙儿想请 Lumi 帮几个小忙。做到一半也可以先放下，回头再接着做。不急。"
 
 #: data/cradle.json:heirlooms[green_thumb].name
 msgid "Green Thumb"

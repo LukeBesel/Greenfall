@@ -19254,6 +19254,10 @@ msgstr "[Ĥôméŵàŕð ~]"
 msgid "Sightings"
 msgstr "[Šîĝĥţîñĝš ~]"
 
+#: data/codex.json:categories[activities].name
+msgid "Around Town"
+msgstr "[Àŕôûñð Ţôŵñ ~]"
+
 #: data/codex.json:junk.metal.hint
 msgid "Rusty, clanky, everywhere."
 msgstr "[Ŕûšţý, çļàñķý, évéŕýŵĥéŕé. ~~~~~~]"
@@ -20345,6 +20349,66 @@ msgstr "[Bûîļð à Ţéļéšçôþé àñð ļôôķ ţĥŕôûĝĥ îţ. ~~
 #: data/codex.json:sightings.first_light.desc
 msgid "The first look across the system from your own observatory. Two suns, a handful of worlds, and somewhere down there, your crews still at work."
 msgstr "[Ţĥé ƒîŕšţ ļôôķ àçŕôšš ţĥé šýšţém ƒŕôm ýôûŕ ôŵñ ôbšéŕvàţôŕý. Ţŵô šûñš, à ĥàñðƒûļ ôƒ ŵôŕļðš, àñð šôméŵĥéŕé ðôŵñ ţĥéŕé, ýôûŕ çŕéŵš šţîļļ àţ ŵôŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/codex.json:activities.yard_games.name
+msgid "Yard Games"
+msgstr "[Ýàŕð Ĝàméš ~]"
+
+#: data/codex.json:activities.yard_games.hint
+msgid "Look for a painted board on clean ground."
+msgstr "[Ļôôķ ƒôŕ à þàîñţéð bôàŕð ôñ çļéàñ ĝŕôûñð. ~~~~~~~~~~~]"
+
+#: data/codex.json:activities.yard_games.desc
+msgid "The Scoopies set up Trash Toss. They also volunteered to be the targets."
+msgstr "[Ţĥé Šçôôþîéš šéţ ûþ Ţŕàšĥ Ţôšš. Ţĥéý àļšô vôļûñţééŕéð ţô bé ţĥé ţàŕĝéţš. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/codex.json:activities.races.name
+msgid "Races"
+msgstr "[Ŕàçéš ~]"
+
+#: data/codex.json:activities.races.hint
+msgid "Come close to a starting line."
+msgstr "[Çômé çļôšé ţô à šţàŕţîñĝ ļîñé. ~~~~~~~]"
+
+#: data/codex.json:activities.races.desc
+msgid "Race a robot through the gates. In a flag hunt, take the flags in any order and get back to the start before time runs out."
+msgstr "[Ŕàçé à ŕôbôţ ţĥŕôûĝĥ ţĥé ĝàţéš. Îñ à ƒļàĝ ĥûñţ, ţàķé ţĥé ƒļàĝš îñ àñý ôŕðéŕ àñð ĝéţ bàçķ ţô ţĥé šţàŕţ béƒôŕé ţîmé ŕûñš ôûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/codex.json:activities.weather.name
+msgid "Changing Weather"
+msgstr "[Çĥàñĝîñĝ Ŵéàţĥéŕ ~~~]"
+
+#: data/codex.json:activities.weather.hint
+msgid "Watch what the wind brings."
+msgstr "[Ŵàţçĥ ŵĥàţ ţĥé ŵîñð bŕîñĝš. ~~~~~~]"
+
+#: data/codex.json:activities.weather.desc
+msgid "As Verdance turns green, the wind carries fewer scraps. Some days it brings seeds."
+msgstr "[Àš Véŕðàñçé ţûŕñš ĝŕééñ, ţĥé ŵîñð çàŕŕîéš ƒéŵéŕ šçŕàþš. Šômé ðàýš îţ bŕîñĝš šééðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/codex.json:activities.evenings.name
+msgid "Town Evenings"
+msgstr "[Ţôŵñ Évéñîñĝš ~~]"
+
+#: data/codex.json:activities.evenings.hint
+msgid "Visit the crew after a good clean-up."
+msgstr "[Vîšîţ ţĥé çŕéŵ àƒţéŕ à ĝôôð çļéàñ-ûþ. ~~~~~~~~~~]"
+
+#: data/codex.json:activities.evenings.desc
+msgid "The crew puts up bunting and waits for Lumi. After the party, the photo stays up. So does the bunting."
+msgstr "[Ţĥé çŕéŵ þûţš ûþ bûñţîñĝ àñð ŵàîţš ƒôŕ Ļûmî. Àƒţéŕ ţĥé þàŕţý, ţĥé þĥôţô šţàýš ûþ. Šô ðôéš ţĥé bûñţîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/codex.json:activities.favours.name
+msgid "Small Favours"
+msgstr "[Šmàļļ Fàvôûŕš ~~]"
+
+#: data/codex.json:activities.favours.hint
+msgid "See who could use a hand."
+msgstr "[Šéé ŵĥô çôûļð ûšé à ĥàñð. ~~~~~~]"
+
+#: data/codex.json:activities.favours.desc
+msgid "The crew has a few small jobs for Lumi. Start one and leave it half done if you like. It can wait."
+msgstr "[Ţĥé çŕéŵ ĥàš à ƒéŵ šmàļļ ĵôbš ƒôŕ Ļûmî. Šţàŕţ ôñé àñð ļéàvé îţ ĥàļƒ ðôñé îƒ ýôû ļîķé. Îţ çàñ ŵàîţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/cradle.json:heirlooms[green_thumb].name
 msgid "Green Thumb"
