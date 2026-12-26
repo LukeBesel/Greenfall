@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 08:56 UTC
+26 December 2026 · 08:58 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -62,7 +62,7 @@
 | G36 · texts-asian | `team/astra-texts-asian` · [3b5dca8a2](https://github.com/LukeBesel/Greenfall/commit/3b5dca8a2f3e9d0d10a5ba87cfaa512fcb27a2ed) | CODE READY | [#511](https://github.com/LukeBesel/Greenfall/pull/511) | 31,503 entries screened. Two readers, 142 guards on 84 keys, ordered markers, CJK glyphs, widths estimated. JS pass 142 first / 0 repeat. | Python extraction and word check, import, settings/save/Photo at 720p High/Low, reload, return and human language review pending. No runner. | None |
 | G55 · long-words | `team/astra-long-words` · [69ed0131a](https://github.com/LukeBesel/Greenfall/commit/69ed0131a21e0d0c2aed3abd167a82bfdc832d1b) | CODE READY | [#512](https://github.com/LukeBesel/Greenfall/pull/512) | 73/73 guards and shorter strings checked twice. Modelled Barlow advances at 720p, 62 playing-title overflows and 8 Locker pairs down to zero in the model. | Python, import, 720p High/Low with real tracking and fallback, controller, larger scale, quit/load and planet return pending. No runner. | None |
 | G4 · find-guide | `team/astra-find-guide` | claimed | — | None, starting at `304086876` | Test per planet | None |
-| G26 · bugs-tidewell | `team/astra-bugs-tidewell` | claimed | — | None, starting at `304086876` | as above | None |
+| G26 · bugs-tidewell | `team/astra-bugs-tidewell` · [b9a1e8012](https://github.com/LukeBesel/Greenfall/commit/b9a1e8012a8822508966de2225dced5f550ef2f6) | CODE READY | [#513](https://github.com/LukeBesel/Greenfall/pull/513) | Resumed 484ab1584. Two readers, 3 files, helpers, input and HUD traced. Independent 6,144 and 7,680 case priority models, only intended deltas. | No runner. Import and GUT sled/interactables/Tidewell, pad and keyboard at crane/oven/magnet/rocket, High/Low, reload and return. | None |
 | G25 · bugs-anvil | `team/astra-bugs-anvil` | claimed | — | None, starting at `304086876` | Each repair has a test that failed before | None |
 
 Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts always travel with Lumi. A first landing with `CampaignParts.OWN` now keeps a separate wallet. Check the departure card against both wallet modes and legacy saves.
