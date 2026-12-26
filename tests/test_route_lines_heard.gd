@@ -158,7 +158,9 @@ func test_late_radio_goal_lines_are_not_automatic_juno_cues() -> void:
 func test_juno_covers_ordinary_route_steps_and_radio_follow_ups() -> void:
 	for planet: String in PLANETS:
 		var o := _card(planet)
-		var custom: Dictionary = PlanetFiles.read(planet, "story.json").get("juno", {})
+		var story := PlanetFiles.read(planet, "story.json")
+		var custom: Dictionary = story.get("juno", {})
+		var ways: Dictionary = story.get("ways", {})
 		var tower_step := o.chain.map(func(d: Dictionary) -> String: return str(d["id"])).find("tower")
 		assert_gte(tower_step, 0, planet)
 		for i: int in o.chain.size():
@@ -190,12 +192,16 @@ func test_juno_covers_ordinary_route_steps_and_radio_follow_ups() -> void:
 					assert_eq(juno, Objectives.glyphs(tr(str(custom[id]))), label)
 			for k: int in range(1, lines.size()):
 				var follow_up := Objectives.glyphs(tr(str(lines[k])))
-				if id == "tw_grove_5":
-					var ways: Dictionary = PlanetFiles.read(planet, "story.json").get("ways", {})
-					assert_eq(ways.get(id, ""), lines[k], label)
+				# Grove 5 has appeared in the directions pool and in the automatic
+				# pool. The live story data must give the sentence exactly one home.
+				if id == "tw_grove_5" and ways.has(id):
+					assert_false(custom.has(id), label)
+					assert_eq(ways[id], lines[k], label)
 					assert_eq(juno, "", label + " waits for a request")
 					assert_eq(GuideVoice.new().task_again(o).get("text", ""), follow_up, label)
 				else:
+					assert_false(ways.has(id), label)
+					assert_eq(custom.get(id, ""), lines[k], label)
 					assert_eq(juno, follow_up, "%s line %d" % [label, k + 1])
 
 
