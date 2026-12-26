@@ -336,3 +336,20 @@ func test_every_saved_position_reaches_a_finish() -> void:
 				if not wins.has(prev):
 					finishes.append(prev)
 		assert_eq(wins.size(), seen.size(), "a way home from every row at %d" % site)
+
+
+func test_background_setup_keeps_the_one_invitation_for_the_player() -> void:
+	var away := InputGuard.away
+	var note := Favours.new()
+	InputGuard.away = true
+	assert_false(note._can_welcome(12.0))
+	InputGuard.away = false
+	assert_true(note._can_welcome(12.0))
+	assert_false(note._can_welcome(56.0))
+	note._introduced = true
+	assert_false(note._can_welcome(12.0))
+	note._introduced = false
+	note._started = true
+	assert_false(note._can_welcome(12.0))
+	note.free()
+	InputGuard.away = away

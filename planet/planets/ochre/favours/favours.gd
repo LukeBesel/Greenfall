@@ -152,6 +152,12 @@ func _near_work() -> bool:
 	return pilot.global_position.distance_to(global_position) < 37.0
 
 
+## Keep the one invitation for a player who can see it, even if the
+## last stand went up while the game was running in the background.
+func _can_welcome(distance: float) -> bool:
+	return not InputGuard.away and not _introduced and not _started and distance <= 55.0
+
+
 func _welcome() -> void:
 	var bar := Subtitles.current
 	if not is_instance_valid(bar) or bar.world != _world or not _ready_to_use() or not bar.story_toast_ready():
@@ -160,7 +166,7 @@ func _welcome() -> void:
 	if pilot == null or pilot.thermal.needs_gauge() or Surprises.on(_world) != "":
 		return
 	var to_note: Vector3 = _stands[-1].global_position - pilot.global_position
-	if to_note.length() > 55.0:
+	if not _can_welcome(to_note.length()):
 		return
 	_introduced = true
 	var here := tr("%d m %s") % [roundi(to_note.length()), WorldEvents.compass_label(global_basis.inverse() * to_note)]
