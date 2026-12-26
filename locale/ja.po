@@ -58273,3 +58273,102 @@ msgstr "じゃあ、背すじをのばそう。"
 
 #~ msgid "Corran's last rig, out where the chart stops. I had to draw it in myself."
 #~ msgstr "Corranの最後のリグ。海図が途切れた先にある。わたしが自分で描き足したよ。"
+
+#~ msgid "Lumi, the joke was a clue. Look behind the fourth sign."
+#~ msgstr "Lumi、あの冗談がヒントだったんだ。四枚目の看板の裏を見て。"
+
+#~ msgid "Someone on B shift left this here. It works again. Look for more camps along the roads."
+#~ msgstr "B班の誰かがここに残したんだね。また動くよ。道ぞいにほかのキャンプもあるよ。"
+
+#~ msgid "The signal tower picked up old work orders from the Cradle. They still pay. Check the Request Board at the workbench."
+#~ msgstr "信号塔がCradle号の古い作業指示を拾ったよ。今も報酬が出る。作業台の依頼ボードを見て。"
+
+#~ msgid "The Request Board is open at the workbench."
+#~ msgstr "作業台で依頼ボードが使えます。"
+
+#~ msgid "Labels important sounds and shows their direction."
+#~ msgstr "大切な音の名前と聞こえてくる方向を表示します。"
+
+#~ msgid "Clears this action's key and button."
+#~ msgstr "この操作のキーとボタンの割り当てを両方とも解除します。"
+
+#~ msgid "Lumi's thoughts and Juno's words appear in bubbles."
+#~ msgstr "Lumiの考えやJunoの一言を吹き出しで表示します。"
+
+#~ msgid "Makes red, green and amber easier to tell apart in the interface."
+#~ msgstr "画面の赤、緑、琥珀色を見分けやすくします。"
+
+#~ msgid "Visit another world, then come back here to watch its crew."
+#~ msgstr "別の星を訪れてからここに戻ると、その星のクルーの様子が見られます。"
+
+#~ msgid "Reach a total of 20 Heirloom levels."
+#~ msgstr "すべての家宝の合計レベルを20にする。"
+
+#~ msgid "Press the button by the rocket pad to call your hover-sled back to the yard."
+#~ msgstr "ロケット発射台のそばのボタンを押すと、ホバーそりがヤードに戻ってくる。"
+
+#~ msgid "Most of these bottles held cleaning fluid. Someone still has to pick up the empties."
+#~ msgstr "ほとんどが洗剤のボトル。空になったら、誰かが拾わないといけない。"
+
+#~ msgid "Even in poor soil, its striped petals open as soon as the sun comes out."
+#~ msgstr "やせた土でも、日が差すとすぐにしま模様の花びらが開く。"
+
+#~ msgid "Each seed hangs from a tiny white parachute. One gust can carry them all away."
+#~ msgstr "種は一つずつ、小さな白いパラシュートにぶら下がっている。風がひと吹きすれば、みんな飛んでいく。"
+
+#~ msgid "A low bush with enough branches to hide a nest. The birds usually spot it first."
+#~ msgstr "巣を隠せるほど枝の多い低い木。たいていは鳥が先に見つける。"
+
+#~ msgid "This little cleaner has one scoop arm. A good pile of trash gets it humming."
+#~ msgstr "スコップアームが一本の小さな清掃ロボット。大きなゴミの山を見つけると鼻歌が出る。"
+
+#~ msgid "Count the rings. This tree was here before the town. Moss hides the last few."
+#~ msgstr "年輪を数えてみよう。町ができる前からここにあった木だ。外側の数本はコケに隠れている。"
+
+#~ msgid "You can hear a robin long before you spot it. That's a lot of song for such a small bird."
+#~ msgstr "コマドリは姿が見えるずっと前から歌声が聞こえる。あんなに小さな鳥なのに、よく通る声だ。"
+
+#~ msgid "Look between the posts. A little nose breaks the surface, then two eyes."
+#~ msgstr "杭の間を見てみよう。水面から小さな鼻が出て、次に二つの目がのぞく。"
+
+#~ msgid "Juno scans automatically, more often at each level."
+#~ msgstr "Junoが自動でスキャンする。レベルが上がるほど回数が増える。"
+
+#~ msgid "Bushes grow faster near clean hexes"
+#~ msgstr "きれいなヘックスの近くではしげみが早く育つ"
+
+#~ msgid "Watch your crews at work on other worlds you've visited."
+#~ msgstr "訪れたことのあるほかの星で、クルーが働く様子を見られる。"
+
+#~ msgid "Make bales anywhere. Press when the check mark appears to earn the most at the scale."
+#~ msgstr "どこでもベールを作れる。チェックマークが出た時に圧縮すると、はかりで一番多く稼げる。"
+
+#~ msgid "New bales are worth more."
+#~ msgstr "新しく作るベールの価値が上がる。"
+
+#~ msgid "Slows cooling on icy worlds. At level 2, Lumi stays warm."
+#~ msgstr "氷の星で冷えにくくなる。レベル2ではLumiがずっと暖かい。"
+
+#~ msgid "Someone left these stones to show the way, Lumi."
+#~ msgstr "Lumi、誰かが道しるべにこの石を積んだんだね。"
+
+#~ msgid "Every note is off by the same amount. I think they meant it."
+#~ msgstr "どの音も同じだけ外れている。わざとそうしたんだと思う。"
+
+#~ msgid "I picked up an old message on the radio. Want to read it?"
+#~ msgstr "無線で昔のメッセージを拾ったよ。読んでみる？"
+
+#~ msgid "The counting robot asked me to read Edwin's letter a second time."
+#~ msgstr "計数ロボットにエドウィンの手紙をもう一度読んでほしいと頼まれたよ。"
+
+#~ msgid "Where: Clean snow on Rime, day or night."
+#~ msgstr "場所：Rimeのきれいな雪の上。昼も夜も。"
+
+#~ msgid "Where: Open areas of Rime, Grassy or greener. At night, try warm springs and base yards."
+#~ msgstr "場所：Rimeの草地以上の広い土地。夜は温泉や基地のヤードの近く。"
+
+#~ msgid "Where: Open areas of Rime, Blooming or greener. The herd sleeps together at night."
+#~ msgstr "場所：Rimeの花ざかり以上の広い土地。夜は群れで寄りそって眠る。"
+
+#~ msgid "The cold flattened it. Let's take it somewhere warm."
+#~ msgstr "寒さでしぼんだんだ。暖かい所に連れていこう。"

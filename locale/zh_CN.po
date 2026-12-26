@@ -58273,3 +58273,102 @@ msgstr "那我站直一点。"
 
 #~ msgid "Corran's last rig, out where the chart stops. I had to draw it in myself."
 #~ msgstr "Corran 的最后一座平台，在海图的尽头。我只好自己把它画上去。"
+
+#~ msgid "Lumi, the joke was a clue. Look behind the fourth sign."
+#~ msgstr "Lumi，那个笑话是条线索。看看第四块牌子后面。"
+
+#~ msgid "Someone on B shift left this here. It works again. Look for more camps along the roads."
+#~ msgstr "这是 B 班的人留下的。现在又能用了。沿路找找别的营地吧。"
+
+#~ msgid "The signal tower picked up old work orders from the Cradle. They still pay. Check the Request Board at the workbench."
+#~ msgstr "信号塔收到了Cradle号的旧工作单。现在还有报酬。去看看工作台上的委托板吧。"
+
+#~ msgid "The Request Board is open at the workbench."
+#~ msgstr "工作台上的委托板可以用了。"
+
+#~ msgid "Labels important sounds and shows their direction."
+#~ msgstr "显示重要声音的名称和传来的方向。"
+
+#~ msgid "Clears this action's key and button."
+#~ msgstr "清除为此操作设置的按键和按钮。"
+
+#~ msgid "Lumi's thoughts and Juno's words appear in bubbles."
+#~ msgstr "用气泡显示 Lumi 的想法和 Juno 的话。"
+
+#~ msgid "Makes red, green and amber easier to tell apart in the interface."
+#~ msgstr "让界面上的红色、绿色和琥珀色更容易区分。"
+
+#~ msgid "Visit another world, then come back here to watch its crew."
+#~ msgstr "先去另一个星球，再回到这里观察那里的队伍。"
+
+#~ msgid "Reach a total of 20 Heirloom levels."
+#~ msgstr "所有传家宝的等级合计达到 20。"
+
+#~ msgid "Press the button by the rocket pad to call your hover-sled back to the yard."
+#~ msgstr "按下火箭发射台旁的按钮，把悬浮雪橇叫回院子。"
+
+#~ msgid "Most of these bottles held cleaning fluid. Someone still has to pick up the empties."
+#~ msgstr "这些瓶子大多装过清洁剂。空瓶子还得有人来捡。"
+
+#~ msgid "Even in poor soil, its striped petals open as soon as the sun comes out."
+#~ msgstr "哪怕土壤贫瘠，太阳一出来，带条纹的花瓣就会张开。"
+
+#~ msgid "Each seed hangs from a tiny white parachute. One gust can carry them all away."
+#~ msgstr "每颗种子都挂在一顶白色的小降落伞下。一阵风就能把它们全带走。"
+
+#~ msgid "A low bush with enough branches to hide a nest. The birds usually spot it first."
+#~ msgstr "矮矮的灌木，枝条密得能藏下一个鸟巢。鸟儿通常最先发现它。"
+
+#~ msgid "This little cleaner has one scoop arm. A good pile of trash gets it humming."
+#~ msgstr "这台小清洁机器人只有一只铲臂。找到一大堆垃圾，它就哼起歌来。"
+
+#~ msgid "Count the rings. This tree was here before the town. Moss hides the last few."
+#~ msgstr "数数年轮吧。这棵树比镇子还老。最外面的几圈藏在青苔下面。"
+
+#~ msgid "You can hear a robin long before you spot it. That's a lot of song for such a small bird."
+#~ msgstr "还没看见知更鸟，就先听见它的歌声了。小小的鸟，嗓门可真大。"
+
+#~ msgid "Look between the posts. A little nose breaks the surface, then two eyes."
+#~ msgstr "看看木桩之间。一个小鼻子先探出水面，接着是一双眼睛。"
+
+#~ msgid "Juno scans automatically, more often at each level."
+#~ msgstr "Juno 会自动扫描。等级越高，扫描越频繁。"
+
+#~ msgid "Bushes grow faster near clean hexes"
+#~ msgstr "干净的六角格附近，灌木长得更快"
+
+#~ msgid "Watch your crews at work on other worlds you've visited."
+#~ msgstr "看看你去过的其他星球上，队伍在忙些什么。"
+
+#~ msgid "Make bales anywhere. Press when the check mark appears to earn the most at the scale."
+#~ msgstr "随时随地都能压捆包。出现对勾时按下，捆包在磅秤上最值钱。"
+
+#~ msgid "New bales are worth more."
+#~ msgstr "新压的捆包更值钱。"
+
+#~ msgid "Slows cooling on icy worlds. At level 2, Lumi stays warm."
+#~ msgstr "在冰封的星球上减缓降温。到了 2 级，Lumi 就能一直保暖。"
+
+#~ msgid "Someone left these stones to show the way, Lumi."
+#~ msgstr "Lumi，有人把这些石头堆起来给后来的人指路。"
+
+#~ msgid "Every note is off by the same amount. I think they meant it."
+#~ msgstr "每个音都偏得一样多。我想他们是故意的。"
+
+#~ msgid "I picked up an old message on the radio. Want to read it?"
+#~ msgstr "我用无线电收到了一条旧消息。想读读吗？"
+
+#~ msgid "The counting robot asked me to read Edwin's letter a second time."
+#~ msgstr "计数机器人请我把埃德温的信再念一遍。"
+
+#~ msgid "Where: Clean snow on Rime, day or night."
+#~ msgstr "出没：Rime 上干净的雪地，白天夜里都有。"
+
+#~ msgid "Where: Open areas of Rime, Grassy or greener. At night, try warm springs and base yards."
+#~ msgstr "出没：Rime 上已经长草的开阔地。夜里去温泉和基地院子附近找找。"
+
+#~ msgid "Where: Open areas of Rime, Blooming or greener. The herd sleeps together at night."
+#~ msgstr "出没：Rime 上已经开花的开阔地。夜里鹿群挤在一起睡觉。"
+
+#~ msgid "The cold flattened it. Let's take it somewhere warm."
+#~ msgstr "它冻瘪了。咱们带它去个暖和的地方吧。"
