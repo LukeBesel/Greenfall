@@ -3703,7 +3703,7 @@ msgstr "Alto o bastante para a lua inteira."
 msgid "start this board again"
 msgstr "recomeçar este tabuleiro"
 
-#: planet/planets/rime/tales/hall.gd:134
+#: planet/planets/rime/tales/hall.gd:134 planet/planets/tidewell/fun_favours.gd:197 planet/planets/tidewell/fun_favours.gd:629
 msgid "read the note"
 msgstr "ler o bilhete"
 
@@ -4454,6 +4454,466 @@ msgstr "Na lousa: “Ainda sem garrafa de: %s.”"
 #: planet/planets/tidewell/fun_chess_words.gd:63
 msgid "BOTTLE %d OF %d"
 msgstr "GARRAFA %d DE %d"
+
+#: planet/planets/tidewell/fun_favours.gd:197 planet/planets/tidewell/fun_favours.gd:603
+msgid "look at the drawing"
+msgstr "olhar o desenho"
+
+#: planet/planets/tidewell/fun_favours.gd:291
+msgid "Look for the orange pennant. There’s a note by the landing pad."
+msgstr "Procure a bandeira laranja. Há um bilhete perto da plataforma de pouso."
+
+#: planet/planets/tidewell/fun_favours.gd:320
+msgid "A DRAWING"
+msgstr "UM DESENHO"
+
+#: planet/planets/tidewell/fun_favours.gd:320
+msgid "A small robot with very long arms, in ink and boat paint. Under it, in careful letters, a thank you."
+msgstr "Um robô pequeno de braços compridos, desenhado com tinta de caneta e de barco. Embaixo, um «obrigado» em letra caprichada."
+
+#: planet/planets/tidewell/fun_favours.gd:324
+msgid "A FAVOUR"
+msgstr "UM FAVOR"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:61 planet/planets/tidewell/fun_favours_bottles.gd:170
+msgid "crank the horn"
+msgstr "girar a manivela da buzina"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:65
+msgid "tip the bottle out"
+msgstr "esvaziar a garrafa"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:65
+msgid "pour in a little water"
+msgstr "pôr um pouco de água"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:116
+msgid "Did you see that? A bottle swings along when the horn has its note."
+msgstr "Viu só? A garrafa balança quando a buzina toca a nota dela."
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:124
+msgid "The first bottle sounds too high to me."
+msgstr "Acho que o som da primeira garrafa está agudo demais."
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:124
+msgid "The second bottle sounds too high to me."
+msgstr "Acho que o som da segunda garrafa está agudo demais."
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:124
+msgid "The third bottle sounds too high to me."
+msgstr "Acho que o som da terceira garrafa está agudo demais."
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:125
+msgid "The fourth bottle sounds too high to me."
+msgstr "Acho que o som da quarta garrafa está agudo demais."
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:125
+msgid "The last bottle sounds too high to me."
+msgstr "Acho que o som da última garrafa está agudo demais."
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:129
+msgid "The first bottle sounds too low to me."
+msgstr "Acho que o som da primeira garrafa está grave demais."
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:129
+msgid "The second bottle sounds too low to me."
+msgstr "Acho que o som da segunda garrafa está grave demais."
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:129
+msgid "The third bottle sounds too low to me."
+msgstr "Acho que o som da terceira garrafa está grave demais."
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:130
+msgid "The fourth bottle sounds too low to me."
+msgstr "Acho que o som da quarta garrafa está grave demais."
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:130
+msgid "The last bottle sounds too low to me."
+msgstr "Acho que o som da última garrafa está grave demais."
+
+#: planet/planets/tidewell/fun_favours_crab.gd:93 planet/planets/tidewell/fun_favours_crab.gd:330
+msgid "wave back"
+msgstr "acenar de volta"
+
+#: planet/planets/tidewell/fun_favours_crab.gd:93
+msgid "wave at the crab"
+msgstr "acenar para o caranguejo"
+
+#: planet/planets/tidewell/fun_favours_crab.gd:303
+msgid "It waves. I think it wants somebody to come close and wave back."
+msgstr "Ele está acenando. Acho que quer que você chegue perto e acene de volta."
+
+#: planet/planets/tidewell/fun_favours_crab.gd:306
+msgid "It can't see you there. It only looks where its face is."
+msgstr "Ele não vê você daí. Só olha para a frente."
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:62
+msgid "turn the red table (one stud)"
+msgstr "girar a mesa vermelha (um rebite)"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:62
+msgid "turn the yellow table (two studs)"
+msgstr "girar a mesa amarela (dois rebites)"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:62
+msgid "turn the blue table (three studs)"
+msgstr "girar a mesa azul (três rebites)"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:65 planet/planets/tidewell/fun_favours_lantern.gd:135
+msgid "say it is a whale"
+msgstr "dizer que é uma baleia"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:65
+msgid "say it is a teapot"
+msgstr "dizer que é um bule"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:65 planet/planets/tidewell/fun_favours_lantern.gd:135
+msgid "say it is a boot"
+msgstr "dizer que é uma bota"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:84
+msgid "Oh. I know this one. Don't tell me. You tell them."
+msgstr "Ah. Essa eu sei. Não me conte. Conte para eles."
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:96
+msgid "The ferry robots look at the sail again. A teapot that blows? They don't think so."
+msgstr "Os robôs da balsa olham de novo para a vela. Um bule que solta jatos de água? Eles duvidam."
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:96
+msgid "The ferry robots look at the sail again. They have found many boots. This isn't one."
+msgstr "Os robôs da balsa olham de novo para a vela. Já acharam muitas botas. Isso não é uma bota."
+
+#: planet/planets/tidewell/fun_favours_phone.gd:71
+msgid "open the locker"
+msgstr "abrir o armário"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:71
+msgid "open the sea chest"
+msgstr "abrir o baú de bordo"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:71
+msgid "open the oven"
+msgstr "abrir o forno"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:144
+msgid "Only the bells of a telephone. The rest of it rings somewhere else. Without them, out of spite."
+msgstr "Só as campainhas de um telefone. O resto toca em outro lugar. Sem elas, por pura teimosia."
+
+#: planet/planets/tidewell/fun_favours_phone.gd:144
+msgid "The dial and the box. No receiver. So who is ringing?"
+msgstr "O disco e a caixa. Nada de fone. Então quem está ligando?"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:144
+msgid "The receiver. That is all of it. The phone can go up on its post."
+msgstr "O fone. Pronto, temos tudo. Já dá para pôr o telefone no poste."
+
+#: planet/planets/tidewell/fun_favours_phone.gd:153
+msgid "Eleven left gloves. No telephone."
+msgstr "Onze luvas esquerdas. Nada de telefone."
+
+#: planet/planets/tidewell/fun_favours_phone.gd:153
+msgid "A sail, folded very well. No telephone."
+msgstr "Uma vela muito bem dobrada. Nada de telefone."
+
+#: planet/planets/tidewell/fun_favours_phone.gd:153
+msgid "A loaf of bread. It has gone to stone. No telephone."
+msgstr "Um pão. Virou pedra. Nada de telefone."
+
+#: planet/planets/tidewell/fun_favours_phone.gd:153
+msgid "A sign that says LOCKER. No telephone."
+msgstr "Uma placa que diz ARMÁRIO. Nada de telefone."
+
+#: planet/planets/tidewell/fun_favours_phone.gd:154
+msgid "Another, smaller chest. It is locked. It doesn't ring."
+msgstr "Outro baú, menor. Está trancado. Não toca."
+
+#: planet/planets/tidewell/fun_favours_phone.gd:154
+msgid "A birthday cake for somebody called Stern. No telephone."
+msgstr "Um bolo de aniversário para alguém chamado Stern. Nada de telefone."
+
+#: planet/planets/tidewell/fun_favours_phone.gd:154
+msgid "An umbrella. It opens by itself. It was tired of waiting."
+msgstr "Um guarda-chuva. Abriu sozinho. Cansou de esperar."
+
+#: planet/planets/tidewell/fun_favours_phone.gd:165
+msgid "pick up the phone"
+msgstr "atender o telefone"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:173
+msgid "\"At the tone it will be four in the afternoon, on a Tuesday, eleven years ago. Please hold.\""
+msgstr "“Ao ouvir o sinal, serão quatro da tarde de uma terça-feira de onze anos atrás. Aguarde na linha.”"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:173
+msgid "\"Your call is important to us. We are out fishing.\""
+msgstr "“Sua ligação é importante para nós. Saímos para pescar.”"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:174
+msgid "\"Today the tide comes in, then goes out.\""
+msgstr "“Hoje a maré sobe e depois desce.”"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:174
+msgid "\"You have no new messages. You have one old one. It is a gull.\""
+msgstr "“Você não tem mensagens novas. Tem uma antiga. É uma gaivota.”"
+
+#: planet/planets/tidewell/fun_favours_pipe.gd:66
+msgid "turn the wheel"
+msgstr "girar a roda"
+
+#: planet/planets/tidewell/fun_favours_pipe.gd:133 planet/planets/tidewell/fun_favours_pipe.gd:242
+msgid "shut the valve"
+msgstr "fechar a válvula"
+
+#: planet/planets/tidewell/fun_favours_pipe.gd:138
+msgid "lift the tub"
+msgstr "levantar a tina"
+
+#: planet/planets/tidewell/fun_favours_pipe.gd:180
+msgid "That one was the lunch horn."
+msgstr "Essa era a buzina do almoço."
+
+#: planet/planets/tidewell/fun_favours_pipe.gd:186
+msgid "The crew's shower. One puff left. It was for you."
+msgstr "O chuveiro da tripulação. Sobrou um sopro de vapor. Era para você."
+
+#: planet/planets/tidewell/fun_favours_pipe.gd:189
+msgid "This wheel isn't on anything. Somebody just liked wheels."
+msgstr "Essa roda não está ligada a nada. Alguém só gostava de rodas."
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:89
+msgid "the washing machine"
+msgstr "a máquina de lavar"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:89
+msgid "the fridge"
+msgstr "a geladeira"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:89
+msgid "the oil drum"
+msgstr "o tambor de óleo"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:89
+msgid "the tyre"
+msgstr "o pneu"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:89
+msgid "the television"
+msgstr "a televisão"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:89
+msgid "the traffic cone"
+msgstr "o cone de trânsito"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:93
+msgid "lift %s"
+msgstr "levantar %s"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:97
+msgid "put %s on top, heavy end to you"
+msgstr "pôr %s no topo, com o lado pesado para você"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:97
+msgid "take the top one down"
+msgstr "tirar o objeto do topo"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:160
+msgid "It leans to where the weights hang. Try the next one from the other side."
+msgstr "A pilha pende para o lado dos pesos. Tente colocar a próxima peça pelo outro lado."
+
+#: planet/planets/tidewell/fun_favours_sign.gd:49
+msgid "print %s here"
+msgstr "estampar %s aqui"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:51 planet/planets/tidewell/fun_favours_sign.gd:187
+msgid "hang up the sign"
+msgstr "pendurar a placa"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:96
+msgid "the whale"
+msgstr "a baleia"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:96
+msgid "the boat"
+msgstr "o barco"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:96
+msgid "the tern"
+msgstr "a andorinha-do-mar"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:101
+msgid "put %s back"
+msgstr "devolver %s"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:102
+msgid "take the stencil of %s"
+msgstr "pegar o molde com %s"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:106
+msgid "dab it in red"
+msgstr "molhar na tinta vermelha"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:106
+msgid "dab it in blue"
+msgstr "molhar na tinta azul"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:106
+msgid "dab it in yellow"
+msgstr "molhar na tinta amarela"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:106
+msgid "dab it in white"
+msgstr "molhar na tinta branca"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:150
+msgid "That is a sign. Put the stencil back and hang it up, or keep going. I would keep going."
+msgstr "Isso sim é uma placa. Devolva o molde e pendure a placa. Ou continue pintando. Eu continuaria."
+
+#: planet/planets/tidewell/fun_favours_terns.gd:78
+msgid "put the sardines back"
+msgstr "devolver as sardinhas"
+
+#: planet/planets/tidewell/fun_favours_terns.gd:78
+msgid "take a tin of sardines"
+msgstr "pegar uma lata de sardinhas"
+
+#: planet/planets/tidewell/fun_favours_terns.gd:210
+msgid "It was nearly down. Then you moved. I think that is the whole trick."
+msgstr "Ela estava quase no chão. Aí você se mexeu. Acho que esse é o segredo."
+
+#: planet/planets/tidewell/fun_favours_terns.gd:210
+msgid "That one is shy. Turn your back and it might forget you are there."
+msgstr "Essa é tímida. Vire de costas e talvez ela esqueça que você está aí."
+
+#: planet/planets/tidewell/fun_favours_terns.gd:210
+msgid "It likes the sardines. It doesn't like the walking."
+msgstr "Ela gosta das sardinhas. Não gosta de ver você andando."
+
+#: planet/planets/tidewell/fun_favours_words.gd:13
+msgid "The harbour call"
+msgstr "O chamado do porto"
+
+#: planet/planets/tidewell/fun_favours_words.gd:14
+msgid "The rain has put five bottles out of tune at %s. Can you match them to the old horn?"
+msgstr "A chuva desafinou cinco garrafas em %s. Pode afiná-las pela velha buzina?"
+
+#: planet/planets/tidewell/fun_favours_words.gd:15
+msgid "Crank the horn. Each bottle answers in turn. If it swings with the horn, leave it alone. Add water to lower a note. Tip a full bottle out to start again."
+msgstr "Gire a manivela. Cada garrafa responde na sua vez. Se balançar junto com a buzina, deixe como está. Ponha água para baixar o tom. Esvazie a garrafa cheia para recomeçar."
+
+#: planet/planets/tidewell/fun_favours_words.gd:16
+msgid "We heard all five notes from the quay. The wind can take it from here."
+msgstr "Ouvimos as cinco notas do cais. Agora é com o vento."
+
+#: planet/planets/tidewell/fun_favours_words.gd:20
+msgid "A crab out for a walk"
+msgstr "Um caranguejo a passeio"
+
+#: planet/planets/tidewell/fun_favours_words.gd:21
+msgid "A little crab at %s won’t walk home alone."
+msgstr "Um caranguejinho em %s não quer voltar sozinho para casa."
+
+#: planet/planets/tidewell/fun_favours_words.gd:22
+msgid "Stand a few steps in front of the crab. It walks sideways while it can see you. Follow it to the pool. When it waves, step closer and wave back."
+msgstr "Fique alguns passos à frente do caranguejo. Ele anda de lado enquanto vê você. Siga-o até o tanque. Quando ele acenar, chegue perto e acene de volta."
+
+#: planet/planets/tidewell/fun_favours_words.gd:23
+msgid "The crab is home. It still waves at everyone who goes past."
+msgstr "O caranguejo chegou em casa. Ainda acena para todo mundo que passa."
+
+#: planet/planets/tidewell/fun_favours_words.gd:27
+msgid "A landmark for the boats"
+msgstr "Uma referência para os barcos"
+
+#: planet/planets/tidewell/fun_favours_words.gd:28
+msgid "Can you build a marker tall enough to see from the water at %s?"
+msgstr "Pode montar em %s uma marca alta o bastante para ser vista do mar?"
+
+#: planet/planets/tidewell/fun_favours_words.gd:29
+msgid "Stack all six things on the round base. The weight on each hangs towards you. Walk around the pile to balance it. You can take the top one down."
+msgstr "Empilhe os seis objetos na base redonda. Cada peso fica pendurado do seu lado. Dê a volta na pilha para equilibrá-la. Pode tirar o objeto do topo."
+
+#: planet/planets/tidewell/fun_favours_words.gd:30
+msgid "The boats can see your tower from out at sea. Nobody guessed what it was made of."
+msgstr "Os barcos conseguem ver sua torre lá do mar. Ninguém adivinhou do que ela era feita."
+
+#: planet/planets/tidewell/fun_favours_words.gd:34
+msgid "Room for three pictures"
+msgstr "Espaço para três desenhos"
+
+#: planet/planets/tidewell/fun_favours_words.gd:35
+msgid "%s needs a new sign. We left you the boat paint."
+msgstr "%s precisa de uma placa nova. Deixamos a tinta de barco para você."
+
+#: planet/planets/tidewell/fun_favours_words.gd:36
+msgid "Take a stencil from the rack, dip it in a pot and stamp the board. Fill all three spaces. Paint over anything you like. Put the stencil back and hang up the sign."
+msgstr "Pegue um molde no suporte, molhe no pote e estampe a tábua. Preencha os três espaços. Pode pintar por cima. Devolva o molde e pendure a placa."
+
+#: planet/planets/tidewell/fun_favours_words.gd:37
+msgid "The sign is up. Now the boats slow down to look at it."
+msgstr "A placa está no lugar. Agora os barcos diminuem a velocidade para olhar."
+
+#: planet/planets/tidewell/fun_favours_words.gd:41
+msgid "One last leak"
+msgstr "Um último vazamento"
+
+#: planet/planets/tidewell/fun_favours_words.gd:42
+msgid "There’s a leak at %s. We can’t find the shutoff valve."
+msgstr "Há um vazamento em %s. Não encontramos o registro."
+
+#: planet/planets/tidewell/fun_favours_words.gd:43
+msgid "Start at the spray. Follow the dripping pipes at each fork. The valve is under an old tub. Lift it and turn the wheel."
+msgstr "Comece no jato de água. Em cada bifurcação, siga os canos que pingam. A válvula fica debaixo de uma tina velha. Levante a tina e gire a roda."
+
+#: planet/planets/tidewell/fun_favours_words.gd:44
+msgid "The leak has stopped. The birds have claimed the basin."
+msgstr "O vazamento parou. Os pássaros tomaram conta da bacia."
+
+#: planet/planets/tidewell/fun_favours_words.gd:48
+msgid "The shadow on the sail"
+msgstr "A sombra na vela"
+
+#: planet/planets/tidewell/fun_favours_words.gd:49
+msgid "Can you put the shadow show back together at %s?"
+msgstr "Pode remontar o teatro de sombras em %s?"
+
+#: planet/planets/tidewell/fun_favours_words.gd:50
+msgid "Turn the three tables. Watch the shadows on the sail until they make one picture. Pick the card that matches. The picture works backwards too."
+msgstr "Gire as três mesas. Observe as sombras na vela até formarem uma imagem. Escolha a carta correspondente. A imagem também vale ao contrário."
+
+#: planet/planets/tidewell/fun_favours_words.gd:51
+msgid "We got a full house for the show. Three robots and a gull."
+msgstr "A casa lotou. Três robôs e uma gaivota."
+
+#: planet/planets/tidewell/fun_favours_words.gd:55
+msgid "Three empty perches"
+msgstr "Três poleiros vazios"
+
+#: planet/planets/tidewell/fun_favours_words.gd:56
+msgid "We’re counting terns at %s. They keep counting us instead."
+msgstr "Estamos contando andorinhas-do-mar em %s. Elas insistem em contar a gente."
+
+#: planet/planets/tidewell/fun_favours_words.gd:57
+msgid "Stand still inside each circle of stones. Count the studs on the post. One likes quiet. Turn your back to the one with two. Bring sardines to the one with three."
+msgstr "Fique parado dentro de cada círculo de pedras. Conte os rebites do poste. Com um, basta ficar quieto. Com dois, vire as costas para o poste. Com três, leve sardinhas."
+
+#: planet/planets/tidewell/fun_favours_words.gd:58
+msgid "All three are in the book. One has a very good opinion of your head."
+msgstr "As três estão no livro. Uma delas gostou muito da sua cabeça."
+
+#: planet/planets/tidewell/fun_favours_words.gd:62
+msgid "Nobody’s on the line"
+msgstr "Ninguém na linha"
+
+#: planet/planets/tidewell/fun_favours_words.gd:63
+msgid "An old phone is ringing at %s. We put it away in pieces."
+msgstr "Um telefone velho está tocando em %s. Guardamos as peças separadas."
+
+#: planet/planets/tidewell/fun_favours_words.gd:64
+msgid "Watch for a door that shakes when the phone rings. Open it. Find all three pieces, then answer the phone by the pennant."
+msgstr "Veja qual porta treme quando o telefone toca. Abra a porta. Encontre as três peças e atenda o telefone perto da bandeira."
+
+#: planet/planets/tidewell/fun_favours_words.gd:65
+msgid "The line is open again. We’re still waiting for somebody to call us back."
+msgstr "A linha voltou. Ainda estamos esperando alguém ligar de volta."
 
 #: planet/planets/tidewell/grove_run.gd:356
 msgid "%s   plant the mangrove"

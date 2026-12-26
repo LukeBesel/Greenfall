@@ -3703,7 +3703,7 @@ msgstr "月じゅうに聞こえる大きさだ。"
 msgid "start this board again"
 msgstr "この盤をやり直す"
 
-#: planet/planets/rime/tales/hall.gd:134
+#: planet/planets/rime/tales/hall.gd:134 planet/planets/tidewell/fun_favours.gd:197 planet/planets/tidewell/fun_favours.gd:629
 msgid "read the note"
 msgstr "メモを読む"
 
@@ -4454,6 +4454,466 @@ msgstr "石板には「まだ瓶が来ない場所：%s」と書いてある。"
 #: planet/planets/tidewell/fun_chess_words.gd:63
 msgid "BOTTLE %d OF %d"
 msgstr "瓶 %d / %d"
+
+#: planet/planets/tidewell/fun_favours.gd:197 planet/planets/tidewell/fun_favours.gd:603
+msgid "look at the drawing"
+msgstr "絵を見る"
+
+#: planet/planets/tidewell/fun_favours.gd:291
+msgid "Look for the orange pennant. There’s a note by the landing pad."
+msgstr "オレンジの旗を探して。着陸場のそばにメモがあるよ。"
+
+#: planet/planets/tidewell/fun_favours.gd:320
+msgid "A DRAWING"
+msgstr "一枚の絵"
+
+#: planet/planets/tidewell/fun_favours.gd:320
+msgid "A small robot with very long arms, in ink and boat paint. Under it, in careful letters, a thank you."
+msgstr "インクと船のペンキで描いた、腕の長い小さなロボット。下に丁寧な字で「ありがとう」。"
+
+#: planet/planets/tidewell/fun_favours.gd:324
+msgid "A FAVOUR"
+msgstr "お願い"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:61 planet/planets/tidewell/fun_favours_bottles.gd:170
+msgid "crank the horn"
+msgstr "汽笛のハンドルを回す"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:65
+msgid "tip the bottle out"
+msgstr "ビンを空にする"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:65
+msgid "pour in a little water"
+msgstr "少し水を注ぐ"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:116
+msgid "Did you see that? A bottle swings along when the horn has its note."
+msgstr "見た？ 汽笛と音が合うとビンが揺れるよ。"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:124
+msgid "The first bottle sounds too high to me."
+msgstr "最初のビンは音が高すぎる気がする。"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:124
+msgid "The second bottle sounds too high to me."
+msgstr "二つ目のビンは音が高すぎる気がする。"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:124
+msgid "The third bottle sounds too high to me."
+msgstr "三つ目のビンは音が高すぎる気がする。"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:125
+msgid "The fourth bottle sounds too high to me."
+msgstr "四つ目のビンは音が高すぎる気がする。"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:125
+msgid "The last bottle sounds too high to me."
+msgstr "最後のビンは音が高すぎる気がする。"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:129
+msgid "The first bottle sounds too low to me."
+msgstr "最初のビンは音が低すぎる気がする。"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:129
+msgid "The second bottle sounds too low to me."
+msgstr "二つ目のビンは音が低すぎる気がする。"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:129
+msgid "The third bottle sounds too low to me."
+msgstr "三つ目のビンは音が低すぎる気がする。"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:130
+msgid "The fourth bottle sounds too low to me."
+msgstr "四つ目のビンは音が低すぎる気がする。"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:130
+msgid "The last bottle sounds too low to me."
+msgstr "最後のビンは音が低すぎる気がする。"
+
+#: planet/planets/tidewell/fun_favours_crab.gd:93 planet/planets/tidewell/fun_favours_crab.gd:330
+msgid "wave back"
+msgstr "手を振り返す"
+
+#: planet/planets/tidewell/fun_favours_crab.gd:93
+msgid "wave at the crab"
+msgstr "カニに手を振る"
+
+#: planet/planets/tidewell/fun_favours_crab.gd:303
+msgid "It waves. I think it wants somebody to come close and wave back."
+msgstr "手を振ってる。近くで振り返してほしいんだと思う。"
+
+#: planet/planets/tidewell/fun_favours_crab.gd:306
+msgid "It can't see you there. It only looks where its face is."
+msgstr "そこだと見えないよ。正面しか見てないんだ。"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:62
+msgid "turn the red table (one stud)"
+msgstr "赤い台を回す（目印は一つ）"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:62
+msgid "turn the yellow table (two studs)"
+msgstr "黄色い台を回す（目印は二つ）"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:62
+msgid "turn the blue table (three studs)"
+msgstr "青い台を回す（目印は三つ）"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:65 planet/planets/tidewell/fun_favours_lantern.gd:135
+msgid "say it is a whale"
+msgstr "クジラと答える"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:65
+msgid "say it is a teapot"
+msgstr "ティーポットと答える"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:65 planet/planets/tidewell/fun_favours_lantern.gd:135
+msgid "say it is a boot"
+msgstr "長靴と答える"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:84
+msgid "Oh. I know this one. Don't tell me. You tell them."
+msgstr "あ、わかった。ぼくには言わないで。みんなに教えてあげて。"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:96
+msgid "The ferry robots look at the sail again. A teapot that blows? They don't think so."
+msgstr "渡し船のロボットたちがまた帆を見る。潮を吹くティーポット？ 違うと思ってるみたい。"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:96
+msgid "The ferry robots look at the sail again. They have found many boots. This isn't one."
+msgstr "渡し船のロボットたちがまた帆を見る。長靴はたくさん拾ったけど、これは違う。"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:71
+msgid "open the locker"
+msgstr "ロッカーを開ける"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:71
+msgid "open the sea chest"
+msgstr "船の箱を開ける"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:71
+msgid "open the oven"
+msgstr "オーブンを開ける"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:144
+msgid "Only the bells of a telephone. The rest of it rings somewhere else. Without them, out of spite."
+msgstr "電話のベルだけだ。残りは別の場所で鳴ってる。ベルなしで。意地だね。"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:144
+msgid "The dial and the box. No receiver. So who is ringing?"
+msgstr "ダイヤルと本体だ。受話器がない。じゃあ誰がかけてるの？"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:144
+msgid "The receiver. That is all of it. The phone can go up on its post."
+msgstr "受話器だ。これで全部そろった。電話を柱に戻せるよ。"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:153
+msgid "Eleven left gloves. No telephone."
+msgstr "左手の手袋が十一枚。電話はない。"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:153
+msgid "A sail, folded very well. No telephone."
+msgstr "きれいにたたんだ帆が一枚。電話はない。"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:153
+msgid "A loaf of bread. It has gone to stone. No telephone."
+msgstr "パンが一つ。石になってる。電話はない。"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:153
+msgid "A sign that says LOCKER. No telephone."
+msgstr "「ロッカー」と書いた札。電話はない。"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:154
+msgid "Another, smaller chest. It is locked. It doesn't ring."
+msgstr "もう一つ、小さな箱だ。鍵がかかってる。音はしない。"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:154
+msgid "A birthday cake for somebody called Stern. No telephone."
+msgstr "スターンという人の誕生日ケーキ。電話はない。"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:154
+msgid "An umbrella. It opens by itself. It was tired of waiting."
+msgstr "傘が一本。勝手に開いた。待ちくたびれたみたい。"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:165
+msgid "pick up the phone"
+msgstr "受話器を取る"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:173
+msgid "\"At the tone it will be four in the afternoon, on a Tuesday, eleven years ago. Please hold.\""
+msgstr "「合図の音で十一年前の火曜日、午後四時をお知らせします。そのままお待ちください」"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:173
+msgid "\"Your call is important to us. We are out fishing.\""
+msgstr "「大切なお電話をありがとうございます。ただいま釣りに出ています」"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:174
+msgid "\"Today the tide comes in, then goes out.\""
+msgstr "「本日の潮は、満ちてから引きます」"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:174
+msgid "\"You have no new messages. You have one old one. It is a gull.\""
+msgstr "「新しい伝言はありません。古い伝言が一件あります。カモメです」"
+
+#: planet/planets/tidewell/fun_favours_pipe.gd:66
+msgid "turn the wheel"
+msgstr "ハンドルを回す"
+
+#: planet/planets/tidewell/fun_favours_pipe.gd:133 planet/planets/tidewell/fun_favours_pipe.gd:242
+msgid "shut the valve"
+msgstr "バルブを閉める"
+
+#: planet/planets/tidewell/fun_favours_pipe.gd:138
+msgid "lift the tub"
+msgstr "たらいを持ち上げる"
+
+#: planet/planets/tidewell/fun_favours_pipe.gd:180
+msgid "That one was the lunch horn."
+msgstr "お昼の合図だったね。"
+
+#: planet/planets/tidewell/fun_favours_pipe.gd:186
+msgid "The crew's shower. One puff left. It was for you."
+msgstr "乗組員のシャワーだ。最後の一吹きは君の分。"
+
+#: planet/planets/tidewell/fun_favours_pipe.gd:189
+msgid "This wheel isn't on anything. Somebody just liked wheels."
+msgstr "このハンドル、どこにもつながってないよ。好きな人がいたんだね。"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:89
+msgid "the washing machine"
+msgstr "洗濯機"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:89
+msgid "the fridge"
+msgstr "冷蔵庫"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:89
+msgid "the oil drum"
+msgstr "ドラム缶"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:89
+msgid "the tyre"
+msgstr "タイヤ"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:89
+msgid "the television"
+msgstr "テレビ"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:89
+msgid "the traffic cone"
+msgstr "カラーコーン"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:93
+msgid "lift %s"
+msgstr "%sを持ち上げる"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:97
+msgid "put %s on top, heavy end to you"
+msgstr "%sを重い方を手前にして積む"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:97
+msgid "take the top one down"
+msgstr "一番上の物を下ろす"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:160
+msgid "It leans to where the weights hang. Try the next one from the other side."
+msgstr "重りの方に傾いてるね。次は反対側から積んでみよう。"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:49
+msgid "print %s here"
+msgstr "ここに%sを押す"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:51 planet/planets/tidewell/fun_favours_sign.gd:187
+msgid "hang up the sign"
+msgstr "看板を掛ける"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:96
+msgid "the whale"
+msgstr "クジラ"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:96
+msgid "the boat"
+msgstr "船"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:96
+msgid "the tern"
+msgstr "アジサシ"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:101
+msgid "put %s back"
+msgstr "%sを戻す"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:102
+msgid "take the stencil of %s"
+msgstr "%sの型を取る"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:106
+msgid "dab it in red"
+msgstr "赤いペンキをつける"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:106
+msgid "dab it in blue"
+msgstr "青いペンキをつける"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:106
+msgid "dab it in yellow"
+msgstr "黄色いペンキをつける"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:106
+msgid "dab it in white"
+msgstr "白いペンキをつける"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:150
+msgid "That is a sign. Put the stencil back and hang it up, or keep going. I would keep going."
+msgstr "いい看板だね。型を戻して看板を掛けよう。まだ塗ってもいいよ。ぼくなら続けるね。"
+
+#: planet/planets/tidewell/fun_favours_terns.gd:78
+msgid "put the sardines back"
+msgstr "イワシを戻す"
+
+#: planet/planets/tidewell/fun_favours_terns.gd:78
+msgid "take a tin of sardines"
+msgstr "イワシの缶詰を取る"
+
+#: planet/planets/tidewell/fun_favours_terns.gd:210
+msgid "It was nearly down. Then you moved. I think that is the whole trick."
+msgstr "もう少しで降りそうだった。そこで君が動いた。それがコツみたいだね。"
+
+#: planet/planets/tidewell/fun_favours_terns.gd:210
+msgid "That one is shy. Turn your back and it might forget you are there."
+msgstr "あの子は恥ずかしがり屋だね。背中を向けたら君のことを忘れるかも。"
+
+#: planet/planets/tidewell/fun_favours_terns.gd:210
+msgid "It likes the sardines. It doesn't like the walking."
+msgstr "イワシは好きみたい。歩かれるのは苦手だね。"
+
+#: planet/planets/tidewell/fun_favours_words.gd:13
+msgid "The harbour call"
+msgstr "港の合図"
+
+#: planet/planets/tidewell/fun_favours_words.gd:14
+msgid "The rain has put five bottles out of tune at %s. Can you match them to the old horn?"
+msgstr "%sで雨のせいでビン五本の音がずれた。古い汽笛の音に合わせてくれる？"
+
+#: planet/planets/tidewell/fun_favours_words.gd:15
+msgid "Crank the horn. Each bottle answers in turn. If it swings with the horn, leave it alone. Add water to lower a note. Tip a full bottle out to start again."
+msgstr "汽笛を鳴らすと、ビンが順番に答える。汽笛に合わせて揺れたらそのままでいい。水を足すと音が低くなる。満杯になったら空にしてやり直せるよ。"
+
+#: planet/planets/tidewell/fun_favours_words.gd:16
+msgid "We heard all five notes from the quay. The wind can take it from here."
+msgstr "岸壁まで五つの音が届いたよ。あとは風に任せよう。"
+
+#: planet/planets/tidewell/fun_favours_words.gd:20
+msgid "A crab out for a walk"
+msgstr "カニの散歩"
+
+#: planet/planets/tidewell/fun_favours_words.gd:21
+msgid "A little crab at %s won’t walk home alone."
+msgstr "%sの小さなカニが、一人じゃ家に帰れないんだ。"
+
+#: planet/planets/tidewell/fun_favours_words.gd:22
+msgid "Stand a few steps in front of the crab. It walks sideways while it can see you. Follow it to the pool. When it waves, step closer and wave back."
+msgstr "カニの正面に数歩離れて立とう。君が見える間は横に歩くよ。水場までついていって、手を振ったら近づいて振り返そう。"
+
+#: planet/planets/tidewell/fun_favours_words.gd:23
+msgid "The crab is home. It still waves at everyone who goes past."
+msgstr "カニは家に着いたよ。今も通る人みんなに手を振ってる。"
+
+#: planet/planets/tidewell/fun_favours_words.gd:27
+msgid "A landmark for the boats"
+msgstr "船の目印"
+
+#: planet/planets/tidewell/fun_favours_words.gd:28
+msgid "Can you build a marker tall enough to see from the water at %s?"
+msgstr "%sに水の上からでも見える高い目印を作ってくれる？"
+
+#: planet/planets/tidewell/fun_favours_words.gd:29
+msgid "Stack all six things on the round base. The weight on each hangs towards you. Walk around the pile to balance it. You can take the top one down."
+msgstr "丸い台に六つ全部積んでね。重りはいつも君の側に下がる。周りを歩いてバランスを取ろう。一番上の物は下ろせるよ。"
+
+#: planet/planets/tidewell/fun_favours_words.gd:30
+msgid "The boats can see your tower from out at sea. Nobody guessed what it was made of."
+msgstr "沖の船から君の塔が見えるよ。何でできてるか当てた人はいなかった。"
+
+#: planet/planets/tidewell/fun_favours_words.gd:34
+msgid "Room for three pictures"
+msgstr "絵を三つ"
+
+#: planet/planets/tidewell/fun_favours_words.gd:35
+msgid "%s needs a new sign. We left you the boat paint."
+msgstr "%sに新しい看板がほしいんだ。船のペンキを置いておいたよ。"
+
+#: planet/planets/tidewell/fun_favours_words.gd:36
+msgid "Take a stencil from the rack, dip it in a pot and stamp the board. Fill all three spaces. Paint over anything you like. Put the stencil back and hang up the sign."
+msgstr "棚から型を取り、ペンキをつけて板に押そう。三か所全部に絵を入れてね。上から塗り直してもいいよ。型を戻したら看板を掛けよう。"
+
+#: planet/planets/tidewell/fun_favours_words.gd:37
+msgid "The sign is up. Now the boats slow down to look at it."
+msgstr "看板が掛かったよ。今は船が速度を落として見ていくんだ。"
+
+#: planet/planets/tidewell/fun_favours_words.gd:41
+msgid "One last leak"
+msgstr "最後の水漏れ"
+
+#: planet/planets/tidewell/fun_favours_words.gd:42
+msgid "There’s a leak at %s. We can’t find the shutoff valve."
+msgstr "%sで水漏れだ。水を止めるバルブが見つからない。"
+
+#: planet/planets/tidewell/fun_favours_words.gd:43
+msgid "Start at the spray. Follow the dripping pipes at each fork. The valve is under an old tub. Lift it and turn the wheel."
+msgstr "水が吹き出す所から出発。分かれ道では水のしたたる管をたどろう。古いたらいの下にバルブがある。たらいを持ち上げてハンドルを回してね。"
+
+#: planet/planets/tidewell/fun_favours_words.gd:44
+msgid "The leak has stopped. The birds have claimed the basin."
+msgstr "水漏れは止まった。水場は鳥たちのものになったよ。"
+
+#: planet/planets/tidewell/fun_favours_words.gd:48
+msgid "The shadow on the sail"
+msgstr "帆に映る影"
+
+#: planet/planets/tidewell/fun_favours_words.gd:49
+msgid "Can you put the shadow show back together at %s?"
+msgstr "%sの影絵を元に戻してくれる？"
+
+#: planet/planets/tidewell/fun_favours_words.gd:50
+msgid "Turn the three tables. Watch the shadows on the sail until they make one picture. Pick the card that matches. The picture works backwards too."
+msgstr "三つの台を回して、帆に映る影が一つの絵になるようにしよう。同じ絵のカードを選んでね。左右が逆でも大丈夫。"
+
+#: planet/planets/tidewell/fun_favours_words.gd:51
+msgid "We got a full house for the show. Three robots and a gull."
+msgstr "満員だったよ。ロボット三台とカモメ一羽。"
+
+#: planet/planets/tidewell/fun_favours_words.gd:55
+msgid "Three empty perches"
+msgstr "空っぽの止まり木が三本"
+
+#: planet/planets/tidewell/fun_favours_words.gd:56
+msgid "We’re counting terns at %s. They keep counting us instead."
+msgstr "%sでアジサシを数えてる。向こうもこっちを数えてるよ。"
+
+#: planet/planets/tidewell/fun_favours_words.gd:57
+msgid "Stand still inside each circle of stones. Count the studs on the post. One likes quiet. Turn your back to the one with two. Bring sardines to the one with three."
+msgstr "石の輪の中でじっとして、柱の印を数えよう。一つならそのまま。二つなら柱に背中を向ける。三つならイワシを持ってきてね。"
+
+#: planet/planets/tidewell/fun_favours_words.gd:58
+msgid "All three are in the book. One has a very good opinion of your head."
+msgstr "三羽とも記録したよ。一羽は君の頭がずいぶん気に入ったみたいだね。"
+
+#: planet/planets/tidewell/fun_favours_words.gd:62
+msgid "Nobody’s on the line"
+msgstr "誰も出ない電話"
+
+#: planet/planets/tidewell/fun_favours_words.gd:63
+msgid "An old phone is ringing at %s. We put it away in pieces."
+msgstr "%sで古い電話が鳴ってる。ばらばらにしてしまっておいたのに。"
+
+#: planet/planets/tidewell/fun_favours_words.gd:64
+msgid "Watch for a door that shakes when the phone rings. Open it. Find all three pieces, then answer the phone by the pennant."
+msgstr "電話が鳴る時に震える扉を見つけて開けよう。三つの部品を集めたら、旗のそばで受話器を取ってね。"
+
+#: planet/planets/tidewell/fun_favours_words.gd:65
+msgid "The line is open again. We’re still waiting for somebody to call us back."
+msgstr "電話はまたつながったよ。あとは誰かがかけ直してくれるのを待つだけ。"
 
 #: planet/planets/tidewell/grove_run.gd:356
 msgid "%s   plant the mangrove"

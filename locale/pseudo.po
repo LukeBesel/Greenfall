@@ -3700,7 +3700,7 @@ msgstr "[Ļôûð éñôûĝĥ ƒôŕ ţĥé ŵĥôļé môôñ. ~~~~~~~~]"
 msgid "start this board again"
 msgstr "[šţàŕţ ţĥîš bôàŕð àĝàîñ ~~~~~]"
 
-#: planet/planets/rime/tales/hall.gd:134
+#: planet/planets/rime/tales/hall.gd:134 planet/planets/tidewell/fun_favours.gd:197 planet/planets/tidewell/fun_favours.gd:629
 msgid "read the note"
 msgstr "[ŕéàð ţĥé ñôţé ~~]"
 
@@ -4451,6 +4451,466 @@ msgstr "[Ôñ ţĥé šļàţé: \"Ñô bôţţļé ýéţ ƒŕôm %s.\" ~~~~~~~
 #: planet/planets/tidewell/fun_chess_words.gd:63
 msgid "BOTTLE %d OF %d"
 msgstr "[BÔŢŢĻÉ %d ÔF %d ~~]"
+
+#: planet/planets/tidewell/fun_favours.gd:197 planet/planets/tidewell/fun_favours.gd:603
+msgid "look at the drawing"
+msgstr "[ļôôķ àţ ţĥé ðŕàŵîñĝ ~~~~]"
+
+#: planet/planets/tidewell/fun_favours.gd:291
+msgid "Look for the orange pennant. There’s a note by the landing pad."
+msgstr "[Ļôôķ ƒôŕ ţĥé ôŕàñĝé þéññàñţ. Ţĥéŕé’š à ñôţé bý ţĥé ļàñðîñĝ þàð. ~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours.gd:320
+msgid "A DRAWING"
+msgstr "[À ÐŔÀŴÎÑĜ ~]"
+
+#: planet/planets/tidewell/fun_favours.gd:320
+msgid "A small robot with very long arms, in ink and boat paint. Under it, in careful letters, a thank you."
+msgstr "[À šmàļļ ŕôbôţ ŵîţĥ véŕý ļôñĝ àŕmš, îñ îñķ àñð bôàţ þàîñţ. Ûñðéŕ îţ, îñ çàŕéƒûļ ļéţţéŕš, à ţĥàñķ ýôû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours.gd:324
+msgid "A FAVOUR"
+msgstr "[À FÀVÔÛŔ ~]"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:61 planet/planets/tidewell/fun_favours_bottles.gd:170
+msgid "crank the horn"
+msgstr "[çŕàñķ ţĥé ĥôŕñ ~~]"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:65
+msgid "tip the bottle out"
+msgstr "[ţîþ ţĥé bôţţļé ôûţ ~~~]"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:65
+msgid "pour in a little water"
+msgstr "[þôûŕ îñ à ļîţţļé ŵàţéŕ ~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:116
+msgid "Did you see that? A bottle swings along when the horn has its note."
+msgstr "[Ðîð ýôû šéé ţĥàţ? À bôţţļé šŵîñĝš àļôñĝ ŵĥéñ ţĥé ĥôŕñ ĥàš îţš ñôţé. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:124
+msgid "The first bottle sounds too high to me."
+msgstr "[Ţĥé ƒîŕšţ bôţţļé šôûñðš ţôô ĥîĝĥ ţô mé. ~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:124
+msgid "The second bottle sounds too high to me."
+msgstr "[Ţĥé šéçôñð bôţţļé šôûñðš ţôô ĥîĝĥ ţô mé. ~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:124
+msgid "The third bottle sounds too high to me."
+msgstr "[Ţĥé ţĥîŕð bôţţļé šôûñðš ţôô ĥîĝĥ ţô mé. ~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:125
+msgid "The fourth bottle sounds too high to me."
+msgstr "[Ţĥé ƒôûŕţĥ bôţţļé šôûñðš ţôô ĥîĝĥ ţô mé. ~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:125
+msgid "The last bottle sounds too high to me."
+msgstr "[Ţĥé ļàšţ bôţţļé šôûñðš ţôô ĥîĝĥ ţô mé. ~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:129
+msgid "The first bottle sounds too low to me."
+msgstr "[Ţĥé ƒîŕšţ bôţţļé šôûñðš ţôô ļôŵ ţô mé. ~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:129
+msgid "The second bottle sounds too low to me."
+msgstr "[Ţĥé šéçôñð bôţţļé šôûñðš ţôô ļôŵ ţô mé. ~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:129
+msgid "The third bottle sounds too low to me."
+msgstr "[Ţĥé ţĥîŕð bôţţļé šôûñðš ţôô ļôŵ ţô mé. ~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:130
+msgid "The fourth bottle sounds too low to me."
+msgstr "[Ţĥé ƒôûŕţĥ bôţţļé šôûñðš ţôô ļôŵ ţô mé. ~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_bottles.gd:130
+msgid "The last bottle sounds too low to me."
+msgstr "[Ţĥé ļàšţ bôţţļé šôûñðš ţôô ļôŵ ţô mé. ~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_crab.gd:93 planet/planets/tidewell/fun_favours_crab.gd:330
+msgid "wave back"
+msgstr "[ŵàvé bàçķ ~]"
+
+#: planet/planets/tidewell/fun_favours_crab.gd:93
+msgid "wave at the crab"
+msgstr "[ŵàvé àţ ţĥé çŕàb ~~~]"
+
+#: planet/planets/tidewell/fun_favours_crab.gd:303
+msgid "It waves. I think it wants somebody to come close and wave back."
+msgstr "[Îţ ŵàvéš. Î ţĥîñķ îţ ŵàñţš šômébôðý ţô çômé çļôšé àñð ŵàvé bàçķ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_crab.gd:306
+msgid "It can't see you there. It only looks where its face is."
+msgstr "[Îţ çàñ'ţ šéé ýôû ţĥéŕé. Îţ ôñļý ļôôķš ŵĥéŕé îţš ƒàçé îš. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:62
+msgid "turn the red table (one stud)"
+msgstr "[ţûŕñ ţĥé ŕéð ţàbļé (ôñé šţûð) ~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:62
+msgid "turn the yellow table (two studs)"
+msgstr "[ţûŕñ ţĥé ýéļļôŵ ţàbļé (ţŵô šţûðš) ~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:62
+msgid "turn the blue table (three studs)"
+msgstr "[ţûŕñ ţĥé bļûé ţàbļé (ţĥŕéé šţûðš) ~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:65 planet/planets/tidewell/fun_favours_lantern.gd:135
+msgid "say it is a whale"
+msgstr "[šàý îţ îš à ŵĥàļé ~~~]"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:65
+msgid "say it is a teapot"
+msgstr "[šàý îţ îš à ţéàþôţ ~~~]"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:65 planet/planets/tidewell/fun_favours_lantern.gd:135
+msgid "say it is a boot"
+msgstr "[šàý îţ îš à bôôţ ~~~]"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:84
+msgid "Oh. I know this one. Don't tell me. You tell them."
+msgstr "[Ôĥ. Î ķñôŵ ţĥîš ôñé. Ðôñ'ţ ţéļļ mé. Ýôû ţéļļ ţĥém. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:96
+msgid "The ferry robots look at the sail again. A teapot that blows? They don't think so."
+msgstr "[Ţĥé ƒéŕŕý ŕôbôţš ļôôķ àţ ţĥé šàîļ àĝàîñ. À ţéàþôţ ţĥàţ bļôŵš? Ţĥéý ðôñ'ţ ţĥîñķ šô. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_lantern.gd:96
+msgid "The ferry robots look at the sail again. They have found many boots. This isn't one."
+msgstr "[Ţĥé ƒéŕŕý ŕôbôţš ļôôķ àţ ţĥé šàîļ àĝàîñ. Ţĥéý ĥàvé ƒôûñð màñý bôôţš. Ţĥîš îšñ'ţ ôñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:71
+msgid "open the locker"
+msgstr "[ôþéñ ţĥé ļôçķéŕ ~~]"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:71
+msgid "open the sea chest"
+msgstr "[ôþéñ ţĥé šéà çĥéšţ ~~~]"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:71
+msgid "open the oven"
+msgstr "[ôþéñ ţĥé ôvéñ ~~]"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:144
+msgid "Only the bells of a telephone. The rest of it rings somewhere else. Without them, out of spite."
+msgstr "[Ôñļý ţĥé béļļš ôƒ à ţéļéþĥôñé. Ţĥé ŕéšţ ôƒ îţ ŕîñĝš šôméŵĥéŕé éļšé. Ŵîţĥôûţ ţĥém, ôûţ ôƒ šþîţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:144
+msgid "The dial and the box. No receiver. So who is ringing?"
+msgstr "[Ţĥé ðîàļ àñð ţĥé bôx. Ñô ŕéçéîvéŕ. Šô ŵĥô îš ŕîñĝîñĝ? ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:144
+msgid "The receiver. That is all of it. The phone can go up on its post."
+msgstr "[Ţĥé ŕéçéîvéŕ. Ţĥàţ îš àļļ ôƒ îţ. Ţĥé þĥôñé çàñ ĝô ûþ ôñ îţš þôšţ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:153
+msgid "Eleven left gloves. No telephone."
+msgstr "[Éļévéñ ļéƒţ ĝļôvéš. Ñô ţéļéþĥôñé. ~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:153
+msgid "A sail, folded very well. No telephone."
+msgstr "[À šàîļ, ƒôļðéð véŕý ŵéļļ. Ñô ţéļéþĥôñé. ~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:153
+msgid "A loaf of bread. It has gone to stone. No telephone."
+msgstr "[À ļôàƒ ôƒ bŕéàð. Îţ ĥàš ĝôñé ţô šţôñé. Ñô ţéļéþĥôñé. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:153
+msgid "A sign that says LOCKER. No telephone."
+msgstr "[À šîĝñ ţĥàţ šàýš ĻÔÇĶÉŔ. Ñô ţéļéþĥôñé. ~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:154
+msgid "Another, smaller chest. It is locked. It doesn't ring."
+msgstr "[Àñôţĥéŕ, šmàļļéŕ çĥéšţ. Îţ îš ļôçķéð. Îţ ðôéšñ'ţ ŕîñĝ. ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:154
+msgid "A birthday cake for somebody called Stern. No telephone."
+msgstr "[À bîŕţĥðàý çàķé ƒôŕ šômébôðý çàļļéð Šţéŕñ. Ñô ţéļéþĥôñé. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:154
+msgid "An umbrella. It opens by itself. It was tired of waiting."
+msgstr "[Àñ ûmbŕéļļà. Îţ ôþéñš bý îţšéļƒ. Îţ ŵàš ţîŕéð ôƒ ŵàîţîñĝ. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:165
+msgid "pick up the phone"
+msgstr "[þîçķ ûþ ţĥé þĥôñé ~~~]"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:173
+msgid "\"At the tone it will be four in the afternoon, on a Tuesday, eleven years ago. Please hold.\""
+msgstr "[\"Àţ ţĥé ţôñé îţ ŵîļļ bé ƒôûŕ îñ ţĥé àƒţéŕñôôñ, ôñ à Ţûéšðàý, éļévéñ ýéàŕš àĝô. Þļéàšé ĥôļð.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:173
+msgid "\"Your call is important to us. We are out fishing.\""
+msgstr "[\"Ýôûŕ çàļļ îš îmþôŕţàñţ ţô ûš. Ŵé àŕé ôûţ ƒîšĥîñĝ.\" ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:174
+msgid "\"Today the tide comes in, then goes out.\""
+msgstr "[\"Ţôðàý ţĥé ţîðé çôméš îñ, ţĥéñ ĝôéš ôûţ.\" ~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_phone.gd:174
+msgid "\"You have no new messages. You have one old one. It is a gull.\""
+msgstr "[\"Ýôû ĥàvé ñô ñéŵ méššàĝéš. Ýôû ĥàvé ôñé ôļð ôñé. Îţ îš à ĝûļļ.\" ~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_pipe.gd:66
+msgid "turn the wheel"
+msgstr "[ţûŕñ ţĥé ŵĥééļ ~~]"
+
+#: planet/planets/tidewell/fun_favours_pipe.gd:133 planet/planets/tidewell/fun_favours_pipe.gd:242
+msgid "shut the valve"
+msgstr "[šĥûţ ţĥé vàļvé ~~]"
+
+#: planet/planets/tidewell/fun_favours_pipe.gd:138
+msgid "lift the tub"
+msgstr "[ļîƒţ ţĥé ţûb ~]"
+
+#: planet/planets/tidewell/fun_favours_pipe.gd:180
+msgid "That one was the lunch horn."
+msgstr "[Ţĥàţ ôñé ŵàš ţĥé ļûñçĥ ĥôŕñ. ~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_pipe.gd:186
+msgid "The crew's shower. One puff left. It was for you."
+msgstr "[Ţĥé çŕéŵ'š šĥôŵéŕ. Ôñé þûƒƒ ļéƒţ. Îţ ŵàš ƒôŕ ýôû. ~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_pipe.gd:189
+msgid "This wheel isn't on anything. Somebody just liked wheels."
+msgstr "[Ţĥîš ŵĥééļ îšñ'ţ ôñ àñýţĥîñĝ. Šômébôðý ĵûšţ ļîķéð ŵĥééļš. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:89
+msgid "the washing machine"
+msgstr "[ţĥé ŵàšĥîñĝ màçĥîñé ~~~~]"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:89
+msgid "the fridge"
+msgstr "[ţĥé ƒŕîðĝé ~]"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:89
+msgid "the oil drum"
+msgstr "[ţĥé ôîļ ðŕûm ~]"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:89
+msgid "the tyre"
+msgstr "[ţĥé ţýŕé ~]"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:89
+msgid "the television"
+msgstr "[ţĥé ţéļévîšîôñ ~~]"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:89
+msgid "the traffic cone"
+msgstr "[ţĥé ţŕàƒƒîç çôñé ~~~]"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:93
+msgid "lift %s"
+msgstr "[ļîƒţ %s ~]"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:97
+msgid "put %s on top, heavy end to you"
+msgstr "[þûţ %s ôñ ţôþ, ĥéàvý éñð ţô ýôû ~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:97
+msgid "take the top one down"
+msgstr "[ţàķé ţĥé ţôþ ôñé ðôŵñ ~~~~]"
+
+#: planet/planets/tidewell/fun_favours_seamark.gd:160
+msgid "It leans to where the weights hang. Try the next one from the other side."
+msgstr "[Îţ ļéàñš ţô ŵĥéŕé ţĥé ŵéîĝĥţš ĥàñĝ. Ţŕý ţĥé ñéxţ ôñé ƒŕôm ţĥé ôţĥéŕ šîðé. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:49
+msgid "print %s here"
+msgstr "[þŕîñţ %s ĥéŕé ~~]"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:51 planet/planets/tidewell/fun_favours_sign.gd:187
+msgid "hang up the sign"
+msgstr "[ĥàñĝ ûþ ţĥé šîĝñ ~~~]"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:96
+msgid "the whale"
+msgstr "[ţĥé ŵĥàļé ~]"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:96
+msgid "the boat"
+msgstr "[ţĥé bôàţ ~]"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:96
+msgid "the tern"
+msgstr "[ţĥé ţéŕñ ~]"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:101
+msgid "put %s back"
+msgstr "[þûţ %s bàçķ ~]"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:102
+msgid "take the stencil of %s"
+msgstr "[ţàķé ţĥé šţéñçîļ ôƒ %s ~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:106
+msgid "dab it in red"
+msgstr "[ðàb îţ îñ ŕéð ~~]"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:106
+msgid "dab it in blue"
+msgstr "[ðàb îţ îñ bļûé ~~]"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:106
+msgid "dab it in yellow"
+msgstr "[ðàb îţ îñ ýéļļôŵ ~~~]"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:106
+msgid "dab it in white"
+msgstr "[ðàb îţ îñ ŵĥîţé ~~]"
+
+#: planet/planets/tidewell/fun_favours_sign.gd:150
+msgid "That is a sign. Put the stencil back and hang it up, or keep going. I would keep going."
+msgstr "[Ţĥàţ îš à šîĝñ. Þûţ ţĥé šţéñçîļ bàçķ àñð ĥàñĝ îţ ûþ, ôŕ ķééþ ĝôîñĝ. Î ŵôûļð ķééþ ĝôîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_terns.gd:78
+msgid "put the sardines back"
+msgstr "[þûţ ţĥé šàŕðîñéš bàçķ ~~~~]"
+
+#: planet/planets/tidewell/fun_favours_terns.gd:78
+msgid "take a tin of sardines"
+msgstr "[ţàķé à ţîñ ôƒ šàŕðîñéš ~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_terns.gd:210
+msgid "It was nearly down. Then you moved. I think that is the whole trick."
+msgstr "[Îţ ŵàš ñéàŕļý ðôŵñ. Ţĥéñ ýôû môvéð. Î ţĥîñķ ţĥàţ îš ţĥé ŵĥôļé ţŕîçķ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_terns.gd:210
+msgid "That one is shy. Turn your back and it might forget you are there."
+msgstr "[Ţĥàţ ôñé îš šĥý. Ţûŕñ ýôûŕ bàçķ àñð îţ mîĝĥţ ƒôŕĝéţ ýôû àŕé ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_terns.gd:210
+msgid "It likes the sardines. It doesn't like the walking."
+msgstr "[Îţ ļîķéš ţĥé šàŕðîñéš. Îţ ðôéšñ'ţ ļîķé ţĥé ŵàļķîñĝ. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:13
+msgid "The harbour call"
+msgstr "[Ţĥé ĥàŕbôûŕ çàļļ ~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:14
+msgid "The rain has put five bottles out of tune at %s. Can you match them to the old horn?"
+msgstr "[Ţĥé ŕàîñ ĥàš þûţ ƒîvé bôţţļéš ôûţ ôƒ ţûñé àţ %s. Çàñ ýôû màţçĥ ţĥém ţô ţĥé ôļð ĥôŕñ? ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:15
+msgid "Crank the horn. Each bottle answers in turn. If it swings with the horn, leave it alone. Add water to lower a note. Tip a full bottle out to start again."
+msgstr "[Çŕàñķ ţĥé ĥôŕñ. Éàçĥ bôţţļé àñšŵéŕš îñ ţûŕñ. Îƒ îţ šŵîñĝš ŵîţĥ ţĥé ĥôŕñ, ļéàvé îţ àļôñé. Àðð ŵàţéŕ ţô ļôŵéŕ à ñôţé. Ţîþ à ƒûļļ bôţţļé ôûţ ţô šţàŕţ àĝàîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:16
+msgid "We heard all five notes from the quay. The wind can take it from here."
+msgstr "[Ŵé ĥéàŕð àļļ ƒîvé ñôţéš ƒŕôm ţĥé qûàý. Ţĥé ŵîñð çàñ ţàķé îţ ƒŕôm ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:20
+msgid "A crab out for a walk"
+msgstr "[À çŕàb ôûţ ƒôŕ à ŵàļķ ~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:21
+msgid "A little crab at %s won’t walk home alone."
+msgstr "[À ļîţţļé çŕàb àţ %s ŵôñ’ţ ŵàļķ ĥômé àļôñé. ~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:22
+msgid "Stand a few steps in front of the crab. It walks sideways while it can see you. Follow it to the pool. When it waves, step closer and wave back."
+msgstr "[Šţàñð à ƒéŵ šţéþš îñ ƒŕôñţ ôƒ ţĥé çŕàb. Îţ ŵàļķš šîðéŵàýš ŵĥîļé îţ çàñ šéé ýôû. Fôļļôŵ îţ ţô ţĥé þôôļ. Ŵĥéñ îţ ŵàvéš, šţéþ çļôšéŕ àñð ŵàvé bàçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:23
+msgid "The crab is home. It still waves at everyone who goes past."
+msgstr "[Ţĥé çŕàb îš ĥômé. Îţ šţîļļ ŵàvéš àţ évéŕýôñé ŵĥô ĝôéš þàšţ. ~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:27
+msgid "A landmark for the boats"
+msgstr "[À ļàñðmàŕķ ƒôŕ ţĥé bôàţš ~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:28
+msgid "Can you build a marker tall enough to see from the water at %s?"
+msgstr "[Çàñ ýôû bûîļð à màŕķéŕ ţàļļ éñôûĝĥ ţô šéé ƒŕôm ţĥé ŵàţéŕ àţ %s? ~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:29
+msgid "Stack all six things on the round base. The weight on each hangs towards you. Walk around the pile to balance it. You can take the top one down."
+msgstr "[Šţàçķ àļļ šîx ţĥîñĝš ôñ ţĥé ŕôûñð bàšé. Ţĥé ŵéîĝĥţ ôñ éàçĥ ĥàñĝš ţôŵàŕðš ýôû. Ŵàļķ àŕôûñð ţĥé þîļé ţô bàļàñçé îţ. Ýôû çàñ ţàķé ţĥé ţôþ ôñé ðôŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:30
+msgid "The boats can see your tower from out at sea. Nobody guessed what it was made of."
+msgstr "[Ţĥé bôàţš çàñ šéé ýôûŕ ţôŵéŕ ƒŕôm ôûţ àţ šéà. Ñôbôðý ĝûéššéð ŵĥàţ îţ ŵàš màðé ôƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:34
+msgid "Room for three pictures"
+msgstr "[Ŕôôm ƒôŕ ţĥŕéé þîçţûŕéš ~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:35
+msgid "%s needs a new sign. We left you the boat paint."
+msgstr "[%s ñééðš à ñéŵ šîĝñ. Ŵé ļéƒţ ýôû ţĥé bôàţ þàîñţ. ~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:36
+msgid "Take a stencil from the rack, dip it in a pot and stamp the board. Fill all three spaces. Paint over anything you like. Put the stencil back and hang up the sign."
+msgstr "[Ţàķé à šţéñçîļ ƒŕôm ţĥé ŕàçķ, ðîþ îţ îñ à þôţ àñð šţàmþ ţĥé bôàŕð. Fîļļ àļļ ţĥŕéé šþàçéš. Þàîñţ ôvéŕ àñýţĥîñĝ ýôû ļîķé. Þûţ ţĥé šţéñçîļ bàçķ àñð ĥàñĝ ûþ ţĥé šîĝñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:37
+msgid "The sign is up. Now the boats slow down to look at it."
+msgstr "[Ţĥé šîĝñ îš ûþ. Ñôŵ ţĥé bôàţš šļôŵ ðôŵñ ţô ļôôķ àţ îţ. ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:41
+msgid "One last leak"
+msgstr "[Ôñé ļàšţ ļéàķ ~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:42
+msgid "There’s a leak at %s. We can’t find the shutoff valve."
+msgstr "[Ţĥéŕé’š à ļéàķ àţ %s. Ŵé çàñ’ţ ƒîñð ţĥé šĥûţôƒƒ vàļvé. ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:43
+msgid "Start at the spray. Follow the dripping pipes at each fork. The valve is under an old tub. Lift it and turn the wheel."
+msgstr "[Šţàŕţ àţ ţĥé šþŕàý. Fôļļôŵ ţĥé ðŕîþþîñĝ þîþéš àţ éàçĥ ƒôŕķ. Ţĥé vàļvé îš ûñðéŕ àñ ôļð ţûb. Ļîƒţ îţ àñð ţûŕñ ţĥé ŵĥééļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:44
+msgid "The leak has stopped. The birds have claimed the basin."
+msgstr "[Ţĥé ļéàķ ĥàš šţôþþéð. Ţĥé bîŕðš ĥàvé çļàîméð ţĥé bàšîñ. ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:48
+msgid "The shadow on the sail"
+msgstr "[Ţĥé šĥàðôŵ ôñ ţĥé šàîļ ~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:49
+msgid "Can you put the shadow show back together at %s?"
+msgstr "[Çàñ ýôû þûţ ţĥé šĥàðôŵ šĥôŵ bàçķ ţôĝéţĥéŕ àţ %s? ~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:50
+msgid "Turn the three tables. Watch the shadows on the sail until they make one picture. Pick the card that matches. The picture works backwards too."
+msgstr "[Ţûŕñ ţĥé ţĥŕéé ţàbļéš. Ŵàţçĥ ţĥé šĥàðôŵš ôñ ţĥé šàîļ ûñţîļ ţĥéý màķé ôñé þîçţûŕé. Þîçķ ţĥé çàŕð ţĥàţ màţçĥéš. Ţĥé þîçţûŕé ŵôŕķš bàçķŵàŕðš ţôô. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:51
+msgid "We got a full house for the show. Three robots and a gull."
+msgstr "[Ŵé ĝôţ à ƒûļļ ĥôûšé ƒôŕ ţĥé šĥôŵ. Ţĥŕéé ŕôbôţš àñð à ĝûļļ. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:55
+msgid "Three empty perches"
+msgstr "[Ţĥŕéé émþţý þéŕçĥéš ~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:56
+msgid "We’re counting terns at %s. They keep counting us instead."
+msgstr "[Ŵé’ŕé çôûñţîñĝ ţéŕñš àţ %s. Ţĥéý ķééþ çôûñţîñĝ ûš îñšţéàð. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:57
+msgid "Stand still inside each circle of stones. Count the studs on the post. One likes quiet. Turn your back to the one with two. Bring sardines to the one with three."
+msgstr "[Šţàñð šţîļļ îñšîðé éàçĥ çîŕçļé ôƒ šţôñéš. Çôûñţ ţĥé šţûðš ôñ ţĥé þôšţ. Ôñé ļîķéš qûîéţ. Ţûŕñ ýôûŕ bàçķ ţô ţĥé ôñé ŵîţĥ ţŵô. Bŕîñĝ šàŕðîñéš ţô ţĥé ôñé ŵîţĥ ţĥŕéé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:58
+msgid "All three are in the book. One has a very good opinion of your head."
+msgstr "[Àļļ ţĥŕéé àŕé îñ ţĥé bôôķ. Ôñé ĥàš à véŕý ĝôôð ôþîñîôñ ôƒ ýôûŕ ĥéàð. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:62
+msgid "Nobody’s on the line"
+msgstr "[Ñôbôðý’š ôñ ţĥé ļîñé ~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:63
+msgid "An old phone is ringing at %s. We put it away in pieces."
+msgstr "[Àñ ôļð þĥôñé îš ŕîñĝîñĝ àţ %s. Ŵé þûţ îţ àŵàý îñ þîéçéš. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:64
+msgid "Watch for a door that shakes when the phone rings. Open it. Find all three pieces, then answer the phone by the pennant."
+msgstr "[Ŵàţçĥ ƒôŕ à ðôôŕ ţĥàţ šĥàķéš ŵĥéñ ţĥé þĥôñé ŕîñĝš. Ôþéñ îţ. Fîñð àļļ ţĥŕéé þîéçéš, ţĥéñ àñšŵéŕ ţĥé þĥôñé bý ţĥé þéññàñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_favours_words.gd:65
+msgid "The line is open again. We’re still waiting for somebody to call us back."
+msgstr "[Ţĥé ļîñé îš ôþéñ àĝàîñ. Ŵé’ŕé šţîļļ ŵàîţîñĝ ƒôŕ šômébôðý ţô çàļļ ûš bàçķ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: planet/planets/tidewell/grove_run.gd:356
 msgid "%s   plant the mangrove"
