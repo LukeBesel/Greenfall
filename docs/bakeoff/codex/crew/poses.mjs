@@ -4,19 +4,22 @@ import { pose } from "./light_table.mjs";
 import { add, sub, spin, mul, unit, each } from "./forge.mjs";
 
 export const bodies={
+  dredger:"planet_dredger",
   sand_sifter:"planet_sifter",
   frost_plow:"planet_plow"
 };
 const paintJobs={
+  dredger:{paint:[41,107,92],pale:[215,204,178],hull:[41,107,92],bottom:[42,47,48],trim:[35,55,48],glow:[114,255,154]},
   sand_sifter:{paint:[64,97,140],pale:[230,219,199],glow:[141,169,255],heat:[255,194,127],dust:[182,145,93]},
   frost_plow:{paint:[158,51,38],pale:[204,196,178],glow:[255,135,53],heat:[255,115,39],tail:[235,63,33]}
 };
-export function draw(files,id,tier,grade){
+export function draw(files,id,tier,grade,working=null){
   const junk=tier===1,hover=tier===4;
   const colors={...paintJobs[id]};
   if(junk){
     colors.paint=colors.paint.map((v,i)=>.22*v+.78*[110,89,71][i]);
     colors.pale=[94,80,72];
+    if(id==="dredger")colors.hull=colors.paint;
   }
   const rig=pose(files,colors,grade);
   const {m,frame,group,head,tool,addPart}=rig;
@@ -50,6 +53,39 @@ export function draw(files,id,tier,grade){
       });
       cap([0,.79,-.41],.54,.78,true);
       mount("brim",[0,.952,-.6044],[-12,0,junk?4:0],[1,1,1],junk?{pale:"paint"}:{});
+    });
+  }
+  if(id==="dredger"){
+    const h=hover?.38:.345;
+    if(hover){
+      mount("raft");
+      for(const s of [-1,1])mount("fan",[s*.47,.51,.64],[90]);
+    }else{
+      mount("hull",[0,.1,0]);
+      if(junk)mount("growth");
+    }
+    frame([0,h,0],[],[1,1,1],()=>{
+      mount("deck");
+      if(!junk)mount("bumpers");
+      if(tier>=3)mount("strip");
+      cap([0,.432,.44],.58,.8,true);
+      const [pitch,slew,length,open]=working||[55,0,.22,0];
+      frame([-.2,.1,-.46],[0,slew],[1,1,1],()=>{
+        const pivot=[0,.12,-.04],tip=add(pivot,spin([0,0,-.64],[pitch]));
+        mount("turret");
+        mount("jib",pivot,[pitch]);
+        if(tier===3)mount("trace",pivot,[pitch]);
+        const a=[0,40,-150],b=add(mul(pivot,1000),spin([0,-40,-240],[pitch])),d=unit(sub(b,a));
+        tool("dark",p=>p.tube([a,add(a,mul(d,200))],26,10,"slate"));
+        tool("steel",p=>p.tube([b,sub(b,mul(d,200))],13,8,"brushed"));
+        frame(tip,[],[1,1,1],()=>{
+          tool("dark",p=>p.drum([0,-length*500,0],12,length*1000,6,"tyre"));
+          mount("grab",[0,-length,0]);
+          for(const s of [-1,1])frame([0,-length-.075,0],[0,0,s*34*open],[1,1,1],()=>{
+            mount("jaw",[0,0,0],[0,s<0?180:0]);
+          });
+        });
+      });
     });
   }
   if(id==="frost_plow"){
