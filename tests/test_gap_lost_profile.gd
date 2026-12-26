@@ -11,6 +11,8 @@ func test_both_planets_come_back_with_all_they_had() -> void:
 	GameState.add_currency("parts", BigNum.from_float(23.0))
 	save()
 	play_on(1, 512.0)
+	GameState.add_currency("parts", BigNum.from_float(7.0))
+	save()
 	var known := IndexRecovery.identity(CradleMode.worlds())
 	var parts := have("parts")
 	var files := world_files()
@@ -23,10 +25,10 @@ func test_both_planets_come_back_with_all_they_had() -> void:
 	assert_eq(have("parts"), parts)
 	assert_true(Homeward.travel_to_planet(0, null))
 	assert_eq(have("cubes"), 137.0, "Verdance kept its own Cubes")
-	assert_eq(have("parts"), parts, "and the shared Parts are counted once")
+	assert_eq(have("parts"), 23.0, "and its own Parts, counted once")
 	assert_true(Homeward.travel_to_planet(1, null))
 	assert_eq(have("cubes"), 512.0)
-	assert_eq(have("parts"), parts, "no second arrival kit")
+	assert_eq(have("parts"), parts, "and Ochre its own")
 
 
 func test_a_planet_missing_in_between_stops_the_guess_but_costs_no_save() -> void:

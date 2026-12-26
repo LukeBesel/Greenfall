@@ -14,7 +14,7 @@ One page, so that a new panel matches the others. The code is `ui/ui_theme.gd` (
 | The one thing to do, a price you can pay | amber: `Inst.primary()`, `UITheme.GOLD`. One amber button a screen |
 | Any other button | the theme's Button, or `Inst.secondary()` |
 | Progress | cyan or green for clean; amber only for "do this now" |
-| Money | `CurrencyIcon` (grey and blue cube, red glowing gear) |
+| Money | `CurrencyIcon` (each planet's own picture and the red glowing gear, assets/currency) |
 | Keys | `PromptGlyph` badges (`ui/prompt_glyph.gd`), never "[E]" in plain text |
 
 - Text is never under 13 at interface scale 1 (labels in capitals: 12). Body 15 to 17, row names 16 to 18, screen name 19 to 24.

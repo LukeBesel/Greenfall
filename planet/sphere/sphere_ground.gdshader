@@ -99,6 +99,7 @@ varying vec3 wnrm;
 varying float wet;
 varying float in_town;
 varying vec3 region;  // frost, dust, marsh: how much of each
+varying float trashy;  // 1 on a cell that still has trash to clear, 0 on every other
 varying float verd;  // [v6life] how green a clean cell is (state_tex R on clean land; junk left on junk and water)
 
 void vertex() {
@@ -119,6 +120,7 @@ void vertex() {
 	float s_id = floor(st.g * 255.0 / 36.0 + 0.5);
 	bool junky = s_id < 0.5 || s_id > 4.5;
 	verd = junky ? 0.0 : st.r;
+	trashy = s_id < 0.5 ? 1.0 : 0.0;
 	st.r = junky ? st.r : 0.0;
 }
 
@@ -189,7 +191,10 @@ void fragment() {
 		float cover = smoothstep(0.0, 0.1, min(te.x, te.y)) * step(0.0, dot(wpos, trail_dir));
 		vec2 trail = texture(trail_tex, tuv).rg;
 		float swept = smoothstep(0.35, 0.6, trail.r + (n - 0.45) * 0.4);
-		float lying = step(0.004, junk) * step(state, 0.5) * (1.0 - swept);
+		// Where a cleared hex meets one full of trash the dirt runs out in ragged tongues. (Cut at a fixed
+		// value it followed the ground's triangles: a pale hexagon with ruler-straight sides.)
+		float fray = (vnoise3(wpos * 0.42 + 13.0) - 0.5) * 0.62 + (vnoise3(wpos * 1.7 + 2.0) - 0.5) * 0.3 + (n - 0.45) * 0.5;
+		float lying = smoothstep(0.4, 0.6, trashy + fray * 4.0 * trashy * (1.0 - trashy)) * step(0.004, junk / max(trashy, 0.05)) * (1.0 - swept);
 		// Surviving pieces still touch the swept ground.
 		contact = trail.g * cover * step(0.004, junk) * step(state, 0.5);
 		dirty = mix(dirty, lying, cover);

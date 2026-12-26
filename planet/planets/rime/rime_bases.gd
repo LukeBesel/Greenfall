@@ -285,7 +285,7 @@ static func _yard(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 		var c: Vector3 = centres[k]
 		var p: Vector3 = c + Vector3(s._rng.randf_range(-0.5, 0.5), 0, s._rng.randf_range(-0.5, 0.5))
 		p.y = s.ground_y(p.x, p.z) - 0.2
-		TideProps.add_mesh(r, M("snow"), s._lumpy(k % 5, 0.35, 1.6), TidewellEnv._lxf(p, Vector3(0, s._rng.randf() * 360.0, 0), Vector3(s._rng.randf_range(1.8, 2.4), 0.42, s._rng.randf_range(1.3, 1.8))))
+		s.bank_snow("ruin", s._lumpy(k % 5, 0.35, 1.6), TidewellEnv._lxf(p, Vector3(0, s._rng.randf() * 360.0, 0), Vector3(s._rng.randf_range(1.8, 2.4), 0.42, s._rng.randf_range(1.3, 1.8))))
 		TideProps.box(r, p, Basis(), Vector3(0.9, 0.3, 0), Vector3(s._rng.randf_range(1.2, 1.8), 0.05, s._rng.randf_range(0.7, 1.0)), M(["red", "slate", "orange", "teal"][k % 4]), Vector3(s._rng.randf_range(-24, 24), s._rng.randf() * 360.0, s._rng.randf_range(-18, 18)), 0.02)
 	# Loose drums and bottles leave with the abandoned equipment.
 	var keep: Array[Transform3D] = []
@@ -678,7 +678,7 @@ static func _springs(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: 
 			var sc: float = s._rng.randf_range(0.28, 0.5)
 			TideProps.add_mesh(a, M("ore" if k % 4 == 1 else "concrete"), s._lumpy(k % 5, 0.4, 1.8), TidewellEnv._lxf(q + Vector3(0, 0.04, 0), Vector3(0, s._rng.randf() * 360.0, 0), Vector3(sc * 1.3, sc * 0.72, sc)))
 			if k % 3 == 0:
-				TideProps.add_mesh(r, M("snow"), s._lumpy(k % 4, 0.3, 1.5), TidewellEnv._lxf(q + Vector3(0, 0.09, 0), Vector3(0, s._rng.randf() * 360.0, 0), Vector3(0.7, 0.22, 0.5)))
+				s.bank_snow("ruin", s._lumpy(k % 4, 0.3, 1.5), TidewellEnv._lxf(q + Vector3(0, 0.09, 0), Vector3(0, s._rng.randf() * 360.0, 0), Vector3(0.7, 0.22, 0.5)))
 		s._steam_at(c + Vector3(0, 0.4, 0), rr * 0.6)
 		foot(s, c, rr + 0.6)
 	# The bathhouse: long, timber, red roof, lit windows, a porch to the boardwalk.
@@ -782,7 +782,7 @@ static func _lake(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 		var ang: float = TAU * k / 34.0
 		var q: Vector3 = lc + L(s, cos(ang) * lr * 0.98, sin(ang) * lr * 0.83)
 		var sc: float = s._rng.randf_range(0.6, 1.3)
-		TideProps.add_mesh(a, M("snow"), s._lumpy(k % 5, 0.35, 1.6), TidewellEnv._lxf(q + Vector3(0, -0.15, 0), Vector3(0, s._rng.randf() * 360.0, 0), Vector3(sc * 2.0, sc * 0.4, sc)))
+		s.bank_snow("always", s._lumpy(k % 5, 0.35, 1.6), TidewellEnv._lxf(q + Vector3(0, -0.15, 0), Vector3(0, s._rng.randf() * 360.0, 0), Vector3(sc * 2.0, sc * 0.4, sc)))
 	# Fishing huts on the ice, each with a hole, a stool and a rod.
 	var huts: Array = [[17.0, -3.0, 0.3, "red"], [25.0, -4.0, -0.4, "ledger"], [20.0, 9.0, 0.9, "teal"], [29.0, 6.0, 1.6, "cream"]]
 	var paints1: Array = ["sky", "orange", "plum", "olive"]
@@ -870,7 +870,7 @@ static func _lake(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	for k: int in 6:
 		var ang: float = s._rng.randf() * TAU
 		var q: Vector3 = lc + Vector3(cos(ang), 0, sin(ang)) * s._rng.randf_range(2.0, lr * 0.7)
-		TideProps.add_mesh(r, M("snow"), s._lumpy(k % 5, 0.3, 1.5), TidewellEnv._lxf(q, Vector3(0, s._rng.randf() * 360.0, 0), Vector3(s._rng.randf_range(1.5, 3.0), 0.35, s._rng.randf_range(1.0, 2.0))))
+		s.bank_snow("ruin", s._lumpy(k % 5, 0.3, 1.5), TidewellEnv._lxf(q, Vector3(0, s._rng.randf() * 360.0, 0), Vector3(s._rng.randf_range(1.5, 3.0), 0.35, s._rng.randf_range(1.0, 2.0))))
 
 
 # --- Melt Works ------------------------------------------------------------------------------

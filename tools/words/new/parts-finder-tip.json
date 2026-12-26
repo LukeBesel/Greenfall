@@ -1,0 +1,18 @@
+{
+ "And I've been picking them up one by one.": {
+  "de": "Und ich hebe sie einzeln auf.",
+  "es": "Y yo recogiéndolas una a una.",
+  "fr": "Et moi qui les ramasse une par une.",
+  "ja": "こっちは一個ずつ拾ってたのに。",
+  "pt_BR": "E eu aqui, catando uma por uma.",
+  "zh_CN": "我还一个一个地捡呢。"
+ },
+ "The Bot Bay can build a Parts Finder. It looks for Parts in the trash while you clean.": {
+  "de": "Die Bot-Bucht kann einen Teilefinder bauen. Er sucht im Müll nach Teilen, während du aufräumst.",
+  "es": "La Bahía de robots puede construir un Buscapiezas. Busca Piezas en la basura mientras tú limpias.",
+  "fr": "La Baie à robots peut construire un Cherche-pièces. Il cherche des Pièces dans les déchets pendant que tu nettoies.",
+  "ja": "ボットベイでパーツ探査機を作れるよ。君が掃除してる間に、ゴミの中からパーツを探してくれる。",
+  "pt_BR": "A Baia de robôs pode construir um Busca-peças. Ele procura Peças no lixo enquanto você limpa.",
+  "zh_CN": "机器人舱能造零件搜寻机器人了。你清理的时候，它会在垃圾里找零件。"
+ }
+}

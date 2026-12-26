@@ -490,7 +490,7 @@ func _build() -> void:
 	hover_light.light_energy = 0.9
 	hover_light.omni_range = 3.4
 	hover_light.omni_attenuation = 1.3
-	hover_light.position = Vector3(0, 0.12, -0.3)
+	hover_light.position = HOVER_LIGHT_AT
 	hover_light.shadow_enabled = false
 	hover_light.light_cull_mask = 0xFFFFF & ~(1 << 18)  # [fauna2] not on animals (FaunaRig.LAYER): no cyan cats
 	_float.add_child(hover_light)
@@ -1079,6 +1079,7 @@ func _process(delta: float) -> void:
 	# the core and ring still show the battery.
 	_face_mat.set_shader_parameter("energy", lerpf(maxf(4.0 * core_glow, EYE_MIN_ENERGY) + _flash * 2.0 + _eye_flash * 3.0, 1.2 * minf(core_glow, 1.0), sleep_e))
 	_apply_idle(delta)  # [idle] idle life on top of the pose above (player/lumi_idle.gd)
+	_apply_squeeze(delta, calm)
 	_clear_street()
 
 
@@ -2069,6 +2070,37 @@ func open_hatch(t: float) -> void:
 	_hatch_open = clampf(t, 0.0, 1.0)
 	if _hatch:
 		_hatch.rotation.x = -_hatch_open * 1.3
+
+
+## Pressing a bale (player/lumi_squeeze.gd), last of all, on top of the pose and the face.
+var bale_act := LumiSqueeze.new()
+var _act_z: float = 0.0
+const HOVER_LIGHT_AT := Vector3(0, 0.12, -0.3)
+func _apply_squeeze(delta: float, calm: bool) -> void:
+	var busy := maxf(maxf(clampf(_speed_ratio * 1.5, 0.0, 1.0), _scoop_amt), maxf(maxf(_carry, _hold), 1.0 if air else 0.0))
+	bale_act.tick(delta, busy)
+	var awake := 1.0 - _sleep_amt
+	_face_mat.set_shader_parameter("strain", bale_act.strain * awake)
+	_face_mat.set_shader_parameter("relief", bale_act.relief * awake)
+	_face_mat.set_shader_parameter("sigh", bale_act.sigh * awake)
+	if calm or not bale_act.active():
+		_idl_hover.position = HOVER_LIGHT_AT
+		_float.position.z -= _act_z
+		_act_z = 0.0
+		return
+	var p := bale_act.now
+	# Hunkered down, the lamp under him would sink into the road and leave it dark: hold it up.
+	_idl_hover.position = HOVER_LIGHT_AT + Vector3(0, maxf(0.0, -_bob - float(p["y"])), 0)
+	_float.position.y += p["y"]
+	# Nothing else writes his z each frame: take last frame's part out before adding this one's.
+	_float.position.z += float(p["z"]) - _act_z
+	_act_z = p["z"]
+	_float.rotation += Vector3(p["pitch"], p["yaw"], p["roll"])
+	_head.rotation += Vector3(p["head_pitch"], p["head_yaw"], p["head_roll"])
+	_arm_r.rotation.z += p["arms"]
+	_arm_l.rotation.z -= p["arms"]
+	var sq: float = p["squash"]
+	_root.scale *= Vector3(1.0 - sq * 0.5, 1.0 + sq, 1.0 - sq * 0.5)
 
 
 # --- [idle] Idle life ---------------------------------------------------------------------------

@@ -274,6 +274,26 @@ func go(id: String) -> bool:
 	return true
 
 
+## The map, zoomed in as far as it goes, goes on into the live view from above, at the height where
+## the ground is about as large. Zooming back out there leads to the map again.
+const DIVE_M: float = 260.0
+const RISE_M: float = 340.0
+var _dived: bool = false
+
+
+func dive() -> void:
+	var so := _so()
+	if so == null or not _showing("map") or not so.layers.survey.can_leave():
+		return
+	if not is_open:  # the map was opened with its own key
+		_set_bar(true)
+		page = "map"
+	if go("robots"):
+		so.cam.command_height = DIVE_M
+		so.cam.snap()
+		_dived = true
+
+
 func close() -> void:
 	if not is_open:
 		return
@@ -518,6 +538,11 @@ func _process(_delta: float) -> void:
 		_so().cam.view = "follow"
 		page = "map"
 		_refresh()
+	if page != "robots":
+		_dived = false
+	elif _dived and is_open and _showing(page) and _so().cam.command_height > RISE_M:
+		_so().cam.command_height = DIVE_M
+		go("map")
 	if is_open and not _showing(page):
 		var gone := page
 		_set_bar(false)
