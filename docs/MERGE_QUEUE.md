@@ -348,6 +348,26 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-weather-turn` a54b5ca8c (PR 624) | weather remarks come once per save, in a quiet moment, while that weather is in the sky |
 | `team/astra-glued-words` 6fa336795 (PR 625) | whole sentences for counts of worlds, seeds and picks, and for the soup jars on Rime |
 | `team/astra-first-minute-planets` 9171a2c9a (PR 626) | report: the first five minutes on each planet. From it, by Claude: a bin built when Lumi already has the Baler speaks of bales |
+| `team/astra-unused-files` 40e9ae69d (PR 627) | report: files nobody uses, traced through ids, imports and names built in code |
+| `team/astra-tv-reading-time` 72cf0eaa6 (PR 628) | the old TV holds each picture until its caption can be read |
+| `team/astra-rime-between-bases` 3a9c938f5 (PR 629) | plan: what already stands between every two bases on Rime and what the card misses |
+| `team/astra-one-word-one-thing` 4ea88a03f (PR 630) | one name for one thing on cards, map and equipment, with docs/GLOSSARY.md |
+| `team/astra-calm-check` e5c49e7dc (PR 631) | reduced motion and calm light also hold still in four jobs, Photo Mode and the finds |
+| `team/astra-bin-after-flight` 6d08be646 (PR 632) | The new bin says what to do next: empty the chest, press a bale, pick it up or carry it |
+| `team/astra-late-favour-order` 356e0da5b (PR 633) | docs/audit/after_story_map.md: what each of the 66 bases still has after its story |
+| `team/astra-camera-boards` 01b80c87f (PR 634) | docs/audit/camera_height.md: what hangs low over the walkways |
+| `team/astra-tidewell-two-calls` f331d29b5 (PR 635) | Two minutes between an island's request and the call to the works at home |
+| `team/astra-anvil-between-bases` 5d9835555 (PR 636) | docs/audit/anvil_between_bases.md |
+| `team/astra-rime-leads-early` a760f6878 (PR 637) | Rime, bases 1 to 5: a quiet line on the card names the keepsake that lies there |
+| `team/astra-ochre-tidewell-between` a4eba28a9 (PR 638) | docs/audit/ochre_between_bases.md and tidewell_between_bases.md |
+| `team/kite-leaves` 84aa11ea2 (PR 639) | The lead: leaves on the kite tree, the reason on the card of an event that ran out |
+| `team/astra-rime-leads-late` 9effedfdd (PR 640) | Rime, bases 6 to 11: the same quiet line on the card |
+| `team/astra-first-buy-planets` c64164a7a (PR 641) | Planets 2 to 5: Juno says once what to build first, while Lumi stands still |
+| `team/astra-return-finds-verdance` d302a5e5a (PR 642) | Three seed tickets on Verdance have a back to read after the first trip to Ochre |
+| `team/astra-return-find-reader` cbefdbce8 (PR 643) | Finds that show up only after a planet's story; a finished Museum stays finished |
+| `team/astra-return-finds-ochre-tidewell` 126f28154 (PR 644) | Spare Digger Bolt at the Fallen Wheel, Mouse's Lifeboat at Sunk Pier |
+| `team/astra-return-finds-rime` da2c63fe7 (PR 645) | Four finds on Rime after its story |
+| `team/astra-treasure-tab-count` 54aa79433 (PR 646) | The Keepsakes tab counts the robots' finds too |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |

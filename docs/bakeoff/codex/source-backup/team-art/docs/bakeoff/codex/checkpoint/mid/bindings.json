@@ -1,0 +1,23 @@
+{
+  "0.0572|0.0156|285.0": "eye_0520_open",
+  "eye|happy|0.5200|-1": "eye_0520_happy_l",
+  "eye|happy|0.5200|1": "eye_0520_happy_r",
+  "eye|focus|0.5200|-1": "eye_0520_focus_l",
+  "eye|focus|0.5200|1": "eye_0520_focus_r",
+  "eye|sleepy|0.5200|-1": "eye_0520_sleepy_l",
+  "eye|sleepy|0.5200|1": "eye_0520_sleepy_r",
+  "0.0616|0.0168|285.0": "eye_0560_open",
+  "eye|happy|0.5600|-1": "eye_0560_happy_l",
+  "eye|happy|0.5600|1": "eye_0560_happy_r",
+  "eye|focus|0.5600|-1": "eye_0560_focus_l",
+  "eye|focus|0.5600|1": "eye_0560_focus_r",
+  "eye|sleepy|0.5600|-1": "eye_0560_sleepy_l",
+  "eye|sleepy|0.5600|1": "eye_0560_sleepy_r",
+  "0.0550|0.0150|285.0": "eye_0500_open",
+  "eye|happy|0.5000|-1": "eye_0500_happy_l",
+  "eye|happy|0.5000|1": "eye_0500_happy_r",
+  "eye|focus|0.5000|-1": "eye_0500_focus_l",
+  "eye|focus|0.5000|1": "eye_0500_focus_r",
+  "eye|sleepy|0.5000|-1": "eye_0500_sleepy_l",
+  "eye|sleepy|0.5000|1": "eye_0500_sleepy_r"
+}

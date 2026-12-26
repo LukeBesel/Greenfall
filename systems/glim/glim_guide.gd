@@ -6,6 +6,8 @@ const WindDown := preload("res://systems/glim/wind_down.gd")
 const CHECK_S := 0.35
 const SETTLE_S := 1.0
 const GAP_S := 11.0
+const FIRST_BIN := "landing/bin"
+const FIRST_BENCH := "landing/bench"
 const AGAIN := "task_again"  # the bar's name for a task said again
 const DEPOT_WALK_M := 150.0  # further on, turning back is not worth it
 
@@ -52,7 +54,7 @@ func tick(delta: float, world: Node) -> String:
 		return ""
 	# Leave the timed press to the player. Keep a settled cue ready for
 	# the first quiet moment, provided the action is still available.
-	if id in ["scan", "command_map", "hex3/scoopie", "wend_west/haul"]:
+	if cue.has("landing") or id in ["scan", "command_map", "hex3/scoopie", "wend_west/haul"]:
 		var pilot := ob._patch()
 		if pilot and (pilot._scoop_busy > 0.0 or pilot._cubing > 0.0 or pilot.compartment.pending > 0.0):
 			return ""
@@ -61,6 +63,9 @@ func tick(delta: float, world: Node) -> String:
 			return ""
 	var line := str(cue["text"])
 	bar.queue_line(line, "glim", id)
+	if id == FIRST_BIN:
+		# The reveal has its own live instructions for the load in hand.
+		TrashBin.events.built.connect(bar.dismiss_guide.bind(id), CONNECT_ONE_SHOT)
 	if id == "return_yard":
 		_invitation = cue
 		# A queued voice line may have waited behind a repair or WREN.
@@ -176,6 +181,12 @@ func next_cue(ob: Objectives) -> Dictionary:
 	if d.get("id") == "ochre_depot" and HomewardDirector.of(ob.world) and not Homeward.beat_done("ochre_arrive"):
 		return {}
 	var active := ob.situation_target()
+	var build := _first_buy(ob, d, said)
+	if not build.is_empty():
+		if not _standing_still(ob) or Settings.guide_level == Access.Guide.OFF:
+			return {}
+		build["landing"] = true
+		return build
 	if not active.is_empty() and active[0] is Vector3:
 		var rocket: Variant = ob.away_rocket()
 		if rocket is Vector3 and active[0] == rocket:
@@ -186,6 +197,8 @@ func next_cue(ob: Objectives) -> Dictionary:
 					return {}  # already asked for this delivery
 				return {"id": "scale", "text": tr("I'll lead you to the scale. Bring that bale!")}
 			"bin":
+				if not Pace.dump_allowed():
+					return {}  # The Baler may have arrived since the card's last poll.
 				return {"id": "bin", "text": tr("Full chest? Let's empty it at the bin.")}
 		return {}
 	var target := ob.step_target(d)
@@ -289,6 +302,60 @@ func next_cue(ob: Objectives) -> Dictionary:
 			and not d.has("_visit") and d.get("key") != "hubs_woken" and _builder_ready(ob.world, price):
 		return {"id": "builder_plans", "text": tr("Want a robot that builds robots? Look under Base.")}
 	return task
+
+
+## The four later routes start with a local cleanup, then WREN's tower.
+## Both marked spots are free. Leave the card and its marker on the job.
+func _first_buy(ob: Objectives, d: Dictionary, said: Dictionary) -> Dictionary:
+	var tower := str(d.get("id", "")) == "tower"
+	if not tower and (ob.step != 0 or d.get("key") != "hexes_cleaned"):
+		return {}
+	var planet := PlanetSteps.planet()
+	if planet == "verdance" or d.get("_planet") != planet or SignalTower.tier() > 0:
+		return {}
+	var sites := OrbitSites.of(ob.world)
+	# Tidewell's landing can be between yards, with home still nearest.
+	if sites and sites.purpose and sites.purpose.hud_site() != 0:
+		return {}
+	if ob.situation_to == "home" or ob._depot_lift(d):
+		return {}
+	var bin := Camp.bin_ok()
+	var delivery: bool = ob.situation_to in ["bin", "depot"] or d.get("_bay_action") == "sell"
+	var price := SignalTower.next_cost()
+	var funded := not price.is_empty() and GameState.can_afford_all(price)
+	if not bin and (not said.has(FIRST_BIN) or delivery or (tower and not funded)):
+		var pilot := ob._patch()
+		var bale := not Pace.dump_allowed() or (pilot != null and not pilot.carried.is_empty())
+		return {"id": FIRST_BIN, "text": tr("Build the trash bin first. Its scale takes your bales.") if bale \
+			else tr("Let's build the trash bin, Lumi. You can empty your chest there.")}
+	if delivery:
+		return {}
+	if not Camp.bench_ok():
+		if (bin or tower) and (not said.has(FIRST_BENCH) or tower):
+			return {"id": FIRST_BENCH, "text": tr("Build the workbench on its marked spot first.")}
+		return {}
+	if ob.situation_to == "bench" and not tower:
+		return {}
+	if funded and not said.has("tower") and HubBuilds.listed(ob.world, "signal_tower"):
+		# Share the route's speech key. A later card or Continue cannot repeat it.
+		var line := _planet_line(d) if tower else tr("We can buy a signal tower, Lumi. Look under Base at the workbench.")
+		return {"id": "tower", "text": line}
+	if tower and not funded and not Pace.baler_unlocked():
+		return {"id": "earn", "text": tr("Empty your chest at the bin to earn money for the tower.")}
+	return {}
+
+
+func _standing_still(ob: Objectives) -> bool:
+	var pilot := ob._patch()
+	if not pilot or pilot.cine_hold or pilot.hands_busy or pilot._moving:
+		return false
+	if pilot.input is PlayerInput and not (pilot.input as PlayerInput).enabled:
+		return false
+	var camp := Camp.of(ob.world)
+	if camp and camp.repairing:
+		return false
+	var motor := pilot.sphere_motor
+	return motor.grounded and motor.hv.is_zero_approx() if motor else pilot.velocity.is_zero_approx()
 
 
 func _builder_ready(world: Node, price: Dictionary) -> bool:

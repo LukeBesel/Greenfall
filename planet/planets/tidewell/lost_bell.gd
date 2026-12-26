@@ -59,7 +59,8 @@ func _process(delta: float) -> void:
 	_t += delta
 	if _t > GLIDE_S + STAY_S:
 		_home = true
-	_way = move_toward(_way, 0.0 if _home else 1.0, delta / GLIDE_S)
+	var step: float = 1.0 if Settings.reduced_motion else delta / GLIDE_S  # a cut there and a cut back
+	_way = move_toward(_way, 0.0 if _home else 1.0, step)
 	_place(smoothstep(0.0, 1.0, _way))
 	if _home and _way <= 0.0:
 		_end()

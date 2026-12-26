@@ -1396,7 +1396,8 @@ func _place_eye(delta: float) -> void:
 	# So far behind the last wagon that the points and what he backs up to are in the picture.
 	var b: Vector3 = tail.global_transform * Vector3(0.0, 1.6, EYE_BACK_M if not _reversed(tail) else -EYE_BACK_M)
 	var back: bool = _view == "yard" and int((_moves[0] if not _moves.is_empty() else {}).get("dir", 1)) < 0
-	_eye_k = move_toward(_eye_k, 1.0 if back else 0.0, delta * 0.8)
+	var end: float = 1.0 if back else 0.0
+	_eye_k = end if Settings.reduced_motion else move_toward(_eye_k, end, delta * 0.8)
 	_eye.global_transform = Transform3D(engine.global_basis, a.lerp(b, smoothstep(0.0, 1.0, _eye_k)))
 
 
@@ -1411,21 +1412,36 @@ func _view_tick(delta: float) -> void:
 	if _fwd != Vector3.ZERO:
 		seat.turn_view(_fwd.slide(up).signed_angle_to(fwd.slide(up), up))
 	_fwd = fwd
-	_place_eye(delta)
 	var want: String = "drive"
 	if stage() in ["shunt", "fetch", "deliver"]:
 		want = "yard"
 	elif stage() in ["bay", "water", "chain", "pull"] and absf(_off_aim()) < 30.0:
 		want = "close"
-	if want != _view:
+	var still: bool = Settings.reduced_motion
+	var reframe: bool = want != _view or (still and _view_tw != null and _view_tw.is_running())
+	var previous_end: float = _eye_k
+	if still:
+		_view = want  # Cut to the right end of the train and its new lens together.
+	_place_eye(delta)
+	if not reframe and (not still or previous_end == _eye_k):
+		return
+	var cam: SphereCam = (world.get("orbit") as SliceOrbit).cam
+	if reframe:
 		_view = want
 		var v: Array = cfg["camera"][want]
-		var cam: SphereCam = (world.get("orbit") as SliceOrbit).cam as SphereCam
 		if _view_tw != null:
 			_view_tw.kill()
-		_view_tw = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-		_view_tw.tween_property(cam, "distance", minf(float(v[0]), cam.max_distance), 1.2)
-		_view_tw.tween_property(cam, "pitch", float(v[1]), 1.2)
+		var distance: float = minf(float(v[0]), cam.max_distance)
+		if still:
+			_view_tw = null
+			cam.distance = distance
+			cam.pitch = float(v[1])
+		else:
+			_view_tw = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+			_view_tw.tween_property(cam, "distance", distance, 1.2)
+			_view_tw.tween_property(cam, "pitch", float(v[1]), 1.2)
+	if still and cam.target == _eye:
+		cam.snap()
 
 
 ## The hint, the prompt, the strip, the white mark, the arrows over the points and the pin.

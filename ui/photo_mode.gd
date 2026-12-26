@@ -884,14 +884,20 @@ func capture() -> String:
 		img.save_png(dst.path_join(abs_path.get_file()))
 	print("[photo] saved %s (%dx%d)" % [abs_path, img.get_width(), img.get_height()])
 	Audio.play("click", 0.55, -4.0)
+	_shutter_flash()
+	toast(tr("Saved  %s  (%dx%d)") % [abs_path, img.get_width(), img.get_height()])
+	captured.emit(abs_path)
+	return abs_path
+
+
+func _shutter_flash() -> void:
+	if Settings.calm_light():
+		return
 	if _flash:
 		_flash.color.a = 0.18
 		create_tween().tween_property(_flash, "color:a", 0.0, 0.35)
 	if _panel:
 		_panel.flash_capture()
-	toast(tr("Saved  %s  (%dx%d)") % [abs_path, img.get_width(), img.get_height()])
-	captured.emit(abs_path)
-	return abs_path
 
 
 ## A close and another open can happen within the same frame. The new shot owns its own lock.

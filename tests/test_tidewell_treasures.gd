@@ -5,6 +5,7 @@ extends GutTest
 ## finds stay where they were; an old save counts right; every text is there in every language.
 
 class World extends Node3D:
+	var objectives: Objectives
 	var patch: Node3D
 	var field: SphereField
 	var interactables: Interactables
@@ -36,6 +37,8 @@ const PID: String = "tidewell"
 const NEW: Array[String] = ["reef_slate", "knot_board", "paper_spyglass", "ticket_punch", "kelp_fiddle", "tern_counter", "sea_air_can", "rail_lantern"]
 const OLD: Array[String] = ["borrowed_teapot", "diving_mask", "bell_cosy", "growing_stick", "half_tuba", "kelp_forecast", "tern_hat", "mouse_bed", "bottled_rig"]
 const LANGS: Array[String] = ["de", "es", "fr", "ja", "pt_BR", "zh_CN"]
+const RETURN_ID := "mouse_lifeboat"
+const RETURN_WORDS := "res://tools/words/new/astra-return-finds-ochre-tidewell.json"
 const WORDS: String = "res://tools/words/new/playtest-tidewell-treasures.json"
 const COURSES: String = "res://data/race_courses/tidewell.json"
 const Way := preload("res://planet/races/race_way.gd")
@@ -116,6 +119,14 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	if _was.has("catalogue"):
+		Treasures._others[PID] = _was["catalogue"]
+	if _was.has("profile"):
+		CradleMode.profile = _was["profile"]
+	if _was.has("clean"):
+		globe.field.hex_clean = _was["clean"]
+		world.patch.global_position = _was["pilot"]
+		world.objectives = null
 	GameState.flags = _was["flags"]
 	GameState.stats = _was["stats"]
 
@@ -167,7 +178,8 @@ func _texts(d: Dictionary) -> Array:
 
 func test_a_second_one_at_bases_4_to_11_and_the_old_ones_first() -> void:
 	var ids: Array = Treasures.others(PID).map(func(d: Dictionary) -> String: return str(d["id"]))
-	assert_eq(ids, Array(OLD) + Array(NEW), "a new one goes to the end")
+	assert_eq(ids.slice(0, 17), Array(OLD) + Array(NEW), "the first 17 stay in order")
+	assert_eq(ids.slice(17), [RETURN_ID], "the lifeboat comes last")
 	assert_eq(_new_ones().map(func(d: Dictionary) -> int: return int(d["site"])), range(4, 12), "one to a base")
 	for d: Dictionary in _new_ones():
 		var id: String = str(d["id"])
@@ -200,13 +212,15 @@ func test_every_text_is_there_in_every_language() -> void:
 	var fresh: Dictionary = {}
 	if FileAccess.file_exists(WORDS):
 		fresh = JSON.parse_string(FileAccess.get_file_as_string(WORDS))
+	if FileAccess.file_exists(RETURN_WORDS):
+		fresh.merge(JSON.parse_string(FileAccess.get_file_as_string(RETURN_WORDS)))
 	var locale: String = TranslationServer.get_locale()
 	var override: String = Settings.locale_override
 	for l: String in LANGS:
 		var book: Translation = load("res://locale/%s.po" % l)
 		Settings.locale_override = l
 		Settings.apply_language()
-		for d: Dictionary in _new_ones():
+		for d: Dictionary in _new_ones() + [Treasures.def(RETURN_ID)]:
 			for text: String in _texts(d):
 				var there := str(book.get_message(text))
 				if there == "":
@@ -269,11 +283,16 @@ func test_bases_cleaned_long_ago_still_get_theirs() -> void:
 
 
 func _check_base(finds: Here, buried: bool) -> void:
-	var f: SphereField = globe.field
-	var reach: TargetReach = TargetReach.for_field(f)
 	var mine: Array = _new_ones().filter(func(d: Dictionary) -> bool: return int(d["site"]) == finds.hub_index)
 	assert_eq(mine.size(), 1)
-	var d: Dictionary = mine[0]
+	_check_place(finds, buried, mine[0])
+	if buried and finds.hub_index == 10:
+		_check_place(finds, true, Treasures.def(RETURN_ID))
+
+
+func _check_place(finds: Here, buried: bool, d: Dictionary) -> void:
+	var f: SphereField = globe.field
+	var reach: TargetReach = TargetReach.for_field(f)
 	var id: String = str(d["id"])
 	var e: Dictionary = _entry(finds, id)
 	assert_false(e.is_empty(), "%s lies at its base" % id)
@@ -388,6 +407,9 @@ func test_the_old_finds_stay_where_they_were() -> void:
 
 ## Ruth's three and all nine of the others kept, before there were eight more.
 func test_an_old_save_keeps_its_count() -> void:
+	var whole: Array = Treasures.others(PID)
+	_was["catalogue"] = whole
+	Treasures._others[PID] = whole.slice(0, 17)  # the old save used this catalogue
 	for d: Dictionary in Treasures.list(PID):
 		Treasures.keep(str(d["id"]))
 	for id: String in OLD:
@@ -410,6 +432,11 @@ func test_an_old_save_keeps_its_count() -> void:
 	assert_eq(Museum.progress(Museum.exhibit("things_tidewell")), Vector2i(17, 17))
 	assert_eq(Treasures.total_on(PID), Treasures.list(PID).size(), "no step asks for more than before")
 	assert_eq(int(GameState.stats["treasures_found"]), found + 8)
+	Treasures._others[PID] = whole
+	_reload()
+	assert_eq(Treasures.others_tally(PID), Vector2i(17, 18))
+	assert_eq(Museum.progress(Museum.exhibit(RETURN_ID)), Vector2i(17, 18))
+	assert_true(Treasures.set_done(PID), "the original letter is still earned")
 
 
 # --- Picking them up ------------------------------------------------------------------------------------------
@@ -439,8 +466,87 @@ func test_each_is_picked_up_with_a_press_and_juno_says_his_line() -> void:
 	for d: Dictionary in _new_ones():
 		assert_true(Treasures.is_found(str(d["id"])), "%s is kept" % d["id"])
 		assert_eq(lines.count(str(d["juno"])), 1, "%s: Juno says his line once" % d["id"])
-	assert_eq(Treasures.others_tally(PID), Vector2i(8, 17))
+	assert_eq(Treasures.others_tally(PID), Vector2i(8, 18))
 	for finds: Here in bases:
 		finds.free()
 	talk.free()
 	globe.field.hex_clean = clean
+
+
+func test_return_lifeboat_on_a_fully_clean_save() -> void:
+	var d := Treasures.def(RETURN_ID)
+	assert_eq(d.get("after_story"), true)
+	assert_eq(d.get("reveal"), "clean")
+	assert_eq(int(d["site"]), 10)
+	assert_eq(d["kind"], "paper_boat")
+	assert_true(str(d["hint"]).to_lower().contains(HubPlan.hub_name(PID, 10).to_lower()))
+	assert_eq(Treasures.planet_of(RETURN_ID), PID)
+	assert_eq(Museum.exhibit(RETURN_ID)["id"], "things_tidewell")
+	var hall := Museum.size(PID)
+	var slots := Museum.case_slots(Museum.THINGS, hall.x, hall.y, PID)
+	assert_eq(slots.size(), 18)
+	assert_eq(slots.back()["id"], RETURN_ID)
+	for i: int in slots.size() - 1:
+		assert_gt((slots[i]["at"] as Transform3D).origin.distance_to((slots.back()["at"] as Transform3D).origin), 0.25)
+	assert_gt((slots.back()["room"] as Vector3).x, 0.0)
+
+	# Both existing keepsakes already have a place when the boat arrives.
+	var whole: Array = Treasures.others(PID)
+	_was["catalogue"] = whole
+	Treasures._others[PID] = whole.slice(0, 17)
+	_lay(10).free()
+	for kept: Dictionary in Treasures.all(PID):
+		Treasures.keep(str(kept["id"]))
+	Treasures._others[PID] = whole
+	GameState.flags["treasures_set_" + PID] = true
+	GameState.flags["museum_built"] = true
+	GameState.flags["museum_complete"] = true
+	GameState.flags["museum_" + PID] = true
+	_reload()
+	_was["profile"] = CradleMode.profile
+	CradleMode.profile = CradleMode.from_dict({"homeward": {"pct": {PID: 1.0}, "whole_cells": true}})
+	assert_true(Homeward.restored(Homeward.planet_index(PID)))
+	var old: Dictionary = GameState.flags["treasure_spots"].duplicate(true)
+	assert_has(old, "sea_air_can")
+	_was["clean"] = globe.field.hex_clean.duplicate()
+	_was["pilot"] = world.patch.global_position
+	globe.field.hex_clean.fill(1)
+	world.objectives = autofree(Objectives.new())
+	world.objectives.world = world
+	world.objectives.chain = [{"id": "tw_pct25"}]
+	world.objectives.step = 1
+	var finds := _lay(10)
+	assert_eq(Treasures.others_tally(PID), Vector2i(17, 18))
+	for id: String in old:
+		assert_eq_deep(GameState.flags["treasure_spots"][id], old[id])
+	_check_place(finds, false, d)
+	var e := _entry(finds, RETURN_ID)
+	assert_false(e.is_empty())
+	if not e.is_empty():
+		var n: Node3D = e["node"]
+		var at := n.global_position
+		for prior: String in old:
+			assert_gt(n.position.distance_to(_at(old[prior])), 4.9, "clear of " + prior)
+		assert_true(n.has_meta("made"))
+		assert_true(n.visible)
+		var talk := Talk.new()
+		talk.name = "Banter"
+		world.add_child(talk)
+		world.patch.global_position = at
+		assert_true(world.interactables.prompt(at).contains(tr(str(d["name"]))))
+		assert_true(world.interactables.try_use(at))
+		assert_true(await wait_until(func() -> bool: return not talk.said.is_empty(), 3.0))
+		assert_eq_deep(talk.said, [{"id": "treasure_" + RETURN_ID, "beats": [{"juno": str(d["juno"])}]}])
+		talk.free()
+	finds.free()
+	_reload()
+	assert_true(Treasures.is_found(RETURN_ID))
+	assert_false(Treasures.keep(RETURN_ID))
+	assert_eq(Treasures.others_tally(PID), Vector2i(18, 18))
+	assert_eq(Museum.progress(Museum.exhibit(RETURN_ID)), Vector2i(18, 18))
+	assert_eq(Treasures.found_on(PID), 3)
+	assert_true(Homeward.restored(Homeward.planet_index(PID)))
+	assert_true(GameState.flags["museum_complete"] and GameState.flags["museum_" + PID])
+	finds = _lay(10)
+	assert_true(_entry(finds, RETURN_ID).is_empty(), "the lifeboat is in the collection now")
+	finds.free()

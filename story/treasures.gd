@@ -210,14 +210,27 @@ static func is_kept(id: String) -> bool:
 
 # --- In the world --------------------------------------------------------------------------
 
+## Keep the index of every earlier spot, including CDs. _plan uses that
+## index in its seed and keeps later finds off the earlier ground.
+func _site_plan(entries: Array) -> Array[Dictionary]:
+	var here: Array[Dictionary] = []
+	var later: Array[Dictionary] = []
+	for d: Dictionary in entries:
+		if int(d.get("site", -1)) != hub_index:
+			continue
+		if d.get("after_story", false):
+			later.append(d)
+		else:
+			here.append(d)
+	here.append_array(later)
+	return here
+
+
 func setup() -> void:
 	planet = _planet_id()
 	if hub_index == 0 and world and (Museum.built() or DevHooks.has("museum-built")):
 		Museum.attach.call_deferred(world)
-	var here: Array[Dictionary] = []  # every find of this base, kept or not: the plan must not move
-	for d: Dictionary in all(planet) + cds(planet):
-		if int(d.get("site", -1)) == hub_index:
-			here.append(d)
+	var here := _site_plan(all(planet) + cds(planet))  # include kept and unrevealed finds
 	if world and set_done(planet):
 		_open_set_letter.call_deferred()  # still owed: Lumi flew off, or the game closed, before it opened
 	if here.is_empty() or world == null or not (world.field is SphereField):
@@ -383,6 +396,12 @@ func _prompt(e: Dictionary) -> String:
 
 
 func _shown(e: Dictionary) -> bool:
+	if e["def"].get("after_story", false):
+		# The local chain ends before the return cards and optional goals.
+		# Those can stay open even when every hex on the planet is clean.
+		var story: Objectives = world.get("objectives") as Objectives if is_instance_valid(world) else null
+		if not is_instance_valid(story) or story.world != world or story.chain.is_empty() or story.step < story.chain.size():
+			return false
 	if e["def"].has("cd") and not Tunes.first_cd_found():
 		return false
 	if str(e["def"].get("reveal", "open")) != "clean":

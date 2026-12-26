@@ -4,6 +4,7 @@ shader_type canvas_item;
 // glow and diffusion (mist), fade (lifted blacks), mono, vignette, fine grain and a 2.39:1
 // letterbox. Neutral values leave the image untouched.
 
+global uniform float calm_light;
 uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap;
 uniform float contrast = 1.0;
 uniform float saturation = 1.0;
@@ -60,8 +61,9 @@ void fragment() {
 	vec2 q = (uv - 0.5) * vec2(aspect, 1.0);
 	float r = length(q) / (0.5 * sqrt(aspect * aspect + 1.0));
 	c *= 1.0 - vignette * 0.7 * smoothstep(0.35, 1.05, r);
-	// Fine, luminance-weighted grain (changes 24 times a second).
-	float n = hash(floor(uv / SCREEN_PIXEL_SIZE) + floor(TIME * 24.0) * 17.0) - 0.5;
+	// Keep the selected grain, holding the first pattern under either accessibility option.
+	float grain_frame = calm_light > 0.5 ? 0.0 : floor(TIME * 24.0);
+	float n = hash(floor(uv / SCREEN_PIXEL_SIZE) + grain_frame * 17.0) - 0.5;
 	c += n * grain * 0.11 * (1.0 - luma(c) * 0.6);
 	c = clamp(c, 0.0, 1.0);
 	if (letterbox > 0.5) {

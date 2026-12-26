@@ -1,0 +1,16 @@
+{
+  "_doc": "Optional lines beside existing cards. Site is the saved location, including a return during another base’s visit. A step belongs to just one row. Never add these invitations to the route.",
+  "leads": [
+    {"site": 0, "find": "thermos", "steps": ["rime_ice", "rime_heater", "hub_fly_2"]},
+    {"site": 1, "find": "mitten", "steps": ["rime_heater2", "rime_base3", "rime_plow", "rime_keepsake", "hub_fly_3"]},
+    {"site": 2, "find": "pocket_thermometer", "steps": ["rime_research3", "rocket_tier_2", "hub_fly_4"]},
+    {"site": 3, "find": "bite_bell", "steps": ["rime_recycle", "rime_pipes", "hub_fly_5"]},
+    {"site": 4, "find": "knitted_tongs", "steps": ["rime_plow2", "rime_requests", "rocket_tier_3", "hub_fly_6"]},
+    {"site": 5, "find": "warm_drill_bit", "steps": ["rime_keepsakes", "rime_base4", "hub_fly_7"]},
+    {"site": 6, "job": "beds", "steps": ["rime_research8", "hub_fly_8"]},
+    {"site": 14, "find": "cold_recorder", "steps": ["rime_telescope", "hub_fly_9"]},
+    {"site": 3, "race": "rm_flags", "steps": ["rime_plow5", "hub_fly_10"]},
+    {"site": 15, "find": "pipe_toast_rack", "steps": ["rime_pct10", "rime_base5", "rime_tower4", "hub_fly_11"]},
+    {"site": 8, "find": "memo_spike", "steps": ["rime_pct9", "rime_exit"]}
+  ]
+}

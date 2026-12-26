@@ -33,11 +33,11 @@
     "ochre_sifter": "Ochre has a robot of its own. Soft tyres, so it never sinks in a dune.",
     "hub_fly_3": "Fly to Spring Terraces. That dome is a lid on a spring.",
     "ochre_base3": "There is water on Ochre now. The depot can grow with it.",
-    "ochre_sifters3": "The mirrors stand knee deep in sand. Sifters can clear it without a scratch.",
+    "ochre_sifters3": "The mirrors stand knee deep in sand. Sand Sifters can clear it without a scratch.",
     "ochre_base4": "The mirrors have light to spare. Give the depot a roof that makes power.",
     "hub_fly_7": "Pick Slag Dunes at the rocket. Those hills came out of a furnace.",
-    "ochre_sifters5": "The stack is lit, and the dunes round it are loose. Five Sifters could keep up.",
-    "ochre_sifters8": "At the spring he wrote: fill every bottle. The dune road is next. Send more Sifters ahead.",
+    "ochre_sifters5": "The stack is lit, and the dunes round it are loose. Five Sand Sifters could keep up.",
+    "ochre_sifters8": "At the spring he wrote “Fill every bottle.” Send more Sand Sifters up the dune road.",
     "ochre_base5": "That is the high side lit. The long roads need more power than the depot has now."
   },
   "ways": {
@@ -82,7 +82,7 @@
   },
   "steps": {
     "hub_wake_2": {
-      "why": "Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean."
+      "why": "Clear the Bucket Wheel and wake it. It grinds slag into sand for Sand Sifters."
     },
     "hub_wake_3": {
       "why": "Open the Spring Dome. Let the water down onto the terraces."

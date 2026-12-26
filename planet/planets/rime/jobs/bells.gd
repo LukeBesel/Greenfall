@@ -717,6 +717,9 @@ func _process(delta: float) -> void:
 
 ## Coming home to the base: the shaft bell says so, once.
 func _look_round() -> void:
+	if not is_instance_valid(base()):
+		_near = false  # the yard was put away before the job was: nothing here to hear or to hold
+		return
 	var d: float = lumi().global_position.distance_to(_root.to_global(_at(0.0, SHAFT_Z)))
 	_near = d < FAR_M
 	if d > FAR_M + 20.0:

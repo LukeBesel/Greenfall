@@ -15,6 +15,7 @@
     },
     {
       "id": "vg_row_tray",
+      "ticket_back": {"text": "September. Carry the pears home in your hat."},
       "pct": 0.13,
       "site": 9,
       "slot": 0,
@@ -28,6 +29,7 @@
     },
     {
       "id": "vg_gantry_cog",
+      "ticket_back": {"text": "A poppy stem fits the gap exactly."},
       "pct": 0.15,
       "site": 7,
       "slot": 0,
@@ -41,6 +43,7 @@
     },
     {
       "id": "vg_heights_coil",
+      "ticket_back": {"text": "The other end goes to the asters. A bee answered."},
       "pct": 0.2,
       "site": 8,
       "slot": 0,

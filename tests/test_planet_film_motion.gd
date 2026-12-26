@@ -311,6 +311,27 @@ func test_tidewell() -> void:
 		_back(w, "Marigold / " + travel)
 
 
+func test_the_bell_is_a_cut_there_and_back_with_reduced_motion() -> void:
+	var before := Settings.reduced_motion
+	for calm: bool in [true, false]:
+		Settings.reduced_motion = calm
+		var w := _approach("foot boost")
+		var frame := Node3D.new()
+		w.add_child(frame)
+		frame.global_position = w.cam.global_position + Vector3(12, 0, 0)
+		var look: Node = Bell.open(w, frame)
+		var lens: Camera3D = look.get("_cam")
+		look.set_process(false)
+		look.call("_process", 0.016)
+		var there := frame.to_global(Bell.FROM)
+		assert_eq(lens.global_position.distance_to(there) < 0.001, calm, "at the bell in the first picture: %s" % calm)
+		look.set("_home", true)
+		look.call("_process", 0.016)
+		assert_eq(bool(look.get("_done")), true, "and back in one")
+		w.free()
+	Settings.reduced_motion = before
+
+
 func test_rime() -> void:
 	for place: String in ["Tracks", "Lake", "Hall", "Glasshouse"]:
 		await _check_cine(place)

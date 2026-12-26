@@ -1,0 +1,94 @@
+{
+ "english": [],
+ "words": {
+  "fr": [
+   {
+    "id": "Since your last visit to %s",
+    "was": "Depuis ton dernier passage à %s",
+    "now": "Depuis ton dernier passage : %s"
+   },
+   {
+    "id": "The crew at %s left a note under a striped flag.",
+    "was": "L'équipe de %s a laissé un mot sous un drapeau rayé.",
+    "now": "%s : l'équipe a laissé un mot sous un drapeau rayé."
+   },
+   {
+    "id": "The crew at %s left a note on a red pennant.",
+    "was": "L'équipe de %s a laissé un mot sur un fanion rouge.",
+    "now": "%s : l'équipe a laissé un mot sur un fanion rouge."
+   },
+   {
+    "id": "%s needs a new sign. We left you the boat paint.",
+    "was": "Il faut un nouveau panneau à %s. On t’a laissé la peinture des bateaux.",
+    "now": "%s : il faut un nouveau panneau. On t’a laissé la peinture des bateaux."
+   },
+   {
+    "id": "There’s a leak at %s. We can’t find the shutoff valve.",
+    "was": "Il y a une fuite à %s. On ne trouve pas la vanne d’arrêt.",
+    "now": "%s : il y a une fuite. On ne trouve pas la vanne d’arrêt."
+   },
+   {
+    "id": "Can you put the shadow show back together at %s?",
+    "was": "Peux-tu reconstituer le théâtre d’ombres à %s ?",
+    "now": "%s : peux-tu y reconstituer le théâtre d’ombres ?"
+   },
+   {
+    "id": "An old phone is ringing at %s. We put it away in pieces.",
+    "was": "Un vieux téléphone sonne à %s. On l’avait rangé en pièces détachées.",
+    "now": "%s : un vieux téléphone sonne. On l’avait rangé en pièces détachées."
+   },
+   {
+    "id": "Optional: %s at %s",
+    "was": "En option : %s à %s",
+    "now": "En option : %s (%s)"
+   },
+   {
+    "id": "Optional: clear the ground for %s at %s. Hexes left: %d",
+    "was": "En option : dégage le terrain pour %s à %s. Hexagones restants : %d",
+    "now": "En option : dégage le terrain pour %s (%s). Hexagones restants : %d"
+   },
+   {
+    "id": "Or first start a crew at %s. The rocket goes there.",
+    "was": "Ou forme d'abord une équipe à %s. La fusée y va.",
+    "now": "Ou forme d'abord une équipe ici : %s. La fusée y va."
+   },
+   {
+    "id": "Let's clear a spot for our crew at %s.",
+    "was": "Faisons de la place pour l'équipe à %s.",
+    "now": "%s : faisons-y de la place pour l'équipe."
+   },
+   {
+    "id": "The crew at %s cleared the most hexes, Lumi.",
+    "was": "C’est l’équipe de %s qui a nettoyé le plus d’hexagones, Lumi.",
+    "now": "L’équipe qui a nettoyé le plus d’hexagones, Lumi : %s."
+   }
+  ],
+  "de": [
+   {
+    "id": "Can you build a marker tall enough to see from the water at %s?",
+    "was": "Kannst du bei %s eine Marke bauen, die vom Wasser aus zu sehen ist?",
+    "now": "%s: Kannst du dort eine Marke bauen, die vom Wasser aus zu sehen ist?"
+   },
+   {
+    "id": "Can you put the shadow show back together at %s?",
+    "was": "Kannst du das Schattenspiel bei %s wieder zusammensetzen?",
+    "now": "%s: Kannst du dort das Schattenspiel wieder zusammensetzen?"
+   },
+   {
+    "id": "We’re counting terns at %s. They keep counting us instead.",
+    "was": "Wir zählen bei %s Seeschwalben. Bisher zählen sie nur uns.",
+    "now": "%s: Wir zählen Seeschwalben. Bisher zählen sie nur uns."
+   },
+   {
+    "id": "Optional: %s at %s",
+    "was": "Optional: %s bei %s",
+    "now": "Optional: %s (%s)"
+   },
+   {
+    "id": "Optional: clear the ground for %s at %s. Hexes left: %d",
+    "was": "Optional: Räum den Platz für %s bei %s frei. Offene Hexfelder: %d",
+    "now": "Optional: Räum den Platz für %s frei (%s). Offene Hexfelder: %d"
+   }
+  ]
+ }
+}

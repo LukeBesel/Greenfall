@@ -452,7 +452,7 @@ func _build_basics(p: VBoxContainer) -> void:
 			if Settings.last_input_pad:
 				Settings.stick_sensitivity = clampf(v, 0.5, 2.0)
 			else:
-				Settings.mouse_sensitivity = v * 0.0035, tr("For the mouse or stick you’re using."))
+				Settings.mouse_sensitivity = v * 0.0035, tr("Turns the view faster or slower."))
 	_language_row(p)
 	var more := Button.new()
 	more.text = tr("More settings")

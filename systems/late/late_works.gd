@@ -566,8 +566,13 @@ func _tell() -> void:
 	_calm = _calm + CHECK_S if quiet else 0.0
 	if _calm < CALM_S:
 		return
+	var tide: Node = world.get_node_or_null("TideFun") if PlanetCfg.current == "tidewell" else null
+	if tide != null and not bool(tide.call("works_may_call")):
+		return  # still owed, including after a flight back to the home pad
 	GameState.flags[TOLD] = true
 	var said: Array[String] = []
 	for l: String in planet_cfg().get("lines", []):
 		said.append(tr(l))
+	if tide != null and not said.is_empty():
+		tide.call("space_invitations", said[0], true)
 	StoryArc.speak(world, said)

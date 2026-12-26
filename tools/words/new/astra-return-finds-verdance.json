@@ -1,0 +1,34 @@
+{
+ "September. Carry the pears home in your hat.": {
+  "de": "September. Trag die Birnen im Hut nach Hause.",
+  "es": "Septiembre. Llévate las peras a casa en el sombrero.",
+  "fr": "Septembre. Rapporte les poires dans ton chapeau.",
+  "ja": "9月。梨は帽子に入れて持って帰って。",
+  "pt_BR": "Setembro. Leve as peras para casa no chapéu.",
+  "zh_CN": "九月。把梨装进帽子里带回家。"
+ },
+ "A poppy stem fits the gap exactly.": {
+  "de": "Ein Mohnstängel passt genau in die Lücke.",
+  "es": "El tallo de una amapola encaja justo en el hueco.",
+  "fr": "La tige d’un coquelicot tient pile dans le creux.",
+  "ja": "欠けたところにヒナゲシの茎がぴったり。",
+  "pt_BR": "O talo de uma papoula cabe certinho no vão.",
+  "zh_CN": "缺口正好能插下一根花茎。"
+ },
+ "The other end goes to the asters. A bee answered.": {
+  "de": "Das andere Ende führt zu den Astern. Eine Biene ging ran.",
+  "es": "El otro extremo llega hasta las flores. Contestó una abeja.",
+  "fr": "L’autre bout va jusqu’aux asters. Une abeille a décroché.",
+  "ja": "反対の端は花につながってる。ハチが出た。",
+  "pt_BR": "A outra ponta vai até as flores. Uma abelha atendeu.",
+  "zh_CN": "另一头通到花丛里。接电话的是只蜜蜂。"
+ },
+ "%s   turn the seed ticket over": {
+  "de": "%s   Saatkarte umdrehen",
+  "es": "%s   dar la vuelta al billete con semillas",
+  "fr": "%s   retourner le ticket de graines",
+  "ja": "%s   種の切符を裏返す",
+  "pt_BR": "%s   virar o bilhete de sementes",
+  "zh_CN": "%s   翻看种子票的背面"
+ }
+}

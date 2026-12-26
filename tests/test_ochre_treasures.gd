@@ -4,6 +4,7 @@ extends GutTest
 ## other finds; an old save keeps what it had and counts right; every text is there in every language.
 
 class World extends Node3D:
+	var objectives: Objectives
 	var patch: Node3D
 	var field: SphereField
 	var interactables: Interactables
@@ -39,6 +40,8 @@ class Talk extends Banter:
 const PID: String = "ochre"
 const NEW: Array[String] = ["true_weight", "seat_cushion", "patched_can", "bench_shell", "two_sun_dial", "lizard_dish", "pour_marbles", "glass_boat"]
 const OLD: Array[String] = ["peach_windmill", "mirror_egg", "order_bell", "furnace_clogs", "rain_gauge"]
+const RETURN_ID := "wheel_spare_bolt"
+const RETURN_WORDS := "res://tools/words/new/astra-return-finds-ochre-tidewell.json"
 const WORDS: String = "res://tools/words/new/playtest-ochre-treasures.json"
 const ON_PAD_M: float = 14.0
 
@@ -132,6 +135,14 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	if _was.has("catalogue"):
+		Treasures._others[PID] = _was["catalogue"]
+	if _was.has("profile"):
+		CradleMode.profile = _was["profile"]
+	if _was.has("clean"):
+		globe.field.hex_clean = _was["clean"]
+		world.patch.global_position = _was["pilot"]
+		world.objectives = null
 	_put_back()
 
 
@@ -177,7 +188,8 @@ static func _at(spot: Dictionary) -> Vector3:
 
 func test_one_more_at_every_base_and_the_old_ones_first() -> void:
 	var ids: Array = Treasures.others(PID).map(func(d: Dictionary) -> String: return str(d["id"]))
-	assert_eq(ids, Array(OLD) + Array(NEW), "a new one goes to the end")
+	assert_eq(ids.slice(0, 13), Array(OLD) + Array(NEW), "the first 13 stay in order")
+	assert_eq(ids.slice(13), [RETURN_ID], "the bolt comes last")
 	var sites: Array = _new_ones().map(func(d: Dictionary) -> int: return int(d["site"]))
 	assert_eq(sites, range(8), "one to a base")
 	for d: Dictionary in _new_ones():
@@ -209,9 +221,11 @@ func test_every_text_is_there_in_every_language() -> void:
 	var words: Dictionary = {}
 	if FileAccess.file_exists(WORDS):  # until the lead has put them into locale/
 		words = JSON.parse_string(FileAccess.get_file_as_string(WORDS))
+	if FileAccess.file_exists(RETURN_WORDS):
+		words.merge(JSON.parse_string(FileAccess.get_file_as_string(RETURN_WORDS)))
 	for loc: String in ["de", "es", "fr", "ja", "pt_BR", "zh_CN"]:
 		var po: Translation = load("res://locale/%s.po" % loc)
-		for d: Dictionary in _new_ones():
+		for d: Dictionary in _new_ones() + [Treasures.def(RETURN_ID)]:
 			for text: String in _texts(d):
 				var there: String = str(po.get_message(text))
 				if there == "":
@@ -280,7 +294,7 @@ func test_the_places_are_as_good_when_the_base_comes_first() -> void:
 func _check_base(finds: Here, spots: Dictionary) -> void:
 	var reach: TargetReach = TargetReach.for_field(globe.field)
 	assert_not_null(reach.keep_out, "the walk knows what stands on the land")
-	for d: Dictionary in _new_ones():
+	for d: Dictionary in _new_ones() + [Treasures.def(RETURN_ID)]:
 		if int(d["site"]) != finds.hub_index:
 			continue
 		var id: String = str(d["id"])
@@ -358,6 +372,9 @@ func _reload() -> void:
 
 
 func test_an_old_save_keeps_its_count() -> void:
+	var whole: Array = Treasures.others(PID)
+	_was["catalogue"] = whole
+	Treasures._others[PID] = whole.slice(0, 13)  # the old save used this catalogue
 	_old_save()
 	for again: int in 2:
 		assert_eq(Treasures.others_tally(PID), Vector2i(5, 13))
@@ -376,6 +393,11 @@ func test_an_old_save_keeps_its_count() -> void:
 	assert_eq(Treasures.others_tally(PID), Vector2i(13, 13))
 	assert_eq(Treasures.total_on(PID), Treasures.list(PID).size(), "no step asks for more than before")
 	assert_eq(int(GameState.stats["treasures_found"]), found + 8)
+	Treasures._others[PID] = whole
+	_reload()
+	assert_eq(Treasures.others_tally(PID), Vector2i(13, 14))
+	assert_eq(Museum.progress(Museum.exhibit(RETURN_ID)), Vector2i(13, 14))
+	assert_true(Treasures.set_done(PID), "the original letter is still earned")
 
 
 func test_an_old_save_gets_the_new_one_beside_what_it_has() -> void:
@@ -433,7 +455,7 @@ func test_each_is_picked_up_with_a_press_and_kept() -> void:
 	await wait_seconds(Treasures.LIFT_S + 0.7)
 	for id: String in NEW:
 		assert_true(Treasures.is_found(id), "%s is kept" % id)
-	assert_eq(Treasures.others_tally(PID), Vector2i(8, 13))
+	assert_eq(Treasures.others_tally(PID), Vector2i(8, 14))
 	for finds: Here in bases:
 		finds.free()
 	globe.field.hex_clean = clean
@@ -475,3 +497,85 @@ func test_the_step_for_sams_things_leads_past_the_new_ones() -> void:
 	assert_true(PlanetSteps.leads_to("cds_found", {"id": "cd:x", "cd": "x"}))
 	assert_false(PlanetSteps.leads_to("treasures_found", {"id": "cd:x", "cd": "x"}))
 	PlanetCfg.current = was
+
+
+func test_return_bolt_on_a_fully_clean_save() -> void:
+	var d := Treasures.def(RETURN_ID)
+	assert_eq(d.get("after_story"), true)
+	assert_eq(d.get("reveal"), "clean")
+	assert_eq(int(d["site"]), 1)
+	assert_eq(d["kind"], "golden_bolt")
+	assert_true(str(d["hint"]).to_lower().contains(HubPlan.hub_name(PID, 1).to_lower()))
+	assert_eq(Treasures.planet_of(RETURN_ID), PID)
+	assert_eq(Museum.exhibit(RETURN_ID)["id"], "things_ochre")
+	var hall := Museum.size(PID)
+	var slots := Museum.case_slots(Museum.THINGS, hall.x, hall.y, PID)
+	assert_eq(slots.size(), 14)
+	assert_eq(slots.back()["id"], RETURN_ID)
+	for i: int in slots.size() - 1:
+		assert_gt((slots[i]["at"] as Transform3D).origin.distance_to((slots.back()["at"] as Transform3D).origin), 0.25)
+	assert_gt((slots.back()["room"] as Vector3).x, 0.0)
+
+	# The previous layout includes the cushion and any disc already assigned here.
+	var whole: Array = Treasures.others(PID)
+	_was["catalogue"] = whole
+	Treasures._others[PID] = whole.slice(0, 13)
+	_lay(1).free()
+	for kept: Dictionary in Treasures.all(PID):
+		Treasures.keep(str(kept["id"]))
+	Treasures._others[PID] = whole
+	GameState.flags["treasures_set_" + PID] = true
+	GameState.flags["museum_built"] = true
+	GameState.flags["museum_complete"] = true
+	GameState.flags["museum_" + PID] = true
+	_reload()
+	_was["profile"] = CradleMode.profile
+	CradleMode.profile = CradleMode.from_dict({"homeward": {"pct": {PID: 1.0}, "whole_cells": true}})
+	assert_true(Homeward.restored(Homeward.planet_index(PID)))
+	var old: Dictionary = GameState.flags["treasure_spots"].duplicate(true)
+	assert_has(old, "seat_cushion")
+	_was["clean"] = globe.field.hex_clean.duplicate()
+	_was["pilot"] = world.patch.global_position
+	globe.field.hex_clean.fill(1)
+	world.objectives = autofree(Objectives.new())
+	world.objectives.world = world
+	world.objectives.chain = [{"id": "ochre_exit"}]
+	world.objectives.step = 1
+	var finds := _lay(1)
+	assert_eq(Treasures.others_tally(PID), Vector2i(13, 14))
+	for id: String in old:
+		assert_eq_deep(GameState.flags["treasure_spots"][id], old[id])
+	var e := _entry(finds, RETURN_ID)
+	assert_false(e.is_empty())
+	if not e.is_empty():
+		var n: Node3D = e["node"]
+		var at := n.global_position
+		for prior: String in old:
+			assert_gt(n.position.distance_to(_at(old[prior])), 4.9, "clear of " + prior)
+		assert_true(n.has_meta("made"))
+		assert_true(n.visible)
+		var reach := TargetReach.for_field(globe.field)
+		assert_eq(reach.reach(at), "")
+		assert_true(_way_home(reach, finds, Vector2(n.position.x, n.position.z)))
+		assert_almost_eq(at.distance_to(globe.terrain.ground(at.normalized())), 0.0, 0.05)
+		var talk := Talk.new()
+		talk.name = "Banter"
+		world.add_child(talk)
+		world.patch.global_position = at
+		assert_true(world.interactables.prompt(at).contains(tr(str(d["name"]))))
+		assert_true(world.interactables.try_use(at))
+		assert_true(await wait_until(func() -> bool: return not talk.said.is_empty(), 3.0))
+		assert_eq_deep(talk.said, [{"id": "treasure_" + RETURN_ID, "beats": [{"lumi": str(d["lumi"])}]}])
+		talk.free()
+	finds.free()
+	_reload()
+	assert_true(Treasures.is_found(RETURN_ID))
+	assert_false(Treasures.keep(RETURN_ID))
+	assert_eq(Treasures.others_tally(PID), Vector2i(14, 14))
+	assert_eq(Museum.progress(Museum.exhibit(RETURN_ID)), Vector2i(14, 14))
+	assert_eq(Treasures.found_on(PID), 3)
+	assert_true(Homeward.restored(Homeward.planet_index(PID)))
+	assert_true(GameState.flags["museum_complete"] and GameState.flags["museum_" + PID])
+	finds = _lay(1)
+	assert_true(_entry(finds, RETURN_ID).is_empty(), "the bolt is in the collection now")
+	finds.free()

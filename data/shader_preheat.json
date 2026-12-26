@@ -79,6 +79,21 @@
 			"2000101f",
 			"101f"
 		],
+		"res://art/shaders/shuttle_decal.gdshader": [
+			"2000101f"
+		],
+		"res://art/shaders/shuttle_hull.gdshader": [
+			"2000100f",
+			"100f"
+		],
+		"res://art/shaders/shuttle_metal.gdshader": [
+			"2000100f",
+			"100f"
+		],
+		"res://art/shaders/shuttle_tile.gdshader": [
+			"2000100f",
+			"100f"
+		],
 		"res://player/lumi_hatch.gdshader": [
 			"2000101f"
 		],
@@ -131,6 +146,9 @@
 			"101f",
 			"f"
 		],
+		"{\"emission_enabled\":true,\"vertex_color_is_srgb\":true,\"vertex_color_use_as_albedo\":true}": [
+			"100f"
+		],
 		"{\"emission_enabled\":true}": [
 			"100f",
 			"f",
@@ -149,6 +167,9 @@
 		],
 		"{\"normal_enabled\":true,\"vertex_color_is_srgb\":true,\"vertex_color_use_as_albedo\":true}": [
 			"101f"
+		],
+		"{\"rim_enabled\":true,\"transparency\":1}": [
+			"2000100f"
 		],
 		"{\"rim_enabled\":true}": [
 			"2000101f"
@@ -170,7 +191,8 @@
 			"101f"
 		],
 		"{\"transparency\":1}": [
-			"100f"
+			"100f",
+			"1007"
 		],
 		"{\"uv1_triplanar\":true,\"vertex_color_is_srgb\":true,\"vertex_color_use_as_albedo\":true}": [
 			"f",
@@ -195,24 +217,6 @@
 			"1007",
 			"f",
 			"2000100f"
-		],
-		"res://art/shaders/shuttle_decal.gdshader": [
-			"2000101f"
-		],
-		"res://art/shaders/shuttle_hull.gdshader": [
-			"2000100f",
-			"100f"
-		],
-		"res://art/shaders/shuttle_metal.gdshader": [
-			"2000100f",
-			"100f"
-		],
-		"res://art/shaders/shuttle_tile.gdshader": [
-			"2000100f",
-			"100f"
-		],
-		"{\"rim_enabled\":true,\"transparency\":1}": [
-			"2000100f"
 		]
 	},
 	"later_materials": [
@@ -231,6 +235,17 @@
 			"transparency": 1.0
 		},
 		{
+			"billboard_keep_scale": true,
+			"billboard_mode": 3.0,
+			"cull_mode": 2.0,
+			"disable_receive_shadows": true,
+			"proximity_fade_enabled": true,
+			"shading_mode": 2.0,
+			"specular_mode": 2.0,
+			"transparency": 1.0,
+			"vertex_color_use_as_albedo": true
+		},
+		{
 			"billboard_mode": 1.0,
 			"blend_mode": 1.0,
 			"shading_mode": 0.0,
@@ -241,6 +256,13 @@
 			"distance_fade_mode": 1.0,
 			"shading_mode": 0.0,
 			"transparency": 1.0
+		},
+		{
+			"billboard_mode": 3.0,
+			"cull_mode": 2.0,
+			"shading_mode": 0.0,
+			"transparency": 1.0,
+			"vertex_color_use_as_albedo": true
 		},
 		{
 			"billboard_mode": 3.0,
@@ -260,6 +282,13 @@
 			"blend_mode": 1.0,
 			"cull_mode": 2.0,
 			"shading_mode": 0.0
+		},
+		{
+			"blend_mode": 1.0,
+			"disable_fog": true,
+			"disable_receive_shadows": true,
+			"shading_mode": 0.0,
+			"transparency": 1.0
 		},
 		{
 			"blend_mode": 1.0,
@@ -324,6 +353,11 @@
 		},
 		{
 			"emission_enabled": true,
+			"vertex_color_is_srgb": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"emission_enabled": true,
 			"vertex_color_use_as_albedo": true
 		},
 		{
@@ -372,31 +406,6 @@
 			"uv1_triplanar": true,
 			"vertex_color_is_srgb": true,
 			"vertex_color_use_as_albedo": true
-		},
-		{
-			"billboard_keep_scale": true,
-			"billboard_mode": 3,
-			"cull_mode": 2,
-			"disable_receive_shadows": true,
-			"proximity_fade_enabled": true,
-			"shading_mode": 2,
-			"specular_mode": 2,
-			"transparency": 1,
-			"vertex_color_use_as_albedo": true
-		},
-		{
-			"billboard_mode": 3,
-			"cull_mode": 2,
-			"shading_mode": 0,
-			"transparency": 1,
-			"vertex_color_use_as_albedo": true
-		},
-		{
-			"blend_mode": 1,
-			"disable_fog": true,
-			"disable_receive_shadows": true,
-			"shading_mode": 0,
-			"transparency": 1
 		}
 	],
 	"later_shaders": [

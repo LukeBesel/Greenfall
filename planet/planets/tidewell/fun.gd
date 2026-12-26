@@ -21,6 +21,7 @@ const POLL_S: float = 0.4
 ## Steps of the chapters that want no company (route.json "part").
 const HUSHED: Array[String] = ["song", "wind", "ferry"]
 const GAP_S: float = 75.0   # at least this long between two surprises that speak up by themselves
+const INVITE_GAP_S: float = 120.0  # between an island request and the invitation to the works
 const DIR: String = "res://planet/planets/tidewell/"
 const SWITCH: String = "IN_THE_GAME"
 ## The game's list of the small surprises that are on (class Surprises). It comes with the clean marks:
@@ -37,6 +38,7 @@ var ready_: bool = false
 var _site: int = -1
 var _wait: float = 0.0
 var _quiet_until: float = 0.0
+var _invitation: Callable  # the first line of the request or works, still in WREN's queue
 var _t: float = 0.0
 var _scripts: Dictionary = {}   # id -> its script, read while the planet is still being built
 var _list: GDScript             # LIST, null in a version without it
@@ -367,8 +369,58 @@ func chat(name_: String, beats: Array) -> bool:
 func radio(lines: Array) -> void:
 	var said: Array[String] = []
 	said.assign(lines)  # speak() takes nothing but an Array[String]
+	if _is_request(said):
+		space_invitations(said[0], false)
 	StoryArc.speak(world, said)
 	spoke()
+
+
+## Only fun_favours._radio calls this radio. The ask and pennant directions
+## travel together. A single thank-you keeps its own usual turn.
+static func _is_request(lines: Array[String]) -> bool:
+	return lines.size() == 2
+
+
+## The request may have come first, at a different island or before Continue.
+## The planet's play clock stops during loading and while the game is closed.
+func works_may_call() -> bool:
+	var asked: Variant = state("favours").get("asked_at_s")
+	if not (asked is float or asked is int):
+		return true
+	var age: float = float(GameState.stats.get("time_played", 0.0)) - float(asked)
+	return not is_finite(age) or age < 0.0 or age >= INVITE_GAP_S
+
+
+## Reserve on queue so an immediate save keeps the gap. WREN can still be
+## held by a landing or a film. Count again when his first line goes out.
+func space_invitations(first: String, works: bool) -> void:
+	_delay_other(works)
+	var wren: Wren = world.get("wren") as Wren if world else null
+	if wren:
+		if _invitation.is_valid() and wren.line_out.is_connected(_invitation):
+			wren.line_out.disconnect(_invitation)
+		_invitation = _invitation_heard.bind(wren, first, works)
+		wren.line_out.connect(_invitation)
+
+
+func _invitation_heard(line: String, _stage: int, wren: Wren, first: String, works: bool) -> void:
+	if line != first:
+		return  # a film may have a line of its own while the queue waits
+	wren.line_out.disconnect(_invitation)
+	_invitation = Callable()
+	_delay_other(works)
+
+
+func _delay_other(works: bool) -> void:
+	var m: Dictionary = state("favours")
+	if not works:
+		m["asked_at_s"] = float(GameState.stats.get("time_played", 0.0))
+	elif str(m.get("open", "")) == "":
+		# The island poll can spend its first 0.4 s in this very frame.
+		# Keep longer waits, including the 480 s after finishing a job.
+		var left: Variant = m.get("clock")
+		if not (left is int or left is float) or not is_finite(float(left)) or float(left) < INVITE_GAP_S + POLL_S:
+			m["clock"] = INVITE_GAP_S + POLL_S
 
 
 func note(text: String, kind: String = "info") -> void:
