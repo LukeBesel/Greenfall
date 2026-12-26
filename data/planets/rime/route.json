@@ -288,7 +288,7 @@
     {"id": "rime_pct9", "radio": true, "text": "Clean 9% of Rime", "short": "Rime to 9%", "type": "planet_pct", "target": 0.09,
      "desc": "Clear the marked hexes. Every one warms the domes a little.",
      "hint": "Clear marked hexes near any base. The crews you leave keep working.",
-     "lines": ["All bases are awake, Lumi. Now the snow between them. The crew hid something there."]},
+     "lines": ["Look between the bases, Lumi. The crew hid something under that snow."]},
     {"id": "rime_wish_drawings", "radio": true, "text": "Look at the old crew's drawings", "short": "The crew's drawings", "type": "flag", "key": "late_works_seen", "target": 1, "trail": "wish", "part": "drawings", "from": 0,
      "desc": "Three boards on the pad at Drill Camp. Stand in front of each one.",
      "hint": "Walk up to each of the three boards on the Drill Camp pad.",

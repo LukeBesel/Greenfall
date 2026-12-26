@@ -202,7 +202,7 @@
       "text": "Find a CD on Tidewell",
       "short": "Find a CD",
       "desc": "Islanders kept music at every quay. The Ore Barge still has one on board.",
-      "hint": "CDs are hidden at North Quay and the Ore Barge.",
+      "hint": "Clear the marked hex on the Ore Barge to uncover the CD.",
       "type": "stat",
       "key": "cds_found",
       "target": 1,

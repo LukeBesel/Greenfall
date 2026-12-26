@@ -303,6 +303,14 @@
     "pt_BR": "Limpe o hexágono marcado no Cais Norte. Ruth guardava a lata de óleo ali.",
     "zh_CN": "清理北码头标记的六角格。露丝把灯油罐放在那儿了。"
   },
+  "Clear the marked hex on the Ore Barge to uncover the CD.": {
+    "de": "Räume das markierte Feld auf dem Erzkahn frei, um die CD zu finden.",
+    "es": "Limpia el hexágono marcado en la Barcaza de Mineral para descubrir el CD.",
+    "fr": "Nettoie l'hexagone marqué sur la Péniche de Minerai pour trouver le CD.",
+    "ja": "鉱石運搬船の印のついたマスを片付けると、CDが出てくるよ。",
+    "pt_BR": "Limpe o hexágono marcado na Barcaça de Minério para encontrar o CD.",
+    "zh_CN": "清理矿石驳船上标出的六边格，就能找到 CD。"
+  },
   "Clear the marked hex. Press {interact} at the glint.": {
     "de": "Säubere das markierte Hexfeld. Drück {interact}, wo es glitzert.",
     "es": "Limpia el hexágono marcado. Pulsa {interact} donde veas un destello.",
@@ -566,6 +574,14 @@
     "ja": "OH-3のそばの鉢を積もう。次の鉢は目印の所だよ。",
     "pt_BR": "Carregue os vasos ao lado do OH-3. A marca indica o próximo.",
     "zh_CN": "把 OH-3 旁的花盆装上车。标记会指向下一盆。"
+  },
+  "Look between the bases, Lumi. The crew hid something under that snow.": {
+    "de": "Schau zwischen den Basen nach, Lumi. Die Crew hat da etwas im Schnee versteckt.",
+    "es": "Mira entre las bases, Lumi. La tripulación escondió algo bajo esa nieve.",
+    "fr": "Regarde entre les bases, Lumi. L'équipage a caché quelque chose sous la neige.",
+    "ja": "基地と基地のあいだを見て、Lumi。乗組員が雪の下に何か隠したんだ。",
+    "pt_BR": "Olhe entre as bases, Lumi. A tripulação escondeu algo debaixo daquela neve.",
+    "zh_CN": "Lumi，看看基地之间的雪地。船员们在雪下藏了东西。"
   },
   "Look for a camp with an unlit lantern. Follow the marker there.": {
     "de": "Such ein Lager mit dunkler Laterne. Die Markierung führt dich hin.",
