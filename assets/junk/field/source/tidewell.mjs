@@ -312,13 +312,63 @@ function fishBox(m) {
   m.stamp([-222,169,235],64,35,ink.caution,paper);
 }
 
+function skegProp(m) {
+  // Scuffed nickel bronze, bent vanes and a sheared taper pin. Twist
+  // diminishes toward each tip, where the leading edge wore bright.
+  const patina="p537567",casting="c946c45",edge="cb58952";
+  if(m.far) {
+    m.turn([0,0,0],[[0,81],[116,81],[179,45]],6,[iron,bronze]);
+    for(let i=0;i<3;i++)m.at([0,86,0],[0,90*i+15,0],()=>{
+      m.plate([0,0,0],[[46,-27],[185,-69],[277,-13],[214,78],[124,46]],31,casting,[-73,0,0]);
+    });
+    return;
+  }
+  const sections=m.mid?[[0,84],[16,89],[28,72],[129,68],[145,57],[155,42],[148,26]]:
+    [[0,82],[32,78],[117,71],[153,45]];
+  m.turn([0,0,0],sections,m.choose(6,6,9,12),m.mid?[rust,iron,casting,bronze,edge,steel]:
+    [iron,bronze,casting],[],dark);
+  for(let i=0;i<4;i++)m.at([0,83,0],[0,90*i+15,0],()=>{
+    const torn=i===3;
+    if(m.low) {
+      m.plate([0,0,0],torn?[[49,-28],[118,-39],[135,26],[66,38]]:
+        [[44,-26],[170,-74],[249,-67],[276,-16],[226,62],[136,72]],29,
+        i===1?patina:casting,[-73,0,0]);
+      return;
+    }
+    const vane=torn?[[41,36,19,0,28],[83,49,14,1,26],[117,43,8,-5,40]]:
+      [[44,37,23,0,36],[92,51,17,-8,31],[153,82,13,-4,24],[221,92,10,21,18],
+        [257,57,8,48,i===0?35:14],[269,20,4,57,12]];
+    m.at([0,0,0],axle,()=>{
+      const layers=vane.map(([r,w,t,z,angle])=>ring(m.near?8:6,(a,b)=>
+        spin([a*t,r,b*w],[0,angle,0]).map((v,k)=>k===2?v+z:v)));
+      const skin=i===1?patina:casting;
+      m.loft(layers,torn?[casting,patina]:[patina,skin,skin,bronze,edge],edge,.53);
+    });
+  });
+  if(m.low) {
+    m.drum([0,161,0],24,37,6,steel);
+    return;
+  }
+  m.drum([0,160,0],26,51,7,iron);
+  m.drum([0,172,0],38,28,6,steel,[],zinc);
+  m.stamp([0,187,0],41,41,ink.bolt,iron,top);
+  if(m.near){
+    for(const [x,z] of ring(5,(x,z)=>[48*x,48*z])){
+      m.drum([x,154,z],8,17,5,iron);
+    }
+    m.tube([[43,46,-42],[78,50,-80],[113,89,-83],[109,129,-67],[69,136,-45],[42,96,-29]],
+      6,4,rope);
+  }
+}
+
 const parts={
   tidewell_crab_pot: crabPot,
   tidewell_net_bundle: netBundle,
   tidewell_channel_buoy: channelBuoy,
   tidewell_hull_port: hullPort,
   tidewell_mooring_line: mooringLine,
-  tidewell_fish_box: fishBox
+  tidewell_fish_box: fishBox,
+  tidewell_skeg_prop: skegProp
 };
 
 const pack = models(parts);

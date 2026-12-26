@@ -34,5 +34,11 @@
       "field_model": "tidewell_fish_box",
       "field_lie": 0.14
     }
+  ],
+  "metal_jerrycan": [
+    {
+      "field_model": "tidewell_skeg_prop",
+      "field_lie": 0
+    }
   ]
 }
