@@ -3229,19 +3229,19 @@ msgstr "石板上写着：“还没有瓶子来的地方：%s。”"
 msgid "BOTTLE %d OF %d"
 msgstr "瓶子 %d / %d"
 
-#: planet/planets/tidewell/grove_run.gd:353
+#: planet/planets/tidewell/grove_run.gd:356
 msgid "%s   plant the mangrove"
 msgstr "%s   种下红树"
 
-#: planet/planets/tidewell/grove_run.gd:473
+#: planet/planets/tidewell/grove_run.gd:521
 msgid "%s   load the young mangroves"
 msgstr "%s   装上红树苗"
 
-#: planet/planets/tidewell/grove_run.gd:474
+#: planet/planets/tidewell/grove_run.gd:522
 msgid "%s   hang up Mr. Haddow's hat"
 msgstr "%s   挂上哈多先生的帽子"
 
-#: planet/planets/tidewell/grove_run.gd:485
+#: planet/planets/tidewell/grove_run.gd:533
 msgid "Mr. Haddow's hat hangs on the quay. A gull is already looking at it."
 msgstr "哈多先生的帽子挂在码头上了。已经有一只海鸥在盯着它看。"
 
@@ -38505,12 +38505,16 @@ msgid "Kettle Islet"
 msgstr "水壶小岛"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_3].desc
-msgid "It lies close by. Clear the marked hexes, plant, and see to the stove."
-msgstr "就在附近。清理标记的六角格，种树，再看看炉子。"
+msgid "It lies close by. Clear the first marked hex and plant there. Then see to the stove."
+msgstr "它就在附近。清理第一个标记的六角格，在那里种下。然后去看看炉子。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_3].lines
 msgid "It is only a short way to the next one. He did not get far from those gulls."
 msgstr "下一座很近。他没能躲开那些海鸥多远。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_3].lines
+msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
+msgstr "已经有两个小岛把根扎进水里了，Lumi。在这里种一棵，我想它们会替你清理下一个六角格。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].text
 msgid "Plant the mangroves on Turtle Islet"
@@ -38521,8 +38525,8 @@ msgid "Turtle Islet"
 msgstr "海龟小岛"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].desc
-msgid "Sail on, clear the marked hexes and plant. Something is caught in a net there."
-msgstr "继续航行，清理标记的六角格，然后种树。那里有什么东西被网缠住了。"
+msgid "Sail on and plant, hex by hex. The roots clear the next one each time. Something is caught in a net there."
+msgstr "继续航行，一个六角格一个六角格地种。每种一棵，树根就会清理下一个六角格。那里有什么东西被网缠住了。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].lines
 msgid "Something is moving on the next islet, Lumi. Slowly. I think it needs you."
@@ -38537,12 +38541,16 @@ msgid "Hat Islet"
 msgstr "帽子小岛"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].desc
-msgid "The last one, close to the quay. Clear the marked hexes, plant, and find the last thing Mr. Haddow left behind."
-msgstr "最后一座，靠近码头。清理标记的六角格，种树，再找到哈多先生留下的最后一样东西。"
+msgid "The last one, close to the quay. Clear one marked hex, plant, and let the roots do the rest. Then find the last thing Mr. Haddow left behind."
+msgstr "最后一个，靠近码头。清理一个标记的六角格，种下，剩下的交给树根。然后找到哈多先生留下的最后一样东西。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
 msgid "One islet left. From up here I can see six stakes and one hat."
 msgstr "还剩一座小岛。从上面我能看到六根木桩和一顶帽子。"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
+msgid "Plant the first one and step back. The whole forest wants to help."
+msgstr "种下第一棵，然后退后一步。整片森林都想帮忙。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_quay].text
 msgid "Bring Mr. Haddow's hat back to North Quay"
@@ -39985,6 +39993,15 @@ msgstr ""
 "玛丽特站在外面。她说穿梭机不会等，但她会等。所以我走了。\n"
 "\n"
 "英厄"
+
+#~ msgid "It lies close by. Clear the marked hexes, plant, and see to the stove."
+#~ msgstr "就在附近。清理标记的六角格，种树，再看看炉子。"
+
+#~ msgid "Sail on, clear the marked hexes and plant. Something is caught in a net there."
+#~ msgstr "继续航行，清理标记的六角格，然后种树。那里有什么东西被网缠住了。"
+
+#~ msgid "The last one, close to the quay. Clear the marked hexes, plant, and find the last thing Mr. Haddow left behind."
+#~ msgstr "最后一座，靠近码头。清理标记的六角格，种树，再找到哈多先生留下的最后一样东西。"
 
 #~ msgid "The first visit takes longer."
 #~ msgstr "首次到访需要更长时间。"
