@@ -29,5 +29,6 @@
 | G48 · goals-can-happen | `team/astra-goals-can-happen` | claimed | — | None, starting at `2bfecae1e` | A table; a test for each that could not be reached | None |
 | G49 · data-names | `team/astra-data-names` | claimed | — | None, starting at `2bfecae1e` | The test names file and key; what it finds is repaired or listed | None |
 | G50 · not-saved | `team/astra-not-saved` | claimed | — | None, starting at `2bfecae1e` | Each entry: file, line, what the player would lose | None |
+| G58 · juno-hints | `team/astra-juno-hints` | claimed | — | None, starting at `2bfecae1e` | A table of steps; the missing ones written | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
