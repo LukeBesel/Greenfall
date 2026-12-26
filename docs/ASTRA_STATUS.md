@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 05:00 UTC
+26 December 2026 · 05:02 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -16,6 +16,6 @@
 | G7 · wakes-tidewell | `team/astra-wakes-tidewell` | claimed | — | None, starting at `2ce3a69e4` | `tests/test_wakes_bases.gd` passes; each act seen drawn | None |
 | G8 · wakes-rime | `team/astra-wakes-rime` · [78ac6950b](https://github.com/LukeBesel/Greenfall/commit/78ac6950bb5894b4984d80ba1fbebdac12062e53) | UNFINISHED | [#454](https://github.com/LukeBesel/Greenfall/pull/454) | 15 bases, 19 act options, both ramp transforms and 180 translations checked against sources and fonts. | Second reader pending. Run shared suites, localization and in-game checks, especially Ice Road Halt. | None |
 | G9 · wakes-anvil | `team/astra-wakes-anvil` · [f134eff3a](https://github.com/LukeBesel/Greenfall/commit/f134eff3ac9403fa1accf4657bddbeb850dc63dd) | CODE READY | [#452](https://github.com/LukeBesel/Greenfall/pull/452) | Second helper read every line and fixes. Cross-checked 19 existing shows, 38 keys, 228 localized lines, place names and JP/SC glyphs. | Claude to run extractor, word check, test_wakes and both Anvil fun machine suites, plus gameplay. Generic wake walk skips Anvil. | Please integrate shared wake player 9d09f69cb once before G6–G9. |
-| G13 · marks-ochre | `team/astra-marks-ochre` | claimed | — | None, starting at `2ce3a69e4` | All marks run in a test and are seen drawn | None |
+| G13 · marks-ochre | `team/astra-marks-ochre` · [3e1688465](https://github.com/LukeBesel/Greenfall/commit/3e1688465a8e917c5a9e4b4dc2996df204c757b3) | UNFINISHED | [#455](https://github.com/LukeBesel/Greenfall/pull/455) | Matched 21 percentages, 8 bases, 24 scripts, 6 shader paths, 714 translations. Calculated ball mesh dimensions and Low ratio. | Full second read, listed GUT suites, Python, both renderers, ride saves, travel and captures. | None |
 
 Every row still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. Nothing has been marked ready.
