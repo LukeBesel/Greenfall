@@ -1,7 +1,7 @@
 {
  "Warm water runs from {base} to camp again.": {
   "de": "Von den {base} fließt wieder warmes Wasser ins Lager.",
-  "es": "Los {base} dan agua caliente al campamento.",
+  "es": "Los {base} vuelven a dar agua caliente al campamento.",
   "fr": "L'eau chaude des {base} arrive de nouveau au camp.",
   "ja": "{base}からまたキャンプにお湯が届く。",
   "pt_BR": "A água quente das {base} voltou ao acampamento.",
@@ -131,7 +131,7 @@
   "de": "Am {base} hängt Wäsche über den warmen Rohren.",
   "es": "La ropa se seca al calor de los tubos del {base}.",
   "fr": "Au {base}, le linge sèche au-dessus des tuyaux chauds.",
-  "ja": "{base}の暖かいパイプの上に洗濯物が干してある。",
+  "ja": "{base}では温かいパイプの上に洗濯物が干してある。",
   "pt_BR": "Tem roupa no varal sobre os canos quentes da {base}.",
   "zh_CN": "{base}的暖气管上方晾起了衣服。"
  },
