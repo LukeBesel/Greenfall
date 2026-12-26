@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 06:55 UTC
+26 December 2026 · 06:59 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -35,7 +35,7 @@
 | G44 · story-in-order | `team/astra-story-in-order` · [b49c229a4](https://github.com/LukeBesel/Greenfall/commit/b49c229a45bbe6f4376a934142c549c53baa87c0) | UNFINISHED | [#483](https://github.com/LukeBesel/Greenfall/pull/483) | 355 steps, 73 chapter anchors and 23 TV slots mapped. Verified 107 source ranges and 6 translations. Other shared repairs in #478. | Peer review, import, GUT, Python, live timing, audio, quit/return and renderer captures. | Lead follow-ups for the early Mk V choice, Rime bell line and copper/glass dispatch in report. |
 | G20 · favours-rime | `team/astra-favours-rime` · [dc24d9582](https://github.com/LukeBesel/Greenfall/commit/dc24d95821f0086dbe9d5d32c28cadd0938a4316) | UNFINISHED | [#481](https://github.com/LukeBesel/Greenfall/pull/481) | Four GUT tests written. JS checked 126 states, 378 inputs, 251 moves. 198 translations checked. 14 files read back. | Second reader. No import, GUT, Python, in-game placement, quit/load, return or graphics here. | None |
 | G19 · favours-tidewell | `team/astra-favours-tidewell` | claimed | — | None, starting at `2bfecae1e` | Each can be begun, left, saved in the middle and finished | None |
-| G61 · home-light-view | `team/astra-home-light-view` | claimed | — | None, starting at `2bfecae1e` | A test that casts a ray from the camera to the lamp at ten moments of the shot, at every level of the base. I look at the picture | None |
+| G61 · home-light-view | `team/astra-home-light-view` · [b7b65120a](https://github.com/LukeBesel/Greenfall/commit/b7b65120ab7e1f36a8d7d6d03562915852418dbc) | UNFINISHED | [#484](https://github.com/LukeBesel/Greenfall/pull/484) | 2,408 geometric samples. No default path crossed the 46 m footprint. Signature pass over 169 calls. Three GUT tests added. | Second reader and actual GUT, 50 engine rays, skip, save/return and High/Low captures. | Claude to inspect the film when rendered. |
 | G63 · last-hexes | `team/astra-last-hexes` | claimed | — | None, starting at `2bfecae1e` | A test with three dirty hexes left far away: there is a beam, and it leads to one that Lumi can reach | None |
 | G64 · film-messages | `team/astra-film-messages` | claimed | — | None, starting at `2bfecae1e` | A test per film: never more than one message in 8 s, none lost | None |
 
