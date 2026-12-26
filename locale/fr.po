@@ -22073,8 +22073,8 @@ msgid "Photo: Herring Gull"
 msgstr "Photo : Goéland argenté"
 
 #: data/events.json:trinkets[pic_gull].desc
-msgid "It flew over twice to see if the camera was food."
-msgstr "Il est passé deux fois pour voir si l'appareil se mangeait."
+msgid "Somewhere behind that beak is the sea."
+msgstr "Quelque part derrière ce bec, il y a la mer."
 
 #: data/events.json:trinkets[pic_arctic_fox].name
 msgid "Photo: Arctic Fox"
@@ -23840,8 +23840,8 @@ msgid "The pans are full of salt, Lumi. I have run out of places to put it."
 msgstr "Les salines débordent, Lumi. Je ne sais plus où mettre le sel."
 
 #: data/late_works.json:planets.tidewell.lines
-msgid "Someone left sketches on the pad. Not work, just nice. Build them if you like."
-msgstr "Quelqu'un a laissé des croquis sur l'aire. Pas du travail, juste de jolies choses. Construis-les si tu veux."
+msgid "One drawing on the pad shows a tree with glass leaves. Shall we build it?"
+msgstr "Un dessin sur l'aire montre un arbre aux feuilles de verre. On le construit ?"
 
 #: data/late_works.json:planets.tidewell.works[rain_tree].name
 msgid "The Rain Tree"
@@ -23948,8 +23948,8 @@ msgid "The Kite Flight"
 msgstr "Le Vol du cerf-volant"
 
 #: data/late_works.json:planets.tidewell.works[kite_flight].desc
-msgid "A glider that carries Lumi out over the sea and home again. He can fly it as often as he likes."
-msgstr "Un planeur qui emmène Lumi au-dessus de la mer et le ramène. Il peut voler autant qu'il veut."
+msgid "Lumi glides over the sea and lands by the yard, ready to fly again."
+msgstr "Lumi plane au-dessus de la mer et atterrit près de la cour, prêt à repartir."
 
 #: data/late_works.json:planets.tidewell.works[kite_flight].stages[0].name
 msgid "The Launch Mast"
@@ -24012,8 +24012,8 @@ msgid "A double steel rim on tight spokes, with rubber drive wheels at its foot.
 msgstr "Une double jante d'acier sur des rayons tendus, avec des roues motrices en caoutchouc à son pied. Elle ne bouge pas encore."
 
 #: data/late_works.json:planets.rime.works[winter_wheel].stages[1].caption
-msgid "It is very round, Lumi. I checked."
-msgstr "Elle est très ronde, Lumi. J'ai vérifié."
+msgid "I can see the snow through the spokes, Lumi."
+msgstr "Je vois la neige entre les rayons de la roue, Lumi."
 
 #: data/late_works.json:planets.rime.works[winter_wheel].stages[2].name
 msgid "The Cabins"
@@ -24080,16 +24080,16 @@ msgid "A tall house with a roof lantern, a third pool, a warm waterfall, moss, w
 msgstr "Une haute maison au toit vitré, un troisième bassin, une cascade chaude, de la mousse, des fleurs d'hiver et des guirlandes de lampes."
 
 #: data/late_works.json:planets.rime.works[bath_house].stages[2].caption
-msgid "The miners drilled for heat for years. It was just waiting to be asked."
-msgstr "Pendant des années, les mineurs ont foré pour trouver de la chaleur. Elle attendait juste qu'on le lui demande."
+msgid "I wish the drill crew could see what their hot water grows."
+msgstr "Si seulement l'équipe de forage pouvait voir ce qui pousse grâce à son eau chaude."
 
 #: data/late_works.json:planets.rime.works[ice_run].name
 msgid "The Ice Run"
 msgstr "La Piste de glace"
 
 #: data/late_works.json:planets.rime.works[ice_run].desc
-msgid "A bobsled run of blue ice, from a derrick tower down to the yard. Lumi can ride it as often as he likes."
-msgstr "Une piste de bobsleigh en glace bleue, d'un derrick jusqu'à la cour. Lumi peut la descendre autant qu'il veut."
+msgid "A bobsled run on blue ice. The lift takes Lumi back up for another go."
+msgstr "Une piste de bobsleigh en glace bleue. L'ascenseur ramène Lumi en haut pour une autre descente."
 
 #: data/late_works.json:planets.rime.works[ice_run].stages[0].name
 msgid "The Run"
@@ -24220,8 +24220,8 @@ msgid "The Long Wire"
 msgstr "Le Long câble"
 
 #: data/late_works.json:planets.anvil.works[long_wire].desc
-msgid "A cable from tower to tower over the works, and a hook with a seat for Lumi. He can ride it as often as he likes."
-msgstr "Un câble de tour en tour au-dessus de l'usine et un crochet avec un siège pour Lumi. Il peut y monter autant qu'il veut."
+msgid "A seat hangs from the hook. Lumi can ride the cable over the works again and again."
+msgstr "Un siège pend au crochet. Lumi peut survoler l'usine en tyrolienne autant de fois qu'il veut."
 
 #: data/late_works.json:planets.anvil.works[long_wire].stages[0].name
 msgid "The Wire"
@@ -24232,8 +24232,8 @@ msgid "A winch tower with a freight lift, four pylons with great wheels, and one
 msgstr "Une tour de treuil avec un monte-charge, quatre pylônes à grandes roues et un long câble qui descend par la vieille grue jusqu'à la cour."
 
 #: data/late_works.json:planets.anvil.works[long_wire].stages[0].caption
-msgid "The brake works. I checked it twice."
-msgstr "Le frein marche. Je l'ai vérifié deux fois."
+msgid "The brake holds, Lumi. You can enjoy the view."
+msgstr "Le frein tient bon, Lumi. Profite de la vue."
 
 #: data/late_works.json:planets.anvil.works[long_wire].stages[1].desc
 msgid "Ember glass in the wheels, a furnace in every pylon, and lanterns along the cable that wake as you pass."
@@ -35218,8 +35218,8 @@ msgid "There's grass on the slag now! Let's wake the Winch House and show it."
 msgstr "Il y a de l'herbe sur les scories ! Réveillons le Local du treuil pour lui montrer."
 
 #: data/planets/anvil/base_lines.json:5.bin
-msgid "These towers look like teacups for giants. Trash bin first."
-msgstr "Ces tours ressemblent à des tasses à thé pour géants. D'abord la poubelle."
+msgid "Those towers are teacups for giants. Let's build a bin our size."
+msgstr "Ces tours sont des tasses pour géants. Construisons une poubelle à notre taille."
 
 #: data/planets/anvil/base_lines.json:5.clear
 msgid "Clear the hexes round the Pump House. If you lose me, follow a pipe."
@@ -35242,8 +35242,8 @@ msgid "The barges are tied up with new rope. Let's wake the Ship Loader!"
 msgstr "Les péniches ont des cordes neuves. Réveillons le Chargeur de navires !"
 
 #: data/planets/anvil/base_lines.json:7.bin
-msgid "This furnace never had a day off. We start with the trash bin."
-msgstr "Ce four n'a jamais eu un jour de repos. On commence par la poubelle."
+msgid "That furnace never had a day off. Let's give the trash bin a turn."
+msgstr "Ce four n'a jamais eu de congé. Au tour de la poubelle."
 
 #: data/planets/anvil/base_lines.json:7.clear
 msgid "Clear the hexes round the Lava Forge. If your feet get warm, keep moving."
@@ -35254,8 +35254,8 @@ msgid "The gates are shut, so let's wake the Lava Forge. Then it can slow down a
 msgstr "Les vannes sont fermées, alors réveillons la Forge de lave. Elle pourra enfin ralentir."
 
 #: data/planets/anvil/base_lines.json:8.bin
-msgid "The roof is gone, but the vines like it better this way. Trash bin first."
-msgstr "Le toit a disparu, mais les plantes grimpantes préfèrent ça. D'abord la poubelle."
+msgid "Let's get the bin built before the vines take over the yard."
+msgstr "Construisons la poubelle avant que les plantes grimpantes envahissent la cour."
 
 #: data/planets/anvil/base_lines.json:8.clear
 msgid "Clear the hexes round the Smelter Frame. The roof came down by itself, so that's done."
@@ -35290,8 +35290,8 @@ msgid "That was the last lever, so let's wake the Signal Box. Then we get off th
 msgstr "C'était le dernier levier, alors réveillons le Poste d'aiguillage. Ensuite, on quitte la voie."
 
 #: data/planets/anvil/base_lines.json:11.bin
-msgid "The funnels look up, and we look down. Trash bin first."
-msgstr "Les entonnoirs regardent en haut, et nous, en bas. D'abord la poubelle."
+msgid "You build the bin, Lumi. I'll count the funnels."
+msgstr "Construis la poubelle, Lumi. Moi, je compte les entonnoirs."
 
 #: data/planets/anvil/base_lines.json:11.clear
 msgid "Clear the hexes round the Great Funnel. It should catch rain, not old cans."
@@ -35302,8 +35302,8 @@ msgid "The Great Funnel is ready. Did you bring an umbrella? Me neither."
 msgstr "Le Grand Entonnoir est prêt. Tu as pris un parapluie ? Moi non plus."
 
 #: data/planets/anvil/base_lines.json:12.bin
-msgid "Ovens shaped like bottles! I like this street. Trash bin first."
-msgstr "Des fours en forme de bouteille ! J'aime bien cette rue. D'abord la poubelle."
+msgid "Three ovens shaped like bottles. We still need a bin, Lumi."
+msgstr "Trois fours en forme de bouteille. Il nous manque encore une poubelle, Lumi."
 
 #: data/planets/anvil/base_lines.json:12.clear
 msgid "Clear the hexes round the Bottle Kilns. Watch out for cups without handles."
@@ -35314,20 +35314,20 @@ msgid "The Bottle Kilns are ready, and the bricks are stacked. Let's warm them u
 msgstr "Les Fours bouteilles sont prêts, et les briques sont empilées. Réchauffons-les."
 
 #: data/planets/anvil/base_lines.json:13.bin
-msgid "The barges are queueing, and nobody is at the front. Trash bin first."
-msgstr "Les péniches font la queue, et il n'y a personne devant. D'abord la poubelle."
+msgid "A bend in the canal and a queue of barges. We need a bin here."
+msgstr "Un coude du canal et des barges qui font la queue. Il nous faut une poubelle ici."
 
 #: data/planets/anvil/base_lines.json:13.clear
-msgid "Clear the hexes round the Bucket Wheel. That's a very long arm for one wheel."
-msgstr "Nettoie les hexagones autour de la Roue à godets. C'est un très long bras pour une seule roue."
+msgid "Let's give the Bucket Wheel room to turn. Those hexes need clearing."
+msgstr "La Roue à godets a besoin de place pour tourner. Dégageons ces hexagones."
 
 #: data/planets/anvil/base_lines.json:13.wake
 msgid "All its buckets are back, so let's wake the Bucket Wheel. It looks hungry."
 msgstr "Tous ses godets sont revenus, alors réveillons la Roue à godets. Elle a l'air d'avoir faim."
 
 #: data/planets/anvil/base_lines.json:14.bin
-msgid "Two chimneys, and a gap where they held hands. Trash bin first."
-msgstr "Deux cheminées, et un vide là où elles se tenaient la main. D'abord la poubelle."
+msgid "Let's build a bin the two chimneys can share."
+msgstr "Construisons une poubelle pour les deux cheminées. Elles se la partageront."
 
 #: data/planets/anvil/base_lines.json:14.clear
 msgid "Clear the hexes round the Flue Bridge. One chimney can't reach the other on its own."
@@ -35338,8 +35338,8 @@ msgid "Let's wake the Flue Bridge. Those two chimneys have missed each other."
 msgstr "Réveillons le Pont des cheminées. Ces deux-là se sont manqué."
 
 #: data/planets/anvil/base_lines.json:15.bin
-msgid "Steel ribbon everywhere, like after a birthday. Trash bin first."
-msgstr "Des rubans d'acier partout, comme après un anniversaire. D'abord la poubelle."
+msgid "Steel ribbon everywhere. Let's build a bin before we unwrap anything."
+msgstr "Des rubans d'acier partout. Une poubelle d'abord, on déballera après."
 
 #: data/planets/anvil/base_lines.json:15.clear
 msgid "Clear the hexes round the Looping Tower. Don't pull the ribbon, please."
@@ -35350,8 +35350,8 @@ msgid "The Looping Tower is ready. One last ribbon, and then it can rest."
 msgstr "La Tour à boucles est prête. Un dernier ruban, et elle pourra se reposer."
 
 #: data/planets/anvil/base_lines.json:16.bin
-msgid "Look, there's a Lumi in the black glass. Now there are two of you! Trash bin first."
-msgstr "Regarde, il y a un Lumi dans le verre noir. Vous êtes deux, maintenant ! D'abord la poubelle."
+msgid "Look, another Lumi in the glass. Which of you will build the bin?"
+msgstr "Regarde, un autre Lumi dans la vitre. Lequel de vous va construire la poubelle ?"
 
 #: data/planets/anvil/base_lines.json:16.clear
 msgid "Clear the hexes round the Glass Face. It's sharp, so let the scoop do the work."
@@ -35362,8 +35362,8 @@ msgid "The pots have their water, so let's wake the Glass Face. Smile, it'll smi
 msgstr "Les pots ont leur eau, alors réveillons la Paroi de verre. Souris, elle te sourira aussi."
 
 #: data/planets/anvil/base_lines.json:17.bin
-msgid "Eight beds for eight engines, and nobody tidied up. Trash bin first."
-msgstr "Huit lits pour huit locomotives, et personne n'a rangé. D'abord la poubelle."
+msgid "Eight engines left us quite a mess. I hope one bin will do."
+msgstr "Huit locos nous ont laissé un sacré bazar. J'espère qu'une poubelle suffira."
 
 #: data/planets/anvil/base_lines.json:17.clear
 msgid "Clear the hexes round the Roundhouse. An engine needs plenty of room to turn."
@@ -35374,8 +35374,8 @@ msgid "The wheels are oiled. Let's wake the Roundhouse and give everyone a turn.
 msgstr "Les roues sont graissées. Réveillons la Rotonde, et chacune fera son tour."
 
 #: data/planets/anvil/base_lines.json:18.bin
-msgid "An orchard made of pipes. I don't think that fruit is ripe. Trash bin first."
-msgstr "Un verger fait de tuyaux. Je crois que ces fruits ne sont pas mûrs. D'abord la poubelle."
+msgid "If those pipes grow apples, we'll need a very strong bin."
+msgstr "Si ces tuyaux donnent des pommes, il nous faudra une poubelle très solide."
 
 #: data/planets/anvil/base_lines.json:18.clear
 msgid "Clear the hexes round the Manifold Tree. It's the biggest tree here, and it's iron."
@@ -37352,8 +37352,8 @@ msgid "The Wind Pump is ready, and the wind never left. Let's introduce them."
 msgstr "L'Éolienne de pompage est prête, et le vent n'est jamais parti. Faisons les présentations."
 
 #: data/planets/ochre/base_lines.json:4.bin
-msgid "So many mirrors, and I can't see myself in one. Trash bin first!"
-msgstr "Tant de miroirs, et je ne me vois dans aucun. D'abord la poubelle !"
+msgid "All the mirrors are looking down. Let's give them a bin to look at."
+msgstr "Tous les miroirs regardent par terre. Donnons-leur une poubelle à admirer."
 
 #: data/planets/ochre/base_lines.json:4.clear
 msgid "Clear the hexes round the Sun Mirrors. They can't shine through all this."
@@ -37376,8 +37376,8 @@ msgid "Let's wake Haul Truck OH-7. That was a very long lunch break."
 msgstr "Réveillons le Camion minier OH-7. Quelle longue pause déjeuner !"
 
 #: data/planets/ochre/base_lines.json:6.bin
-msgid "Even the sand is black here, and soon I will be too. Trash bin first."
-msgstr "Ici, même le sable est noir, et moi aussi bientôt. D'abord la poubelle."
+msgid "I'm covered in black sand already. Time for a trash bin."
+msgstr "Je suis déjà couvert de sable noir. Il est temps de construire une poubelle."
 
 #: data/planets/ochre/base_lines.json:6.clear
 msgid "Clear the hexes round the Smelter Stack. Its top is lying down here with us."
@@ -37388,8 +37388,8 @@ msgid "The Smelter Stack is ready. It only ever wanted to make glass."
 msgstr "La Cheminée de la fonderie est prête. Elle n'a jamais voulu faire que du verre."
 
 #: data/planets/ochre/base_lines.json:7.bin
-msgid "The ground is glass here, so put things down gently. Trash bin first."
-msgstr "Ici, le sol est en verre, alors pose tout doucement. D'abord la poubelle."
+msgid "Set the bin down gently, Lumi. We're standing on glass."
+msgstr "Pose la poubelle tout doucement, Lumi. On est sur du verre."
 
 #: data/planets/ochre/base_lines.json:7.clear
 msgid "Clear the hexes round the Survey Mast. It has bent down to look at something."
@@ -39452,8 +39452,8 @@ msgid "The Headframe is ready to wake. I'll stay up here."
 msgstr "Le Chevalement est prêt à se réveiller. Moi, je reste en haut."
 
 #: data/planets/rime/base_lines.json:6.bin
-msgid "Glass everywhere, and most of it whole! The trash bin first."
-msgstr "Du verre partout, et presque tout est entier ! D'abord la poubelle."
+msgid "Let's build a bin, Lumi. Those beds could grow beans again."
+msgstr "Construisons une poubelle, Lumi. On pourrait refaire pousser des haricots ici."
 
 #: data/planets/rime/base_lines.json:6.clear
 msgid "Clear the hexes round the Ridge Tank. The domes want their water."
@@ -39488,8 +39488,8 @@ msgid "The Relay Mast is ready. Say something nice when it wakes."
 msgstr "Le Mât relais est prêt. Dis quelque chose de gentil à son réveil."
 
 #: data/planets/rime/base_lines.json:9.bin
-msgid "It's colder inside the Cold Store than out here. Trash bin first."
-msgstr "Il fait plus froid dans la Chambre Froide que dehors. D'abord la poubelle."
+msgid "The Cold Store is full of crates. We'll need a bin of our own."
+msgstr "La Chambre Froide est pleine de caisses. Il nous faut une poubelle à nous."
 
 #: data/planets/rime/base_lines.json:9.clear
 msgid "Clear the hexes round the Store Stack. Somebody labelled everything."
@@ -39524,8 +39524,8 @@ msgid "The Road Snowcat is ready. It knows the way better than I do."
 msgstr "La Chenillette de la route est prête. Elle connaît le chemin mieux que moi."
 
 #: data/planets/rime/base_lines.json:12.bin
-msgid "Another shaft. They really liked holes. Trash bin first."
-msgstr "Encore un puits. Ils aimaient vraiment les trous. D'abord la poubelle."
+msgid "Another shaft. I prefer a bin. At least I can see the bottom."
+msgstr "Encore un puits. Je préfère une poubelle. Au moins, j'en vois le fond."
 
 #: data/planets/rime/base_lines.json:12.clear
 msgid "Clear the hexes round the North Headframe. The wall has chalk on it."
@@ -39548,8 +39548,8 @@ msgid "Let's light the Ferry Lantern. The ferry's only a little late."
 msgstr "Allumons la Lanterne du bac. Le bac n'a qu'un peu de retard."
 
 #: data/planets/rime/base_lines.json:14.bin
-msgid "I can tell you today's weather: cold. Trash bin first."
-msgstr "La météo du jour : froid. D'abord la poubelle."
+msgid "I'll keep an eye on the weather while you build the bin."
+msgstr "Je surveille le ciel pendant que tu construis la poubelle."
 
 #: data/planets/rime/base_lines.json:14.clear
 msgid "Clear the hexes round the Weather Mast. The wind helps a bit."
@@ -39560,8 +39560,8 @@ msgid "The Weather Mast is ready. I think it will say cold."
 msgstr "Le Mât météo est prêt. Je pense qu'il va dire : froid."
 
 #: data/planets/rime/base_lines.json:15.bin
-msgid "The pipe turns left here. We don't. Trash bin first."
-msgstr "Ici, le tuyau tourne à gauche. Pas nous. D'abord la poubelle."
+msgid "The heat pipe turns left. Stay here and build the bin, Lumi."
+msgstr "Le tuyau de chauffage tourne à gauche. Reste ici pour construire la poubelle, Lumi."
 
 #: data/planets/rime/base_lines.json:15.clear
 msgid "Clear the hexes round the Pipe Derrick. Don't trip on the bend."
@@ -40168,8 +40168,8 @@ msgid "A score board! They slid kettles at a target, Lumi. Seven all, and one ke
 msgstr "Un tableau des points ! Ils faisaient glisser des bouilloires vers une cible, Lumi. Sept partout, et il en reste une à jouer."
 
 #: data/planets/rime/marks.json:marks[kettle_board].call
-msgid "The snow has let go of something at Drill Camp. It has writing on it."
-msgstr "La neige a laissé sortir quelque chose au Camp de forage. Il y a quelque chose d'écrit dessus."
+msgid "A board at Drill Camp carries two names in chalk."
+msgstr "Au Camp de forage, deux noms sont écrits à la craie sur un tableau."
 
 #: data/planets/rime/marks.json:marks[kettle_sunk].wren
 msgid "Thaw Springs filled their kettle with hot tea. It went through the ice and came last. They did this every year."
@@ -40184,16 +40184,16 @@ msgid "Derrick Nine built a ramp. The rule against ramps is one day younger than
 msgstr "Derrick Neuf a construit une rampe. La règle contre les rampes a un jour de moins que la rampe."
 
 #: data/planets/rime/marks.json:marks[kettle_ramp].call
-msgid "Something tall has come out of the snow at Derrick Nine, behind the yard."
-msgstr "Quelque chose de haut est sorti de la neige à Derrick Neuf, derrière la cour."
+msgid "Planks lead up from the snow behind the yard at Derrick Nine."
+msgstr "Derrière la cour de Derrick Neuf, des planches montent depuis la neige."
 
 #: data/planets/rime/marks.json:marks[kettle_giant].wren
 msgid "The Melt Works cast the biggest kettle of all. It has moved four centimeters. They were very proud."
 msgstr "L'Usine de Fonte a coulé la plus grande bouilloire de toutes. Elle a bougé de quatre centimètres. Ils étaient très fiers."
 
 #: data/planets/rime/marks.json:marks[kettle_giant].call
-msgid "Something very big has come out of the snow at the Melt Works."
-msgstr "Quelque chose de très grand est sorti de la neige à l'Usine de Fonte."
+msgid "A huge copper spout sticks out of the snow at the Melt Works."
+msgstr "Un énorme bec en cuivre dépasse de la neige à l'Usine de Fonte."
 
 #: data/planets/rime/marks.json:marks[kettle_lights].juno
 msgid "Lantern Lake liked to play at night, Lumi. So they made themselves a target out of light."
@@ -40208,8 +40208,8 @@ msgid "Twelve little hats, one for every kettle! Somebody did not want them to b
 msgstr "Douze petits bonnets, un pour chaque bouilloire ! Quelqu'un ne voulait pas qu'elles aient froid."
 
 #: data/planets/rime/marks.json:marks[kettle_hats].call
-msgid "Something made of wool has come out of the snow at Drill Camp."
-msgstr "Quelque chose en laine est sorti de la neige au Camp de forage."
+msgid "Someone has been knitting at Drill Camp."
+msgstr "Quelqu'un a fait du tricot au Camp de forage."
 
 #: data/planets/rime/marks.json:marks[kettle_vane].wren
 msgid "The Weather Hut used its kettle as a wind vane. When the spout pointed at the door, they made tea."
@@ -40272,8 +40272,8 @@ msgid "There it is, the lane from the last match! Everything lies just as they l
 msgstr "La voilà, la piste du dernier match ! Tout est resté comme ils l'ont laissé."
 
 #: data/planets/rime/marks.json:marks[kettle_lane].call
-msgid "The snow at Drill Camp has let go of something long."
-msgstr "Au Camp de forage, la neige a laissé sortir quelque chose de long."
+msgid "A long strip of bare ice has appeared at Drill Camp."
+msgstr "Une longue bande de glace se découvre au Camp de forage."
 
 #: data/planets/rime/marks.json:marks[kettle_last].juno
 msgid "Every base has sent its flag, Lumi. Now everybody is there. The last kettle is yours."
@@ -42020,8 +42020,8 @@ msgid "Let's wake the Bucket Crane. It has a lot to make up for."
 msgstr "Réveillons la Grue à benne. Elle a beaucoup à se faire pardonner."
 
 #: data/planets/tidewell/base_lines.json:3.bin
-msgid "It's only half sunk, and I like the other half. Trash bin first."
-msgstr "Elle n'est qu'à moitié coulée, et j'aime bien l'autre moitié. D'abord la poubelle."
+msgid "I can see half a barge. We'll need a whole bin."
+msgstr "Je vois une moitié de barge. Il nous faudra une poubelle entière."
 
 #: data/planets/tidewell/base_lines.json:3.clear
 msgid "Clear the hexes round the Barge Stack. This ship has carried enough."
@@ -42032,8 +42032,8 @@ msgid "Let's wake the Barge Stack. And no more leaking after this, barge."
 msgstr "Réveillons la Cheminée de la péniche. Et après ça, péniche, plus une seule fuite."
 
 #: data/planets/tidewell/base_lines.json:4.bin
-msgid "The coral is as white as snow, and it shouldn't be. Trash bin first."
-msgstr "Le corail est blanc comme neige, et il ne devrait pas. D'abord la poubelle."
+msgid "That coral should have some colour. A trash bin is a good start."
+msgstr "Ce corail devrait avoir des couleurs. Une poubelle, c'est un bon début."
 
 #: data/planets/tidewell/base_lines.json:4.clear
 msgid "Clear the hexes round the Reef Beacon. What we pick up can't fall into the sea."
@@ -42116,8 +42116,8 @@ msgid "Let's wake the Pier Stack. I still can't get that rhyme out of my head."
 msgstr "Réveillons la Cheminée de la jetée. Cette comptine me trotte encore dans la tête."
 
 #: data/planets/tidewell/base_lines.json:11.bin
-msgid "My map stops here, so I drew us on it. Trash bin first."
-msgstr "Ma carte s'arrête ici, alors je nous ai dessinés dessus. D'abord la poubelle."
+msgid "My map stops here. Let's build a bin so I have something to draw."
+msgstr "Ma carte s'arrête ici. Construisons une poubelle, j'aurai quelque chose à dessiner."
 
 #: data/planets/tidewell/base_lines.json:11.clear
 msgid "Clear the hexes round the Far Crane. It hasn't had visitors in a very long time."
@@ -44468,16 +44468,16 @@ msgid "Clean ice for Anvil"
 msgstr "De la glace pure pour Anvil"
 
 #: data/parcels/anvil_ice.json:ask
-msgid "Someone keeps a row of flower pots at Slagback Quarry. The plants are dry, and all the water on Anvil is hot. Clean ice from Rime would give them a cold spring. Fly back and fetch some?"
-msgstr "Quelqu'un entretient une rangée de pots de fleurs à la Carrière de Scories. Les plantes ont soif, et toute l'eau d'Anvil est chaude. La glace pure de Rime leur donnerait une source froide. On retourne en chercher ?"
+msgid "Someone tends a row of flower pots at Slagback Quarry. The soil is dry and Anvil's water is too hot. Could you bring clean ice from Rime to start a cold spring?"
+msgstr "Quelqu'un s'occupe d'une rangée de pots de fleurs à la Carrière de Scories. La terre est sèche et l'eau d'Anvil trop chaude. Tu peux rapporter de la glace pure de Rime pour créer une source froide ?"
 
 #: data/parcels/anvil_ice.json:yes
 msgid "Fetch the ice"
 msgstr "Aller chercher la glace"
 
 #: data/parcels/anvil_ice.json:go
-msgid "Your robots over there are already filling boxes with snow."
-msgstr "Là-bas, tes robots remplissent déjà des caisses de neige."
+msgid "Your crew on Rime will help you pack three blocks for the flight."
+msgstr "Ton équipe sur Rime t'aidera à emballer trois blocs pour le vol."
 
 #: data/parcels/anvil_ice.json:arrive
 msgid "They are packing the boxes with snow, Lumi. Ice travels well that way."
@@ -44516,8 +44516,8 @@ msgid "Bring the ice to the rocket"
 msgstr "Apporte la glace à la fusée"
 
 #: data/parcels/anvil_ice.json:stow_why
-msgid "The robots keep a box of snow free for it."
-msgstr "Les robots lui gardent une caisse de neige."
+msgid "Each block gets its own box lined with snow."
+msgstr "Chaque bloc a sa caisse garnie de neige."
 
 #: data/parcels/anvil_ice.json:stow_prompt
 msgid "set the ice in the snow"
@@ -44692,8 +44692,8 @@ msgid "Kelp and moss for Rime"
 msgstr "Des algues et de la mousse pour Rime"
 
 #: data/parcels/rime_moss.json:ask
-msgid "Warm water runs under Thaw Springs, but nothing lives in it. On Tidewell kelp and moss came back where you cleaned. They like warm water. Fly back and fetch some?"
-msgstr "De l'eau chaude coule sous les Sources du Dégel, mais rien n'y vit. Sur Tidewell, les algues et la mousse sont revenues là où tu as nettoyé. Elles aiment l'eau chaude. On retourne en chercher ?"
+msgid "Nothing lives in the warm water under Thaw Springs. Shall we fly to Tidewell for some of the kelp and moss that grew back where you cleaned?"
+msgstr "Rien ne vit dans l'eau chaude sous les Sources du Dégel. On s'envole pour Tidewell chercher des algues et de la mousse là où tu as nettoyé le rivage ?"
 
 #: data/parcels/rime_moss.json:yes
 msgid "Fetch kelp and moss"
@@ -44720,8 +44720,8 @@ msgid "Choose kelp and moss: %d of 3"
 msgstr "Choisis algues et mousse : %d sur 3"
 
 #: data/parcels/rime_moss.json:pick_why
-msgid "Kelp stands in shallow water by the shore. Moss sits on wet stones. You can float out to the kelp."
-msgstr "Les algues sont dans l'eau peu profonde du rivage. La mousse est sur les pierres mouillées. Tu peux flotter jusqu'aux algues."
+msgid "Choose any three. Float out to the kelp or gather moss from the wet stones."
+msgstr "Choisis-en trois. Flotte jusqu'aux algues ou ramasse de la mousse sur les pierres mouillées."
 
 #: data/parcels/rime_moss.json:pick_prompt
 msgid "lift it out"
@@ -44820,16 +44820,16 @@ msgid "A lens for the Pan Light"
 msgstr "Une lentille pour le Feu des salines"
 
 #: data/parcels/tidewell_lens.json:ask
-msgid "The Pan Light still has its lamp, but its lens is gone, so the light goes nowhere. On Ochre, lightning melted the sand into glass. Fly back and fetch some?"
-msgstr "Le Feu des salines a encore sa lampe, mais plus sa lentille : sa lumière ne va nulle part. Sur Ochre, la foudre a fondu le sable en verre. On retourne en chercher ?"
+msgid "The Pan Light has lost its lens. Lightning turned sand to glass on Ochre. Could you bring back three pieces to light the way home?"
+msgstr "Le Feu des salines a perdu sa lentille. Sur Ochre, la foudre a changé le sable en verre. Tu peux en rapporter trois morceaux pour éclairer le chemin du retour ?"
 
 #: data/parcels/tidewell_lens.json:yes
 msgid "Fetch the glass"
 msgstr "Aller chercher le verre"
 
 #: data/parcels/tidewell_lens.json:go
-msgid "Your robots over there are already packing straw."
-msgstr "Là-bas, tes robots emballent déjà de la paille."
+msgid "Small flags mark the glass around Old Haul Depot."
+msgstr "De petits drapeaux indiquent où trouver le verre autour du Vieux dépôt de transport."
 
 #: data/parcels/tidewell_lens.json:arrive
 msgid "They have the boxes and the straw ready, Lumi. Now they need the glass."
@@ -47199,12 +47199,12 @@ msgid "turn the winch wheel"
 msgstr "tourner la roue du treuil"
 
 #: data/planets/anvil/fun/machines_a.json:sites.4.first[0].juno
-msgid "It lifts, it lowers. I could watch that all day."
-msgstr "Ça monte, ça descend. Je pourrais regarder ça toute la journée."
+msgid "The cage and the weight never get to talk."
+msgstr "La cage et le contrepoids n'ont jamais le temps de bavarder."
 
 #: data/planets/anvil/fun/machines_a.json:sites.4.first[1].lumi
-msgid "I think someone else did."
-msgstr "Je crois que quelqu'un l'a déjà fait."
+msgid "They get a moment in the middle."
+msgstr "À mi-chemin, ils ont un petit moment."
 
 #: data/planets/anvil/fun/machines_a.json:sites.5.first[0].juno
 msgid "Clean water, right out of the pipe. You can hear it's happy."
@@ -47385,6 +47385,141 @@ msgstr "Je crois que cette fleur vient de te regarder."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Alors je vais me tenir droit."
+
+#~ msgid "It flew over twice to see if the camera was food."
+#~ msgstr "Il est passé deux fois pour voir si l'appareil se mangeait."
+
+#~ msgid "Someone left sketches on the pad. Not work, just nice. Build them if you like."
+#~ msgstr "Quelqu'un a laissé des croquis sur l'aire. Pas du travail, juste de jolies choses. Construis-les si tu veux."
+
+#~ msgid "A glider that carries Lumi out over the sea and home again. He can fly it as often as he likes."
+#~ msgstr "Un planeur qui emmène Lumi au-dessus de la mer et le ramène. Il peut voler autant qu'il veut."
+
+#~ msgid "It is very round, Lumi. I checked."
+#~ msgstr "Elle est très ronde, Lumi. J'ai vérifié."
+
+#~ msgid "The miners drilled for heat for years. It was just waiting to be asked."
+#~ msgstr "Pendant des années, les mineurs ont foré pour trouver de la chaleur. Elle attendait juste qu'on le lui demande."
+
+#~ msgid "A bobsled run of blue ice, from a derrick tower down to the yard. Lumi can ride it as often as he likes."
+#~ msgstr "Une piste de bobsleigh en glace bleue, d'un derrick jusqu'à la cour. Lumi peut la descendre autant qu'il veut."
+
+#~ msgid "A cable from tower to tower over the works, and a hook with a seat for Lumi. He can ride it as often as he likes."
+#~ msgstr "Un câble de tour en tour au-dessus de l'usine et un crochet avec un siège pour Lumi. Il peut y monter autant qu'il veut."
+
+#~ msgid "The brake works. I checked it twice."
+#~ msgstr "Le frein marche. Je l'ai vérifié deux fois."
+
+#~ msgid "These towers look like teacups for giants. Trash bin first."
+#~ msgstr "Ces tours ressemblent à des tasses à thé pour géants. D'abord la poubelle."
+
+#~ msgid "This furnace never had a day off. We start with the trash bin."
+#~ msgstr "Ce four n'a jamais eu un jour de repos. On commence par la poubelle."
+
+#~ msgid "The roof is gone, but the vines like it better this way. Trash bin first."
+#~ msgstr "Le toit a disparu, mais les plantes grimpantes préfèrent ça. D'abord la poubelle."
+
+#~ msgid "The funnels look up, and we look down. Trash bin first."
+#~ msgstr "Les entonnoirs regardent en haut, et nous, en bas. D'abord la poubelle."
+
+#~ msgid "Ovens shaped like bottles! I like this street. Trash bin first."
+#~ msgstr "Des fours en forme de bouteille ! J'aime bien cette rue. D'abord la poubelle."
+
+#~ msgid "The barges are queueing, and nobody is at the front. Trash bin first."
+#~ msgstr "Les péniches font la queue, et il n'y a personne devant. D'abord la poubelle."
+
+#~ msgid "Clear the hexes round the Bucket Wheel. That's a very long arm for one wheel."
+#~ msgstr "Nettoie les hexagones autour de la Roue à godets. C'est un très long bras pour une seule roue."
+
+#~ msgid "Two chimneys, and a gap where they held hands. Trash bin first."
+#~ msgstr "Deux cheminées, et un vide là où elles se tenaient la main. D'abord la poubelle."
+
+#~ msgid "Steel ribbon everywhere, like after a birthday. Trash bin first."
+#~ msgstr "Des rubans d'acier partout, comme après un anniversaire. D'abord la poubelle."
+
+#~ msgid "Look, there's a Lumi in the black glass. Now there are two of you! Trash bin first."
+#~ msgstr "Regarde, il y a un Lumi dans le verre noir. Vous êtes deux, maintenant ! D'abord la poubelle."
+
+#~ msgid "Eight beds for eight engines, and nobody tidied up. Trash bin first."
+#~ msgstr "Huit lits pour huit locomotives, et personne n'a rangé. D'abord la poubelle."
+
+#~ msgid "An orchard made of pipes. I don't think that fruit is ripe. Trash bin first."
+#~ msgstr "Un verger fait de tuyaux. Je crois que ces fruits ne sont pas mûrs. D'abord la poubelle."
+
+#~ msgid "So many mirrors, and I can't see myself in one. Trash bin first!"
+#~ msgstr "Tant de miroirs, et je ne me vois dans aucun. D'abord la poubelle !"
+
+#~ msgid "Even the sand is black here, and soon I will be too. Trash bin first."
+#~ msgstr "Ici, même le sable est noir, et moi aussi bientôt. D'abord la poubelle."
+
+#~ msgid "The ground is glass here, so put things down gently. Trash bin first."
+#~ msgstr "Ici, le sol est en verre, alors pose tout doucement. D'abord la poubelle."
+
+#~ msgid "Glass everywhere, and most of it whole! The trash bin first."
+#~ msgstr "Du verre partout, et presque tout est entier ! D'abord la poubelle."
+
+#~ msgid "It's colder inside the Cold Store than out here. Trash bin first."
+#~ msgstr "Il fait plus froid dans la Chambre Froide que dehors. D'abord la poubelle."
+
+#~ msgid "Another shaft. They really liked holes. Trash bin first."
+#~ msgstr "Encore un puits. Ils aimaient vraiment les trous. D'abord la poubelle."
+
+#~ msgid "I can tell you today's weather: cold. Trash bin first."
+#~ msgstr "La météo du jour : froid. D'abord la poubelle."
+
+#~ msgid "The pipe turns left here. We don't. Trash bin first."
+#~ msgstr "Ici, le tuyau tourne à gauche. Pas nous. D'abord la poubelle."
+
+#~ msgid "The snow has let go of something at Drill Camp. It has writing on it."
+#~ msgstr "La neige a laissé sortir quelque chose au Camp de forage. Il y a quelque chose d'écrit dessus."
+
+#~ msgid "Something tall has come out of the snow at Derrick Nine, behind the yard."
+#~ msgstr "Quelque chose de haut est sorti de la neige à Derrick Neuf, derrière la cour."
+
+#~ msgid "Something very big has come out of the snow at the Melt Works."
+#~ msgstr "Quelque chose de très grand est sorti de la neige à l'Usine de Fonte."
+
+#~ msgid "Something made of wool has come out of the snow at Drill Camp."
+#~ msgstr "Quelque chose en laine est sorti de la neige au Camp de forage."
+
+#~ msgid "The snow at Drill Camp has let go of something long."
+#~ msgstr "Au Camp de forage, la neige a laissé sortir quelque chose de long."
+
+#~ msgid "It's only half sunk, and I like the other half. Trash bin first."
+#~ msgstr "Elle n'est qu'à moitié coulée, et j'aime bien l'autre moitié. D'abord la poubelle."
+
+#~ msgid "The coral is as white as snow, and it shouldn't be. Trash bin first."
+#~ msgstr "Le corail est blanc comme neige, et il ne devrait pas. D'abord la poubelle."
+
+#~ msgid "My map stops here, so I drew us on it. Trash bin first."
+#~ msgstr "Ma carte s'arrête ici, alors je nous ai dessinés dessus. D'abord la poubelle."
+
+#~ msgid "Someone keeps a row of flower pots at Slagback Quarry. The plants are dry, and all the water on Anvil is hot. Clean ice from Rime would give them a cold spring. Fly back and fetch some?"
+#~ msgstr "Quelqu'un entretient une rangée de pots de fleurs à la Carrière de Scories. Les plantes ont soif, et toute l'eau d'Anvil est chaude. La glace pure de Rime leur donnerait une source froide. On retourne en chercher ?"
+
+#~ msgid "Your robots over there are already filling boxes with snow."
+#~ msgstr "Là-bas, tes robots remplissent déjà des caisses de neige."
+
+#~ msgid "The robots keep a box of snow free for it."
+#~ msgstr "Les robots lui gardent une caisse de neige."
+
+#~ msgid "Warm water runs under Thaw Springs, but nothing lives in it. On Tidewell kelp and moss came back where you cleaned. They like warm water. Fly back and fetch some?"
+#~ msgstr "De l'eau chaude coule sous les Sources du Dégel, mais rien n'y vit. Sur Tidewell, les algues et la mousse sont revenues là où tu as nettoyé. Elles aiment l'eau chaude. On retourne en chercher ?"
+
+#~ msgid "Kelp stands in shallow water by the shore. Moss sits on wet stones. You can float out to the kelp."
+#~ msgstr "Les algues sont dans l'eau peu profonde du rivage. La mousse est sur les pierres mouillées. Tu peux flotter jusqu'aux algues."
+
+#~ msgid "The Pan Light still has its lamp, but its lens is gone, so the light goes nowhere. On Ochre, lightning melted the sand into glass. Fly back and fetch some?"
+#~ msgstr "Le Feu des salines a encore sa lampe, mais plus sa lentille : sa lumière ne va nulle part. Sur Ochre, la foudre a fondu le sable en verre. On retourne en chercher ?"
+
+#~ msgid "Your robots over there are already packing straw."
+#~ msgstr "Là-bas, tes robots emballent déjà de la paille."
+
+#~ msgid "It lifts, it lowers. I could watch that all day."
+#~ msgstr "Ça monte, ça descend. Je pourrais regarder ça toute la journée."
+
+#~ msgid "I think someone else did."
+#~ msgstr "Je crois que quelqu'un l'a déjà fait."
 
 #~ msgid "Letters, notes and drawings surface as the ground is cleaned."
 #~ msgstr "Lettres, notes et dessins remontent à mesure que le sol est nettoyé."

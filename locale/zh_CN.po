@@ -22039,8 +22039,8 @@ msgid "Photo: Herring Gull"
 msgstr "照片：银鸥"
 
 #: data/events.json:trinkets[pic_gull].desc
-msgid "It flew over twice to see if the camera was food."
-msgstr "它飞过来两趟，看相机能不能吃。"
+msgid "Somewhere behind that beak is the sea."
+msgstr "那张大嘴后面的某个地方就是大海。"
 
 #: data/events.json:trinkets[pic_arctic_fox].name
 msgid "Photo: Arctic Fox"
@@ -23806,8 +23806,8 @@ msgid "The pans are full of salt, Lumi. I have run out of places to put it."
 msgstr "盐田都满了，Lumi。我找不到地方放盐了。"
 
 #: data/late_works.json:planets.tidewell.lines
-msgid "Someone left sketches on the pad. Not work, just nice. Build them if you like."
-msgstr "有人在停机坪上留下了草图。不是任务，只是好看。喜欢就建吧。"
+msgid "One drawing on the pad shows a tree with glass leaves. Shall we build it?"
+msgstr "停机坪上有张图，画着一棵长着玻璃叶子的树。我们把它造出来好吗？"
 
 #: data/late_works.json:planets.tidewell.works[rain_tree].name
 msgid "The Rain Tree"
@@ -23914,8 +23914,8 @@ msgid "The Kite Flight"
 msgstr "风筝飞行"
 
 #: data/late_works.json:planets.tidewell.works[kite_flight].desc
-msgid "A glider that carries Lumi out over the sea and home again. He can fly it as often as he likes."
-msgstr "一架带 Lumi 飞到海上再飞回家的滑翔机。他想飞几次都行。"
+msgid "Lumi glides over the sea and lands by the yard, ready to fly again."
+msgstr "Lumi 滑翔过海面，降落在院子旁，随时可以再飞一趟。"
 
 #: data/late_works.json:planets.tidewell.works[kite_flight].stages[0].name
 msgid "The Launch Mast"
@@ -23978,8 +23978,8 @@ msgid "A double steel rim on tight spokes, with rubber drive wheels at its foot.
 msgstr "绷紧的辐条撑着双层钢轮圈，脚下是橡胶驱动轮。它还没转起来。"
 
 #: data/late_works.json:planets.rime.works[winter_wheel].stages[1].caption
-msgid "It is very round, Lumi. I checked."
-msgstr "它非常圆，Lumi。我查过了。"
+msgid "I can see the snow through the spokes, Lumi."
+msgstr "Lumi，透过轮子上的辐条，我能看到雪。"
 
 #: data/late_works.json:planets.rime.works[winter_wheel].stages[2].name
 msgid "The Cabins"
@@ -24046,16 +24046,16 @@ msgid "A tall house with a roof lantern, a third pool, a warm waterfall, moss, w
 msgstr "带天窗的高屋，第三个水池，温暖的瀑布，苔藓，冬天的花和一串串灯。"
 
 #: data/late_works.json:planets.rime.works[bath_house].stages[2].caption
-msgid "The miners drilled for heat for years. It was just waiting to be asked."
-msgstr "矿工们为了热量钻了好多年。它只是在等人开口。"
+msgid "I wish the drill crew could see what their hot water grows."
+msgstr "真想让钻探队看看，他们找到的热水养出了怎样的花。"
 
 #: data/late_works.json:planets.rime.works[ice_run].name
 msgid "The Ice Run"
 msgstr "冰道"
 
 #: data/late_works.json:planets.rime.works[ice_run].desc
-msgid "A bobsled run of blue ice, from a derrick tower down to the yard. Lumi can ride it as often as he likes."
-msgstr "从钻塔一直到院子的蓝冰雪橇道。Lumi 想滑几次都行。"
+msgid "A bobsled run on blue ice. The lift takes Lumi back up for another go."
+msgstr "蓝冰铺成的雪橇道。升降机把 Lumi 送回高处，再滑一趟。"
 
 #: data/late_works.json:planets.rime.works[ice_run].stages[0].name
 msgid "The Run"
@@ -24186,8 +24186,8 @@ msgid "The Long Wire"
 msgstr "长缆绳"
 
 #: data/late_works.json:planets.anvil.works[long_wire].desc
-msgid "A cable from tower to tower over the works, and a hook with a seat for Lumi. He can ride it as often as he likes."
-msgstr "在厂区上空从一座塔到另一座塔的缆绳，挂钩上有 Lumi 的座位。他想坐几次都行。"
+msgid "A seat hangs from the hook. Lumi can ride the cable over the works again and again."
+msgstr "吊钩上挂着一把座椅。Lumi 可以坐着它沿缆索一次次滑过工厂上空。"
 
 #: data/late_works.json:planets.anvil.works[long_wire].stages[0].name
 msgid "The Wire"
@@ -24198,8 +24198,8 @@ msgid "A winch tower with a freight lift, four pylons with great wheels, and one
 msgstr "带货运升降机的绞车塔，四座装着大轮的支架，还有一条长缆绳，穿过旧吊车一直到院子。"
 
 #: data/late_works.json:planets.anvil.works[long_wire].stages[0].caption
-msgid "The brake works. I checked it twice."
-msgstr "刹车没问题。我查了两遍。"
+msgid "The brake holds, Lumi. You can enjoy the view."
+msgstr "Lumi，刹车很稳。放心看风景吧。"
 
 #: data/late_works.json:planets.anvil.works[long_wire].stages[1].desc
 msgid "Ember glass in the wheels, a furnace in every pylon, and lanterns along the cable that wake as you pass."
@@ -35184,8 +35184,8 @@ msgid "There's grass on the slag now! Let's wake the Winch House and show it."
 msgstr "矿渣上长草了！唤醒卷扬机房，让它也看看吧。"
 
 #: data/planets/anvil/base_lines.json:5.bin
-msgid "These towers look like teacups for giants. Trash bin first."
-msgstr "这些塔看起来像巨人的茶杯。先建垃圾桶。"
+msgid "Those towers are teacups for giants. Let's build a bin our size."
+msgstr "那些塔是巨人的茶杯吧。我们造个适合自己用的垃圾桶。"
 
 #: data/planets/anvil/base_lines.json:5.clear
 msgid "Clear the hexes round the Pump House. If you lose me, follow a pipe."
@@ -35208,8 +35208,8 @@ msgid "The barges are tied up with new rope. Let's wake the Ship Loader!"
 msgstr "驳船都用新绳子系好了。唤醒装船机吧！"
 
 #: data/planets/anvil/base_lines.json:7.bin
-msgid "This furnace never had a day off. We start with the trash bin."
-msgstr "这座熔炉一天假都没放过。我们从垃圾桶开始吧。"
+msgid "That furnace never had a day off. Let's give the trash bin a turn."
+msgstr "那座炉子一天都没歇过。现在轮到垃圾桶上场了。"
 
 #: data/planets/anvil/base_lines.json:7.clear
 msgid "Clear the hexes round the Lava Forge. If your feet get warm, keep moving."
@@ -35220,8 +35220,8 @@ msgid "The gates are shut, so let's wake the Lava Forge. Then it can slow down a
 msgstr "闸门都关上了，唤醒熔岩锻炉吧。它终于可以慢下来了。"
 
 #: data/planets/anvil/base_lines.json:8.bin
-msgid "The roof is gone, but the vines like it better this way. Trash bin first."
-msgstr "屋顶没了，可藤蔓更喜欢这样。先建垃圾桶。"
+msgid "Let's get the bin built before the vines take over the yard."
+msgstr "趁藤蔓还没爬满院子，先把垃圾桶造好吧。"
 
 #: data/planets/anvil/base_lines.json:8.clear
 msgid "Clear the hexes round the Smelter Frame. The roof came down by itself, so that's done."
@@ -35256,8 +35256,8 @@ msgid "That was the last lever, so let's wake the Signal Box. Then we get off th
 msgstr "拉杆都扳过了，唤醒信号楼吧。然后我们就离开轨道。"
 
 #: data/planets/anvil/base_lines.json:11.bin
-msgid "The funnels look up, and we look down. Trash bin first."
-msgstr "漏斗朝上看，我们朝下看。先建垃圾桶。"
+msgid "You build the bin, Lumi. I'll count the funnels."
+msgstr "Lumi，你来造垃圾桶，我来数漏斗。"
 
 #: data/planets/anvil/base_lines.json:11.clear
 msgid "Clear the hexes round the Great Funnel. It should catch rain, not old cans."
@@ -35268,8 +35268,8 @@ msgid "The Great Funnel is ready. Did you bring an umbrella? Me neither."
 msgstr "大漏斗准备好了。你带伞了吗？我也没带。"
 
 #: data/planets/anvil/base_lines.json:12.bin
-msgid "Ovens shaped like bottles! I like this street. Trash bin first."
-msgstr "瓶子形状的窑！我喜欢这条街。先建垃圾桶。"
+msgid "Three ovens shaped like bottles. We still need a bin, Lumi."
+msgstr "三座瓶子形的窑。Lumi，我们还缺个垃圾桶。"
 
 #: data/planets/anvil/base_lines.json:12.clear
 msgid "Clear the hexes round the Bottle Kilns. Watch out for cups without handles."
@@ -35280,20 +35280,20 @@ msgid "The Bottle Kilns are ready, and the bricks are stacked. Let's warm them u
 msgstr "瓶形窑准备好了，砖也堆好了。让它们暖和起来吧。"
 
 #: data/planets/anvil/base_lines.json:13.bin
-msgid "The barges are queueing, and nobody is at the front. Trash bin first."
-msgstr "驳船在排队，最前面却没有人。先建垃圾桶。"
+msgid "A bend in the canal and a queue of barges. We need a bin here."
+msgstr "运河拐了个弯，驳船排起了队。这里得有个垃圾桶。"
 
 #: data/planets/anvil/base_lines.json:13.clear
-msgid "Clear the hexes round the Bucket Wheel. That's a very long arm for one wheel."
-msgstr "清理斗轮周围的六角格。就一个轮子，手臂却这么长。"
+msgid "Let's give the Bucket Wheel room to turn. Those hexes need clearing."
+msgstr "给斗轮腾点转动的地方吧。那些六角格得清理干净。"
 
 #: data/planets/anvil/base_lines.json:13.wake
 msgid "All its buckets are back, so let's wake the Bucket Wheel. It looks hungry."
 msgstr "斗子都装回来了，唤醒斗轮吧。它看起来很想吃东西。"
 
 #: data/planets/anvil/base_lines.json:14.bin
-msgid "Two chimneys, and a gap where they held hands. Trash bin first."
-msgstr "两座烟囱，以前手拉着手的地方断开了。先建垃圾桶。"
+msgid "Let's build a bin the two chimneys can share."
+msgstr "造个垃圾桶，让两根烟囱一起用吧。"
 
 #: data/planets/anvil/base_lines.json:14.clear
 msgid "Clear the hexes round the Flue Bridge. One chimney can't reach the other on its own."
@@ -35304,8 +35304,8 @@ msgid "Let's wake the Flue Bridge. Those two chimneys have missed each other."
 msgstr "唤醒烟囱桥吧。两座烟囱一定很想念对方。"
 
 #: data/planets/anvil/base_lines.json:15.bin
-msgid "Steel ribbon everywhere, like after a birthday. Trash bin first."
-msgstr "到处都是钢带，像刚过完生日一样。先建垃圾桶。"
+msgid "Steel ribbon everywhere. Let's build a bin before we unwrap anything."
+msgstr "到处都是钢带。拆包之前，先造个垃圾桶吧。"
 
 #: data/planets/anvil/base_lines.json:15.clear
 msgid "Clear the hexes round the Looping Tower. Don't pull the ribbon, please."
@@ -35316,8 +35316,8 @@ msgid "The Looping Tower is ready. One last ribbon, and then it can rest."
 msgstr "活套塔准备好了。最后一条钢带，然后它就能休息了。"
 
 #: data/planets/anvil/base_lines.json:16.bin
-msgid "Look, there's a Lumi in the black glass. Now there are two of you! Trash bin first."
-msgstr "看，黑玻璃里有个 Lumi。现在有两个你了！先建垃圾桶。"
+msgid "Look, another Lumi in the glass. Which of you will build the bin?"
+msgstr "看，玻璃里还有一个 Lumi。你们俩谁来造垃圾桶？"
 
 #: data/planets/anvil/base_lines.json:16.clear
 msgid "Clear the hexes round the Glass Face. It's sharp, so let the scoop do the work."
@@ -35328,8 +35328,8 @@ msgid "The pots have their water, so let's wake the Glass Face. Smile, it'll smi
 msgstr "花盆都喝上水了，唤醒玻璃壁吧。你对它笑，它也会对你笑。"
 
 #: data/planets/anvil/base_lines.json:17.bin
-msgid "Eight beds for eight engines, and nobody tidied up. Trash bin first."
-msgstr "八台机车，八张床，却没有人收拾。先建垃圾桶。"
+msgid "Eight engines left us quite a mess. I hope one bin will do."
+msgstr "八台机车留下了这么一大摊。一个垃圾桶够用吗？"
 
 #: data/planets/anvil/base_lines.json:17.clear
 msgid "Clear the hexes round the Roundhouse. An engine needs plenty of room to turn."
@@ -35340,8 +35340,8 @@ msgid "The wheels are oiled. Let's wake the Roundhouse and give everyone a turn.
 msgstr "轮子都上好油了。唤醒机车库，让大家轮流转一圈吧。"
 
 #: data/planets/anvil/base_lines.json:18.bin
-msgid "An orchard made of pipes. I don't think that fruit is ripe. Trash bin first."
-msgstr "管道做成的果园。我看那果子还没熟。先建垃圾桶。"
+msgid "If those pipes grow apples, we'll need a very strong bin."
+msgstr "那些管子要是能结苹果，我们就得造个特别结实的垃圾桶。"
 
 #: data/planets/anvil/base_lines.json:18.clear
 msgid "Clear the hexes round the Manifold Tree. It's the biggest tree here, and it's iron."
@@ -37318,8 +37318,8 @@ msgid "The Wind Pump is ready, and the wind never left. Let's introduce them."
 msgstr "风力水泵准备好了，风也一直都在。让它们认识一下吧。"
 
 #: data/planets/ochre/base_lines.json:4.bin
-msgid "So many mirrors, and I can't see myself in one. Trash bin first!"
-msgstr "这么多镜子，没有一面能照出我。先建垃圾桶！"
+msgid "All the mirrors are looking down. Let's give them a bin to look at."
+msgstr "镜子全都朝着地面。造个垃圾桶给它们看吧。"
 
 #: data/planets/ochre/base_lines.json:4.clear
 msgid "Clear the hexes round the Sun Mirrors. They can't shine through all this."
@@ -37342,8 +37342,8 @@ msgid "Let's wake Haul Truck OH-7. That was a very long lunch break."
 msgstr "唤醒矿用卡车 OH-7 吧。这个午休可真长。"
 
 #: data/planets/ochre/base_lines.json:6.bin
-msgid "Even the sand is black here, and soon I will be too. Trash bin first."
-msgstr "这里连沙子都是黑的，我很快也要变黑了。先建垃圾桶。"
+msgid "I'm covered in black sand already. Time for a trash bin."
+msgstr "我已经沾了一身黑沙。该造个垃圾桶了。"
 
 #: data/planets/ochre/base_lines.json:6.clear
 msgid "Clear the hexes round the Smelter Stack. Its top is lying down here with us."
@@ -37354,8 +37354,8 @@ msgid "The Smelter Stack is ready. It only ever wanted to make glass."
 msgstr "冶炼厂烟囱准备好了。它只是一直想做玻璃而已。"
 
 #: data/planets/ochre/base_lines.json:7.bin
-msgid "The ground is glass here, so put things down gently. Trash bin first."
-msgstr "这里的地面是玻璃，放东西要轻一点。先建垃圾桶。"
+msgid "Set the bin down gently, Lumi. We're standing on glass."
+msgstr "Lumi，轻轻放下垃圾桶。下面是玻璃。"
 
 #: data/planets/ochre/base_lines.json:7.clear
 msgid "Clear the hexes round the Survey Mast. It has bent down to look at something."
@@ -39418,8 +39418,8 @@ msgid "The Headframe is ready to wake. I'll stay up here."
 msgstr "提升井架可以唤醒了。我就待在上面。"
 
 #: data/planets/rime/base_lines.json:6.bin
-msgid "Glass everywhere, and most of it whole! The trash bin first."
-msgstr "到处是玻璃，大多还是完整的！先建垃圾桶。"
+msgid "Let's build a bin, Lumi. Those beds could grow beans again."
+msgstr "Lumi，我们造个垃圾桶吧。那几块地里说不定又能长出豆子了。"
 
 #: data/planets/rime/base_lines.json:6.clear
 msgid "Clear the hexes round the Ridge Tank. The domes want their water."
@@ -39454,8 +39454,8 @@ msgid "The Relay Mast is ready. Say something nice when it wakes."
 msgstr "中继桅杆准备好了。它醒来时，说句好听的吧。"
 
 #: data/planets/rime/base_lines.json:9.bin
-msgid "It's colder inside the Cold Store than out here. Trash bin first."
-msgstr "冷库里面比外面还冷。先建垃圾桶。"
+msgid "The Cold Store is full of crates. We'll need a bin of our own."
+msgstr "冷库里堆满了箱子。我们还得有个自己的垃圾桶。"
 
 #: data/planets/rime/base_lines.json:9.clear
 msgid "Clear the hexes round the Store Stack. Somebody labelled everything."
@@ -39490,8 +39490,8 @@ msgid "The Road Snowcat is ready. It knows the way better than I do."
 msgstr "公路雪地车准备好了。它比我更认得路。"
 
 #: data/planets/rime/base_lines.json:12.bin
-msgid "Another shaft. They really liked holes. Trash bin first."
-msgstr "又是一口竖井。他们可真喜欢挖洞。先建垃圾桶。"
+msgid "Another shaft. I prefer a bin. At least I can see the bottom."
+msgstr "又一口竖井。我还是喜欢垃圾桶，起码看得见底。"
 
 #: data/planets/rime/base_lines.json:12.clear
 msgid "Clear the hexes round the North Headframe. The wall has chalk on it."
@@ -39514,8 +39514,8 @@ msgid "Let's light the Ferry Lantern. The ferry's only a little late."
 msgstr "点亮渡口提灯吧。渡船只是晚了一点点。"
 
 #: data/planets/rime/base_lines.json:14.bin
-msgid "I can tell you today's weather: cold. Trash bin first."
-msgstr "今天的天气我知道：冷。先建垃圾桶。"
+msgid "I'll keep an eye on the weather while you build the bin."
+msgstr "你造垃圾桶，我来看着天气。"
 
 #: data/planets/rime/base_lines.json:14.clear
 msgid "Clear the hexes round the Weather Mast. The wind helps a bit."
@@ -39526,8 +39526,8 @@ msgid "The Weather Mast is ready. I think it will say cold."
 msgstr "气象桅杆准备好了。我猜它会说：冷。"
 
 #: data/planets/rime/base_lines.json:15.bin
-msgid "The pipe turns left here. We don't. Trash bin first."
-msgstr "管道在这里左转。我们不转。先建垃圾桶。"
+msgid "The heat pipe turns left. Stay here and build the bin, Lumi."
+msgstr "暖气管向左拐了。Lumi，你留在这里造垃圾桶吧。"
 
 #: data/planets/rime/base_lines.json:15.clear
 msgid "Clear the hexes round the Pipe Derrick. Don't trip on the bend."
@@ -40134,8 +40134,8 @@ msgid "A score board! They slid kettles at a target, Lumi. Seven all, and one ke
 msgstr "是记分牌！他们把水壶滑向目标，Lumi。七比七，还剩最后一壶。"
 
 #: data/planets/rime/marks.json:marks[kettle_board].call
-msgid "The snow has let go of something at Drill Camp. It has writing on it."
-msgstr "钻探营地的雪松开了一样东西，上面有字。"
+msgid "A board at Drill Camp carries two names in chalk."
+msgstr "钻探营地的一块黑板上用粉笔写着两个名字。"
 
 #: data/planets/rime/marks.json:marks[kettle_sunk].wren
 msgid "Thaw Springs filled their kettle with hot tea. It went through the ice and came last. They did this every year."
@@ -40150,16 +40150,16 @@ msgid "Derrick Nine built a ramp. The rule against ramps is one day younger than
 msgstr "九号钻塔搭了一条坡道。禁止坡道的规则，比坡道晚一天出现。"
 
 #: data/planets/rime/marks.json:marks[kettle_ramp].call
-msgid "Something tall has come out of the snow at Derrick Nine, behind the yard."
-msgstr "九号钻塔院子后面的雪里，冒出了一个高高的东西。"
+msgid "Planks lead up from the snow behind the yard at Derrick Nine."
+msgstr "九号钻塔的院子后面，几块木板从雪地向上延伸。"
 
 #: data/planets/rime/marks.json:marks[kettle_giant].wren
 msgid "The Melt Works cast the biggest kettle of all. It has moved four centimeters. They were very proud."
 msgstr "融冰厂铸了一只最大的水壶。它一共挪了四厘米。他们非常自豪。"
 
 #: data/planets/rime/marks.json:marks[kettle_giant].call
-msgid "Something very big has come out of the snow at the Melt Works."
-msgstr "融冰厂的雪里冒出了一个很大的东西。"
+msgid "A huge copper spout sticks out of the snow at the Melt Works."
+msgstr "融冰厂的雪地里伸出一个大铜壶嘴。"
 
 #: data/planets/rime/marks.json:marks[kettle_lights].juno
 msgid "Lantern Lake liked to play at night, Lumi. So they made themselves a target out of light."
@@ -40174,8 +40174,8 @@ msgid "Twelve little hats, one for every kettle! Somebody did not want them to b
 msgstr "十二顶小帽子，每只水壶一顶！有人怕它们冷呢。"
 
 #: data/planets/rime/marks.json:marks[kettle_hats].call
-msgid "Something made of wool has come out of the snow at Drill Camp."
-msgstr "钻探营地的雪里冒出了毛线做的东西。"
+msgid "Someone has been knitting at Drill Camp."
+msgstr "有人在钻探营地织过毛线。"
 
 #: data/planets/rime/marks.json:marks[kettle_vane].wren
 msgid "The Weather Hut used its kettle as a wind vane. When the spout pointed at the door, they made tea."
@@ -40238,8 +40238,8 @@ msgid "There it is, the lane from the last match! Everything lies just as they l
 msgstr "找到了，最后一场比赛的冰道！一切都还是他们离开时的样子。"
 
 #: data/planets/rime/marks.json:marks[kettle_lane].call
-msgid "The snow at Drill Camp has let go of something long."
-msgstr "钻探营地的雪松开了一样长长的东西。"
+msgid "A long strip of bare ice has appeared at Drill Camp."
+msgstr "钻探营地露出了一条长长的冰面。"
 
 #: data/planets/rime/marks.json:marks[kettle_last].juno
 msgid "Every base has sent its flag, Lumi. Now everybody is there. The last kettle is yours."
@@ -41986,8 +41986,8 @@ msgid "Let's wake the Bucket Crane. It has a lot to make up for."
 msgstr "唤醒抓斗起重机吧。它有好多事要补回来。"
 
 #: data/planets/tidewell/base_lines.json:3.bin
-msgid "It's only half sunk, and I like the other half. Trash bin first."
-msgstr "它只沉了一半，我喜欢另一半。先建垃圾桶。"
+msgid "I can see half a barge. We'll need a whole bin."
+msgstr "我只看见半条驳船。垃圾桶可得要一整个。"
 
 #: data/planets/tidewell/base_lines.json:3.clear
 msgid "Clear the hexes round the Barge Stack. This ship has carried enough."
@@ -41998,8 +41998,8 @@ msgid "Let's wake the Barge Stack. And no more leaking after this, barge."
 msgstr "唤醒驳船烟囱吧。驳船啊，以后可别再漏了。"
 
 #: data/planets/tidewell/base_lines.json:4.bin
-msgid "The coral is as white as snow, and it shouldn't be. Trash bin first."
-msgstr "珊瑚白得像雪，本来不该这样的。先建垃圾桶。"
+msgid "That coral should have some colour. A trash bin is a good start."
+msgstr "珊瑚本该有颜色。先造个垃圾桶吧。"
 
 #: data/planets/tidewell/base_lines.json:4.clear
 msgid "Clear the hexes round the Reef Beacon. What we pick up can't fall into the sea."
@@ -42082,8 +42082,8 @@ msgid "Let's wake the Pier Stack. I still can't get that rhyme out of my head."
 msgstr "唤醒栈桥烟囱吧。那首顺口溜还在我脑子里转呢。"
 
 #: data/planets/tidewell/base_lines.json:11.bin
-msgid "My map stops here, so I drew us on it. Trash bin first."
-msgstr "我的地图到这里就没了，所以我把我们俩画了上去。先建垃圾桶。"
+msgid "My map stops here. Let's build a bin so I have something to draw."
+msgstr "我的地图到这里就没了。造个垃圾桶吧，这样我就有东西画了。"
 
 #: data/planets/tidewell/base_lines.json:11.clear
 msgid "Clear the hexes round the Far Crane. It hasn't had visitors in a very long time."
@@ -44434,16 +44434,16 @@ msgid "Clean ice for Anvil"
 msgstr "送往 Anvil 的净冰"
 
 #: data/parcels/anvil_ice.json:ask
-msgid "Someone keeps a row of flower pots at Slagback Quarry. The plants are dry, and all the water on Anvil is hot. Clean ice from Rime would give them a cold spring. Fly back and fetch some?"
-msgstr "有人在矿渣采石场照料着一排花盆。植物都干了，而 Anvil 上的水全是热的。Rime 的净冰能给它们一眼冷泉。飞回去取一些吗？"
+msgid "Someone tends a row of flower pots at Slagback Quarry. The soil is dry and Anvil's water is too hot. Could you bring clean ice from Rime to start a cold spring?"
+msgstr "有人在矿渣采石场照料着一排花盆。土都干了，Anvil 的水又太热。你能从 Rime 带些干净的冰回来，给花儿添一眼冷泉吗？"
 
 #: data/parcels/anvil_ice.json:yes
 msgid "Fetch the ice"
 msgstr "去取冰"
 
 #: data/parcels/anvil_ice.json:go
-msgid "Your robots over there are already filling boxes with snow."
-msgstr "你在那边的机器人已经在往箱子里装雪了。"
+msgid "Your crew on Rime will help you pack three blocks for the flight."
+msgstr "你在 Rime 的队伍会帮你把三块冰装好，准备起飞。"
 
 #: data/parcels/anvil_ice.json:arrive
 msgid "They are packing the boxes with snow, Lumi. Ice travels well that way."
@@ -44482,8 +44482,8 @@ msgid "Bring the ice to the rocket"
 msgstr "把冰搬到火箭旁"
 
 #: data/parcels/anvil_ice.json:stow_why
-msgid "The robots keep a box of snow free for it."
-msgstr "机器人给它留了一个装雪的箱子。"
+msgid "Each block gets its own box lined with snow."
+msgstr "每块冰单独装一箱，箱底垫着雪。"
 
 #: data/parcels/anvil_ice.json:stow_prompt
 msgid "set the ice in the snow"
@@ -44658,8 +44658,8 @@ msgid "Kelp and moss for Rime"
 msgstr "送往 Rime 的海带和苔藓"
 
 #: data/parcels/rime_moss.json:ask
-msgid "Warm water runs under Thaw Springs, but nothing lives in it. On Tidewell kelp and moss came back where you cleaned. They like warm water. Fly back and fetch some?"
-msgstr "融雪泉下面流着温水，却没有任何生命。在 Tidewell，你清理过的地方又长出了海带和苔藓。它们喜欢温水。飞回去取一些吗？"
+msgid "Nothing lives in the warm water under Thaw Springs. Shall we fly to Tidewell for some of the kelp and moss that grew back where you cleaned?"
+msgstr "融雪泉下的温水里还没有生命。你在 Tidewell 清理过的地方又长出了海带和苔藓。我们飞去带些回来好吗？"
 
 #: data/parcels/rime_moss.json:yes
 msgid "Fetch kelp and moss"
@@ -44686,8 +44686,8 @@ msgid "Choose kelp and moss: %d of 3"
 msgstr "挑选海带和苔藓：%d / 3"
 
 #: data/parcels/rime_moss.json:pick_why
-msgid "Kelp stands in shallow water by the shore. Moss sits on wet stones. You can float out to the kelp."
-msgstr "海带长在岸边的浅水里，苔藓长在湿石头上。你可以浮过去取海带。"
+msgid "Choose any three. Float out to the kelp or gather moss from the wet stones."
+msgstr "任选三份。可以漂过去采海带，也可以从湿石头上采苔藓。"
 
 #: data/parcels/rime_moss.json:pick_prompt
 msgid "lift it out"
@@ -44786,16 +44786,16 @@ msgid "A lens for the Pan Light"
 msgstr "给盐田灯的透镜"
 
 #: data/parcels/tidewell_lens.json:ask
-msgid "The Pan Light still has its lamp, but its lens is gone, so the light goes nowhere. On Ochre, lightning melted the sand into glass. Fly back and fetch some?"
-msgstr "盐田灯的灯还在，但透镜没了，光照不到任何地方。在 Ochre，闪电把沙子熔成了玻璃。飞回去取一些吗？"
+msgid "The Pan Light has lost its lens. Lightning turned sand to glass on Ochre. Could you bring back three pieces to light the way home?"
+msgstr "盐田灯的透镜不见了。在 Ochre，闪电把沙子熔成了玻璃。你能带回三块玻璃，照亮回家的路吗？"
 
 #: data/parcels/tidewell_lens.json:yes
 msgid "Fetch the glass"
 msgstr "去取玻璃"
 
 #: data/parcels/tidewell_lens.json:go
-msgid "Your robots over there are already packing straw."
-msgstr "你在那边的机器人已经在装稻草了。"
+msgid "Small flags mark the glass around Old Haul Depot."
+msgstr "旧运输站周围有小旗标出玻璃的位置。"
 
 #: data/parcels/tidewell_lens.json:arrive
 msgid "They have the boxes and the straw ready, Lumi. Now they need the glass."
@@ -47165,12 +47165,12 @@ msgid "turn the winch wheel"
 msgstr "转动绞盘轮"
 
 #: data/planets/anvil/fun/machines_a.json:sites.4.first[0].juno
-msgid "It lifts, it lowers. I could watch that all day."
-msgstr "升上去，降下来。我能看一整天。"
+msgid "The cage and the weight never get to talk."
+msgstr "吊笼和配重总是没空聊天。"
 
 #: data/planets/anvil/fun/machines_a.json:sites.4.first[1].lumi
-msgid "I think someone else did."
-msgstr "我想以前有人就这么看过。"
+msgid "They get a moment in the middle."
+msgstr "在半路碰头时能聊上两句。"
 
 #: data/planets/anvil/fun/machines_a.json:sites.5.first[0].juno
 msgid "Clean water, right out of the pipe. You can hear it's happy."
@@ -47351,6 +47351,141 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "It flew over twice to see if the camera was food."
+#~ msgstr "它飞过来两趟，看相机能不能吃。"
+
+#~ msgid "Someone left sketches on the pad. Not work, just nice. Build them if you like."
+#~ msgstr "有人在停机坪上留下了草图。不是任务，只是好看。喜欢就建吧。"
+
+#~ msgid "A glider that carries Lumi out over the sea and home again. He can fly it as often as he likes."
+#~ msgstr "一架带 Lumi 飞到海上再飞回家的滑翔机。他想飞几次都行。"
+
+#~ msgid "It is very round, Lumi. I checked."
+#~ msgstr "它非常圆，Lumi。我查过了。"
+
+#~ msgid "The miners drilled for heat for years. It was just waiting to be asked."
+#~ msgstr "矿工们为了热量钻了好多年。它只是在等人开口。"
+
+#~ msgid "A bobsled run of blue ice, from a derrick tower down to the yard. Lumi can ride it as often as he likes."
+#~ msgstr "从钻塔一直到院子的蓝冰雪橇道。Lumi 想滑几次都行。"
+
+#~ msgid "A cable from tower to tower over the works, and a hook with a seat for Lumi. He can ride it as often as he likes."
+#~ msgstr "在厂区上空从一座塔到另一座塔的缆绳，挂钩上有 Lumi 的座位。他想坐几次都行。"
+
+#~ msgid "The brake works. I checked it twice."
+#~ msgstr "刹车没问题。我查了两遍。"
+
+#~ msgid "These towers look like teacups for giants. Trash bin first."
+#~ msgstr "这些塔看起来像巨人的茶杯。先建垃圾桶。"
+
+#~ msgid "This furnace never had a day off. We start with the trash bin."
+#~ msgstr "这座熔炉一天假都没放过。我们从垃圾桶开始吧。"
+
+#~ msgid "The roof is gone, but the vines like it better this way. Trash bin first."
+#~ msgstr "屋顶没了，可藤蔓更喜欢这样。先建垃圾桶。"
+
+#~ msgid "The funnels look up, and we look down. Trash bin first."
+#~ msgstr "漏斗朝上看，我们朝下看。先建垃圾桶。"
+
+#~ msgid "Ovens shaped like bottles! I like this street. Trash bin first."
+#~ msgstr "瓶子形状的窑！我喜欢这条街。先建垃圾桶。"
+
+#~ msgid "The barges are queueing, and nobody is at the front. Trash bin first."
+#~ msgstr "驳船在排队，最前面却没有人。先建垃圾桶。"
+
+#~ msgid "Clear the hexes round the Bucket Wheel. That's a very long arm for one wheel."
+#~ msgstr "清理斗轮周围的六角格。就一个轮子，手臂却这么长。"
+
+#~ msgid "Two chimneys, and a gap where they held hands. Trash bin first."
+#~ msgstr "两座烟囱，以前手拉着手的地方断开了。先建垃圾桶。"
+
+#~ msgid "Steel ribbon everywhere, like after a birthday. Trash bin first."
+#~ msgstr "到处都是钢带，像刚过完生日一样。先建垃圾桶。"
+
+#~ msgid "Look, there's a Lumi in the black glass. Now there are two of you! Trash bin first."
+#~ msgstr "看，黑玻璃里有个 Lumi。现在有两个你了！先建垃圾桶。"
+
+#~ msgid "Eight beds for eight engines, and nobody tidied up. Trash bin first."
+#~ msgstr "八台机车，八张床，却没有人收拾。先建垃圾桶。"
+
+#~ msgid "An orchard made of pipes. I don't think that fruit is ripe. Trash bin first."
+#~ msgstr "管道做成的果园。我看那果子还没熟。先建垃圾桶。"
+
+#~ msgid "So many mirrors, and I can't see myself in one. Trash bin first!"
+#~ msgstr "这么多镜子，没有一面能照出我。先建垃圾桶！"
+
+#~ msgid "Even the sand is black here, and soon I will be too. Trash bin first."
+#~ msgstr "这里连沙子都是黑的，我很快也要变黑了。先建垃圾桶。"
+
+#~ msgid "The ground is glass here, so put things down gently. Trash bin first."
+#~ msgstr "这里的地面是玻璃，放东西要轻一点。先建垃圾桶。"
+
+#~ msgid "Glass everywhere, and most of it whole! The trash bin first."
+#~ msgstr "到处是玻璃，大多还是完整的！先建垃圾桶。"
+
+#~ msgid "It's colder inside the Cold Store than out here. Trash bin first."
+#~ msgstr "冷库里面比外面还冷。先建垃圾桶。"
+
+#~ msgid "Another shaft. They really liked holes. Trash bin first."
+#~ msgstr "又是一口竖井。他们可真喜欢挖洞。先建垃圾桶。"
+
+#~ msgid "I can tell you today's weather: cold. Trash bin first."
+#~ msgstr "今天的天气我知道：冷。先建垃圾桶。"
+
+#~ msgid "The pipe turns left here. We don't. Trash bin first."
+#~ msgstr "管道在这里左转。我们不转。先建垃圾桶。"
+
+#~ msgid "The snow has let go of something at Drill Camp. It has writing on it."
+#~ msgstr "钻探营地的雪松开了一样东西，上面有字。"
+
+#~ msgid "Something tall has come out of the snow at Derrick Nine, behind the yard."
+#~ msgstr "九号钻塔院子后面的雪里，冒出了一个高高的东西。"
+
+#~ msgid "Something very big has come out of the snow at the Melt Works."
+#~ msgstr "融冰厂的雪里冒出了一个很大的东西。"
+
+#~ msgid "Something made of wool has come out of the snow at Drill Camp."
+#~ msgstr "钻探营地的雪里冒出了毛线做的东西。"
+
+#~ msgid "The snow at Drill Camp has let go of something long."
+#~ msgstr "钻探营地的雪松开了一样长长的东西。"
+
+#~ msgid "It's only half sunk, and I like the other half. Trash bin first."
+#~ msgstr "它只沉了一半，我喜欢另一半。先建垃圾桶。"
+
+#~ msgid "The coral is as white as snow, and it shouldn't be. Trash bin first."
+#~ msgstr "珊瑚白得像雪，本来不该这样的。先建垃圾桶。"
+
+#~ msgid "My map stops here, so I drew us on it. Trash bin first."
+#~ msgstr "我的地图到这里就没了，所以我把我们俩画了上去。先建垃圾桶。"
+
+#~ msgid "Someone keeps a row of flower pots at Slagback Quarry. The plants are dry, and all the water on Anvil is hot. Clean ice from Rime would give them a cold spring. Fly back and fetch some?"
+#~ msgstr "有人在矿渣采石场照料着一排花盆。植物都干了，而 Anvil 上的水全是热的。Rime 的净冰能给它们一眼冷泉。飞回去取一些吗？"
+
+#~ msgid "Your robots over there are already filling boxes with snow."
+#~ msgstr "你在那边的机器人已经在往箱子里装雪了。"
+
+#~ msgid "The robots keep a box of snow free for it."
+#~ msgstr "机器人给它留了一个装雪的箱子。"
+
+#~ msgid "Warm water runs under Thaw Springs, but nothing lives in it. On Tidewell kelp and moss came back where you cleaned. They like warm water. Fly back and fetch some?"
+#~ msgstr "融雪泉下面流着温水，却没有任何生命。在 Tidewell，你清理过的地方又长出了海带和苔藓。它们喜欢温水。飞回去取一些吗？"
+
+#~ msgid "Kelp stands in shallow water by the shore. Moss sits on wet stones. You can float out to the kelp."
+#~ msgstr "海带长在岸边的浅水里，苔藓长在湿石头上。你可以浮过去取海带。"
+
+#~ msgid "The Pan Light still has its lamp, but its lens is gone, so the light goes nowhere. On Ochre, lightning melted the sand into glass. Fly back and fetch some?"
+#~ msgstr "盐田灯的灯还在，但透镜没了，光照不到任何地方。在 Ochre，闪电把沙子熔成了玻璃。飞回去取一些吗？"
+
+#~ msgid "Your robots over there are already packing straw."
+#~ msgstr "你在那边的机器人已经在装稻草了。"
+
+#~ msgid "It lifts, it lowers. I could watch that all day."
+#~ msgstr "升上去，降下来。我能看一整天。"
+
+#~ msgid "I think someone else did."
+#~ msgstr "我想以前有人就这么看过。"
 
 #~ msgid "Letters, notes and drawings surface as the ground is cleaned."
 #~ msgstr "清理地面时，信件、便条和画会显露出来。"

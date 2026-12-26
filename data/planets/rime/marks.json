@@ -2,12 +2,12 @@
   "_doc": "Something new at each 'Clean N%' step (docs/CLEAN_MARKS.md): one small story, the Kettle Cup. The crews slid kettles full of frozen tea at a target, base against base, and the last match was never finished. Each thing is planet/planets/rime/marks/<id>.gd.",
   "marks": [
     {"id": "kettle_one", "pct": 0.01, "site": 0, "juno": "A kettle, all alone on the ice, with a number painted on it. Who gives a kettle a number?", "call": "Something round has come up out of the snow at Drill Camp."},
-    {"id": "kettle_board", "pct": 0.04, "site": 0, "juno": "A score board! They slid kettles at a target, Lumi. Seven all, and one kettle to go.", "call": "The snow has let go of something at Drill Camp. It has writing on it."},
+    {"id": "kettle_board", "pct": 0.04, "site": 0, "juno": "A score board! They slid kettles at a target, Lumi. Seven all, and one kettle to go.", "call": "A board at Drill Camp carries two names in chalk."},
     {"id": "kettle_sunk", "pct": 0.10, "site": 1, "wren": "Thaw Springs filled their kettle with hot tea. It went through the ice and came last. They did this every year.", "call": "Something is steaming in the snow at Thaw Springs."},
-    {"id": "kettle_ramp", "pct": 0.20, "site": 2, "wren": "Derrick Nine built a ramp. The rule against ramps is one day younger than the ramp.", "call": "Something tall has come out of the snow at Derrick Nine, behind the yard."},
-    {"id": "kettle_giant", "pct": 0.30, "site": 4, "wren": "The Melt Works cast the biggest kettle of all. It has moved four centimeters. They were very proud.", "call": "Something very big has come out of the snow at the Melt Works."},
+    {"id": "kettle_ramp", "pct": 0.20, "site": 2, "wren": "Derrick Nine built a ramp. The rule against ramps is one day younger than the ramp.", "call": "Planks lead up from the snow behind the yard at Derrick Nine."},
+    {"id": "kettle_giant", "pct": 0.30, "site": 4, "wren": "The Melt Works cast the biggest kettle of all. It has moved four centimeters. They were very proud.", "call": "A huge copper spout sticks out of the snow at the Melt Works."},
     {"id": "kettle_lights", "pct": 0.40, "site": 3, "juno": "Lantern Lake liked to play at night, Lumi. So they made themselves a target out of light.", "call": "There are new lights in the snow at Lantern Lake."},
-    {"id": "kettle_hats", "pct": 0.50, "site": 0, "juno": "Twelve little hats, one for every kettle! Somebody did not want them to be cold.", "call": "Something made of wool has come out of the snow at Drill Camp."},
+    {"id": "kettle_hats", "pct": 0.50, "site": 0, "juno": "Twelve little hats, one for every kettle! Somebody did not want them to be cold.", "call": "Someone has been knitting at Drill Camp."},
     {"id": "kettle_vane", "pct": 0.55, "site": 14, "wren": "The Weather Hut used its kettle as a wind vane. When the spout pointed at the door, they made tea.", "call": "Something is turning in the wind at the Weather Hut."},
     {"id": "kettle_skates", "pct": 0.60, "site": 13, "wren": "The ferry crew put skates on their kettle. Nobody ever beat it, because it never stopped.", "call": "Something is going round in circles at Ferry Cut."},
     {"id": "kettle_whistle", "pct": 0.65, "site": 15, "wren": "The referee's whistle. Pipe Bend built it, so that nobody could say they had not heard it.", "call": "A whistle has come out of the snow at Pipe Bend. A large one."},
@@ -15,7 +15,7 @@
     {"id": "kettle_depth", "pct": 0.75, "site": 5, "wren": "The Borehole's kettle slid past the target, past the fence and down the shaft. They gave it a point for distance.", "call": "There is a new pipe at The Borehole. It goes down very far."},
     {"id": "kettle_radio", "pct": 0.80, "site": 8, "wren": "Relay Ridge sent every match out over the radio. I have all of them. It is mostly sweeping.", "call": "An old loudspeaker has come out of the snow at Relay Ridge."},
     {"id": "kettle_soup", "pct": 0.85, "site": 10, "wren": "The Mess Hall's first kettle was a soup pot. They sawed the spout on the night before the match.", "call": "The snow at the Mess Hall smells of soup."},
-    {"id": "kettle_lane", "pct": 0.90, "site": 0, "juno": "There it is, the lane from the last match! Everything lies just as they left it.", "call": "The snow at Drill Camp has let go of something long."},
+    {"id": "kettle_lane", "pct": 0.90, "site": 0, "juno": "There it is, the lane from the last match! Everything lies just as they left it.", "call": "A long strip of bare ice has appeared at Drill Camp."},
     {"id": "kettle_last", "pct": 0.95, "site": 0, "juno": "Every base has sent its flag, Lumi. Now everybody is there. The last kettle is yours.", "call": "Flags are up at Drill Camp. Twelve of them."},
     {"id": "kettle_cup", "pct": 1.0, "site": 0, "juno": "The Kettle Cup itself! Two names are on it already, and there is room for one more.", "call": "Something shines in the snow at Drill Camp."}
   ]
