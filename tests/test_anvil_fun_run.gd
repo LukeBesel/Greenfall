@@ -13,11 +13,17 @@ func test_three_bases_then_save_quit_and_continue() -> void:
 	var fun: AnvilFun = await _open()
 	assert_eq(fun.parts.keys(), AnvilFun.PARTS, "only the parts that are in the game")
 	assert_true(await _until(func() -> bool: return fun.site == HOME), "Cinder Gate stands")
-	await wait_seconds(2.0)
+	# The gate goes up at once, the three fittings on successive frames.
+	var furnished := func() -> bool:
+		var things: Dictionary = fun.parts["clock"].get("_things")
+		return is_instance_valid(fun.parts["clock"].get("_clock")) and things.has_all(["tannoy", "locker", "menu"])
+	assert_true(await _until(furnished, 30000), "Cinder Gate has its clock and all three fittings")
 
 	await _play(fun, "clock", HOME)
 	FunPlay._clean(fun, HOME, 0.4)
-	await wait_seconds(1.0)
+	var caught_up := func() -> bool:
+		return fun.site == HOME and is_equal_approx(fun._share, fun.share(HOME))
+	assert_true(await _until(caught_up, 30000), "the director has seen the new clean share")
 	await _play(fun, "counter", HOME)
 	await _play(fun, "awards", HOME)
 
@@ -48,14 +54,14 @@ func test_three_bases_then_save_quit_and_continue() -> void:
 
 	fun = await _quit_and_continue()
 	assert_true(await _until(func() -> bool: return fun.site == TURNTABLE), "Continue at Roundhouse End")
-	await wait_seconds(6.0)
+	# Compare the saved state once the things that use it have come back.
+	assert_true(await _until(func() -> bool: return is_instance_valid(fun.parts["machines_b"].get("rig")), 30000), "the turntable's lever stands again")
+	assert_true(await _until(func() -> bool: return is_instance_valid(fun.parts["clock"].get("_clock")), 30000), "the clock stands again")
+	assert_true(await _until(func() -> bool: return is_instance_valid(fun.parts["counter"].get("_post")), 30000), "the sheet's post stands again")
 	assert_eq((AnvilFun.state("clock")["stamps"] as Array).size(), 3, "the card came back")
 	assert_eq((AnvilFun.state("counter")["read"] as Dictionary).size(), 3, "and the sheets")
 	assert_eq(str(AnvilFun.state("awards")["now"]["name"]), winner, "and the robot of the shift")
 	assert_eq(int(AnvilFun.state("machines_a")[str(CRANE)]), pulls)
 	assert_eq(int((AnvilFun.state("machines_b")[str(TURNTABLE)] as Dictionary)["n"]), turns)
 	assert_eq(AnvilFun.state("spots").size(), spots, "everything keeps its place")
-	assert_true(await _until(func() -> bool: return is_instance_valid(fun.parts["machines_b"].get("rig")), 30000), "the turntable's lever stands again")
-	assert_true(await _until(func() -> bool: return is_instance_valid(fun.parts["clock"].get("_clock")), 30000), "the clock stands again")
-	assert_true(await _until(func() -> bool: return is_instance_valid(fun.parts["counter"].get("_post")), 30000), "the sheet's post stands again")
 	await _play(fun, "clock", TURNTABLE)
