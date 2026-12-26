@@ -1,8 +1,9 @@
 Requested by Lucas
 
+**READY.** 29 tests passed, none failed, on `team/update-one` 6f32fbec2, together with other branches, on the Windows laptop (headless), 25 December. Nobody has looked at it in the drawn game yet. Two more test files (texts without key names, parcels) still wait in the queue.
+
 # Verdance: the story read through, 22 lines put right, and one small new thread
 
-Not READY yet: the tests are asked for but have no result yet.
 
 Reviewed by a second helper on 25 December: every changed line read, nothing found that changes the route, a goal, a price or a save. The review merged the newest `team/update-one` and changed:
 
