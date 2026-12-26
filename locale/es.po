@@ -2179,7 +2179,7 @@ msgstr "Lumi"
 msgid "{interact}  [k]/ Esc  [/k]close"
 msgstr "{interact}  [k]/ Esc  [/k]cerrar"
 
-#: planet/planets/anvil/fun/clock_card.gd:105 story/star_peek.gd:84 story/tv_broadcast.gd:142
+#: planet/planets/anvil/fun/clock_card.gd:105 story/star_peek.gd:84 story/tv_broadcast.gd:141
 #: tools/ui_audit_run.gd:496 ui/close_button.gd:40 ui/document_view.gd:58
 #: ui/document_view.gd:135 ui/globe_view.gd:390 ui/juno_hub.gd:587
 #: ui/juno_hub.gd:588 ui/mouse_bar.gd:14 ui/photo_panel.gd:101
@@ -10042,31 +10042,31 @@ msgstr "EVACUACIÓN: TODOS LOS RESIDENTES AL CRADLE"
 msgid "OLD TOWN, TONIGHT. A SIGN ON THE TOWN HALL"
 msgstr "CASCO ANTIGUO, ESTA NOCHE. UN CARTEL EN EL AYUNTAMIENTO"
 
-#: story/tv_broadcast.gd:25 story/tv_broadcast.gd:245
+#: story/tv_broadcast.gd:25 story/tv_broadcast.gd:262
 msgid "SIGNAL LOST"
 msgstr "SEÑAL PERDIDA"
 
-#: story/tv_broadcast.gd:126
+#: story/tv_broadcast.gd:125
 msgid "CH 4  ·  OLD TOWN NEWS  ·  LAST BROADCAST"
 msgstr "CANAL 4  ·  NOTICIAS DEL CASCO ANTIGUO  ·  ÚLTIMA EMISIÓN"
 
-#: story/tv_broadcast.gd:140 story/vision_player.gd:107
+#: story/tv_broadcast.gd:139 story/vision_player.gd:107
 msgid "{interact}  [k]/ Esc  [/k]turn it off"
 msgstr "{interact}  [k]/ Esc  [/k]apagar"
 
-#: story/tv_broadcast.gd:254
+#: story/tv_broadcast.gd:271
 msgid "LIVE"
 msgstr "EN DIRECTO"
 
-#: story/tv_broadcast.gd:371
+#: story/tv_broadcast.gd:388
 msgid "BREAKING"
 msgstr "ÚLTIMA HORA"
 
-#: story/tv_broadcast.gd:399
+#: story/tv_broadcast.gd:416
 msgid "CRADLE"
 msgstr "CRADLE"
 
-#: story/tv_broadcast.gd:420
+#: story/tv_broadcast.gd:437
 msgid "WE'LL BE BACK"
 msgstr "VOLVEREMOS"
 

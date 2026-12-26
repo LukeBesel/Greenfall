@@ -2176,7 +2176,7 @@ msgstr "[Ļûmî ~]"
 msgid "{interact}  [k]/ Esc  [/k]close"
 msgstr "[{interact}  [k]/ Éšç  [/k]çļôšé ~~~~~~~~]"
 
-#: planet/planets/anvil/fun/clock_card.gd:105 story/star_peek.gd:84 story/tv_broadcast.gd:142
+#: planet/planets/anvil/fun/clock_card.gd:105 story/star_peek.gd:84 story/tv_broadcast.gd:141
 #: tools/ui_audit_run.gd:496 ui/close_button.gd:40 ui/document_view.gd:58
 #: ui/document_view.gd:135 ui/globe_view.gd:390 ui/juno_hub.gd:587
 #: ui/juno_hub.gd:588 ui/mouse_bar.gd:14 ui/photo_panel.gd:101
@@ -10039,31 +10039,31 @@ msgstr "[ÉVÀÇÛÀŢÎÔÑ: ÀĻĻ ŔÉŠÎÐÉÑŢŠ ŢÔ ŢĤÉ ÇŔÀÐĻÉ
 msgid "OLD TOWN, TONIGHT. A SIGN ON THE TOWN HALL"
 msgstr "[ÔĻÐ ŢÔŴÑ, ŢÔÑÎĜĤŢ. À ŠÎĜÑ ÔÑ ŢĤÉ ŢÔŴÑ ĤÀĻĻ ~~~~~~~~~~~~]"
 
-#: story/tv_broadcast.gd:25 story/tv_broadcast.gd:245
+#: story/tv_broadcast.gd:25 story/tv_broadcast.gd:262
 msgid "SIGNAL LOST"
 msgstr "[ŠÎĜÑÀĻ ĻÔŠŢ ~]"
 
-#: story/tv_broadcast.gd:126
+#: story/tv_broadcast.gd:125
 msgid "CH 4  ·  OLD TOWN NEWS  ·  LAST BROADCAST"
 msgstr "[ÇĤ 4  ·  ÔĻÐ ŢÔŴÑ ÑÉŴŠ  ·  ĻÀŠŢ BŔÔÀÐÇÀŠŢ ~~~~~~~~~~~]"
 
-#: story/tv_broadcast.gd:140 story/vision_player.gd:107
+#: story/tv_broadcast.gd:139 story/vision_player.gd:107
 msgid "{interact}  [k]/ Esc  [/k]turn it off"
 msgstr "[{interact}  [k]/ Éšç  [/k]ţûŕñ îţ ôƒƒ ~~~~~~~~~~]"
 
-#: story/tv_broadcast.gd:254
+#: story/tv_broadcast.gd:271
 msgid "LIVE"
 msgstr "[ĻÎVÉ ~]"
 
-#: story/tv_broadcast.gd:371
+#: story/tv_broadcast.gd:388
 msgid "BREAKING"
 msgstr "[BŔÉÀĶÎÑĜ ~]"
 
-#: story/tv_broadcast.gd:399
+#: story/tv_broadcast.gd:416
 msgid "CRADLE"
 msgstr "[ÇŔÀÐĻÉ ~]"
 
-#: story/tv_broadcast.gd:420
+#: story/tv_broadcast.gd:437
 msgid "WE'LL BE BACK"
 msgstr "[ŴÉ'ĻĻ BÉ BÀÇĶ ~~]"
 

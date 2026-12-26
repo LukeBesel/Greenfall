@@ -45,6 +45,7 @@ var _bar: Subtitles  # the message bar carries the captions while it plays (subt
 var _lent: bool = false  # not asked of _bar: a freed one equals null, and the low place would stay on
 var _waiting: Array[Dictionary] = []
 var _frame_s: float = FRAME_S
+var _frame_elapsed: float = 0.0
 
 
 ## How often the snow changes (times a second), and how far a speck is from mid grey: slow and pale
@@ -91,8 +92,6 @@ func start() -> void:
 		_waiting = _bar.lend()
 		Subtitles.force_low(true)
 		_caption.visible = false  # said once
-		for i: int in FRAMES.size():
-			_frame_s = maxf(_frame_s, Subtitles.film_slot(tr(caption(i)), FRAME_S))
 	frame = maxi(_hold, 0)
 	_static_t = STATIC_S
 	_update_caption()
@@ -143,11 +142,16 @@ func _build_overlay(tex: Texture2D) -> void:
 
 
 func _update_caption() -> void:
+	var line := tr(caption(frame))
+	# Each card has its own slot. This caption also appears on the set
+	# when there is no subtitle bar. Keep the full read, fades and gap.
+	_frame_elapsed = 0.0
+	_frame_s = maxf(FRAME_S, Subtitles.total_time(line, Settings.subtitle_hold))
 	if _caption:
-		_caption.text = tr(caption(frame))
+		_caption.text = line
 	if is_instance_valid(_bar):
 		_bar.keep_speech(_waiting, "tv")
-		_bar.show_now(tr(caption(frame)), "tv")
+		_bar.show_now(line, "tv")
 
 
 func _release_bar() -> void:
@@ -200,6 +204,7 @@ func _process(delta: float) -> void:
 	if StoryScene.screen_over(world):
 		return
 	_t += delta
+	_frame_elapsed += delta
 	_lock(true)  # a pause menu closed over it gave the controls back
 	var now: int = Time.get_ticks_msec()
 	_static_t = maxf(0.0, _static_t - ((now - _last_ms) / 1000.0 if _last_ms > 0 else delta))
@@ -209,8 +214,11 @@ func _process(delta: float) -> void:
 		want = _hold
 	elif _wall_step > 0.0:
 		want = mini(int((Time.get_ticks_msec() - _wall0) / 1000.0 / _wall_step), FRAMES.size() - 1)
-	elif _t >= _frame_s * (frame + 1):
-		want = frame + 1
+	elif _frame_elapsed >= _frame_s:
+		# A hush or a slow draw may leave the actual line on screen longer.
+		# Start the next card fresh, even if this one ran far over time.
+		if not is_instance_valid(_bar) or not _bar.is_busy("tv"):
+			want = frame + 1
 	if want != frame:
 		if want >= FRAMES.size():
 			close()
@@ -220,6 +228,15 @@ func _process(delta: float) -> void:
 		_update_caption()
 		Audio.play("tv_static", randf_range(0.9, 1.2), -12.0)
 	picture.queue_redraw()
+
+
+## The drawings were timed against six consecutive 3.6 s shots. Extra
+## reading time holds the last pose without advancing the next shot.
+func _picture_time() -> float:
+	if _hold >= 0 or _wall_step > 0.0:
+		return _t
+	var pose := FRAME_S * 0.5 if Settings.reduced_motion else minf(_frame_elapsed, FRAME_S)
+	return frame * FRAME_S + pose
 
 
 func _lock(on: bool) -> void:
@@ -237,7 +254,7 @@ class _Picture extends Control:
 	func _draw() -> void:
 		if tv == null:
 			return
-		var t: float = tv._t
+		var t: float = tv._picture_time()
 		var kind: String = str(TvBroadcast.FRAMES[tv.frame]["kind"])
 		if kind == "static" or tv._static_t > 0.0:
 			_snow(1.0)
