@@ -3349,47 +3349,47 @@ msgstr "Seis garrafas até agora. Com as outras, o mar não tem pressa."
 msgid "That was the last bottle. The next move is yours, at %s."
 msgstr "Essa foi a última garrafa. O próximo lance é seu: %s."
 
-#: planet/planets/tidewell/fun_chess.gd:625 planet/planets/tidewell/fun_chess.gd:910
+#: planet/planets/tidewell/fun_chess.gd:629 planet/planets/tidewell/fun_chess.gd:920
 msgid "make the last move"
 msgstr "fazer o último lance"
 
-#: planet/planets/tidewell/fun_chess.gd:627
+#: planet/planets/tidewell/fun_chess.gd:631
 msgid "read the note in the duck"
 msgstr "ler o bilhete no pato"
 
-#: planet/planets/tidewell/fun_chess.gd:629
+#: planet/planets/tidewell/fun_chess.gd:633
 msgid "read Hedda's note again"
 msgstr "ler de novo o bilhete de Hedda"
 
-#: planet/planets/tidewell/fun_chess.gd:630
+#: planet/planets/tidewell/fun_chess.gd:634
 msgid "look at the chess board"
 msgstr "olhar o tabuleiro de xadrez"
 
-#: planet/planets/tidewell/fun_chess.gd:645
+#: planet/planets/tidewell/fun_chess.gd:649
 msgid "IN THE DUCK"
 msgstr "DENTRO DO PATO"
 
-#: planet/planets/tidewell/fun_chess.gd:650
+#: planet/planets/tidewell/fun_chess.gd:654
 msgid "THE BOARD"
 msgstr "O TABULEIRO"
 
-#: planet/planets/tidewell/fun_chess.gd:655
+#: planet/planets/tidewell/fun_chess.gd:659
 msgid "White has won"
 msgstr "As brancas venceram"
 
-#: planet/planets/tidewell/fun_chess.gd:656
+#: planet/planets/tidewell/fun_chess.gd:660
 msgid "White to move"
 msgstr "As brancas jogam"
 
-#: planet/planets/tidewell/fun_chess.gd:656
+#: planet/planets/tidewell/fun_chess.gd:660
 msgid "Black to move"
 msgstr "As pretas jogam"
 
-#: planet/planets/tidewell/fun_chess.gd:697
+#: planet/planets/tidewell/fun_chess.gd:701
 msgid "So who won?"
 msgstr "Então, quem ganhou?"
 
-#: planet/planets/tidewell/fun_chess.gd:697
+#: planet/planets/tidewell/fun_chess.gd:701
 msgid "Both of them, I think."
 msgstr "Os dois, eu acho."
 

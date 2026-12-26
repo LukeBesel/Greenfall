@@ -3346,47 +3346,47 @@ msgstr "[Šîx bôţţļéš šô ƒàŕ. Ţĥé šéà ţàķéš îţš ţîm�
 msgid "That was the last bottle. The next move is yours, at %s."
 msgstr "[Ţĥàţ ŵàš ţĥé ļàšţ bôţţļé. Ţĥé ñéxţ môvé îš ýôûŕš, àţ %s. ~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/tidewell/fun_chess.gd:625 planet/planets/tidewell/fun_chess.gd:910
+#: planet/planets/tidewell/fun_chess.gd:629 planet/planets/tidewell/fun_chess.gd:920
 msgid "make the last move"
 msgstr "[màķé ţĥé ļàšţ môvé ~~~]"
 
-#: planet/planets/tidewell/fun_chess.gd:627
+#: planet/planets/tidewell/fun_chess.gd:631
 msgid "read the note in the duck"
 msgstr "[ŕéàð ţĥé ñôţé îñ ţĥé ðûçķ ~~~~~~]"
 
-#: planet/planets/tidewell/fun_chess.gd:629
+#: planet/planets/tidewell/fun_chess.gd:633
 msgid "read Hedda's note again"
 msgstr "[ŕéàð Ĥéððà'š ñôţé àĝàîñ ~~~~~]"
 
-#: planet/planets/tidewell/fun_chess.gd:630
+#: planet/planets/tidewell/fun_chess.gd:634
 msgid "look at the chess board"
 msgstr "[ļôôķ àţ ţĥé çĥéšš bôàŕð ~~~~~]"
 
-#: planet/planets/tidewell/fun_chess.gd:645
+#: planet/planets/tidewell/fun_chess.gd:649
 msgid "IN THE DUCK"
 msgstr "[ÎÑ ŢĤÉ ÐÛÇĶ ~]"
 
-#: planet/planets/tidewell/fun_chess.gd:650
+#: planet/planets/tidewell/fun_chess.gd:654
 msgid "THE BOARD"
 msgstr "[ŢĤÉ BÔÀŔÐ ~]"
 
-#: planet/planets/tidewell/fun_chess.gd:655
+#: planet/planets/tidewell/fun_chess.gd:659
 msgid "White has won"
 msgstr "[Ŵĥîţé ĥàš ŵôñ ~~]"
 
-#: planet/planets/tidewell/fun_chess.gd:656
+#: planet/planets/tidewell/fun_chess.gd:660
 msgid "White to move"
 msgstr "[Ŵĥîţé ţô môvé ~~]"
 
-#: planet/planets/tidewell/fun_chess.gd:656
+#: planet/planets/tidewell/fun_chess.gd:660
 msgid "Black to move"
 msgstr "[Bļàçķ ţô môvé ~~]"
 
-#: planet/planets/tidewell/fun_chess.gd:697
+#: planet/planets/tidewell/fun_chess.gd:701
 msgid "So who won?"
 msgstr "[Šô ŵĥô ŵôñ? ~]"
 
-#: planet/planets/tidewell/fun_chess.gd:697
+#: planet/planets/tidewell/fun_chess.gd:701
 msgid "Both of them, I think."
 msgstr "[Bôţĥ ôƒ ţĥém, Î ţĥîñķ. ~~~~~]"
 

@@ -3349,47 +3349,47 @@ msgstr "目前有六个瓶子。剩下的，大海会慢慢送来。"
 msgid "That was the last bottle. The next move is yours, at %s."
 msgstr "这是最后一个瓶子。下一步由你来走，在%s。"
 
-#: planet/planets/tidewell/fun_chess.gd:625 planet/planets/tidewell/fun_chess.gd:910
+#: planet/planets/tidewell/fun_chess.gd:629 planet/planets/tidewell/fun_chess.gd:920
 msgid "make the last move"
 msgstr "走最后一步"
 
-#: planet/planets/tidewell/fun_chess.gd:627
+#: planet/planets/tidewell/fun_chess.gd:631
 msgid "read the note in the duck"
 msgstr "读鸭子里的便条"
 
-#: planet/planets/tidewell/fun_chess.gd:629
+#: planet/planets/tidewell/fun_chess.gd:633
 msgid "read Hedda's note again"
 msgstr "再读一遍赫达的便条"
 
-#: planet/planets/tidewell/fun_chess.gd:630
+#: planet/planets/tidewell/fun_chess.gd:634
 msgid "look at the chess board"
 msgstr "看看棋盘"
 
-#: planet/planets/tidewell/fun_chess.gd:645
+#: planet/planets/tidewell/fun_chess.gd:649
 msgid "IN THE DUCK"
 msgstr "鸭子里"
 
-#: planet/planets/tidewell/fun_chess.gd:650
+#: planet/planets/tidewell/fun_chess.gd:654
 msgid "THE BOARD"
 msgstr "棋盘"
 
-#: planet/planets/tidewell/fun_chess.gd:655
+#: planet/planets/tidewell/fun_chess.gd:659
 msgid "White has won"
 msgstr "白方赢了"
 
-#: planet/planets/tidewell/fun_chess.gd:656
+#: planet/planets/tidewell/fun_chess.gd:660
 msgid "White to move"
 msgstr "轮到白方"
 
-#: planet/planets/tidewell/fun_chess.gd:656
+#: planet/planets/tidewell/fun_chess.gd:660
 msgid "Black to move"
 msgstr "轮到黑方"
 
-#: planet/planets/tidewell/fun_chess.gd:697
+#: planet/planets/tidewell/fun_chess.gd:701
 msgid "So who won?"
 msgstr "所以是谁赢了？"
 
-#: planet/planets/tidewell/fun_chess.gd:697
+#: planet/planets/tidewell/fun_chess.gd:701
 msgid "Both of them, I think."
 msgstr "我觉得，两个都赢了。"
 
