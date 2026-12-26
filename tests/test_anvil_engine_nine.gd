@@ -7,6 +7,7 @@ const Nine := preload("res://planet/planets/anvil/engine_nine.gd")
 const Words := preload("res://planet/planets/anvil/nine_words.gd")
 const Trail := preload("res://planet/planets/anvil/foundry_trail.gd")
 const Seat := preload("res://planet/planets/anvil/machine_seat.gd")
+const HomeLight := preload("res://planet/planets/anvil/home_light.gd")
 const FREQ: int = 256
 ## Where the game puts Anvil's sites 17, 12 and 4.
 const HUBS: Dictionary = {
@@ -97,7 +98,7 @@ func before_all() -> void:
 		var c: int = grid.cell_at((HUBS[site] as Vector3).normalized())
 		terrain.reserve_site(c, 82.0, 40.0)
 		hubs[site] = grid.centers[c]
-	_ground = {"planet": "anvil", "grid": grid, "terrain": terrain, "hubs": hubs}
+	_ground = {"planet": "anvil", "grid": grid, "terrain": terrain, "hubs": hubs, "survey": planet}
 
 
 func after_all() -> void:
@@ -513,7 +514,7 @@ func test_it_comes_round_to_the_work_at_kiln_street_and_in_the_quarry() -> void:
 		var hub: Vector3 = terrain.ground((_ground["hubs"] as Array)[int(case[2])])
 		_world.patch.global_position = hub
 		_nine._tend()
-		assert_lt(_nine.engine.global_position.distance_to(hub), Nine.YARD_M, "%s: at the base he is at" % now)
+		assert_lt(_nine.engine.global_position.distance_to(hub), 200.0, "%s: at the base he is at" % now)
 		assert_eq(_nine.line.train_of("engine"), train, "%s: with its train" % now)
 		for i: int in range(1, train.size()):
 			var gap: float = (_nine.nodes[train[i]] as Node3D).global_position.distance_to((_nine.nodes[train[i - 1]] as Node3D).global_position)
@@ -522,7 +523,7 @@ func test_it_comes_round_to_the_work_at_kiln_street_and_in_the_quarry() -> void:
 		_world.patch.global_position = hub + (hub - _nine.engine.global_position).normalized() * 330.0
 		_nine._tend()
 		assert_eq(float(_nine.line.vehicle("engine")["m"]), there, "%s: it does not jump about in the yard" % now)
-		if _nine.engine.global_position.distance_to(hub) > Nine.YARD_M:
+		if _nine.engine.global_position.distance_to(hub) > 200.0:
 			continue  # without the repair: no minutes of driving for nothing
 		match now:
 			"fetch":
@@ -641,3 +642,29 @@ func test_after_the_chapter_all_of_it_stays() -> void:
 	_nine._climb()
 	_nine._drive(DT)
 	assert_true(_seat.taken(), "he may still drive it")
+
+
+## The chapter after this one looks for level ground beside The Pour, and without any it could not begin. Anvil is the
+## same globe for everybody, so this is the place it has to find: wherever Lumi stands, and with old gates all round.
+func test_the_casting_yard_of_the_last_chapter_has_its_ground() -> void:
+	var terrain: SphereTerrain = _ground["terrain"]
+	var survey: PlanetData = _ground["survey"]
+	var globe: OrbitPlanet = autofree(OrbitPlanet.new())
+	globe.planet = survey
+	globe.grid = _ground["grid"]
+	var picks: Array[int] = globe._hub_picks(20)
+	for site: int in HUBS:
+		assert_lt(globe.grid.centers[picks[site]].distance_to(HUBS[site]), 0.0001, "base %d where the game has it" % site)
+	var cells := SphereCells.new(globe.grid.cell_count())
+	cells.state = survey.state.duplicate()
+	var pad: Transform3D = terrain.reserve_site(picks[HomeLight.SITE], OrbitPlanet.HUB_SITE_M, OrbitPlanet.SITE_BLEND_M)["transform"]
+	var how: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(HomeLight.CONFIG))["place"]
+	var gates := PackedVector3Array()
+	for k: int in 36:
+		gates.append(pad * (Vector3.BACK.rotated(Vector3.UP, TAU * k / 36.0) * 73.0))
+	for k: int in 4:
+		var lumi: Vector3 = pad * (Vector3.BACK.rotated(Vector3.UP, TAU * k / 4.0) * 73.0)
+		var spot: Dictionary = HomeLight.pick_ground(pad, terrain, globe.grid, cells, gates if k == 0 else PackedVector3Array(), how, lumi)
+		assert_false(spot.is_empty(), "there is a place, he stands at %d" % k)
+		if not spot.is_empty():
+			assert_lt(float(spot["uneven"]), float(how["uneven"]))

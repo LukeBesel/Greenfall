@@ -1794,7 +1794,9 @@ static func rect_gap(a: Array, b: Array) -> float:
 
 
 ## An entry's footprint as rect_gap wants it. In plan space x = along, y = side; a yaw about +Y
-## turns the piece's +X towards -side... the footprint is symmetric, so only |yaw| matters.
+## turns the piece's +X towards -side, here towards +side: a turned piece is measured mirrored, so two that stand
+## cornerwise can come a little nearer than PLAN_GAP_M. Left so: -yaw would refuse other places, and what stands on
+## the land of every game would change.
 static func entry_rect(e: Dictionary) -> Array:
 	return [Vector2(float(e["along"]), float(e["side"])), footprint(str(e["piece"])) * 0.5, float(e.get("yaw", 0.0))]
 
