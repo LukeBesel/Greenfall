@@ -93,7 +93,8 @@ class CountingHub extends JunoHub:
 		did.append("step %d" % by)
 
 
-func test_goals_on_a_trigger_open_once_and_close_once() -> void:
+## A trigger that turns Juno's pages goes on doing that once she is up (MenuNav.opener). Back closes her.
+func test_goals_on_a_trigger_open_once_and_then_it_turns_the_page() -> void:
 	var hub := CountingHub.new()
 	add_child_autofree(hub)
 	_bind("open_goals")
@@ -102,7 +103,7 @@ func test_goals_on_a_trigger_open_once_and_close_once() -> void:
 	await _pull(JOY_AXIS_TRIGGER_RIGHT)
 	assert_eq(hub.did, ["open goals", "step 1"] as Array[String], "the other trigger still turns the page")
 	await _pull()
-	assert_eq(hub.did, ["open goals", "step 1", "close"] as Array[String])
+	assert_eq(hub.did, ["open goals", "step 1", "step -1"] as Array[String])
 
 
 func test_juno_on_a_trigger_opens_on_the_page_left_last() -> void:
@@ -112,30 +113,7 @@ func test_juno_on_a_trigger_opens_on_the_page_left_last() -> void:
 	await _pull()
 	assert_eq(hub.did, ["open "] as Array[String], "and turns no page on the way")
 	await _pull()
-	assert_eq(hub.did, ["open ", "close"] as Array[String])
-
-
-class CountingGlobe extends GlobeView:
-	var closes: int = 0
-
-	func _ready() -> void:
-		pass
-
-	func _process(_delta: float) -> void:
-		pass
-
-	func close_view() -> void:
-		closes += 1
-
-
-func test_the_map_takes_one_close_a_pull() -> void:
-	var map := CountingGlobe.new()
-	add_child_autofree(map)
-	map.is_open = true
-	_bind("open_globe")
-	await _pull()
-	map.is_open = false
-	assert_eq(map.closes, 1)
+	assert_eq(hub.did, ["open ", "step -1"] as Array[String])
 
 
 func _settings_panel() -> SettingsPanel:

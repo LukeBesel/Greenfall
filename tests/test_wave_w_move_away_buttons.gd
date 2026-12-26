@@ -276,6 +276,7 @@ func test_a_stroke_ends_when_its_button_comes_up_behind_another_window() -> void
 
 func test_photo_mode_takes_no_photo_behind_another_window() -> void:
 	var photo := _Photo.new()
+	photo._panel = autofree(PhotoPanel.new())
 	add_child_autofree(photo)
 	photo.set_process(false)
 	photo.is_open = true
@@ -327,6 +328,8 @@ func _garden_cursor() -> _Placer:
 	var placer: _Placer = autofree(_Placer.new())
 	placer.world = autofree(_Garden.new())
 	placer._cursor = autofree(Node3D.new())
+	placer._mouse_row = autofree(PanelContainer.new())
+	placer._mouse_row.visible = false
 	placer._cursor_pos = Vector3(0.5, 0, 0.5)
 	placer.is_open = true
 	return placer

@@ -460,51 +460,6 @@ func test_a_controller_can_choose_scan_lens_and_call_vehicle() -> void:
 	Settings.last_input_pad = false
 
 
-## A trigger sends an event for every bit of its way: a screen put on one opened, shut and opened again.
-func test_a_screen_put_on_a_trigger_opens_and_closes_once_a_pull() -> void:
-	await _close_all()
-	_everything()
-	GameState.flags["juno_page"] = "codex"
-	var hub := _hub()
-	var pm: PauseMenu = _world.get("pause_menu")
-	var lt := Settings._axis(JOY_AXIS_TRIGGER_LEFT, 1.0)
-	for ev: InputEvent in InputMap.action_get_events("glim_scan"):  # its trigger goes to the screen
-		if ev is InputEventJoypadMotion:
-			InputMap.action_erase_event("glim_scan", ev)
-	for action: String in ["open_goals", "open_juno", "open_globe", "pause"]:
-		InputMap.action_add_event(action, lt)
-		await _pull_slowly(JOY_AXIS_TRIGGER_LEFT)
-		match action:
-			"open_goals":
-				assert_true(hub.is_open and hub.page == "goals", "one pull: the goals are up")
-			"open_juno":
-				assert_true(hub.is_open and hub.page == "codex", "one pull: Juno is up, on the page left last (%s)" % hub.page)
-			"open_globe":
-				assert_true(_so().layers.survey.is_open, "one pull: the map is up")
-			"pause":
-				assert_true(pm.is_open, "one pull: the pause menu is up")
-		await _pull_slowly(JOY_AXIS_TRIGGER_LEFT)
-		assert_false(pm.is_open, action)
-		_nothing_up(action + " again")
-		InputMap.action_erase_event(action, lt)
-		await _close_all()
-	Settings.reset_bindings()
-	Settings.last_input_pad = false
-
-
-## Four events that read as pressed, then let go. Sent outside the physics step, as the engine does it:
-## inside one, "just pressed" counts from the next step on.
-func _pull_slowly(axis: JoyAxis) -> void:
-	for v: float in [0.35, 0.6, 0.85, 1.0, 0.1, 0.0]:
-		var m := InputEventJoypadMotion.new()
-		m.axis = axis
-		m.axis_value = v
-		await get_tree().process_frame
-		Input.parse_input_event(m)
-		Input.flush_buffered_events()
-		await _ticks(2)
-
-
 # --- What the button remembers --------------------------------------------------------------------------
 
 func test_a_remembered_page_that_is_gone_falls_back() -> void:
