@@ -1,6 +1,6 @@
 # Yard games beside the story
 
-The Scoopies run three optional games. A first win unlocks a move or improves one. A master
+The Scoopies run six optional games. A first win unlocks a move or improves one. A master
 score earns a hat. One round can earn both. Losing costs nothing, and the board stays open for another try.
 
 | Board | Town and site | First win | Master score |
@@ -24,9 +24,14 @@ master target after a win.
 - In Beetle Bop, steer into the beetles as they pop up. Each hit scores one. Hitting a duck costs one
   point, down to zero. The round ends after all 30 beetles and the last guests have gone.
   To glide after winning, jump, then press **Jump** again in the air and hold it.
+- In Gull Drop, glide under what the gulls let go. A ring on the ground or the water shows where it lands.
+  Each piece scores one, a rubber duck three.
+- In Snowball Fight, throw as above at the Frost Plows behind the snow walls and move aside when one throws
+  back. A hit costs a point.
+- In Bale Tower, **Interact** lets the swinging bale go. A nearly true one counts double, three may fall.
 
 **To leave early, walk away from the line.** Go more than 11 m from its centre in Trash Toss or Can Alley,
-or more than 15 m in Beetle Bop. Mounting the sled or leaving by rocket also ends the game. Interact has
+or more than 15 m in Beetle Bop and Gull Drop. Mounting the sled or leaving by rocket also ends the game. Interact has
 no second press to quit. The start still counts as a try. An abandoned round posts no score or prize.
 
 ## What the game keeps
@@ -71,5 +76,6 @@ Out of Here (35 m) and Nothing but Bin (20 m into a bin) appear in the Codex as
    `--game-free` and `--game-glide` try chest throws and gliding. `--game-film=DIR` saves pictures.
    Run with `--game-save`, then `--game-look` on a second run without `--fresh` to see what was kept.
 
-The separate `--game-perks` check assumes games called `catch` and `snow`. Neither is in
-`data/yard_games.json`. It cannot verify the current Can Alley bonus.
+`--game-perks` tries two unlocks outside their games: the lucky hand on Tidewell (a throw beside the bin,
+with and without it) and snowballs on Rime. It writes its own list of won games, so leave it out of a run
+whose save `--game-look` reads afterwards.
