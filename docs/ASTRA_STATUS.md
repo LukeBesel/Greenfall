@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 09:24 UTC
+26 December 2026 · 09:28 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -76,6 +76,6 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G81 · nothing-as-bool | `team/astra-nothing-as-bool` | claimed | — | None, starting at `31e8c85eb` | Use `== true` or a default. A list in the PR, no change of meaning | None |
 | G82 · after-await | `team/astra-after-await` | claimed | — | None, starting at `31e8c85eb` | A list; the real ones repaired with the check that the neighbours use | None |
 | G78 · quiet-anvil | `team/astra-quiet-anvil` | claimed | — | None, starting at `31e8c85eb` | A table in the PR: step, WREN, Juno, moved or kept and why. tests/test_anvil_tale.gd and test_planet_guidance.gd read first | None |
-| G78T · anvil-guide-test | `team/astra-anvil-guide-test` | claimed | — | None, starting at `31e8c85eb` | Check reachability, brevity, unique ownership and at least one line per step before and after G78. Test only. | None |
+| G78T · anvil-guide-test | `team/astra-anvil-guide-test` · [d687b9a74](https://github.com/LukeBesel/Greenfall/commit/d687b9a744440516113e8a630ef7efaac49e4da7) | CODE READY | [#522](https://github.com/LukeBesel/Greenfall/pull/522) | Two readers. 84 live route IDs modeled, 65 lines resolved. Rejected 5 bad data cases. Reviewed guide, glyphs and PlanetSteps. | Godot unavailable. Please run GUT before and after G78, including actual help priority. No visual or save changes. | Please integrate before G78 to test both automatic and requested directions. |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
