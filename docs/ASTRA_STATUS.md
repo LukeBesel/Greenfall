@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 15:51 UTC
+26 December 2026 · 15:52 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -189,7 +189,7 @@ G181 covers both Parts balances on the survey and the flight card in #619. X07 i
 | G161 · papers-read | `team/astra-papers-read` | claimed | — | None, starting at `34a280147` | Same ids, same length or shorter | None |
 | G201 · rime-leads-early | `team/astra-rime-leads-early` · [a760f6878](https://github.com/LukeBesel/Greenfall/commit/a760f6878ce0501b2c8737a6d68550d9d85b02ef) | CODE READY | [#637](https://github.com/LukeBesel/Greenfall/pull/637) | Two readers. Matched all five finds, all 18 card windows in the 86-entry route, zero overlap with 40 trail steps, 66 translated catalogue strings. GUT checks added. | Import, GUT, visible card on High and Low, new save, load and flight back still need Godot. | G202 follows this reader. No step or departure condition added. |
 | G204 · anvil-between-bases | `team/astra-anvil-between-bases` · [5d9835555](https://github.com/LukeBesel/Greenfall/commit/5d98355550bfa98b67a5982885e224978512c1c5) | CODE READY | [#636](https://github.com/LukeBesel/Greenfall/pull/636) | Two readers checked 20 sites, 11 markers, six straight departures, 41 late spots, 14 carries and five outposts. Traced autoplay landing and timeout markers. | No runner. Confirm the actual trip IDs, any forced wake, manual reach and return sequence. No new timings. | Check the raw 229–276 minute interval before changing prices or adding work there. |
-| G205 · ochre-tidewell-between | `team/astra-ochre-tidewell-between` | claimed | — | None, starting at `7fd81460c` | By base, with what the card misses | None |
+| G205 · ochre-tidewell-between | `team/astra-ochre-tidewell-between` · [a4eba28a9](https://github.com/LukeBesel/Greenfall/commit/a4eba28a9f1022514d356eb4a62e080ce59d0841) | CODE READY | [#638](https://github.com/LukeBesel/Greenfall/pull/638) | Two readers. Matched 20 rows, 18 hub markers, 30 extras, six main keepsakes, five course definitions and departure thresholds. | Source check only. No new timings. Verify puzzle and bottle availability, save, return and skipped leads during live play. | Try OH-7, Slag Dunes and Corran Rig first. |
 | G206 · first-buy-planets | `team/astra-first-buy-planets` | claimed | — | None, starting at `34a280147` | Test per planet: with Baler, without, tower standing, every line once | None |
 | G207 · return-finds-verdance | `team/astra-return-finds-verdance` | claimed | — | None, starting at `2a07d36d5` | Old saves keep their ids and spots; does not count against 100% of a finished save; reachable at Lumi's height; the Museum has a free place | None |
 | G208 · return-finds-ochre-tidewell | `team/astra-return-finds-ochre-tidewell` | claimed | — | None, starting at `2a07d36d5` | As above | None |
