@@ -38,58 +38,58 @@ Seen while playing, for you to decide:
 | Damaged saves (files cut, emptied, missing) | **not tested.** The refused save was my test's fault, not the game's: it switched off the loading picture too early. Repaired, runs on `b1e8dd474` |
 | Ten quits in a row, two windows, a bale before the first save, cut saves by the new table, flight to Tidewell, frame rate | **not tested**, they run on `b1e8dd474` |
 
-**The big team, 25 December 16:45.** About 50 helpers work. Who does what: [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md).
+**The big team, 25 December 19:55.** About 35 helpers work. Who does what: [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md).
 
-**`40a4e7d58` in an exported Windows build: built, unpacked the same byte for byte, started without a script error.** That start took 135.7 s with one picture of 48.1 s, but 45 helpers worked beside it, so this says nothing about speed. The scripted tests of part "Second" run since 15:21; no result yet. By hand (30 minutes on Low, check 6, Town Dash, a storm on Ochre, the Borehole's map, bases on Ochre going up) as soon as the screen is unlocked. It has been locked since at least 14:32.
+**`40a4e7d58` by script on the exported Windows build, Low: saving and loading are fine, no crash so far.** Its series began at 15:21, so by your rule it is finished first; then `9ec6a87cb`, or whatever your list names by then, is built and tested. By hand: nothing yet, **the screen has been locked since at least 14:32.**
 
-**Your new target `bbb6f229f` is seen (15:39).** The scripted tests of `40a4e7d58` were already going (since 15:21), so by your rule they are finished first; `bbb6f229f`, or whatever this list names then, is built right after them. The first of them (saving, part a) stopped at our own limit of 120 s, because about 50 helpers left only 493 MB of memory; that was not the game. Limits are longer now, it runs again.
+| What (`40a4e7d58`) | Result |
+|---|---|
+| Ten times in a row save, quit, start, Continue | 10 of 10: same place, Parts, robots, upgrades; an eleventh start too |
+| A save of an older version opened in this one, twice | fine both times |
+| Save file cut in half; save and its backup cut in half; profile cut in half | 3 of 3: the newest whole copy is loaded, the message says how old it is, the damaged file is kept |
+| Save, backup and all four copies cut in half | the game says it could not read the save, opens the profiles page and changes no file |
+| Closing and forced ending at 13 moments (loading, workbench, bale, sled, robot, just after buying, Alt+F4, Task Manager, flight, film) | 13 of 13 load again. A normal close loses nothing; a forced end loses 3 to 7 seconds, 42 in one case, and what was bought in them |
+| Windows shuts down with the game open | loads again, but **closing still wrote no save**: 42 seconds of play and the last upgrade were gone |
+| Ended in the middle of saving, 20 times | 20 of 20 start with a whole save |
+| The save at Gantry Works that crashed `8d898c5f0` | 1 of 1 so far: open after 87 s, still running a minute later, closed normally |
+| Two windows of the game on one save; a bale before the first save | **not tested**: my own script failed while copying (path too long). Repaired, runs again |
+| 27 kinds of damage by table | 25 as the table expects; in the other two the game now loads a copy from its history where my old table expected "nothing to load". That is better, my table is out of date |
+| Flight to Tidewell, two more loads at Gantry Works, frame rate | not run yet |
 
-**First results of the shared test runs, on `985cdf24c` (still going):** `base-wake` is not ready: in the test nothing wakes at North Quay, Thaw Springs, Derrick Nine, Lantern Lake, Coilworks and Tallstack, and one thing of Ochre is missing after a load. `test_far_yard`, `test_a_paid_sled_post_stays_when_a_later_level_leaves_no_room` fails too; whether `team/update-one` has that fault itself is being checked.
+Times are not a measure of speed: many helpers worked beside it.
 
-**The charger is the biggest brake today.** Its plug loses contact several times a minute; each time the laptop drops towards sleep. From about 15:43 to 16:43 it slept, and nothing moved. Since 16:44 the app holds it awake. 56 % at 16:43. Somebody has to look at the plug; below 12 % nothing heavy starts here.
+**Ready to merge** (reviewed, tests passed on `6f32fbec2`, nobody has seen them drawn): `anvil-small` `6a6900879`, `tale-verdance` `127c4e338`, `fun-anvil` `a8c6edfba`, and `clean-marks`, `fun-tidewell` (newest commit of each branch). `docs-tidy` holds only papers; it clashes in `docs/ADJUSTING.md` and is being fitted.
 
-**For Lucas, before a release** (from `team/playtest-asset-sources` `0371e9804`, every one of the game's 1,827 files now has a line in `docs/ASSET_SOURCES.md`): seven Suno songs are for personal use only (known). New: Rime's `wind.ogg` and `tread.ogg` (Freesound 117136 and 842553) have no known maker or licence; somebody must read both pages.
+**Tests of what you merged today, on `6f32fbec2`, all passed:** tale-ochre (260), next-step (193), fun-verdance (90), bugs-rime-rest (73), bugs-ochre (56), bugs-late (35), bugs-tidewell-two (19). **Two real failures in `road-folk`, which is merged too:** `test_road_lifts` ("a road runs over its hex", Ochre) and `test_planet_files` (`road_folk.json` is not in the list of known files). Whether your later commits repaired them is being checked; else a repair comes on top.
+
+**Failed, sent back:**
+
+| Branch | What failed | State |
+|---|---|---|
+| `base-wake` | nothing wakes at North Quay, Thaw Springs, Derrick Nine, Lantern Lake, Coilworks, Tallstack; one thing of Ochre missing after a load; a paid Sled Post lost (its own fault: without the branch this test passes) | being repaired |
+| `yard-decor` `4b64385e2` | Lumi's nose went into the heron | repaired with four more faults, tests asked again |
+| `wip-rest` `ffa6635ed` | asking whether the rocket is built wrote an empty record into the save (`systems/camp/yard_builds.gd:48`) | repaired, tests asked again |
+| `tidewell-chess` `a12e9c006` | "flown to site 3": the test looked too early, see below | test repaired, asked again |
+| `achievements` | one picture is missing in the codex | being repaired |
+| `tests-anvil`, `tests-rime` | turf pieces keep a mesh; solids with nothing below them at Rime's further bases | being looked at: game or test |
+
+**New by reading or from logs, for you to decide:**
+- `planet/orbit/hub_frame.gd:126`: whoever flies on soon after a load or a landing stands at the new base while the game takes the old one as current for some seconds (seen in a test log at Tidewell; `hub_purpose.gd:142` sets it back). The new base's outposts and finds come late. It puts itself right. Left alone, because all planets share the file.
+- `story/objectives.gd:905` overwrites a goal's `desc`, so Tidewell's cleaning goals never show their own line. `goals-tidewell` checks it.
+
+**The charger:** its plug loses contact all the time; the battery stays near 40 %. From about 15:43 to 16:43 the laptop slept and nothing moved; since then the app holds it awake. Somebody has to look at the plug; below 12 % nothing heavy starts here.
+
+**For Lucas, before a release** (every one of the game's 1,827 files had a line in `docs/ASSET_SOURCES.md` this afternoon, branch `asset-sources`): seven Suno songs are for personal use only (known). New: Rime's `wind.ogg` and `tread.ogg` (Freesound 117136 and 842553) have no known maker or licence; somebody must read both pages.
 
 **For the lead, in files that are yours** (read, not run):
 - `story/objectives.gd` `_catch_up`, `_fold_front`, `_chapter_turn`: Ochre's story lines never come twice or in the wrong order, but some are skipped for good, in old saves past 60 % and in new games when crews clean while Lumi is away. Cure: keep the owed pages and tell them in order.
 - `story/objectives.gd:2119`: if level 4 is bought before base 4 wakes, "Four bases are awake" follows directly after the waking notice.
 
-**Handed in since 14:50. Every one waits for its test run; most were never loaded in Godot yet:**
-
-| Branch | What a player gets | State |
-|---|---|---|
-| `bugs-ochre` `7b58e24e4` | four repairs, the worst: Ochre's last scene could start under Juno's Robots page and give camera and controls back at the wrong moment | in review |
-| `bugs-tidewell-two` `28ac44037` | a letter no longer opens on top of the map on the storm beach | in review |
-| `bugs-rime-rest` `64bdaca6d` | three more repairs in Rime's tales, the worst: her note could not be read after the shelter film and the open door stayed solid | in review |
-| `bugs-late` `5f63196d4` | no more fall of 5 m through the Bath House's high terrace; the Long Slide's hoops are the right way out | reviewed; clashes in one test file, being repaired |
-| `next-step` `3350c1002` | on top of the merged part: long jobs no longer run under the goal card at text size 130 % | reviewed |
-| `tidewell-chess` `c2c3740eb` | on top of the merged part: a bale beside a bottle no longer takes E | reviewed |
-| `tale-verdance` `1529a908b` | small sentences on Verdance put right | reviewed |
-| `anvil-small` `3fef7600c` | works clock, wake shows, toys at the big machines, tally sheets, robot of the shift | reviewed, seven faults repaired |
-| `anvil-animals` `924159559` | goats, jackdaws, kestrels, hares, bats, toads and moths; five of the seven are still silent | reviewed; clashes with your new animal bodies, being fitted |
-| `achievements` `559f9ad65` | twelve new ones for planets 2 to 5, in the game only, because Steam's 100 places are full; Naturalist and Wildlife Photographer now count every planet | in review |
-| `yard-decor` `78b5cec2e` | eight things to build in the yard from scrap | in review |
-| `base-lines` `a08f17785` | 111 new lines of Juno at the bases of Ochre, Tidewell and Anvil | in review |
-
-**Handed in from 15:25 to 16:45** (all by reading; no test result yet):
-
-| Branch | What a player gets | State |
-|---|---|---|
-| `bugs-anvil` `c42531d77` | eight repairs with Engine Nine and the home light, the worst: after a load Lumi was pulled up to 900 m back to the yard; the last film could run unseen behind the map | in review, with one open point: an engine left far away during a delivery never comes round |
-| `night-shift` `f2deb8c12` | Anvil's chapter "Night shift", seven steps before base 5, 114 texts in six languages | in review; old saves are looked at first |
-| `ochre-treasures` `5a41b6b74` | one more find at each of Ochre's eight bases | in review; `tidewell-treasures` uses the same three shared files |
-| `road-folk` `cb576a314` | eight friends waiting along the roads of Ochre, Tidewell, Rime and Anvil | in review |
-| `visions-ochre` `13680e28a`, `visions-tidewell` `e6e75935b`, `visions-anvil` `fc7520fc0` | two new short films on old TVs on each planet | in review; Rime's two are being written |
-| `fun-verdance` `14adebe61` | Bellford's town clock after the ending | reviewed, seven faults repaired |
-| `look-tidewell` `d2fe5287c`, `fun-tidewell` `ca9373275` | piers, foam and lamps by the sea; the harbour band no longer starts over a film or race (on top of the merged part) | reviewed |
-| `ochre-finds` `9c260298b`, `tale-tidewell` `9fb521627`, `tale-anvil` `e62e6b738` | small things on top of the merged parts; the corrected translations need the word script | reviewed |
-
-`ship-paints` (merged) was read to the end: no real fault. Two small wishes: `systems/ship_style.gd:105` "Every planet has a color of its own" is not true for Verdance; Spanish, French and Portuguese write the Locker in lower case in the radio line.
+**Handed in, waiting for review or tests:** `night-shift` `f2deb8c12` (Anvil's chapter "Night shift", seven steps before base 5; old saves are looked at first), `marks-rime` `bd1051fea` (17 lasting marks from 1 % to 100 % with one small story, the Kettle Cup), `base-lines` `a08f17785` (111 lines of Juno), `tale-tidewell` `9fb521627`, `tale-anvil` `e62e6b738`, `asset-sources` `0371e9804`. The reviews of the merged visions, treasures and repairs go on; what they find comes on top.
 
 **Being looked at:** a reviewer counted 60 of WREN's 71 lines on Tidewell's route that seem never to be heard (`"radio": true` is missing). Job `wren-heard` checks it on all five planets.
 
-**A small thing in `team/update-one`:** 37 of 2,705 `.uid` files hold a number too large for 63 bits (for example `planet/planets/anvil/anvil_heat.gd.uid`). Nothing should break by it, but the editor may write them anew.
-Started: A12 and A13 (Tidewell's favours and drifting things), A17 (Anvil's second five systems). For A9: Anvil's 19 landmarks have a wake show of their own in `anvil-small`, so `base-wake` must leave them out.
+**Small things:** 37 of 2,705 `.uid` files hold a number too large for 63 bits (for example `planet/planets/anvil/anvil_heat.gd.uid`); nothing should break by it. `systems/ship_style.gd:105` "Every planet has a color of its own" is not true for Verdance; Spanish, French and Portuguese write the Locker in lower case in the radio line.
 **`2c7914e1d` in an exported Windows build: built and started without a fault, then replaced by `40a4e7d58`.** No verdict: only about three minutes of play.
 - First start with an empty user folder: ready after 62.7 s in the start check, title after 67.9 s by hand. The window was there after 5.4 s. What it shows before the loading picture: not measured, the screen was locked. The graphics driver kept its own cache.
 - New game: film after about a minute of loading. Radio, music screen, workbench, first trash, full chest: all as they should be. Quit from the pause menu went to the title, and CONTINUE was there; not pressed yet. Low was chosen by the game.
