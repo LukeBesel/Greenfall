@@ -16,7 +16,6 @@ class Survey extends OrbitSites:
 class Yard extends Node3D:
 	var wren: Wren
 	var patch: Patch
-	var hud: HUD
 	var orbit: SliceOrbit
 	var objectives: Objectives
 	var goals: Goals
@@ -63,7 +62,6 @@ func _mount(share: float) -> void:
 	_heard.clear()
 	_yard = Yard.new()
 	add_child(_yard)
-	_yard.hud = autofree(HUD.new())
 	_yard.orbit = autofree(SliceOrbit.new())
 	_yard.orbit.w = _yard
 	_survey = autofree(Survey.new())
