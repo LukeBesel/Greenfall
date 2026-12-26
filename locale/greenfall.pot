@@ -10324,35 +10324,35 @@ msgstr ""
 msgid "Every plinth is full. The Museum is complete."
 msgstr ""
 
-#: systems/museum_guide.gd:23
+#: systems/museum_guide.gd:24
 msgid "There is room for a museum by the pad, Lumi."
 msgstr ""
 
-#: systems/museum_guide.gd:23
+#: systems/museum_guide.gd:24
 msgid "Somewhere for all the things you kept."
 msgstr ""
 
-#: systems/museum_guide.gd:24
+#: systems/museum_guide.gd:25
 msgid "Build the Museum"
 msgstr ""
 
-#: systems/museum_guide.gd:25
+#: systems/museum_guide.gd:26
 msgid "A place for everything Lumi found on this planet."
 msgstr ""
 
-#: systems/museum_guide.gd:26
+#: systems/museum_guide.gd:27
 msgid "There is room for all of it here, Lumi."
 msgstr ""
 
-#: systems/museum_guide.gd:26
+#: systems/museum_guide.gd:27
 msgid "All five worlds, under one roof."
 msgstr ""
 
-#: systems/museum_guide.gd:27
+#: systems/museum_guide.gd:28
 msgid "Room for everything Lumi found on all five planets."
 msgstr ""
 
-#: systems/museum_guide.gd:28
+#: systems/museum_guide.gd:29
 msgid "%s can have a museum of its own now, at its home base."
 msgstr ""
 

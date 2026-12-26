@@ -10749,35 +10749,35 @@ msgstr "Tudo o que Lumi encontrou em %s já está no Museu."
 msgid "Every plinth is full. The Museum is complete."
 msgstr "Todos os pedestais estão ocupados. O Museu está completo."
 
-#: systems/museum_guide.gd:23
+#: systems/museum_guide.gd:24
 msgid "There is room for a museum by the pad, Lumi."
 msgstr "Há espaço para um museu perto da plataforma, Lumi."
 
-#: systems/museum_guide.gd:23
+#: systems/museum_guide.gd:24
 msgid "Somewhere for all the things you kept."
 msgstr "Um lugar para tudo o que você guardou."
 
-#: systems/museum_guide.gd:24
+#: systems/museum_guide.gd:25
 msgid "Build the Museum"
 msgstr "Construa o Museu"
 
-#: systems/museum_guide.gd:25
+#: systems/museum_guide.gd:26
 msgid "A place for everything Lumi found on this planet."
 msgstr "Um lugar para o que Lumi encontrou neste planeta."
 
-#: systems/museum_guide.gd:26
+#: systems/museum_guide.gd:27
 msgid "There is room for all of it here, Lumi."
 msgstr "Aqui há espaço para tudo, Lumi."
 
-#: systems/museum_guide.gd:26
+#: systems/museum_guide.gd:27
 msgid "All five worlds, under one roof."
 msgstr "Os cinco mundos, sob o mesmo teto."
 
-#: systems/museum_guide.gd:27
+#: systems/museum_guide.gd:28
 msgid "Room for everything Lumi found on all five planets."
 msgstr "Espaço para tudo o que Lumi encontrou nos cinco planetas."
 
-#: systems/museum_guide.gd:28
+#: systems/museum_guide.gd:29
 msgid "%s can have a museum of its own now, at its home base."
 msgstr "%s já pode ter seu próprio museu, na base principal."
 

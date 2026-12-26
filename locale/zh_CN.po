@@ -10726,35 +10726,35 @@ msgstr "在 %s 找到的一切，都进了博物馆。"
 msgid "Every plinth is full. The Museum is complete."
 msgstr "所有展台都已摆满。博物馆完成了。"
 
-#: systems/museum_guide.gd:23
+#: systems/museum_guide.gd:24
 msgid "There is room for a museum by the pad, Lumi."
 msgstr "停机坪旁边有地方建一座博物馆，Lumi。"
 
-#: systems/museum_guide.gd:23
+#: systems/museum_guide.gd:24
 msgid "Somewhere for all the things you kept."
 msgstr "给你收着的那些东西安个家。"
 
-#: systems/museum_guide.gd:24
+#: systems/museum_guide.gd:25
 msgid "Build the Museum"
 msgstr "建造博物馆"
 
-#: systems/museum_guide.gd:25
+#: systems/museum_guide.gd:26
 msgid "A place for everything Lumi found on this planet."
 msgstr "安放 Lumi 在这颗星球上找到的一切。"
 
-#: systems/museum_guide.gd:26
+#: systems/museum_guide.gd:27
 msgid "There is room for all of it here, Lumi."
 msgstr "这里放得下所有的东西，Lumi。"
 
-#: systems/museum_guide.gd:26
+#: systems/museum_guide.gd:27
 msgid "All five worlds, under one roof."
 msgstr "五个世界，都在同一片屋顶下。"
 
-#: systems/museum_guide.gd:27
+#: systems/museum_guide.gd:28
 msgid "Room for everything Lumi found on all five planets."
 msgstr "放得下 Lumi 在五颗星球上找到的一切。"
 
-#: systems/museum_guide.gd:28
+#: systems/museum_guide.gd:29
 msgid "%s can have a museum of its own now, at its home base."
 msgstr "%s 现在可以在主基地建一座自己的博物馆了。"
 

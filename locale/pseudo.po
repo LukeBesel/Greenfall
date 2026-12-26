@@ -10746,35 +10746,35 @@ msgstr "[Évéŕý ƒîñð ƒŕôm %s îš îñ ţĥé Mûšéûm. ~~~~~~~~~~]"
 msgid "Every plinth is full. The Museum is complete."
 msgstr "[Évéŕý þļîñţĥ îš ƒûļļ. Ţĥé Mûšéûm îš çômþļéţé. ~~~~~~~~~~~~~]"
 
-#: systems/museum_guide.gd:23
+#: systems/museum_guide.gd:24
 msgid "There is room for a museum by the pad, Lumi."
 msgstr "[Ţĥéŕé îš ŕôôm ƒôŕ à mûšéûm bý ţĥé þàð, Ļûmî. ~~~~~~~~~~~~]"
 
-#: systems/museum_guide.gd:23
+#: systems/museum_guide.gd:24
 msgid "Somewhere for all the things you kept."
 msgstr "[Šôméŵĥéŕé ƒôŕ àļļ ţĥé ţĥîñĝš ýôû ķéþţ. ~~~~~~~~~~]"
 
-#: systems/museum_guide.gd:24
+#: systems/museum_guide.gd:25
 msgid "Build the Museum"
 msgstr "[Bûîļð ţĥé Mûšéûm ~~~]"
 
-#: systems/museum_guide.gd:25
+#: systems/museum_guide.gd:26
 msgid "A place for everything Lumi found on this planet."
 msgstr "[À þļàçé ƒôŕ évéŕýţĥîñĝ Ļûmî ƒôûñð ôñ ţĥîš þļàñéţ. ~~~~~~~~~~~~~~]"
 
-#: systems/museum_guide.gd:26
+#: systems/museum_guide.gd:27
 msgid "There is room for all of it here, Lumi."
 msgstr "[Ţĥéŕé îš ŕôôm ƒôŕ àļļ ôƒ îţ ĥéŕé, Ļûmî. ~~~~~~~~~~~]"
 
-#: systems/museum_guide.gd:26
+#: systems/museum_guide.gd:27
 msgid "All five worlds, under one roof."
 msgstr "[Àļļ ƒîvé ŵôŕļðš, ûñðéŕ ôñé ŕôôƒ. ~~~~~~~~]"
 
-#: systems/museum_guide.gd:27
+#: systems/museum_guide.gd:28
 msgid "Room for everything Lumi found on all five planets."
 msgstr "[Ŕôôm ƒôŕ évéŕýţĥîñĝ Ļûmî ƒôûñð ôñ àļļ ƒîvé þļàñéţš. ~~~~~~~~~~~~~~~]"
 
-#: systems/museum_guide.gd:28
+#: systems/museum_guide.gd:29
 msgid "%s can have a museum of its own now, at its home base."
 msgstr "[%s çàñ ĥàvé à mûšéûm ôƒ îţš ôŵñ ñôŵ, àţ îţš ĥômé bàšé. ~~~~~~~~~~~~~~~~]"
 
