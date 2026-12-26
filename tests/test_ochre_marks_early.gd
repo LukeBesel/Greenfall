@@ -174,6 +174,17 @@ func test_the_ball_starts_and_ends_where_it_should() -> void:
 			assert_gt((gd.call("arc", a, b, k / 50.0, high) as Vector3).y, rest.y - 0.02, "never into the ground")
 
 
+func test_the_hands_of_the_dial_follow_the_suns() -> void:
+	var gd := load(DIR + "two_lunches.gd") as GDScript
+	var hand := Node3D.new()
+	autofree(hand)
+	gd.call("set_hand", hand, Vector3(0, -0.5, 0.5))
+	assert_false(hand.visible, "no shadow at night")
+	gd.call("set_hand", hand, Vector3(-1, 1, 0).normalized())
+	assert_true(hand.visible)
+	assert_almost_eq(hand.basis.z.normalized(), Vector3(1, 0, 0), Vector3.ONE * 0.01, "it points away from the sun")
+
+
 func test_duck_appears_at_the_whistle_without_a_reload() -> void:
 	var whistle := load(DIR + "duck_whistle.gd") as GDScript
 	var model: Node3D = whistle.call("model", false)

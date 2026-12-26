@@ -42,7 +42,7 @@ func tend(_lumi: Vector3) -> void:
 
 ## The roof and the ball use the same frame. The ball starts between the raised seams.
 static func roof_ball(k: float) -> Vector3:
-	return P.at(ROOF, Vector3(PITCH, 0, 0)) * Vector3(0.975, BALL_R + 0.03, 1.0 - RUN_M * (1.0 - k * k))
+	return P.at(ROOF, Vector3(PITCH, 0, 0)) * Vector3(0.8125, BALL_R + 0.03, 1.0 - RUN_M * (1.0 - k * k))
 
 
 func play() -> void:
