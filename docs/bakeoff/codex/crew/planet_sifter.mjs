@@ -8,9 +8,9 @@ function wheel(m){
   const profile=m.choose([[-106,177],[106,177]],
     [[-104,145],[-70,180],[70,180],[104,145],[106,81]],
     [[-94,119],[-82,159],[-59,174],[53,174],[91,156],[108,107],[108,77],[88,74]]);
-  m.turn([0,0,0],profile,m.choose(7,8,14),"tyre",axle,m.choose("tyre","hub","brushed"));
+  m.turn([0,0,0],profile,m.choose(7,8,12),"tyre",axle,m.choose("tyre","hub","brushed"));
   if(!m.near)return;
-  m.hub([99,0,0],72,12);
+  m.hub([99,0,0],72,10);
   m.turn([108,0,0],[[-7,27],[8,28],[14,22]],8,["slate","zinc"],axle,"brass");
   // Sand escapes to the outside between low lugs.
   for(let i=0;i<12;i++)m.at([0,0,0],[30*i],()=>{
@@ -134,7 +134,7 @@ const steel="slate:151b20",sand="brass:d96508",bone="white:fff0c5";
 function hoop(m,z,colour){
   const profile=m.near?[[-16,221],[-16,241],[-11,250],[11,250],[16,241],[16,221],[-16,221]]:
     [[-16,225],[-16,249],[16,249],[16,225]];
-  m.turn([0,0,z],profile,m.near?16:8,colour,shaft,false);
+  m.turn([0,0,z],profile,m.near?14:8,colour,shaft,false);
 }
 function cage(m){
   if(m.far){
@@ -146,7 +146,7 @@ function cage(m){
     const marked=i%(m.near?3:2)===0;
     m.box([227,0,0],[17,marked?49:26,544],marked?sand:steel);
     if(marked)m.box([237,0,162],[8,49,67],bone);
-    if(m.near)for(const z of [-269,269])m.drum([249,0,z],11,11,6,bone,axle);
+    if(m.near)m.drum([249,0,269],11,11,6,bone,axle);
   });
   for(let i=0;i<3;i++)m.at([0,0,0],[0,0,30+i*120],()=>{
     m.beam([0,0,270],[222,0,270],19,26,steel);
