@@ -5431,133 +5431,133 @@ msgstr ""
 msgid "New Lumi design: %s"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:299 story/objectives.gd:1909 ui/bench_tiers.gd:115
+#: planet/sites/hub_purpose.gd:303 story/objectives.gd:1909 ui/bench_tiers.gd:115
 msgid "Clean %d hex first."
 msgid_plural "Clean %d hexes first."
 msgstr[0] ""
 msgstr[1] ""
 
-#: planet/sites/hub_purpose.gd:302
+#: planet/sites/hub_purpose.gd:306
 msgid "Clean hexes here to wake the %s: %d / %d"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:304
+#: planet/sites/hub_purpose.gd:308
 msgid "Repair an outpost here: %d / %d"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:307
+#: planet/sites/hub_purpose.gd:311
 msgid "Build the trash bin on the marked spot."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:308
+#: planet/sites/hub_purpose.gd:312
 msgid "Build on the marked spot: %s (%s)"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:311
+#: planet/sites/hub_purpose.gd:315
 msgid "Build a %s at the Bot Bay"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:313 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:431
+#: planet/sites/hub_purpose.gd:317 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:431
 #: ui/extras_panel.gd:458 ui/locker_panel.gd:310
 msgid "Build a robot at the Bot Bay"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:314
+#: planet/sites/hub_purpose.gd:318
 msgid "Build robots at the Bot Bay: %d / %d"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:319
+#: planet/sites/hub_purpose.gd:323
 msgid "Upgrade the rocket, then wake the %s"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:320 systems/homeward.gd:368
+#: planet/sites/hub_purpose.gd:324 systems/homeward.gd:368
 msgid "Wake the %s (%s)"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:371 tools/ui_audit_run.gd:1195
+#: planet/sites/hub_purpose.gd:375 tools/ui_audit_run.gd:1195
 msgid "E   Wake the %s  (%s)"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:372
+#: planet/sites/hub_purpose.gd:376
 msgid "%s: asleep. %s"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:377
+#: planet/sites/hub_purpose.gd:381
 msgid "The rocket can supply only %d bases. Upgrade it at the workbench."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:393
+#: planet/sites/hub_purpose.gd:397
 msgid "Waking the %s needs %s."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:421
+#: planet/sites/hub_purpose.gd:426
 msgid "%s is awake. %s keeps cleaning after you leave."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:462
+#: planet/sites/hub_purpose.gd:469
 msgid "%s grows: level %d."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:527
+#: planet/sites/hub_purpose.gd:534
 msgid "Cleans by itself · %.1f hexes/min"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:530
+#: planet/sites/hub_purpose.gd:537
 msgid "%s · about %.1f hexes/min total"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:535
+#: planet/sites/hub_purpose.gd:542
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] ""
 msgstr[1] ""
 
-#: planet/sites/hub_purpose.gd:560
+#: planet/sites/hub_purpose.gd:567
 msgid "Home: %s%% clean"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:562
+#: planet/sites/hub_purpose.gd:569
 msgid "Awake: %s%% clean"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:564 ui/rocket_picker.gd:222
+#: planet/sites/hub_purpose.gd:571 ui/rocket_picker.gd:222
 msgid "New"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:567
+#: planet/sites/hub_purpose.gd:574
 msgid "Asleep: %d of %d hexes clean"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:588 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
+#: planet/sites/hub_purpose.gd:595 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
 #: ui/globe_view.gd:896 ui/goals_page.gd:485 ui/system_map.gd:943
 msgid "%d of %d bases clean"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:591
+#: planet/sites/hub_purpose.gd:598
 msgid "%s   BASES %d/%d"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:593 ui/hud.gd:657
+#: planet/sites/hub_purpose.gd:600 ui/hud.gd:657
 msgid "%s   %s%% CLEAN"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:732
+#: planet/sites/hub_purpose.gd:739
 msgid "This base is awake. Next: fly to %s."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:739 tools/ui_audit_run.gd:938
+#: planet/sites/hub_purpose.gd:746 tools/ui_audit_run.gd:938
 msgid "All %d bases are awake. Build the drive at the rocket."
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:1149
+#: planet/sites/hub_purpose.gd:1156
 msgid "100% restored"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:1156
+#: planet/sites/hub_purpose.gd:1163
 msgid "%s · Base areas · %s%% clean"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:1166
+#: planet/sites/hub_purpose.gd:1173
 msgid "%s  ·  the %s"
 msgstr ""
 
@@ -5611,6 +5611,22 @@ msgstr ""
 
 #: planet/sites/sphere_water.gd:528
 msgid "Lumi, I can see the bottom of the lake. Something is moving down there."
+msgstr ""
+
+#: planet/sites/wake/act_radio.gd:28
+msgid "...tomorrow dry, the day after dry, and that is the end of the weather."
+msgstr ""
+
+#: planet/sites/wake/act_radio.gd:29
+msgid "...would the owner of a small grey dog please come to the gate. He has opened it."
+msgstr ""
+
+#: planet/sites/wake/act_radio.gd:30
+msgid "...the four o'clock is late. The three o'clock is also late. Please share the bench."
+msgstr ""
+
+#: planet/sites/wake/act_radio.gd:31
+msgid "...light wind, some cloud, and one lost umbrella, last seen heading east."
 msgstr ""
 
 #: planet/weather/storm_sign.gd:39
