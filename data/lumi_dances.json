@@ -1,5 +1,5 @@
 {
- "_doc": "How Lumi dances when nobody touches anything and a song is really playing (player/lumi_dance.gd; the steps are in player/lumi_moves.gd). A NEW SONG IS ONE LINE in \"songs\": its id and a style. Without a line its tempo picks the style (by_tempo). beat: second of the recording where a bar begins (0.1 if left out). bpm: only when the recording is not exactly the tempo in songs.json. every16: for a band that speeds up and slows down, the second of every 16th beat. python3 tools/song_beats.py FILE TEMPO works all of it out.",
+ "_doc": "How Lumi dances when left alone with a song. See player/lumi_dance.gd and player/lumi_moves.gd. Give each Tunes.songs() id one line in \"songs\", including files dropped into a song folder. Use the title, artist, home planet and tempo to choose a style. Without a line, by_tempo picks a temporary style. Run tests/test_dance_songs.gd to find gaps. Set beat to the second where a bar begins (default 0.1). Set bpm only if the recording differs from songs.json. For a changing tempo, every16 gives the time in seconds of every 16th beat. See python3 tools/song_beats.py FILE TEMPO.",
  "after_s": 14.0,
  "_doc_after": "Seconds without any key, mouse or stick before he starts. Then he nods along for one phrase first.",
  "turn_deg": 24.0,
