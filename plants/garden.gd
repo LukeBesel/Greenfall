@@ -106,6 +106,7 @@ func add_hex(hid: int) -> void:
 	late_hexes.append(hid)
 	var first: int = slot_pos.size()
 	_make_slots(hid)
+	_watch_slots()
 	for i: int in range(first, slot_pos.size()):  # [deck] grow the chunk capacity for the new slots
 		var ck: Vector2i = _chunk_of(i)
 		_chunk_cap[ck] = int(_chunk_cap.get(ck, 0)) + 1
@@ -151,6 +152,7 @@ func ensure_hex(hid: int) -> void:
 				_update_inst(sl)
 		_saved_cells.erase(hid)
 		_recount(hid)
+	_watch_slots()
 
 
 func _make_slots(hid: int) -> void:
@@ -254,7 +256,7 @@ func sow_auto(hid: int, max_fill: float) -> bool:
 				_open_soil.erase(hid)  # retry a temporary refusal
 		return false
 	var slot: int = free[randi() % free.size()]
-	slot_species[slot] = _pick_species(slot)
+	_seed_slot(slot)
 	slot_stage[slot] = 0
 	slot_progress[slot] = 0.0
 	slot_water[slot] = AUTO_WATER
@@ -283,7 +285,7 @@ func tend_sow(hid: int, fill: float) -> int:
 		var at: int = randi() % free.size()
 		var slot: int = free[at]
 		free.remove_at(at)
-		slot_species[slot] = _pick_species(slot)
+		_seed_slot(slot)
 		slot_stage[slot] = 1
 		slot_progress[slot] = 0.0
 		slot_water[slot] = AUTO_WATER
@@ -370,6 +372,20 @@ func _index_turns(ids: Array, levels: Dictionary) -> void:
 			_awake.append(i)
 
 
+## Each new cell or bed appends a contiguous run. Once a cell can rest,
+## keep those additions and our own writes out of the pick search.
+func _watch_slots() -> void:
+	if not _plants.is_empty():
+		for s: int in range(_plants.size(), slot_species.size()):
+			_plants.append(slot_species[s])
+
+
+func _seed_slot(slot: int) -> void:
+	slot_species[slot] = _pick_species(slot)
+	if not _plants.is_empty():
+		_plants[slot] = slot_species[slot]
+
+
 func _rest(h: int, on: bool) -> void:
 	if bool(_full.get(h, false)) == on:
 		return
@@ -382,8 +398,10 @@ func _rest(h: int, on: bool) -> void:
 			_hubs = field.hex_hub.duplicate()
 			_water = field.hex_water.duplicate()
 		# Record even cells settled by the crew or loaded between two passes.
-		if slot_species.size() > _plants.size():
-			_plants.append_array(slot_species.slice(_plants.size()))
+		if _plants.is_empty():
+			_plants = slot_species.duplicate()
+		elif _plants.size() < slot_species.size():
+			_watch_slots()
 		for s: int in hex_slots[h]:
 			if _plants[s] != slot_species[s]:
 				_plants[s] = slot_species[s]
@@ -431,20 +449,34 @@ func _changes(field: SphereField) -> void:
 	if _water != field.hex_water:
 		_changed_ground(field, _water, field.hex_water)
 		_water = field.hex_water.duplicate()
-	# A picker can leave an empty slot in the packed column directly.
-	# Planting and tending already go through _recount.
-	if not _plants.is_empty() and _plants != slot_species:
-		var old_size := mini(_plants.size(), slot_species.size())
-		for a: int in range(0, old_size, 512):
-			var b := mini(a + 512, old_size)
+	# No cell to wake before the first one rests. An ordinary planting or
+	# a new run of slots already matches the mirror in the native check.
+	if not _full.is_empty() and _plants != slot_species:
+		_find_picks()
+
+
+## A direct column edit can leave an empty slot without calling _recount.
+## Narrow the search to changed pages, then changed blocks within each.
+func _find_picks() -> void:
+	var count := mini(_plants.size(), slot_species.size())
+	for first: int in range(0, count, 16384):
+		var stop := mini(first + 16384, count)
+		if _plants.slice(first, stop) == slot_species.slice(first, stop):
+			continue
+		for a: int in range(first, stop, 512):
+			var b := mini(a + 512, stop)
 			if _plants.slice(a, b) == slot_species.slice(a, b):
 				continue
 			for s: int in range(a, b):
-				if _plants[s] >= 0 and slot_species[s] < 0 and _full.has(slot_hex[s]):
-					var h := slot_hex[s]
+				if _plants[s] == slot_species[s]:
+					continue
+				_plants[s] = slot_species[s]
+				var h := slot_hex[s]
+				if slot_species[s] < 0 and _full.has(h) and not bed_slots.has(s):
 					_soil_counts.erase(h)
 					_open_soil.erase(h)
 					_recount(h)
+	if _plants.size() != slot_species.size():
 		_plants = slot_species.duplicate()
 
 
@@ -459,20 +491,23 @@ func _sow_range(ids: Array, lo: int, hi: int, dt: float, hl: HexLevels) -> void:
 		return
 	_index_turns(ids, hl.levels)
 	_changes(field)
-	var batch: Array = []
-	var gaps := PackedInt32Array()
 	var cursor := lo
-	for i: int in range(_awake.bsearch(lo), _awake.bsearch(hi)):
-		var turn := _awake[i]
-		var h := int(ids[turn])
-		if hl.levels.has(h):
-			gaps.append(turn - cursor)
-			batch.append(h)
-			cursor = turn + 1
-		else:
-			cursor += 1  # an untracked ID from a save never had a roll
-	if not batch.is_empty():
-		_sow_batch(batch, dt, gaps)
+	var begin := _awake.bsearch(lo)
+	var end := _awake.bsearch(hi)
+	if begin < end:
+		var batch: Array = []
+		var gaps := PackedInt32Array()
+		for i: int in range(begin, end):
+			var turn := _awake[i]
+			var h := int(ids[turn])
+			if hl.levels.has(h):
+				gaps.append(turn - cursor)
+				batch.append(h)
+				cursor = turn + 1
+			else:
+				cursor += 1  # an untracked ID from a save never had a roll
+		if not batch.is_empty():
+			_sow_batch(batch, dt, gaps)
 	for _unused: int in hi - cursor:
 		randf()
 
@@ -593,7 +628,7 @@ func plant(slot: int) -> bool:
 	if slot < 0 or slot_species[slot] >= 0 or not GameState.can_afford("seeds", BigNum.from_float(1.0)):
 		return false
 	GameState.spend("seeds", BigNum.from_float(1.0))
-	slot_species[slot] = _pick_species(slot)
+	_seed_slot(slot)
 	_soil_counts.erase(slot_hex[slot])
 	_open_soil.erase(slot_hex[slot])
 	slot_stage[slot] = 0
@@ -1257,6 +1292,7 @@ func add_bed(points: PackedVector3Array) -> PackedInt32Array:
 				slot_species[s] = -1
 			if slot_species[s] >= 0:
 				_update_inst(s)
+	_watch_slots()
 	return ids
 
 

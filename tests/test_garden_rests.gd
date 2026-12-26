@@ -6,6 +6,7 @@ extends GutTest
 class Probe extends Garden:
 	var visited: Array = []
 	var surveys := 0
+	var searches := 0
 	var blocked := false
 
 	func _make_slots(hid: int) -> void:
@@ -30,6 +31,10 @@ class Probe extends Garden:
 
 	func plantable(s: int) -> bool:
 		return not blocked and super(s)
+
+	func _find_picks() -> void:
+		searches += 1
+		super()
 
 	func _sow_batch(ids: Array, dt: float, gaps: PackedInt32Array = PackedInt32Array()) -> void:
 		visited.append_array(ids)
@@ -179,6 +184,29 @@ func test_picking_a_plant_resumes_that_cell_at_the_next_roll() -> void:
 	assert_eq(g.planted_slots().size(), 27)
 	assert_eq(GameState.stats.get("plants_sprouted", 0.0), 1.0)
 	assert_true(g._growing.has(1))
+
+
+func test_only_direct_edits_search_the_existing_plants() -> void:
+	var g := _yard(320).garden
+	_fill(g, 0)
+	g._auto_step(500.0)  # append and sow the next 319 cells
+	assert_eq(g._plants, g.slot_species)
+	g._auto_step(500.0)  # sow into existing slots
+	assert_gt(g.tend_sow(1, 0.6), 0)
+	var bed := g.add_bed(PackedVector3Array([g.slot_pos[0]]))
+	assert_true(g.plant(bed[0]))
+	assert_eq(g._plants, g.slot_species)
+	g._auto_step(500.0)
+	assert_eq(g.searches, 0)
+	var s: int = g.hex_slots[0][0]
+	g.slot_species[s] = -1
+	g.visited.clear()
+	g._auto_step(500.0)
+	assert_has(g.visited, 0)
+	assert_eq(g.searches, 1)
+	assert_eq(g._plants, g.slot_species)
+	g._auto_step(500.0)
+	assert_eq(g.searches, 1)
 
 
 func test_dirt_and_a_new_clean_neighbour_refresh_the_rate() -> void:
