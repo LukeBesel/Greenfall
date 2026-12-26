@@ -14,7 +14,7 @@ const COUNT: Array = [
 	["tw_pct30", 0.3, 1], ["tw_g_base_5", 5, 1], ["tw_g_left_4", 4, 1], ["tw_sea20", 0.4, 1],
 	["tw_g_dredgers_6", 6, 2], ["tw_sea50", 0.5, 2], ["tw_g_decor_10", 10, 2],
 	["tw_g_pct60", 0.6, 2], ["tw_g_crew_25", 25, 2], ["tw_g_pct70", 0.7, 3],
-	["tw_sea75", 0.75, 3], ["tw_g_left_9", 9, 3], ["tw_g_pct90", 0.9, 4]
+	["tw_sea75", 0.75, 3], ["tw_g_left_9", 9, 3], ["tw_g_pct90", 0.9, 3], ["tw_g_robot_part", 1, 4]
 ]
 
 
@@ -224,6 +224,8 @@ func test_wren_counts_the_lights_from_the_way_on_to_the_last_one() -> void:
 				crew.dredgers = int(row[1])
 			"tw_g_decor_10":
 				GameState.stats["decor_placed"] = int(row[1])
+			"tw_g_robot_part":
+				GameState.stats["builder_parts_fitted"] = int(row[1])
 			"tw_g_crew_25":
 				crew.size_now = int(row[1])
 			_:
