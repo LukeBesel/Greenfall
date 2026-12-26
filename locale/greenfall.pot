@@ -932,11 +932,15 @@ msgstr ""
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr ""
 
-#: planet/games/free_throw.gd:139
+#: planet/games/cans.gd:148
+msgid "All tins down! %d balls left over"
+msgstr ""
+
+#: planet/games/free_throw.gd:147
 msgid "%.1f m"
 msgstr ""
 
-#: planet/games/free_throw.gd:141
+#: planet/games/free_throw.gd:149
 msgid "%.1f m, your longest!"
 msgstr ""
 
@@ -30678,6 +30682,14 @@ msgstr ""
 msgid "Get the master score in Trash Toss"
 msgstr ""
 
+#: data/style_parts.json:options.head[propeller].name
+msgid "Propeller cap"
+msgstr ""
+
+#: data/style_parts.json:options.head[propeller].unlock.text
+msgid "Get the master score in Can Alley"
+msgstr ""
+
 #: data/style_parts.json:options.chest[recycle].name
 msgid "Recycle"
 msgstr ""
@@ -32882,6 +32894,22 @@ msgstr ""
 
 #: data/yard_games.json:games[toss].told
 msgid "Unlocked: hold {drop} to aim and throw trash from your chest, wherever you are. The trash bin takes it too."
+msgstr ""
+
+#: data/yard_games.json:games[cans].name
+msgid "Can Alley"
+msgstr ""
+
+#: data/yard_games.json:games[cans].how
+msgid "Knock the tins off the crates"
+msgstr ""
+
+#: data/yard_games.json:games[cans].unlock
+msgid "Strong arm: throws go farther"
+msgstr ""
+
+#: data/yard_games.json:games[cans].told
+msgid "Unlocked: a strong arm. Your throws go almost half as far again."
 msgstr ""
 
 #: data/planets/anvil/base_lines.json:1.bin

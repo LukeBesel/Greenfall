@@ -1,5 +1,5 @@
 extends "res://planet/games/yard_game.gd"
-## What the games with a throw share (toss.gd): so many throws, no clock. Hold the button, look, let
+## What the games with a throw share (toss.gd, cans.gd): so many throws, no clock. Hold the button, look, let
 ## go; the next piece is in Lumi's hand a moment later. He stays behind the line.
 ## A game overrides thrown(p) and, for a green arc, would_hit(from, to). It ends when over() says so.
 

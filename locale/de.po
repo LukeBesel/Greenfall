@@ -933,11 +933,15 @@ msgstr "E   Wendbrücke reparieren  (%s)"
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Wendbrücke offen. Dein Team kann jetzt rüber."
 
-#: planet/games/free_throw.gd:139
+#: planet/games/cans.gd:148
+msgid "All tins down! %d balls left over"
+msgstr "Alle Dosen unten! %d Bälle übrig"
+
+#: planet/games/free_throw.gd:147
 msgid "%.1f m"
 msgstr "%.1f m"
 
-#: planet/games/free_throw.gd:141
+#: planet/games/free_throw.gd:149
 msgid "%.1f m, your longest!"
 msgstr "%.1f m, dein weitester Wurf!"
 
@@ -31452,6 +31456,14 @@ msgstr "Eimer"
 msgid "Get the master score in Trash Toss"
 msgstr "Erreiche die Meisterpunktzahl im Müllwerfen"
 
+#: data/style_parts.json:options.head[propeller].name
+msgid "Propeller cap"
+msgstr "Propellermütze"
+
+#: data/style_parts.json:options.head[propeller].unlock.text
+msgid "Get the master score in Can Alley"
+msgstr "Erreiche die Meisterpunktzahl in der Dosengasse"
+
 #: data/style_parts.json:options.chest[recycle].name
 msgid "Recycle"
 msgstr "Recycling"
@@ -33688,6 +33700,22 @@ msgstr "Müll überall werfen"
 #: data/yard_games.json:games[toss].told
 msgid "Unlocked: hold {drop} to aim and throw trash from your chest, wherever you are. The trash bin takes it too."
 msgstr "Freigeschaltet: Halte {drop}, um überall zu zielen und Müll aus deinem Brustfach zu werfen. Auch die Mülltonne nimmt ihn an."
+
+#: data/yard_games.json:games[cans].name
+msgid "Can Alley"
+msgstr "Dosengasse"
+
+#: data/yard_games.json:games[cans].how
+msgid "Knock the tins off the crates"
+msgstr "Wirf die Dosen von den Kisten"
+
+#: data/yard_games.json:games[cans].unlock
+msgid "Strong arm: throws go farther"
+msgstr "Starker Arm: Du wirfst weiter"
+
+#: data/yard_games.json:games[cans].told
+msgid "Unlocked: a strong arm. Your throws go almost half as far again."
+msgstr "Freigeschaltet: ein starker Arm. Deine Würfe fliegen fast um die Hälfte weiter."
 
 #: data/planets/anvil/base_lines.json:1.bin
 msgid "They rolled their steel up like cinnamon buns. Trash bin first."

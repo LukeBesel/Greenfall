@@ -302,6 +302,19 @@
         }
       },
       {
+        "id": "propeller",
+        "name": "Propeller cap",
+        "build": "hat_propeller",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "game_cans_master",
+            "target": 1
+          },
+          "text": "Get the master score in Can Alley"
+        }
+      },
+      {
         "id": "halo",
         "name": "Halo",
         "parts": [

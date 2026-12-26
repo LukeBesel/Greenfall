@@ -930,11 +930,15 @@ msgstr "E   [Ŕéþàîŕ ţĥé Ŵéñð Bŕîðĝé  (%s) ~~~~~~~]"
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "[Ŵéñð Bŕîðĝé ôþéñ. Ýôûŕ çŕéŵ çàñ çŕôšš ñôŵ. ~~~~~~~~~~~~]"
 
-#: planet/games/free_throw.gd:139
+#: planet/games/cans.gd:148
+msgid "All tins down! %d balls left over"
+msgstr "[Àļļ ţîñš ðôŵñ! %d bàļļš ļéƒţ ôvéŕ ~~~~~~~~~]"
+
+#: planet/games/free_throw.gd:147
 msgid "%.1f m"
 msgstr "[%.1f m ~]"
 
-#: planet/games/free_throw.gd:141
+#: planet/games/free_throw.gd:149
 msgid "%.1f m, your longest!"
 msgstr "[%.1f m, ýôûŕ ļôñĝéšţ! ~~~~]"
 
@@ -31449,6 +31453,14 @@ msgstr "[Bûçķéţ ~]"
 msgid "Get the master score in Trash Toss"
 msgstr "[Ĝéţ ţĥé màšţéŕ šçôŕé îñ Ţŕàšĥ Ţôšš ~~~~~~~~~]"
 
+#: data/style_parts.json:options.head[propeller].name
+msgid "Propeller cap"
+msgstr "[Þŕôþéļļéŕ çàþ ~~]"
+
+#: data/style_parts.json:options.head[propeller].unlock.text
+msgid "Get the master score in Can Alley"
+msgstr "[Ĝéţ ţĥé màšţéŕ šçôŕé îñ Çàñ Àļļéý ~~~~~~~~~]"
+
 #: data/style_parts.json:options.chest[recycle].name
 msgid "Recycle"
 msgstr "[Ŕéçýçļé ~]"
@@ -33685,6 +33697,22 @@ msgstr "[Ţĥŕôŵîñĝ ţŕàšĥ àñýŵĥéŕé ~~~~~]"
 #: data/yard_games.json:games[toss].told
 msgid "Unlocked: hold {drop} to aim and throw trash from your chest, wherever you are. The trash bin takes it too."
 msgstr "[Ûñļôçķéð: ĥôļð {drop} ţô àîm àñð ţĥŕôŵ ţŕàšĥ ƒŕôm ýôûŕ çĥéšţ, ŵĥéŕévéŕ ýôû àŕé. Ţĥé ţŕàšĥ bîñ ţàķéš îţ ţôô. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/yard_games.json:games[cans].name
+msgid "Can Alley"
+msgstr "[Çàñ Àļļéý ~]"
+
+#: data/yard_games.json:games[cans].how
+msgid "Knock the tins off the crates"
+msgstr "[Ķñôçķ ţĥé ţîñš ôƒƒ ţĥé çŕàţéš ~~~~~~~]"
+
+#: data/yard_games.json:games[cans].unlock
+msgid "Strong arm: throws go farther"
+msgstr "[Šţŕôñĝ àŕm: ţĥŕôŵš ĝô ƒàŕţĥéŕ ~~~~~~~]"
+
+#: data/yard_games.json:games[cans].told
+msgid "Unlocked: a strong arm. Your throws go almost half as far again."
+msgstr "[Ûñļôçķéð: à šţŕôñĝ àŕm. Ýôûŕ ţĥŕôŵš ĝô àļmôšţ ĥàļƒ àš ƒàŕ àĝàîñ. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/anvil/base_lines.json:1.bin
 msgid "They rolled their steel up like cinnamon buns. Trash bin first."

@@ -75,6 +75,46 @@ static func fence(wide: float) -> StaticBody3D:
 	return body
 
 
+## The crate a stack of tins stands on: solid, its top at 0.95 m.
+static func crate(seed_: int) -> Node3D:
+	var root := Node3D.new()
+	var b := _builder(6430 + seed_)
+	var wood: Array = ["wood:#8f6a47", "wood:#a27a55", "wood:#7f6350"]
+	for s: float in [-1.0, 1.0]:
+		for i: int in 5:
+			b.box(wood[(i + int(s) + 1) % 3], Vector3(1.3, 0.16, 0.04), KitMesh.xf(Vector3(0, 0.1 + i * 0.178, s * 0.34)), 0.01)
+		for x: float in [-1.0, 1.0]:
+			b.box(wood[2], Vector3(0.08, 0.93, 0.08), KitMesh.xf(Vector3(x * 0.6, 0.465, s * 0.3)), 0.012)
+	for x: float in [-1.0, 1.0]:
+		for i: int in 5:
+			b.box(wood[i % 3], Vector3(0.04, 0.16, 0.66), KitMesh.xf(Vector3(x * 0.65, 0.1 + i * 0.178, 0)), 0.01)
+	for i: int in 4:
+		b.box(wood[(i * 2) % 3], Vector3(1.36, 0.04, 0.17), KitMesh.xf(Vector3(0, 0.93, -0.262 + i * 0.175)), 0.008)
+	b.box(CLOTH[(seed_ / 6) % 3], Vector3(1.38, 0.2, 0.012), KitMesh.xf(Vector3(0, 0.82, 0.368)), 0.004)  # a strip of cloth toward the line
+	_done(root, b)
+	var body := StaticBody3D.new()
+	body.collision_layer = PhysLayers.PROP
+	body.collision_mask = 0
+	var c := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(1.36, 0.95, 0.72)
+	c.shape = box
+	c.position.y = 0.475
+	body.add_child(c)
+	root.add_child(body)
+	return root
+
+
+## An old food tin, its label in one of the yard's colours. Its middle is the origin.
+static func tin(seed_: int) -> Node3D:
+	var root := Node3D.new()
+	var b := _builder(6460 + seed_ % 3)
+	b.cyl("pad:#a9b3b7", 0.15, 0.34, KitMesh.xf(Vector3(0, -0.17, 0)), 0.012, 18)
+	b.cyl(CLOTH[seed_ % 3], 0.1525, 0.22, KitMesh.xf(Vector3(0, -0.11, 0)), 0.003, 18)
+	b.cyl("pad:#f1ead8", 0.154, 0.06, KitMesh.xf(Vector3(0, -0.03, 0)), 0.002, 18)
+	return _done(root, b)
+
+
 ## A wide old pipe out of the ground: solid, its mouth at PIPE_HIGH and dark inside.
 const PIPE_R: float = 0.62
 const PIPE_HIGH: float = 0.34

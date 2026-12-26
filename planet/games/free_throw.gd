@@ -7,6 +7,7 @@ extends Node3D
 
 const Thrown := preload("res://planet/games/thrown.gd")
 const Arm := preload("res://planet/games/throw_arm.gd")
+const STRONG: float = 1.2        # of the speed: 1.44 times as far
 const AGAIN_S: float = 0.4
 const LIE_S: float = 0.7         # so long it lies there before it comes back
 const HOME_S: float = 0.55
@@ -62,11 +63,13 @@ func _physics_process(delta: float) -> void:
 		elif Input.is_action_pressed("drop"):
 			arm.aim(delta)
 		else:
+			arm.power = power()
 			_air.append(arm.let_go())
 			_again = AGAIN_S
 	elif Input.is_action_just_pressed("drop") and may():
 		var p: Thrown = _pick()
 		if p != null:
+			arm.power = power()
 			arm.take(p)
 	_carried = lumi.carried.size()  # the press that puts his last bale down is not a throw as well
 	for p: Thrown in _air.duplicate():
@@ -74,6 +77,11 @@ func _physics_process(delta: float) -> void:
 			_air.erase(p)
 		else:
 			_fly(p, delta)
+
+
+## Can Alley makes his arm stronger. In the games it stays as it is, so that scores compare.
+static func power() -> float:
+	return STRONG if YardGames.perk("strong") else 1.0
 
 
 ## A piece of what he has in his chest: any kind, one he could hold.
