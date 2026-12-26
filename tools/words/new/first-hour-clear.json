@@ -1,0 +1,50 @@
+{
+ "Fix the old workbench. Earn cubes at the bin for a signal tower. I'll guide you [glitch]ho—[/glitch]": {
+  "de": "Repariere die alte Werkbank. Verdiene Würfel an der Tonne für einen Funkturm. Ich führe dich [glitch]hei—[/glitch]",
+  "fr": "Répare le vieil établi. Gagne des cubes à la poubelle pour une tour radio. Je te guiderai jusqu'à [glitch]la mai—[/glitch]",
+  "es": "Repara el viejo banco de trabajo. Gana cubos en el contenedor para una torre de señal. Te guiaré a [glitch]ca—[/glitch]",
+  "ja": "古い作業台を直して。信号塔のために、ゴミ箱でキューブを稼ごう。帰り道を[glitch]案内す…[/glitch]",
+  "pt_BR": "Conserte a bancada velha. Ganhe cubos na lixeira para uma torre de sinal. Vou guiar você até [glitch]ca—[/glitch]",
+  "zh_CN": "修好旧工作台。在垃圾桶那里赚方块，好建信号塔。我会指引你[glitch]回——[/glitch]"
+ },
+ "Earn cubes at the bin for a signal tower. I'll guide you [glitch]ho—[/glitch]": {
+  "de": "Verdiene Würfel an der Tonne für einen Funkturm. Ich führe dich [glitch]hei—[/glitch]",
+  "fr": "Gagne des cubes à la poubelle pour une tour radio. Je te guiderai jusqu'à [glitch]la mai—[/glitch]",
+  "es": "Gana cubos en el contenedor para una torre de señal. Te guiaré a [glitch]ca—[/glitch]",
+  "ja": "信号塔のために、ゴミ箱でキューブを稼ごう。帰り道を[glitch]案内す…[/glitch]",
+  "pt_BR": "Ganhe cubos na lixeira para uma torre de sinal. Vou guiar você até [glitch]ca—[/glitch]",
+  "zh_CN": "在垃圾桶那里赚方块，好建信号塔。我会指引你[glitch]回——[/glitch]"
+ },
+ "Workbench fixed! Earn cubes at the bin, then press %s here to upgrade.": {
+  "de": "Werkbank repariert! Verdiene Würfel an der Tonne und drück dann hier %s für Upgrades.",
+  "fr": "Établi réparé ! Gagne des cubes à la poubelle, puis appuie sur %s ici pour les améliorations.",
+  "es": "¡Banco de trabajo arreglado! Gana cubos en el contenedor y pulsa %s aquí para mejorar.",
+  "ja": "作業台が直った！ゴミ箱でキューブを稼いで、ここで%sを押してアップグレードしよう。",
+  "pt_BR": "Bancada consertada! Ganhe cubos na lixeira e aperte %s aqui para melhorar.",
+  "zh_CN": "工作台修好了！先在垃圾桶赚方块，再在这里按 %s 升级。"
+ },
+ "You can build Landing Yard's Depot at the workbench before you go.": {
+  "de": "Bevor du losgehst, kannst du an der Werkbank das Depot für den Landehof bauen.",
+  "fr": "Avant de partir, tu peux construire le Dépôt de la Cour d'atterrissage à l'établi.",
+  "es": "Antes de irte, puedes construir el Depósito del Patio de aterrizaje en el banco de trabajo.",
+  "ja": "出発する前に、作業台で着陸ヤードのデポを作れるよ。",
+  "pt_BR": "Antes de ir, você pode construir o Depósito do Pátio de pouso na bancada.",
+  "zh_CN": "出发前，可以在工作台建造降落场的仓库。"
+ },
+ "Next stop, %s.": {
+  "de": "Nächster Halt: %s.",
+  "fr": "Prochain arrêt, %s.",
+  "es": "Próxima parada: %s.",
+  "ja": "次は%sだよ。",
+  "pt_BR": "Próxima parada, %s.",
+  "zh_CN": "下一站是%s。"
+ },
+ "Press {cube} at the check mark for a better price.": {
+  "de": "Drück {cube} beim Haken, dann bringt der Ballen mehr.",
+  "fr": "Appuie sur {cube} à la coche pour un meilleur prix.",
+  "es": "Pulsa {cube} en la marca y te pagarán más.",
+  "ja": "チェックが出たときに{cube}を押すと、高く売れる。",
+  "pt_BR": "Aperte {cube} na marca para um preço melhor.",
+  "zh_CN": "对勾出现时按 {cube}，价钱更高。"
+ }
+}

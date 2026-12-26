@@ -10,7 +10,7 @@
   "brief": {
     "lines": [
       "Lumi? It's WREN. Clear the trash so sunlight can reach the seeds below.",
-      "Fix the old workbench. That trash has Parts for a signal tower. I'll guide you [glitch]ho—[/glitch]"
+      "Fix the old workbench. Earn cubes at the bin for a signal tower. I'll guide you [glitch]ho—[/glitch]"
     ]
   },
   "objectives": [
@@ -51,7 +51,7 @@
     {
       "id": "power",
       "text": "Burn 3 bales",
-      "desc": "Press {cube} to bale. On the check, it makes the most.",
+      "desc": "Press {cube} at the check mark for a better price.",
       "type": "stat",
       "key": "cubes_cashed",
       "target": 3,

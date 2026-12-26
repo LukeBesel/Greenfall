@@ -893,7 +893,7 @@ msgstr "修好 Wend 桥"
 msgid "Use {interact} at the west end of the bridge."
 msgstr "在桥的西端按 {interact}。"
 
-#: planet/bellford/bellford.gd:341 story/objectives.gd:4746
+#: planet/bellford/bellford.gd:341 story/objectives.gd:4765
 msgid "Find Parts in trash on the west bank."
 msgstr "在西岸的垃圾里找零件。"
 
@@ -4799,7 +4799,7 @@ msgstr "“您没有新留言。有一条旧留言。是海鸥。”"
 msgid "turn the wheel"
 msgstr "转动手轮"
 
-#: planet/planets/tidewell/fun_favours_pipe.gd:133 planet/planets/tidewell/fun_favours_pipe.gd:242
+#: planet/planets/tidewell/fun_favours_pipe.gd:133 planet/planets/tidewell/fun_favours_pipe.gd:243
 msgid "shut the valve"
 msgstr "关上阀门"
 
@@ -5262,8 +5262,8 @@ msgctxt "compass"
 msgid "N"
 msgstr "北"
 
-#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:781 story/objectives.gd:4847
-#: story/objectives.gd:4919 story/waypoint_badge.gd:122
+#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:781 story/objectives.gd:4866
+#: story/objectives.gd:4938 story/waypoint_badge.gd:122
 msgid "%d m"
 msgstr "%d 米"
 
@@ -8476,8 +8476,8 @@ msgid "The radio is by the workbench now, out of the way."
 msgstr "收音机现在放在工作台旁边，不再挡路了。"
 
 #: scenes/slice_orbit.gd:1483 systems/camp/camp.gd:305
-msgid "Workbench fixed! Press %s at it to buy upgrades."
-msgstr "工作台修好了！在它旁边按 %s 购买升级。"
+msgid "Workbench fixed! Earn cubes at the bin, then press %s here to upgrade."
+msgstr "工作台修好了！先在垃圾桶赚方块，再在这里按 %s 升级。"
 
 #: scenes/story_preview.gd:156 ui/loading_screen.gd:337
 msgid "Setting the scene"
@@ -9165,8 +9165,8 @@ msgid "Build the Request Board at the workbench for more jobs."
 msgstr "在工作台建造委托板，接更多活儿。"
 
 #: story/objectives.gd:366
-msgid "That trash has Parts for a signal tower. I'll guide you [glitch]ho—[/glitch]"
-msgstr "那堆垃圾里有建信号塔的零件。我会指引你[glitch]回——[/glitch]"
+msgid "Earn cubes at the bin for a signal tower. I'll guide you [glitch]ho—[/glitch]"
+msgstr "在垃圾桶那里赚方块，好建信号塔。我会指引你[glitch]回——[/glitch]"
 
 #: story/objectives.gd:472 story/objectives.gd:616 story/objectives.gd:657
 #: story/objectives.gd:698 systems/story_arc.gd:140
@@ -9186,7 +9186,7 @@ msgid "Other planets"
 msgstr "其他星球"
 
 #: story/objectives.gd:616 story/objectives.gd:911 story/objectives.gd:1843
-#: story/objectives.gd:4593 story/world_parcels.gd:174 ui/ark_bridge.gd:186
+#: story/objectives.gd:4612 story/world_parcels.gd:174 ui/ark_bridge.gd:186
 #: ui/ark_bridge.gd:299
 msgid "Back to %s"
 msgstr "返回%s"
@@ -9259,7 +9259,7 @@ msgstr "研究正在进行。去帮忙清理下一个六角格吧。"
 msgid "Reward: %s"
 msgstr "奖励：%s"
 
-#: story/objectives.gd:911 story/objectives.gd:4591
+#: story/objectives.gd:911 story/objectives.gd:4610
 msgid "Go to the rocket on the pad. Home is first on its list."
 msgstr "去停机坪上的火箭那里。家就是列表里的第一项。"
 
@@ -9297,7 +9297,7 @@ msgid "need %s"
 msgstr "还差 %s"
 
 #: story/objectives.gd:1108 story/objectives.gd:1169 story/objectives.gd:1206
-#: story/objectives.gd:1862 story/objectives.gd:4421 story/survey_route.gd:299
+#: story/objectives.gd:1862 story/objectives.gd:4440 story/survey_route.gd:299
 #: systems/glim/glim_guide.gd:279 ui/objective_card.gd:574
 msgid "Carry bales to the scale by the bin for cubes."
 msgstr "把捆包搬到垃圾桶旁的磅秤上，换取方块。"
@@ -9307,7 +9307,7 @@ msgid "Your crew can clean and burn bales without you."
 msgstr "你不在时，队伍也能自己清理、烧捆包。"
 
 #: story/objectives.gd:1130 story/objectives.gd:1259 story/objectives.gd:1328
-#: story/objectives.gd:4743 data/objectives.json:objectives[haul].desc
+#: story/objectives.gd:4762 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can carry your bales too."
 msgstr "机器人舱造的 Haul Bug 也能帮你运捆包。"
 
@@ -9321,7 +9321,7 @@ msgstr "清理新的六角格获取零件，烧掉捆包换取方块。"
 
 #: story/objectives.gd:1145 story/objectives.gd:1148 story/objectives.gd:1153
 #: story/objectives.gd:1171 story/objectives.gd:1210 story/objectives.gd:1296
-#: story/objectives.gd:4327 story/survey_route.gd:318 systems/glim/glim_guide.gd:263
+#: story/objectives.gd:4346 story/survey_route.gd:318 systems/glim/glim_guide.gd:263
 #: ui/objective_card.gd:476
 msgid "Clean new hexes for Parts."
 msgstr "清理新的六角格获取零件。"
@@ -9339,7 +9339,7 @@ msgstr "现在可以到机器人舱再造一台 Scoopie 了。"
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:1208 story/objectives.gd:4325 systems/glim/glim_guide.gd:261
+#: story/objectives.gd:1208 story/objectives.gd:4344 systems/glim/glim_guide.gd:261
 msgid "Scoop up scrap metal for Parts."
 msgstr "收集废金属获取零件。"
 
@@ -9347,7 +9347,7 @@ msgstr "收集废金属获取零件。"
 msgid "Scoop metal for Parts. Burn bales for cubes."
 msgstr "捡金属获取零件，烧掉捆包换取方块。"
 
-#: story/objectives.gd:1240 story/objectives.gd:4732
+#: story/objectives.gd:1240 story/objectives.gd:4751
 msgid "Keep cleaning."
 msgstr "继续清理。"
 
@@ -9355,7 +9355,7 @@ msgstr "继续清理。"
 msgid "The drive is covered. Help your crew clean the next hex."
 msgstr "推进器的钱够了。帮队伍清理下一个六角格吧。"
 
-#: story/objectives.gd:1263 story/objectives.gd:4744
+#: story/objectives.gd:1263 story/objectives.gd:4763
 msgid "Add a Scoopie at the %s Bot Bay."
 msgstr "在%s的机器人舱再造一台 Scoopie。"
 
@@ -9404,6 +9404,10 @@ msgstr "放出 %s"
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "下一站是%s。去火箭那儿选好目的地吧。"
 
+#: story/objectives.gd:1843
+msgid "Next stop, %s."
+msgstr "下一站是%s。"
+
 #: story/objectives.gd:1854 story/objectives.gd:1887
 msgid "Save up for %s."
 msgstr "攒够%s所需的资源。"
@@ -9449,7 +9453,7 @@ msgstr "跟着琥珀色标记走。"
 msgid "Press %s and choose Show me the way."
 msgstr "按 %s，选择“带我去”。"
 
-#: story/objectives.gd:2925 story/objectives.gd:4510 story/objectives.gd:4557
+#: story/objectives.gd:2925 story/objectives.gd:4529 story/objectives.gd:4576
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr "太重了。去工作台升级举升力。"
 
@@ -9465,112 +9469,112 @@ msgstr "清理进度达到 %d%%（当前 %d%%）、剧情推进到第 %d 章后�
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "打包机装好了。装满胸舱，然后按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:3929 story/objectives.gd:4472 tools/walk_opening.gd:1402
+#: story/objectives.gd:3929 story/objectives.gd:4491 tools/walk_opening.gd:1402
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "你的胸舱满了。按 [%s] 压一个捆包。"
 
-#: story/objectives.gd:4322
+#: story/objectives.gd:4341
 msgid "Scoop metal for Parts while the crew burns bales."
 msgstr "趁队伍烧捆包，捡些金属获取零件。"
 
-#: story/objectives.gd:4427
+#: story/objectives.gd:4446
 msgid "Stack another bale or take this one to the scale."
 msgstr "再叠一个捆包，或把这个搬到磅秤上。"
 
-#: story/objectives.gd:4428 ui/settings_panel.gd:1350 data/planets/anvil/route.json:objectives[anvil_ingots].hint
+#: story/objectives.gd:4447 ui/settings_panel.gd:1350 data/planets/anvil/route.json:objectives[anvil_ingots].hint
 msgid "Carry your bale to the scale by the bin."
 msgstr "把捆包搬到垃圾桶旁边的磅秤上。"
 
-#: story/objectives.gd:4443
+#: story/objectives.gd:4462
 msgid "Build the trash bin first. Its scale takes your bales."
 msgstr "先建造垃圾桶。旁边的磅秤会收你的捆包。"
 
-#: story/objectives.gd:4445
+#: story/objectives.gd:4464
 msgid "Carry your bale onto the outpost scale."
 msgstr "把捆包搬到前哨站的磅秤上。"
 
-#: story/objectives.gd:4447 tools/walk_travel.gd:492
+#: story/objectives.gd:4466 tools/walk_travel.gd:492
 msgid "Carry your bale to the scale by this base's bin."
 msgstr "把捆包搬到这座基地垃圾桶旁的磅秤上。"
 
-#: story/objectives.gd:4450 story/objectives.gd:4525
+#: story/objectives.gd:4469 story/objectives.gd:4544
 msgid "Carry your bale on to %s. It has a scale."
 msgstr "把捆包带到%s。那里有磅秤。"
 
-#: story/objectives.gd:4451
+#: story/objectives.gd:4470
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr "把捆包搬回家：磅秤就在高高的烟柱下面。"
 
-#: story/objectives.gd:4473
+#: story/objectives.gd:4492
 msgid "Your chest is full. Build the trash bin to empty it."
 msgstr "你的胸舱满了。建造垃圾桶来清空它。"
 
-#: story/objectives.gd:4474
+#: story/objectives.gd:4493
 msgid "Your chest is full. Bring it to the bin."
 msgstr "你的胸舱满了。带到垃圾桶去。"
 
-#: story/objectives.gd:4509 story/objectives.gd:4543 story/objectives.gd:4556
+#: story/objectives.gd:4528 story/objectives.gd:4562 story/objectives.gd:4575
 msgid "Build the workbench on its marked spot first."
 msgstr "先在标记的位置建造工作台。"
 
-#: story/objectives.gd:4521
+#: story/objectives.gd:4540
 msgid "Your chest is full. %s has a bin too."
 msgstr "你的胸舱满了。%s也有垃圾桶。"
 
-#: story/objectives.gd:4529
+#: story/objectives.gd:4548
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr "胸舱已满。跟着琥珀色标记去这座基地的垃圾桶。"
 
-#: story/objectives.gd:4529
+#: story/objectives.gd:4548
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "你的胸舱满了。回家吧：垃圾桶就在高高的烟柱下面。"
 
-#: story/objectives.gd:4582 ui/list_detail.gd:1203 ui/objective_card.gd:572
+#: story/objectives.gd:4601 ui/list_detail.gd:1203 ui/objective_card.gd:572
 #: ui/objective_card.gd:977
 msgid "Scoop electronics and metal to find Parts."
 msgstr "铲取电子垃圾和金属，从里面找零件。"
 
-#: story/objectives.gd:4594
+#: story/objectives.gd:4613
 msgid "Follow the amber marker home to the tall smoke."
 msgstr "跟着琥珀色标记，朝高高的烟柱走，回家吧。"
 
-#: story/objectives.gd:4602
+#: story/objectives.gd:4621
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr "这里没有东西可捡。走到垃圾更多的地方去。"
 
-#: story/objectives.gd:4688
+#: story/objectives.gd:4707
 msgid "Fly to Garden Row"
 msgstr "飞往花园街"
 
-#: story/objectives.gd:4689
+#: story/objectives.gd:4708
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr "乘火箭前往花园街。风力水泵里有备用升力线圈。"
 
-#: story/objectives.gd:4699
+#: story/objectives.gd:4718
 msgid "Clean here or fly to %s to wake another base."
 msgstr "继续清理这里，或飞往%s唤醒另一座基地。"
 
-#: story/objectives.gd:4758
+#: story/objectives.gd:4777
 msgid "At the workbench you can now build Landing Yard's Depot."
 msgstr "现在可以在工作台建造降落场的仓库了。"
 
-#: story/objectives.gd:4760
-msgid "Before you go: build Landing Yard's Depot at the workbench."
-msgstr "出发前：在工作台建造降落场的仓库。"
+#: story/objectives.gd:4779
+msgid "You can build Landing Yard's Depot at the workbench before you go."
+msgstr "出发前，可以在工作台建造降落场的仓库。"
 
-#: story/objectives.gd:4869
+#: story/objectives.gd:4888
 msgid "Follow the gold light to %s. Other lights are optional."
 msgstr "跟着金色的光去%s。其他的光可以不管。"
 
-#: story/objectives.gd:4908
+#: story/objectives.gd:4927
 msgid "Halfway, Lumi. Your crew burned a load back home."
 msgstr "走到一半了，Lumi。家里的队伍刚烧掉一车捆包。"
 
-#: story/objectives.gd:4912
+#: story/objectives.gd:4931
 msgid "Halfway, Lumi. I can still hear you."
 msgstr "走到一半了，Lumi。我还能听见你。"
 
-#: story/objectives.gd:4918 ui/rocket_picker.gd:198
+#: story/objectives.gd:4937 ui/rocket_picker.gd:198
 msgid "%.1f km"
 msgstr "%.1f 公里"
 
@@ -24419,8 +24423,8 @@ msgid "Lumi? It's WREN. Clear the trash so sunlight can reach the seeds below."
 msgstr "Lumi？我是 WREN。清掉垃圾，让阳光照到下面的种子吧。"
 
 #: data/objectives.json:brief.lines
-msgid "Fix the old workbench. That trash has Parts for a signal tower. I'll guide you [glitch]ho—[/glitch]"
-msgstr "修好旧工作台。那堆垃圾里有建信号塔的零件。我会指引你[glitch]回——[/glitch]"
+msgid "Fix the old workbench. Earn cubes at the bin for a signal tower. I'll guide you [glitch]ho—[/glitch]"
+msgstr "修好旧工作台。在垃圾桶那里赚方块，好建信号塔。我会指引你[glitch]回——[/glitch]"
 
 #: data/objectives.json:objectives[dump3].text
 msgid "Fill the trash bin 3 times"
@@ -24463,8 +24467,8 @@ msgid "Burn 3 bales"
 msgstr "烧掉 3 个捆包"
 
 #: data/objectives.json:objectives[power].desc
-msgid "Press {cube} to bale. On the check, it makes the most."
-msgstr "按 {cube} 压捆包。赶在对勾出现时按，方块最多。"
+msgid "Press {cube} at the check mark for a better price."
+msgstr "对勾出现时按 {cube}，价钱更高。"
 
 #: data/objectives.json:objectives[power].lines
 msgid "Carry bales to the scale by the bin. Three of them make plenty of cubes."
@@ -47695,6 +47699,24 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "Press {cube} to bale. Press at the check mark for a better price."
+#~ msgstr "按 {cube} 压捆包。对勾出现时按，价钱更高。"
+
+#~ msgid "Workbench fixed! Press %s at it to buy upgrades."
+#~ msgstr "工作台修好了！在它旁边按 %s 购买升级。"
+
+#~ msgid "That trash has Parts for a signal tower. I'll guide you [glitch]ho—[/glitch]"
+#~ msgstr "那堆垃圾里有建信号塔的零件。我会指引你[glitch]回——[/glitch]"
+
+#~ msgid "Before you go: build Landing Yard's Depot at the workbench."
+#~ msgstr "出发前：在工作台建造降落场的仓库。"
+
+#~ msgid "Fix the old workbench. That trash has Parts for a signal tower. I'll guide you [glitch]ho—[/glitch]"
+#~ msgstr "修好旧工作台。那堆垃圾里有建信号塔的零件。我会指引你[glitch]回——[/glitch]"
+
+#~ msgid "Press {cube} to bale. On the check, it makes the most."
+#~ msgstr "按 {cube} 压捆包。赶在对勾出现时按，方块最多。"
 
 #~ msgid "Your load stays on %s. Parts travel with you."
 #~ msgstr "货物留在 %s，零件随你一起走。"

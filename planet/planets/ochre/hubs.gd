@@ -747,7 +747,9 @@ static func _depot_gate(site: Node3D, b: KitMesh.Builder, stage: int) -> void:
 			b.add("dark_steel", KitMesh.bolt(0.06, 0.05), board * KitMesh.xf(Vector3(sx * (bw * 0.5 - 0.22), sy, 0.11), Vector3(90, 0, 0)))
 	var title: String = TranslationServer.translate(str(HubPlan.entry("ochre", 0).get("name", "Old Haul Depot"))).to_upper()
 	var ink := Color(0.33, 0.1, 0.07) if not ruined else Color(0.34, 0.24, 0.19)
-	var th: float = minf(0.98, bw / maxf(title.length(), 8.0) * 1.55)
+	# Measured, not guessed from the number of letters: "VIEUX DÉPÔT DE TRANSPORT" ran over the end of the board.
+	var wide: float = UITheme.face("bold", 2).get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 96).x / 96.0
+	var th: float = minf(0.98, (bw - 1.1) / maxf(wide, 1.0))
 	OchreLandmarks.marking(site, title, board * Transform3D(Basis(), Vector3(0, -0.04, 0.12)), th, ink, 420.0)
 	OchreLandmarks.marking(site, title, board * Transform3D(Basis(Vector3.UP, PI), Vector3(0, -0.04, -0.12)), th, ink, 420.0)
 	if not ruined:
