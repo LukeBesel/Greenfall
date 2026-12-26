@@ -239,7 +239,7 @@ static func stand(id: String, tier: int = 0) -> Node3D:
 	body.build(id, str(Economy.robot_tiers[tier].get("look", "salvage")))
 	var badge := BotBadge.new()
 	root.add_child(badge)
-	badge.setup(SphereRobotKinds.role_of(id, ""), 1.2, tier)
+	badge.setup(SphereRobotKinds.role_of(id, ""), 1.2, tier, id)
 	badge.set_state(CrewTalk.IDLE)
 	return root
 

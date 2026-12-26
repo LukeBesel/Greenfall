@@ -62,10 +62,9 @@ func test_the_hatch_stays_inside_the_hex() -> void:
 	assert_true(RoleMark.hatch(PackedVector2Array(), "clean").is_empty())
 
 
-## A resting robot's "z" lay over its mark.
-func test_the_z_stands_clear_of_the_mark() -> void:
-	var small_z: float = 0.5 * 96 * 0.0045 * 0.5  # half of a small letter's height
-	assert_gt(BotBadge.GLYPH_UP_MARK - small_z - BotBadge.MARK_UP, BotBadge.MARK_M * 0.5)
+func test_the_call_for_help_stands_clear_of_the_mark() -> void:
+	var half: float = 96 * 0.0045 * 0.36  # half of a "!"
+	assert_gt(BotBadge.GLYPH_UP_MARK - half - BotBadge.MARK_UP, BotBadge.MARK_M * 0.5)
 
 
 func test_the_badge_shows_the_job_only_with_shapes_on() -> void:
@@ -75,12 +74,13 @@ func test_the_badge_shows_the_job_only_with_shapes_on() -> void:
 	badge.set_state(CrewTalk.WORK)
 	assert_true(badge._lamp.visible)
 	assert_null(badge.get_node_or_null("Mark"), "nothing is made while it is off")
-	assert_eq(badge._lamp.modulate, BotBadge.role_color("water"))
+	assert_eq(badge._lamp.tint, BotBadge.role_color("water"))
 	_set_look(true)
 	var mark := badge.get_node("Mark") as Sprite3D
 	assert_true(mark.visible)
 	assert_false(badge._lamp.visible)
 	assert_same(mark.texture, RoleMark.texture("water"))
+	badge.type_job = "haul"
 	badge.set_role("haul")
 	assert_same(mark.texture, RoleMark.texture("haul"), "a new job, a new mark")
 	_set_look(false)

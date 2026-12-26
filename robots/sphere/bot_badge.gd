@@ -1,19 +1,18 @@
 class_name BotBadge
 extends Node3D
-## [v6crew] The small state light over a globe robot, so you can read a crew at a glance:
-## a lamp in the robot's role colour (the Command view's legend colours) that pulses while it
-## works, glows steady while it carries or travels, turns grey with a "z" when it has nothing to
-## do and amber with a "!" when it needs the player (out of seeds, zone done, bales piling up).
-## A new robot's lamp flashes white while it says hello. Drips spray water while they water.
-## Hidden past FAR_M so hundreds of robots stay cheap.
-## With shapes beside colours (Settings.show_shapes) the lamp is the job's own mark on a dark plate
-## (RoleMark), which holds still.
+## [v6crew] The small sign over a globe robot, so you can read a crew at a glance: a glass dot (BotSign) in the
+## colour of its type (the Command view's legend colours), which becomes a "!" when it needs the player (out of
+## seeds, zone done, bales piling up); BotSpeech says what is wrong once Lumi is near. It never flashes.
+## Drips spray water while they water. Hidden past FAR_M so hundreds of robots stay cheap.
+## With shapes beside colours (Settings.show_shapes) the dot is the job's own mark on a dark plate
+## (RoleMark), which holds still, with the "!" over it.
 ## Rank: a robot's Mk tier shows as a row of gold diamonds under the lamp (facing the camera) (Mk II two, Mk III
 ## three, Mk IV four; Mk I none), on top of the tier's own model look, so growth reads from afar.
 
 const FAR_M: float = 70.0
 const GREY := Color(0.62, 0.63, 0.66)
 const AMBER := Color(1.0, 0.62, 0.12)
+const ANY := Color(0.86, 0.88, 0.96)  # a Multibot, whatever its job is just now
 const ROLE_COL: Dictionary = {
 	"find": Color("#cf89ff"),
 	"clean": Color(1.0, 0.72, 0.3), "haul": Color(0.45, 0.72, 1.0), "plant": Color(0.55, 0.9, 0.5),
@@ -22,44 +21,36 @@ const ROLE_COL: Dictionary = {
 
 var state: int = -1
 var role: String = "clean"
-var _lamp: Sprite3D
+var type_job: String = "clean"  # its type's own job: the dot's colour and shape
+var _lamp: BotSign
 var _glyph: Label3D
 var _mark: Sprite3D  # the job's mark in the lamp's place, only with shapes on
 var _spray: CPUParticles3D
-var _t: float = 0.0
-var _size: float = 1.0  # the lamp's, as it pulses
 var tier: int = 0
 var _ranks: Node3D
-static var _bulb_tex: ImageTexture
-const LAMP_M: float = 0.2  ## the lamp across, with its dark rim
 static var _pip_tex: ImageTexture
 const RANK_GAP: float = 0.17  # [v7look] metres between pips in the row
 const PIP_PX: float = 0.0048  # [v7look] a 32 px diamond is about 15 cm
+const LAMP_UP: float = 0.07  ## the dot over its place, clear of the pips
 const MARK_M: float = 0.32  ## the mark's plate across
 const MARK_UP: float = 0.1  ## and how far it stands over the lamp's place, clear of the pips
-const GLYPH_UP: float = 0.3  ## the "z" or "!" over the lamp
-const GLYPH_UP_MARK: float = 0.53  ## and over a mark, which it covered
+const GLYPH_UP_MARK: float = 0.53  ## the "!" over a mark, clear of it
 
 
 static func role_color(p_role: String) -> Color:
-	return ROLE_COL.get(p_role, ROLE_COL["clean"])
+	return ANY if p_role == "any" else ROLE_COL.get(p_role, ROLE_COL["clean"])
 
 
-## Lamp colour and glyph for a state (CrewTalk's enum): [colour, glyph, pulse Hz].
-static func look(p_state: int, p_role: String) -> Array:
-	var c: Color = role_color(p_role)
-	match p_state:
-		CrewTalk.WORK:
-			return [c, "", 2.2]
-		CrewTalk.CARRY:
-			return [c, "", 0.0]
-		CrewTalk.MOVE:
-			return [c.darkened(0.35), "", 0.0]
-		CrewTalk.HELP:
-			return [AMBER, "!", 1.2]
-		CrewTalk.HELLO:
-			return [Color(1, 1, 1), "", 5.0]
-	return [GREY, "z", 0.0]
+## The job a type of robot is made for: "any" for a Multibot.
+static func job_of(type_id: String, p_role: String) -> String:
+	return str(Economy.robots.get(type_id, {}).get("role", p_role))
+
+
+## The dot's colour and glyph for a state (CrewTalk's enum). The colour is the type's own unless it needs help.
+static func look(p_state: int, p_job: String) -> Array:
+	if p_state == CrewTalk.HELP:
+		return [BotSign.PROBLEM, "!"]
+	return [role_color(p_job), ""]
 
 
 ## Height of the top of a robot's model above its origin (the lamp sits just over it).
@@ -90,21 +81,13 @@ static func pips_for(p_tier: int) -> int:
 	return 0 if p_tier <= 0 else p_tier + 1
 
 
-func setup(p_role: String, height: float = 1.2, p_tier: int = 0) -> void:
+func setup(p_role: String, height: float = 1.2, p_tier: int = 0, type_id: String = "") -> void:
 	role = p_role
+	type_job = job_of(type_id, p_role)
 	position = Vector3(0, height, 0)
-	# A painted round lamp that faces the camera, bright in the middle, with a dark rim. It was an unshaded ball
-	# of ten sides: beside the camera a flat disc with corners.
-	if _bulb_tex == null:
-		_bulb_tex = ImageTexture.create_from_image(_bulb_image(64))
-	_lamp = Sprite3D.new()
-	_lamp.name = "Lamp"
-	_lamp.texture = _bulb_tex
-	_lamp.pixel_size = LAMP_M / _bulb_tex.get_width()
-	_lamp.shaded = false
-	_lamp.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
-	_lamp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_lamp = BotSign.new()
 	_lamp.visibility_range_end = FAR_M
+	_lamp.position.y = LAMP_UP
 	add_child(_lamp)
 	_glyph = Label3D.new()
 	_glyph.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -112,7 +95,7 @@ func setup(p_role: String, height: float = 1.2, p_tier: int = 0) -> void:
 	_glyph.pixel_size = 0.0045
 	_glyph.outline_size = 24
 	_glyph.outline_modulate = Color(0.05, 0.05, 0.06, 0.9)
-	_glyph.position = Vector3(0, GLYPH_UP, 0)
+	_glyph.position = Vector3(0, GLYPH_UP_MARK, 0)
 	_glyph.visibility_range_end = FAR_M * 0.6
 	_glyph.visible = false
 	add_child(_glyph)
@@ -152,22 +135,6 @@ func set_tier(p_tier: int) -> void:
 		_ranks.add_child(sp)
 
 
-## The lamp's picture, in greys: the state's colour is multiplied onto it.
-static func _bulb_image(px: int) -> Image:
-	var img := Image.create(px, px, true, Image.FORMAT_RGBA8)
-	var c: float = (px - 1) * 0.5
-	for y: int in px:
-		for x: int in px:
-			var d: float = Vector2(x - c, y - c).length() / c
-			if d <= 0.8:
-				var v: float = lerpf(1.0, 0.5, smoothstep(0.35, 0.8, Vector2(x - c * 0.9, y - c * 0.85).length() / c))
-				img.set_pixel(x, y, Color(v, v, v))
-			elif d <= 1.0:
-				img.set_pixel(x, y, Color(0.09, 0.09, 0.1))
-	img.generate_mipmaps()
-	return img
-
-
 ## [v7look] A gold diamond with a dark rim on a clear square (the rank pip's picture).
 static func _diamond_image(px: int) -> Image:
 	var img := Image.create(px, px, false, Image.FORMAT_RGBA8)
@@ -186,21 +153,19 @@ func set_state(p_state: int) -> void:
 	if p_state == state:
 		return
 	state = p_state
-	var lk: Array = look(state, role)
 	_sync_look()
-	_glyph.text = str(lk[1])
-	_glyph.visible = str(lk[1]) != ""
-	_size = 1.0
 
 
-## The lamp's colour for the player's eyes, or the job's mark in its place.
+## The dot in the player's own colours, or the job's mark in its place.
 func _sync_look() -> void:
-	var c: Color = FxPalette.shown(look(state, role)[0])
-	_lamp.modulate = c
+	var lk: Array = look(state, type_job)
+	var c: Color = FxPalette.shown(lk[0])
+	_lamp.show_as(type_job, state, c)
 	_glyph.modulate = c
 	var shapes: bool = Settings.show_shapes()
 	_lamp.visible = not shapes
-	_glyph.position.y = GLYPH_UP_MARK if shapes else GLYPH_UP
+	_glyph.text = str(lk[1])
+	_glyph.visible = shapes and str(lk[1]) != ""  # the dot holds its own "!"
 	if shapes and _mark == null:
 		_mark = Sprite3D.new()
 		_mark.name = "Mark"
@@ -215,16 +180,14 @@ func _sync_look() -> void:
 	if _mark != null:
 		_mark.visible = shapes
 	if shapes:
-		_mark.texture = RoleMark.texture(role)
+		_mark.texture = RoleMark.texture(type_job)
 		_mark.modulate = c
 
 
-## Another job for the same robot: the lamp takes its colour.
+## Another job for the same robot. Its dot stays: that says what type it is.
 func set_role(p_role: String) -> void:
 	role = p_role
-	var now := state
-	state = -1
-	set_state(now)
+	_sync_look()
 
 
 ## Water spray at `at` (local to the robot) while `on`: a Drip watering.
@@ -257,22 +220,11 @@ func set_spray(on: bool, at: Vector3 = Vector3.ZERO) -> void:
 
 
 func _process(delta: float) -> void:
-	_t += delta
-	var hz: float = float(look(state, role)[2])
-	if hz > 0.0:
-		var k: float = 0.5 + 0.5 * sin(_t * TAU * hz)
-		if state == CrewTalk.HELLO and Settings.calm_light():
-			k = 0.5  # no white flashing
-		_size = lerpf(0.85, 1.15, k)
-		if state == CrewTalk.HELLO:
-			_lamp.modulate = Color(1, 1, 1).lerp(FxPalette.shown(role_color(role)), k)
-	if _glyph.visible:
-		_glyph.position.y = 0.3 + 0.04 * sin(_t * 2.0)
-		if _mark != null and _mark.visible:
-			_glyph.position.y += MARK_UP + 0.05
 	var cam: Camera3D = get_viewport().get_camera_3d()
-	if cam and _lamp.visible and global_position.distance_squared_to(cam.global_position) < FAR_M * FAR_M:
-		_lamp.global_basis = cam.global_basis.orthonormalized() * _size  # not a billboard: that ignores the size
+	if cam and global_position.distance_squared_to(cam.global_position) > FAR_M * FAR_M:
+		return
+	if _lamp.visible:
+		_lamp.step(delta)
 	if _ranks != null:  # [v7look] the row faces the camera, turning about the robot's up
 		if cam:
 			var up: Vector3 = global_basis.y.normalized()
