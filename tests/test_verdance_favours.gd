@@ -210,3 +210,58 @@ func test_an_old_callback_on_the_same_table_cannot_fit_the_new_lining() -> void:
 	assert_eq(host._shown(2), "vf_piano_fit")
 	assert_eq(host._saved()["steps"].size(), 5)
 	host.free()
+
+
+func test_hud_can_show_both_a_repair_and_its_reminder_after_a_rebind() -> void:
+	var bindings := InputMap.action_get_events("interact")
+	var previous := [Settings.last_input_pad, Settings.mouse_only, Settings.glyph_style]
+	var key := InputEventKey.new()
+	key.physical_keycode = KEY_F8
+	var pad := InputEventJoypadButton.new()
+	pad.button_index = JOY_BUTTON_A
+	InputMap.action_erase_events("interact")
+	InputMap.action_add_event("interact", key)
+	InputMap.action_add_event("interact", pad)
+	Settings.glyph_style = PadGlyphs.Style.XBOX
+	Settings.mouse_only = false
+	var host := VerdanceFavours.new()
+	host._job = Rules.for_site(2)
+	host._owner = {}
+	host._refresh()
+	var hud := HUD.new()
+	# The HUD is off tree. Adopt the control that _ready would normally add.
+	hud.add_child(hud.now_playing)
+	for gamepad: bool in [false, true]:
+		Settings.last_input_pad = gamepad
+		var glyph := Settings.glyph("interact")
+		assert_ne(glyph, "E")
+		assert_ne(glyph, "")
+		host._owner = {}
+		host._refresh()
+		var step := Rules.next_at(host._job, {}, 0)
+		assert_eq(hud._prompt_text(host._prompt(0)), glyph + "   " + tr(str(step["prompt"])))
+		assert_true(Rules.take(host._owner, host._job, 0, str(step["id"])))
+		host._refresh()
+		assert_eq(hud._prompt_text(host._prompt(0)), glyph + "   " + tr("read the repair note"))
+	hud.free()
+	host.free()
+	InputMap.action_erase_events("interact")
+	for event: InputEvent in bindings:
+		InputMap.action_add_event("interact", event)
+	Settings.last_input_pad = previous[0]
+	Settings.mouse_only = previous[1]
+	Settings.glyph_style = previous[2]
+
+
+func test_one_invitation_is_still_available_after_focus_returns() -> void:
+	var was_away := InputGuard.away
+	var host := VerdanceFavours.new()
+	InputGuard.away = true
+	assert_false(host._near_note(12.0))
+	InputGuard.away = false
+	assert_true(host._near_note(12.0))
+	assert_false(host._near_note(55.0))
+	host._introduced = true
+	assert_false(host._near_note(12.0))
+	host.free()
+	InputGuard.away = was_away
