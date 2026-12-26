@@ -445,3 +445,39 @@ func test_the_kite_tree_wears_leaves_and_not_bare_cards() -> void:
 				leaves += 1
 				assert_eq(mi.get_active_material(i), FloraKit.material())
 	assert_gt(leaves, 0, "the tree has crowns")
+
+
+## Third MacBook, 26 Dec: steps pressed every two seconds left their directions waiting on the message
+## line, and one from Bus Depot came three minutes later at Tank Hill.
+func test_quick_presses_leave_one_direction_waiting_and_none_after_leaving() -> void:
+	var bar := Subtitles.new()
+	add_child_autofree(bar)
+	bar.set_process(false)
+	EventBus.toast.connect(bar.queue_toast)
+	var before := Subtitles.current
+	Subtitles.current = bar
+	for leave: bool in [true, false]:
+		bar.clear()
+		bar.queue_toast("Somebody else is on the bar.", "story")  # so each direction has to wait
+		var host := _visit(5, {})
+		var steps: Array = host._job["steps"]
+		var stop := steps.size() - (2 if leave else 0)
+		for i: int in stop:
+			var step: Dictionary = steps[i]
+			for n: int in 8:
+				host._assembling()
+			host._press(int(step["at"]), host._visit, host._shown(int(step["at"])))
+			assert_eq(_waiting(bar).size(), 1, "one line waits after step %d" % i)
+		if leave:
+			host._clear()
+			assert_eq(_waiting(bar), [], "nothing about this base waits once Lumi has left it")
+		else:
+			host._clear()
+			assert_eq(_waiting(bar), [tr(str(host._job["body"]))], "the note at the end still comes")
+		host.free()
+	Subtitles.current = before
+	EventBus.toast.disconnect(bar.queue_toast)
+
+
+func _waiting(bar: Subtitles) -> Array:
+	return bar._queue.map(func(q: Dictionary) -> String: return q["text"])

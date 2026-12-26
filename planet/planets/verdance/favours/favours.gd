@@ -21,6 +21,7 @@ var _use: Interactables
 var _stage := -1
 var _wait := 0.0
 var _saying := 0.0
+var _way := ""  # the direction given last
 var _introduced := false
 var _plot: Plot
 var _trial := -1
@@ -297,8 +298,11 @@ func _direction() -> String:
 	return action if nearest < USE_M * USE_M else action + "   " + _bearing(best)
 
 
+## Quick hands finish the next step while this one's line still waits for the bar: the older direction goes.
 func _tell(line: String) -> void:
 	_saying = 4.0
+	Subtitles.withdraw(_way)
+	_way = "" if _actions.is_empty() else line  # the note at the end stays, it is no direction
 	EventBus.toast.emit(line, "story")
 
 
@@ -351,6 +355,8 @@ func _replace(k: int, model: Node3D) -> void:
 
 func _clear(leaving: bool = false) -> void:
 	_visit += 1
+	Subtitles.withdraw(_way)
+	_way = ""
 	if is_in_group(BUSY):
 		remove_from_group(BUSY)
 	if not _anchors.is_empty():

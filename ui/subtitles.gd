@@ -902,6 +902,16 @@ func queue_toast(text: String, kind: String = "info") -> void:
 		_next()
 
 
+## A direction is only good until its step is done or Lumi has left. Whoever gave it takes it back here, if it
+## still waits its turn; what is on the bar already stays until it is read.
+static func withdraw(text: String) -> void:
+	if text.is_empty() or not is_instance_valid(current):
+		return
+	var old := func(q: Dictionary) -> bool: return str(q.get("speaker", "")).begins_with("toast:") and q["text"] == text and is_start(q)
+	current._queue = current._queue.filter(func(q: Dictionary) -> bool: return not old.call(q))
+	current._held_toasts = current._held_toasts.filter(func(q: Dictionary) -> bool: return not old.call(q))
+
+
 ## Kind from the text when the caller only said "info" (achievements, sightings).
 static func toast_kind(text: String, kind: String) -> String:
 	if kind in ["info", "story", "hint"]:  # [v4calm] achievements arrive as "story"

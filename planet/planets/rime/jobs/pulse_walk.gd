@@ -27,6 +27,7 @@ var _front := 0.0
 var _rack := false
 var _poll := 0.0
 var _invited := false
+var _way := ""  # the direction given last, taken back once it is old
 var _approaching := false
 
 
@@ -83,6 +84,7 @@ func setup(job: Job, stops: Array, joints: PackedFloat32Array, end_m: float, coi
 
 
 func _exit_tree() -> void:
+	Subtitles.withdraw(_way)
 	if is_instance_valid(_book):
 		_book.unregister(self)
 
@@ -289,4 +291,6 @@ func _guide(line: String) -> void:
 	var tip := label
 	if _distance() >= REACH:
 		tip += "  " + tr("%d m %s") % [roundi(_distance()), WorldEvents.compass_label(way)]
-	EventBus.toast.emit(tip if line.is_empty() else line + "  " + tip, "story")
+	Subtitles.withdraw(_way)
+	_way = tip if line.is_empty() else line + "  " + tip
+	EventBus.toast.emit(_way, "story")
