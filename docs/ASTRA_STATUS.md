@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 15:44 UTC
+26 December 2026 · 15:50 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -188,7 +188,7 @@ G181 covers both Parts balances on the survey and the flight card in #619. X07 i
 | G197 · rime-small-jobs | `team/astra-rime-small-jobs` | DONE | — | Superseded by G203 per 15:31 orders. All seven requested sites already have jobs, confirmed in #629. | No changes on this branch. | Pipe Bend on the follow-up branch. |
 | G161 · papers-read | `team/astra-papers-read` | claimed | — | None, starting at `34a280147` | Same ids, same length or shorter | None |
 | G201 · rime-leads-early | `team/astra-rime-leads-early` | claimed | — | None, starting at `34a280147` | Test: already kept, not yet uncovered, chapter running, after a load; the flight is offered at the same moment as before | None |
-| G204 · anvil-between-bases | `team/astra-anvil-between-bases` | claimed | — | None, starting at `7fd81460c` | By base; measured minutes: 9 at 106, 10 at 119, 11 at 154, 12 at 166, 13 at 195, 14 at 212, 15 at 229, 16 at 276, 17 at 284, 18 at 297, 19 at 310 | None |
+| G204 · anvil-between-bases | `team/astra-anvil-between-bases` · [5d9835555](https://github.com/LukeBesel/Greenfall/commit/5d98355550bfa98b67a5982885e224978512c1c5) | CODE READY | [#636](https://github.com/LukeBesel/Greenfall/pull/636) | Two readers checked 20 sites, 11 markers, six straight departures, 41 late spots, 14 carries and five outposts. Traced autoplay landing and timeout markers. | No runner. Confirm the actual trip IDs, any forced wake, manual reach and return sequence. No new timings. | Check the raw 229–276 minute interval before changing prices or adding work there. |
 | G205 · ochre-tidewell-between | `team/astra-ochre-tidewell-between` | claimed | — | None, starting at `7fd81460c` | By base, with what the card misses | None |
 | G206 · first-buy-planets | `team/astra-first-buy-planets` | claimed | — | None, starting at `34a280147` | Test per planet: with Baler, without, tower standing, every line once | None |
 | G207 · return-finds-verdance | `team/astra-return-finds-verdance` | claimed | — | None, starting at `2a07d36d5` | Old saves keep their ids and spots; does not count against 100% of a finished save; reachable at Lumi's height; the Museum has a free place | None |
