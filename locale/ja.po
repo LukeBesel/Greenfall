@@ -6495,28 +6495,28 @@ msgstr "発射台のロケットまで歩いて、[%s]を押して行き先を�
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "エネルギーセル充電中：%s。ロケットのアップグレードで充電が速くなる。"
 
-#: scenes/slice_orbit.gd:587
+#: scenes/slice_orbit.gd:588
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "%sの塗料を発見！作業台のそばのロッカーで試そう。"
 
-#: scenes/slice_orbit.gd:609 ui/objective_card.gd:879
+#: scenes/slice_orbit.gd:610 ui/objective_card.gd:879
 msgid "Milestone: %d hexes clean!"
 msgstr "マイルストーン：きれいなヘックス%d個！"
 
-#: scenes/slice_orbit.gd:688 scenes/slice_orbit.gd:694 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:689 scenes/slice_orbit.gd:695 systems/camp/camp.gd:258
 #: ui/hud.gd:988
 msgid "E   Open the workbench"
 msgstr "E   作業台を開く"
 
-#: scenes/slice_orbit.gd:694 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:566
+#: scenes/slice_orbit.gd:695 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:566
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:1331
+#: scenes/slice_orbit.gd:1332
 msgid "The radio is by the workbench now, out of the way."
 msgstr "ラジオを作業台のそばに移した。もう邪魔にならない。"
 
-#: scenes/slice_orbit.gd:1480 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1481 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで%sを押してアップグレードを買おう。"
 
@@ -8298,96 +8298,96 @@ msgid "CRADLE · SUPPLY"
 msgstr "CRADLE号 · 補給"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:336
+#: systems/events.gd:338
 msgid "north"
 msgstr "北"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:336
+#: systems/events.gd:338
 msgid "north-east"
 msgstr "北東"
 
-#: systems/events.gd:337
+#: systems/events.gd:339
 msgid "east"
 msgstr "東"
 
-#: systems/events.gd:337
+#: systems/events.gd:339
 msgid "south-east"
 msgstr "南東"
 
-#: systems/events.gd:338
+#: systems/events.gd:340
 msgid "south"
 msgstr "南"
 
-#: systems/events.gd:338
+#: systems/events.gd:340
 msgid "south-west"
 msgstr "南西"
 
-#: systems/events.gd:339
+#: systems/events.gd:341
 msgid "west"
 msgstr "西"
 
-#: systems/events.gd:339
+#: systems/events.gd:341
 msgid "north-west"
 msgstr "北西"
 
-#: systems/events.gd:658 systems/lumi_level.gd:251
+#: systems/events.gd:660 systems/lumi_level.gd:251
 msgid "+%d seeds"
 msgstr "種 +%d"
 
-#: systems/events.gd:808
+#: systems/events.gd:810
 msgid "%d pieces of trash left around the crate"
 msgstr "箱の周りのゴミ：残り%d個"
 
-#: systems/events.gd:833
+#: systems/events.gd:835
 msgid "Supply crate opened: %s"
 msgstr "補給箱を開けた：%s"
 
-#: systems/events.gd:835
+#: systems/events.gd:837
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "補給箱のビーコンが時間切れになり、ドローンが引き上げていった。また来るよ。"
 
-#: systems/events.gd:922
+#: systems/events.gd:924
 msgid "The rain moves on. It washed up: %s"
 msgstr "雨が去っていった。流れてきたもの：%s"
 
-#: systems/events.gd:952 systems/events.gd:1001
+#: systems/events.gd:954 systems/events.gd:1003
 msgid "E   fix %s's hiccup"
 msgstr "E   %sのしゃっくりを治す"
 
-#: systems/events.gd:1043 systems/events.gd:1074
+#: systems/events.gd:1045 systems/events.gd:1076
 msgid "%s is %d m away"
 msgstr "%sまで%d m"
 
-#: systems/events.gd:1045 systems/events.gd:1076
+#: systems/events.gd:1047 systems/events.gd:1078
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%sはひとりでしゃっくりが止まった。ちょっと恥ずかしそう。"
 
-#: systems/events.gd:1086 systems/events.gd:1098
+#: systems/events.gd:1088 systems/events.gd:1100
 msgid "%s is fixed and back to work. %s"
 msgstr "%sは直って仕事に戻った。%s"
 
-#: systems/events.gd:1166
+#: systems/events.gd:1168
 msgid "Wildlife Visit: %s"
 msgstr "生き物がやってきた：%s"
 
-#: systems/events.gd:1167
+#: systems/events.gd:1169
 msgid "E   take a photo of the %s"
 msgstr "E   %sの写真を撮る"
 
-#: systems/events.gd:1208
+#: systems/events.gd:1210
 msgid "%s, %d m away"
 msgstr "%s、%d m先"
 
-#: systems/events.gd:1211
+#: systems/events.gd:1213
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%sはどこかへ行ってしまった。どこか緑のある場所にまた現れるよ。"
 
-#: systems/events.gd:1241
+#: systems/events.gd:1243
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "パシャ！%sがコレクションに入った。%s"
 
-#: systems/events.gd:1241
+#: systems/events.gd:1243
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "パシャ！%sのすてきな写真がまた撮れた。%s"
 

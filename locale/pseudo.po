@@ -6501,28 +6501,28 @@ msgstr "[Ŵàļķ ţô ţĥé ŕôçķéţ ôñ ţĥé ļàûñçĥ þàð àñ�
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "[Éñéŕĝý çéļļš ŕéçĥàŕĝîñĝ: %s. Ŕôçķéţ ûþĝŕàðéš ŕéƒîļļ ţĥém ƒàšţéŕ. ~~~~~~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:587
+#: scenes/slice_orbit.gd:588
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "[Fôûñð %s þàîñţ! Ţŕý îţ àţ ţĥé Ļôçķéŕ bý ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:609 ui/objective_card.gd:879
+#: scenes/slice_orbit.gd:610 ui/objective_card.gd:879
 msgid "Milestone: %d hexes clean!"
 msgstr "[Mîļéšţôñé: %d ĥéxéš çļéàñ! ~~~~~~]"
 
-#: scenes/slice_orbit.gd:688 scenes/slice_orbit.gd:694 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:689 scenes/slice_orbit.gd:695 systems/camp/camp.gd:258
 #: ui/hud.gd:988
 msgid "E   Open the workbench"
 msgstr "E   [Ôþéñ ţĥé ŵôŕķbéñçĥ ~~~]"
 
-#: scenes/slice_orbit.gd:694 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:566
+#: scenes/slice_orbit.gd:695 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:566
 msgid "E   Fix the workbench"
 msgstr "E   [Fîx ţĥé ŵôŕķbéñçĥ ~~~]"
 
-#: scenes/slice_orbit.gd:1331
+#: scenes/slice_orbit.gd:1332
 msgid "The radio is by the workbench now, out of the way."
 msgstr "[Ţĥé ŕàðîô îš bý ţĥé ŵôŕķbéñçĥ ñôŵ, ôûţ ôƒ ţĥé ŵàý. ~~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:1480 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1481 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "[Ŵôŕķbéñçĥ ƒîxéð! Þŕéšš %s àţ îţ ţô bûý ûþĝŕàðéš. ~~~~~~~~~~~~~~]"
 
@@ -8304,96 +8304,96 @@ msgid "CRADLE · SUPPLY"
 msgstr "[ÇŔÀÐĻÉ · ŠÛÞÞĻÝ ~~]"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:336
+#: systems/events.gd:338
 msgid "north"
 msgstr "[ñôŕţĥ ~]"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:336
+#: systems/events.gd:338
 msgid "north-east"
 msgstr "[ñôŕţĥ-éàšţ ~]"
 
-#: systems/events.gd:337
+#: systems/events.gd:339
 msgid "east"
 msgstr "[éàšţ ~]"
 
-#: systems/events.gd:337
+#: systems/events.gd:339
 msgid "south-east"
 msgstr "[šôûţĥ-éàšţ ~]"
 
-#: systems/events.gd:338
+#: systems/events.gd:340
 msgid "south"
 msgstr "[šôûţĥ ~]"
 
-#: systems/events.gd:338
+#: systems/events.gd:340
 msgid "south-west"
 msgstr "[šôûţĥ-ŵéšţ ~]"
 
-#: systems/events.gd:339
+#: systems/events.gd:341
 msgid "west"
 msgstr "[ŵéšţ ~]"
 
-#: systems/events.gd:339
+#: systems/events.gd:341
 msgid "north-west"
 msgstr "[ñôŕţĥ-ŵéšţ ~]"
 
-#: systems/events.gd:658 systems/lumi_level.gd:251
+#: systems/events.gd:660 systems/lumi_level.gd:251
 msgid "+%d seeds"
 msgstr "[+%d šééðš ~]"
 
-#: systems/events.gd:808
+#: systems/events.gd:810
 msgid "%d pieces of trash left around the crate"
 msgstr "[%d þîéçéš ôƒ ţŕàšĥ ļéƒţ àŕôûñð ţĥé çŕàţé ~~~~~~~~~~~]"
 
-#: systems/events.gd:833
+#: systems/events.gd:835
 msgid "Supply crate opened: %s"
 msgstr "[Šûþþļý çŕàţé ôþéñéð: %s ~~~~~]"
 
-#: systems/events.gd:835
+#: systems/events.gd:837
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "[Ţĥé šûþþļý çŕàţé'š béàçôñ ţîméð ôûţ àñð à ðŕôñé ĥàûļéð îţ bàçķ ûþ. Àñôţĥéŕ ŵîļļ çômé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/events.gd:922
+#: systems/events.gd:924
 msgid "The rain moves on. It washed up: %s"
 msgstr "[Ţĥé ŕàîñ môvéš ôñ. Îţ ŵàšĥéð ûþ: %s ~~~~~~~~~]"
 
-#: systems/events.gd:952 systems/events.gd:1001
+#: systems/events.gd:954 systems/events.gd:1003
 msgid "E   fix %s's hiccup"
 msgstr "E   [ƒîx %s'š ĥîççûþ ~~]"
 
-#: systems/events.gd:1043 systems/events.gd:1074
+#: systems/events.gd:1045 systems/events.gd:1076
 msgid "%s is %d m away"
 msgstr "[%s îš %d m àŵàý ~~]"
 
-#: systems/events.gd:1045 systems/events.gd:1076
+#: systems/events.gd:1047 systems/events.gd:1078
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "[%s šĥôôķ ôƒƒ îţš ĥîççûþš ôñ îţš ôŵñ. Îţ ļôôķš émbàŕŕàššéð. ~~~~~~~~~~~~~~~~~]"
 
-#: systems/events.gd:1086 systems/events.gd:1098
+#: systems/events.gd:1088 systems/events.gd:1100
 msgid "%s is fixed and back to work. %s"
 msgstr "[%s îš ƒîxéð àñð bàçķ ţô ŵôŕķ. %s ~~~~~~~~]"
 
-#: systems/events.gd:1166
+#: systems/events.gd:1168
 msgid "Wildlife Visit: %s"
 msgstr "[Ŵîļðļîƒé Vîšîţ: %s ~~~]"
 
-#: systems/events.gd:1167
+#: systems/events.gd:1169
 msgid "E   take a photo of the %s"
 msgstr "E   [ţàķé à þĥôţô ôƒ ţĥé %s ~~~~~]"
 
-#: systems/events.gd:1208
+#: systems/events.gd:1210
 msgid "%s, %d m away"
 msgstr "[%s, %d m àŵàý ~~]"
 
-#: systems/events.gd:1211
+#: systems/events.gd:1213
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "[Ţĥé %s ŵàñðéŕéð ôƒƒ. Îţ'ļļ bé bàçķ šôméŵĥéŕé ĝŕééñ. ~~~~~~~~~~~~~~~]"
 
-#: systems/events.gd:1241
+#: systems/events.gd:1243
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "[Šñàþ! Ţĥé %s îš îñ ýôûŕ Çôļļéçţîôñ. %s ~~~~~~~~~~]"
 
-#: systems/events.gd:1241
+#: systems/events.gd:1243
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "[Šñàþ! Àñôţĥéŕ ļôvéļý šĥôţ ôƒ ţĥé %s. %s ~~~~~~~~~~~]"
 

@@ -6495,28 +6495,28 @@ msgstr "走到发射台上的火箭旁，按 [%s] 选择要飞去的地方。"
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 
-#: scenes/slice_orbit.gd:587
+#: scenes/slice_orbit.gd:588
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "找到了%s涂料！去工作台旁的储物柜试试吧。"
 
-#: scenes/slice_orbit.gd:609 ui/objective_card.gd:879
+#: scenes/slice_orbit.gd:610 ui/objective_card.gd:879
 msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
-#: scenes/slice_orbit.gd:688 scenes/slice_orbit.gd:694 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:689 scenes/slice_orbit.gd:695 systems/camp/camp.gd:258
 #: ui/hud.gd:988
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
-#: scenes/slice_orbit.gd:694 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:566
+#: scenes/slice_orbit.gd:695 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:566
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:1331
+#: scenes/slice_orbit.gd:1332
 msgid "The radio is by the workbench now, out of the way."
 msgstr "收音机现在放在工作台旁边，不再挡路了。"
 
-#: scenes/slice_orbit.gd:1480 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1481 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -8298,96 +8298,96 @@ msgid "CRADLE · SUPPLY"
 msgstr "CRADLE号 · 补给"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:336
+#: systems/events.gd:338
 msgid "north"
 msgstr "北方"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:336
+#: systems/events.gd:338
 msgid "north-east"
 msgstr "东北方"
 
-#: systems/events.gd:337
+#: systems/events.gd:339
 msgid "east"
 msgstr "东方"
 
-#: systems/events.gd:337
+#: systems/events.gd:339
 msgid "south-east"
 msgstr "东南方"
 
-#: systems/events.gd:338
+#: systems/events.gd:340
 msgid "south"
 msgstr "南方"
 
-#: systems/events.gd:338
+#: systems/events.gd:340
 msgid "south-west"
 msgstr "西南方"
 
-#: systems/events.gd:339
+#: systems/events.gd:341
 msgid "west"
 msgstr "西方"
 
-#: systems/events.gd:339
+#: systems/events.gd:341
 msgid "north-west"
 msgstr "西北方"
 
-#: systems/events.gd:658 systems/lumi_level.gd:251
+#: systems/events.gd:660 systems/lumi_level.gd:251
 msgid "+%d seeds"
 msgstr "+%d 种子"
 
-#: systems/events.gd:808
+#: systems/events.gd:810
 msgid "%d pieces of trash left around the crate"
 msgstr "箱子周围还剩 %d 件垃圾"
 
-#: systems/events.gd:833
+#: systems/events.gd:835
 msgid "Supply crate opened: %s"
 msgstr "补给箱已打开：%s"
 
-#: systems/events.gd:835
+#: systems/events.gd:837
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "补给箱的信标超时了，无人机把它拉回了天上。还会再来的。"
 
-#: systems/events.gd:922
+#: systems/events.gd:924
 msgid "The rain moves on. It washed up: %s"
 msgstr "雨过去了。雨水冲出了：%s"
 
-#: systems/events.gd:952 systems/events.gd:1001
+#: systems/events.gd:954 systems/events.gd:1003
 msgid "E   fix %s's hiccup"
 msgstr "E   治好 %s 的嗝"
 
-#: systems/events.gd:1043 systems/events.gd:1074
+#: systems/events.gd:1045 systems/events.gd:1076
 msgid "%s is %d m away"
 msgstr "%s 在 %d 米外"
 
-#: systems/events.gd:1045 systems/events.gd:1076
+#: systems/events.gd:1047 systems/events.gd:1078
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s 自己止住了嗝。它看起来有点不好意思。"
 
-#: systems/events.gd:1086 systems/events.gd:1098
+#: systems/events.gd:1088 systems/events.gd:1100
 msgid "%s is fixed and back to work. %s"
 msgstr "%s 修好了，回去干活了。%s"
 
-#: systems/events.gd:1166
+#: systems/events.gd:1168
 msgid "Wildlife Visit: %s"
 msgstr "野生动物来访：%s"
 
-#: systems/events.gd:1167
+#: systems/events.gd:1169
 msgid "E   take a photo of the %s"
 msgstr "E   给%s拍张照"
 
-#: systems/events.gd:1208
+#: systems/events.gd:1210
 msgid "%s, %d m away"
 msgstr "%s，%d 米外"
 
-#: systems/events.gd:1211
+#: systems/events.gd:1213
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s走开了。它会在某个绿色的地方再出现。"
 
-#: systems/events.gd:1241
+#: systems/events.gd:1243
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "咔嚓！%s已加入你的收藏。%s"
 
-#: systems/events.gd:1241
+#: systems/events.gd:1243
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "咔嚓！又一张漂亮的%s照片。%s"
 

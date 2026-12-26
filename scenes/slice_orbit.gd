@@ -186,6 +186,7 @@ func build(p_world: Node3D) -> void:
 	await PlanetHooks.make_ready(PlanetCfg.current)
 	BuildBudget.step("planet's own scripts")
 	sites = OrbitSites.attach(self)  # [orbD] sled, rocket hops, planet %, site state
+	CleanMarks.attach(w)  # what each "Clean N%" step puts in the world; here, before any trash is laid on their ground
 	PlanetHooks.forget()
 	BuildBudget.sub(0.5)
 	BuildBudget.lap("orbit sites attach")
