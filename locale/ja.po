@@ -36431,8 +36431,8 @@ msgid "Trash Toss"
 msgstr "ごみ投げ"
 
 #: data/yard_games.json:games[toss].how
-msgid "Hit the moving Scoopies"
-msgstr "動くScoopieに当てよう"
+msgid "Hit Scoopies. Baskets add 1."
+msgstr "Scoopieをねらおう。かごは＋1点"
 
 #: data/yard_games.json:games[toss].unlock
 msgid "Throw trash from your chest"
@@ -36447,7 +36447,7 @@ msgid "Can Alley"
 msgstr "缶たおし"
 
 #: data/yard_games.json:games[cans].how
-msgid "Knock the tins off the crates"
+msgid "Knock the cans off the crates"
 msgstr "箱の上の缶を落とそう"
 
 #: data/yard_games.json:games[cans].unlock
@@ -36463,8 +36463,8 @@ msgid "Beetle Bop"
 msgstr "虫たたき"
 
 #: data/yard_games.json:games[bop].how
-msgid "Bump the beetles, not the ducks"
-msgstr "アヒルをよけて虫にぶつかろう"
+msgid "Bump beetles. Dodge ducks."
+msgstr "虫にぶつかってアヒルをよけよう"
 
 #: data/yard_games.json:games[bop].unlock
 msgid "Hold Jump again to glide"
@@ -48976,6 +48976,15 @@ msgstr "今、あの花がきみを見た気がする。"
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
 
+#~ msgid "Hit the moving Scoopies"
+#~ msgstr "動くScoopieに当てよう"
+
+#~ msgid "Knock the tins off the crates"
+#~ msgstr "箱の上の缶を落とそう"
+
+#~ msgid "Bump the beetles, not the ducks"
+#~ msgstr "アヒルをよけて虫にぶつかろう"
+
 #~ msgid "A soft blue guide beam on the scoop. Lumi reaches a little further."
 #~ msgstr "スコップにやさしい青いガイドビーム。Lumiの手が少し遠くまで届く。"
 
@@ -60526,3 +60535,87 @@ msgstr "じゃあ、背すじをのばそう。"
 
 #~ msgid "Corran's last rig, out where the chart stops. I had to draw it in myself."
 #~ msgstr "Corranの最後のリグ。海図が途切れた先にある。わたしが自分で描き足したよ。"
+
+#~ msgid "Bump a beetle for 1 point. A duck costs 1."
+#~ msgstr "虫にぶつかると1点。アヒルは1点引かれるよ。"
+
+#~ msgid "Beetles to come: %d"
+#~ msgstr "これから出る虫：%d"
+
+#~ msgid "All cans down! Unused throws: %d (+2 each)"
+#~ msgstr "缶をぜんぶ落とした！ 残り%d投（1投につき＋2点）"
+
+#~ msgid "Hold {drop}, look at the target, then let go."
+#~ msgstr "{drop}を押したままねらいを定めて、離そう。"
+
+#~ msgid "Game stopped"
+#~ msgstr "ゲーム終了"
+
+#~ msgid "Try again at the board."
+#~ msgstr "看板に戻るとまた遊べるよ。"
+
+#~ msgid "The goal is %d points. Try again?"
+#~ msgstr "目標は%d点。もう一回？"
+
+#~ msgid "Score: %d"
+#~ msgstr "得点：%d点"
+
+#~ msgid "Course blocked. Hexes left to clean: %d"
+#~ msgstr "コースのゴミを片づけよう。あと%dヘックス"
+
+#~ msgid "Board the mail boat to race here."
+#~ msgstr "郵便船に乗ってレースに出よう。"
+
+#~ msgid "Target time: %s"
+#~ msgstr "目標タイム：%s"
+
+#~ msgid "Prize: %s"
+#~ msgstr "賞品：%s"
+
+#~ msgid "%s starts %d seconds after you."
+#~ msgstr "%sは%d秒後にスタート。"
+
+#~ msgid "Get every flag in any order, then return to the start."
+#~ msgstr "好きな順に旗を全部集めて、スタートに戻ろう。"
+
+#~ msgid "Race stopped"
+#~ msgstr "レース終了"
+
+#~ msgid "Loop back to the green light."
+#~ msgstr "緑の光まで戻って通り直そう。"
+
+#~ msgid "All flags home! Margin: %.1f s"
+#~ msgstr "旗を全部集めた！ タイム差：%.1f秒"
+
+#~ msgid "First across: %s by %.1f s"
+#~ msgstr "先にゴールしたのは%s。差は%.1f秒"
+
+#~ msgid "Time's up. Race again?"
+#~ msgstr "時間切れ。もう一度走る？"
+
+#~ msgid "First across: %s. Race again?"
+#~ msgstr "%sがゴール。もう一度走る？"
+
+#~ msgid "Cross a boost mat to refill your boost."
+#~ msgstr "加速マットに乗ると加速が満タンになるよ。"
+
+#~ msgid "Pick a short route through all the flags and back."
+#~ msgstr "旗を全部集めてスタートに戻る近道を探そう。"
+
+#~ msgid "Upgrade the Hover Sled for more speed."
+#~ msgstr "ホバーそりを強化すると、もっと速くなるよ。"
+
+#~ msgid "Let go of boost before narrow gates. Boost again after."
+#~ msgstr "せまいゲートの手前で加速をやめて、通ったらまた加速しよう。"
+
+#~ msgid "Upgrade Hover Speed at the workbench to go faster."
+#~ msgstr "作業台で「ホバーの速さ」を上げてみよう。"
+
+#~ msgid "Upgrade the Boost Cell to make your boost last longer."
+#~ msgstr "加速セルを強化すると加速が長持ちするよ。"
+
+#~ msgid "Turn early on ice. Let the sled slide."
+#~ msgstr "氷の上では早めに曲がって、そりをすべらせよう。"
+
+#~ msgid "For two laps, try upgrading Hover Speed and the Boost Cell."
+#~ msgstr "2周にそなえて「ホバーの速さ」と加速セルを強化しよう。"

@@ -36465,8 +36465,8 @@ msgid "Trash Toss"
 msgstr "Tiro de basura"
 
 #: data/yard_games.json:games[toss].how
-msgid "Hit the moving Scoopies"
-msgstr "Dale a los Scoopies en marcha"
+msgid "Hit Scoopies. Baskets add 1."
+msgstr "Dale a los Scoopies. Cesta: +1"
 
 #: data/yard_games.json:games[toss].unlock
 msgid "Throw trash from your chest"
@@ -36481,7 +36481,7 @@ msgid "Can Alley"
 msgstr "Callejón de latas"
 
 #: data/yard_games.json:games[cans].how
-msgid "Knock the tins off the crates"
+msgid "Knock the cans off the crates"
 msgstr "Tira las latas de las cajas"
 
 #: data/yard_games.json:games[cans].unlock
@@ -36497,8 +36497,8 @@ msgid "Beetle Bop"
 msgstr "Topa al escarabajo"
 
 #: data/yard_games.json:games[bop].how
-msgid "Bump the beetles, not the ducks"
-msgstr "Dale a los escarabajos, no a los patos"
+msgid "Bump beetles. Dodge ducks."
+msgstr "Toca escarabajos. Esquiva patos."
 
 #: data/yard_games.json:games[bop].unlock
 msgid "Hold Jump again to glide"
@@ -49010,6 +49010,15 @@ msgstr "Creo que esa flor acaba de mirarte."
 msgid "I'll stand up straight, then."
 msgstr "Entonces me pondré bien derecho."
 
+#~ msgid "Hit the moving Scoopies"
+#~ msgstr "Dale a los Scoopies en marcha"
+
+#~ msgid "Knock the tins off the crates"
+#~ msgstr "Tira las latas de las cajas"
+
+#~ msgid "Bump the beetles, not the ducks"
+#~ msgstr "Dale a los escarabajos, no a los patos"
+
 #~ msgid "A soft blue guide beam on the scoop. Lumi reaches a little further."
 #~ msgstr "Un suave rayo guía azul en la pala. Lumi llega un poco más lejos."
 
@@ -60283,3 +60292,87 @@ msgstr "Entonces me pondré bien derecho."
 
 #~ msgid "%s ready! Return to the Bot Bay to release it."
 #~ msgstr "¡%s listo! Vuelve a la Bahía de robots para ponerlo en marcha."
+
+#~ msgid "Bump a beetle for 1 point. A duck costs 1."
+#~ msgstr "Golpea un escarabajo y suma 1 punto. Un pato te resta 1."
+
+#~ msgid "Beetles to come: %d"
+#~ msgstr "Escarabajos por salir: %d"
+
+#~ msgid "All cans down! Unused throws: %d (+2 each)"
+#~ msgstr "¡Todas las latas abajo! Tiros sin usar: %d (+2 por tiro)"
+
+#~ msgid "Hold {drop}, look at the target, then let go."
+#~ msgstr "Mantén {drop}, mira al objetivo y suelta."
+
+#~ msgid "Game stopped"
+#~ msgstr "Fin de la partida"
+
+#~ msgid "Try again at the board."
+#~ msgstr "Vuelve al cartel para jugar de nuevo."
+
+#~ msgid "The goal is %d points. Try again?"
+#~ msgstr "Meta: %d puntos. ¿Otro intento?"
+
+#~ msgid "Score: %d"
+#~ msgstr "Puntos: %d"
+
+#~ msgid "Course blocked. Hexes left to clean: %d"
+#~ msgstr "Pista bloqueada. Hexágonos por limpiar: %d"
+
+#~ msgid "Board the mail boat to race here."
+#~ msgstr "Sube al barco correo para competir aquí."
+
+#~ msgid "Target time: %s"
+#~ msgstr "Tiempo objetivo: %s"
+
+#~ msgid "Prize: %s"
+#~ msgstr "Premio: %s"
+
+#~ msgid "%s starts %d seconds after you."
+#~ msgstr "%s sale %d segundos después de ti."
+
+#~ msgid "Get every flag in any order, then return to the start."
+#~ msgstr "Recoge las banderas en cualquier orden y vuelve a la salida."
+
+#~ msgid "Race stopped"
+#~ msgstr "Fin de la carrera"
+
+#~ msgid "Loop back to the green light."
+#~ msgstr "Da la vuelta y vuelve a la luz verde."
+
+#~ msgid "All flags home! Margin: %.1f s"
+#~ msgstr "¡Todas las banderas! Margen: %.1f s"
+
+#~ msgid "First across: %s by %.1f s"
+#~ msgstr "Primer puesto: %s por %.1f s"
+
+#~ msgid "Time's up. Race again?"
+#~ msgstr "Se acabó el tiempo. ¿Otra carrera?"
+
+#~ msgid "First across: %s. Race again?"
+#~ msgstr "Ganó %s. ¿Otra carrera?"
+
+#~ msgid "Cross a boost mat to refill your boost."
+#~ msgstr "Pasa por una alfombrilla de turbo para recargarlo."
+
+#~ msgid "Pick a short route through all the flags and back."
+#~ msgstr "Traza una ruta corta que pase por todas las banderas y vuelva a la salida."
+
+#~ msgid "Upgrade the Hover Sled for more speed."
+#~ msgstr "Mejora el Trineo flotante para ir más rápido."
+
+#~ msgid "Let go of boost before narrow gates. Boost again after."
+#~ msgstr "Suelta el turbo antes de las puertas estrechas y vuelve a usarlo al pasar."
+
+#~ msgid "Upgrade Hover Speed at the workbench to go faster."
+#~ msgstr "Mejora la Velocidad de flotación en el banco de trabajo para ir más rápido."
+
+#~ msgid "Upgrade the Boost Cell to make your boost last longer."
+#~ msgstr "Mejora la Celda de turbo para que el turbo dure más."
+
+#~ msgid "Turn early on ice. Let the sled slide."
+#~ msgstr "En el hielo, gira pronto y deja que el trineo se deslice."
+
+#~ msgid "For two laps, try upgrading Hover Speed and the Boost Cell."
+#~ msgstr "Para las dos vueltas, mejora Velocidad de flotación y Celda de turbo."

@@ -36431,8 +36431,8 @@ msgid "Trash Toss"
 msgstr "扔垃圾"
 
 #: data/yard_games.json:games[toss].how
-msgid "Hit the moving Scoopies"
-msgstr "击中移动的 Scoopie"
+msgid "Hit Scoopies. Baskets add 1."
+msgstr "击中 Scoopie，入篮再加 1 分"
 
 #: data/yard_games.json:games[toss].unlock
 msgid "Throw trash from your chest"
@@ -36447,7 +36447,7 @@ msgid "Can Alley"
 msgstr "打罐子"
 
 #: data/yard_games.json:games[cans].how
-msgid "Knock the tins off the crates"
+msgid "Knock the cans off the crates"
 msgstr "把罐子从木箱上打下来"
 
 #: data/yard_games.json:games[cans].unlock
@@ -36463,8 +36463,8 @@ msgid "Beetle Bop"
 msgstr "打甲虫"
 
 #: data/yard_games.json:games[bop].how
-msgid "Bump the beetles, not the ducks"
-msgstr "撞甲虫，别撞鸭子"
+msgid "Bump beetles. Dodge ducks."
+msgstr "撞甲虫，躲开鸭子"
 
 #: data/yard_games.json:games[bop].unlock
 msgid "Hold Jump again to glide"
@@ -48976,6 +48976,15 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
 
+#~ msgid "Hit the moving Scoopies"
+#~ msgstr "击中移动的 Scoopie"
+
+#~ msgid "Knock the tins off the crates"
+#~ msgstr "把罐子从木箱上打下来"
+
+#~ msgid "Bump the beetles, not the ducks"
+#~ msgstr "撞甲虫，别撞鸭子"
+
 #~ msgid "A soft blue guide beam on the scoop. Lumi reaches a little further."
 #~ msgstr "铲子上多了一道柔和的蓝色引导光束。Lumi 能再往远处铲一点。"
 
@@ -60526,3 +60535,87 @@ msgstr "那我站直一点。"
 
 #~ msgid "Corran's last rig, out where the chart stops. I had to draw it in myself."
 #~ msgstr "Corran 的最后一座平台，在海图的尽头。我只好自己把它画上去。"
+
+#~ msgid "Bump a beetle for 1 point. A duck costs 1."
+#~ msgstr "撞到甲虫加 1 分，撞到鸭子扣 1 分。"
+
+#~ msgid "Beetles to come: %d"
+#~ msgstr "还没出现的甲虫：%d"
+
+#~ msgid "All cans down! Unused throws: %d (+2 each)"
+#~ msgstr "罐子全倒了！剩余投掷次数：%d（每次加 2 分）"
+
+#~ msgid "Hold {drop}, look at the target, then let go."
+#~ msgstr "按住 {drop}，看向目标，再松开。"
+
+#~ msgid "Game stopped"
+#~ msgstr "游戏已结束"
+
+#~ msgid "Try again at the board."
+#~ msgstr "回到告示牌前就能再试一次。"
+
+#~ msgid "The goal is %d points. Try again?"
+#~ msgstr "目标是 %d 分。再试一次？"
+
+#~ msgid "Score: %d"
+#~ msgstr "得分：%d"
+
+#~ msgid "Course blocked. Hexes left to clean: %d"
+#~ msgstr "赛道被堵住了，还要清理 %d 个六角格"
+
+#~ msgid "Board the mail boat to race here."
+#~ msgstr "登上邮船就能参加这场比赛。"
+
+#~ msgid "Target time: %s"
+#~ msgstr "目标时间：%s"
+
+#~ msgid "Prize: %s"
+#~ msgstr "奖品：%s"
+
+#~ msgid "%s starts %d seconds after you."
+#~ msgstr "%s 比你晚 %d 秒出发。"
+
+#~ msgid "Get every flag in any order, then return to the start."
+#~ msgstr "按任意顺序集齐旗子，再回到起点。"
+
+#~ msgid "Race stopped"
+#~ msgstr "比赛已结束"
+
+#~ msgid "Loop back to the green light."
+#~ msgstr "绕回去，穿过绿光。"
+
+#~ msgid "All flags home! Margin: %.1f s"
+#~ msgstr "旗子收齐了！时间差：%.1f 秒"
+
+#~ msgid "First across: %s by %.1f s"
+#~ msgstr "%s 先到终点，领先 %.1f 秒"
+
+#~ msgid "Time's up. Race again?"
+#~ msgstr "时间到了。再比一次？"
+
+#~ msgid "First across: %s. Race again?"
+#~ msgstr "%s 已到终点。再比一次？"
+
+#~ msgid "Cross a boost mat to refill your boost."
+#~ msgstr "经过加速垫就能充满加速能量。"
+
+#~ msgid "Pick a short route through all the flags and back."
+#~ msgstr "找条近路，经过所有旗子再回到起点。"
+
+#~ msgid "Upgrade the Hover Sled for more speed."
+#~ msgstr "升级悬浮雪橇就能跑得更快。"
+
+#~ msgid "Let go of boost before narrow gates. Boost again after."
+#~ msgstr "过窄门前松开加速，穿过后再加速。"
+
+#~ msgid "Upgrade Hover Speed at the workbench to go faster."
+#~ msgstr "在工作台升级悬浮速度，跑得更快。"
+
+#~ msgid "Upgrade the Boost Cell to make your boost last longer."
+#~ msgstr "升级加速电池，延长加速时间。"
+
+#~ msgid "Turn early on ice. Let the sled slide."
+#~ msgstr "冰面上要提前转弯，让雪橇滑过去。"
+
+#~ msgid "For two laps, try upgrading Hover Speed and the Boost Cell."
+#~ msgstr "比赛有两圈，可以先升级悬浮速度和加速电池。"

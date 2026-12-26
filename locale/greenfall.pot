@@ -35652,7 +35652,7 @@ msgid "Trash Toss"
 msgstr ""
 
 #: data/yard_games.json:games[toss].how
-msgid "Hit the moving Scoopies"
+msgid "Hit Scoopies. Baskets add 1."
 msgstr ""
 
 #: data/yard_games.json:games[toss].unlock
@@ -35668,7 +35668,7 @@ msgid "Can Alley"
 msgstr ""
 
 #: data/yard_games.json:games[cans].how
-msgid "Knock the tins off the crates"
+msgid "Knock the cans off the crates"
 msgstr ""
 
 #: data/yard_games.json:games[cans].unlock
@@ -35684,7 +35684,7 @@ msgid "Beetle Bop"
 msgstr ""
 
 #: data/yard_games.json:games[bop].how
-msgid "Bump the beetles, not the ducks"
+msgid "Bump beetles. Dodge ducks."
 msgstr ""
 
 #: data/yard_games.json:games[bop].unlock

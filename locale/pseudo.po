@@ -36462,8 +36462,8 @@ msgid "Trash Toss"
 msgstr "[Ţŕàšĥ Ţôšš ~]"
 
 #: data/yard_games.json:games[toss].how
-msgid "Hit the moving Scoopies"
-msgstr "[Ĥîţ ţĥé môvîñĝ Šçôôþîéš ~~~~~]"
+msgid "Hit Scoopies. Baskets add 1."
+msgstr "[Ĥîţ Šçôôþîéš. Bàšķéţš àðð 1. ~~~~~~~]"
 
 #: data/yard_games.json:games[toss].unlock
 msgid "Throw trash from your chest"
@@ -36478,8 +36478,8 @@ msgid "Can Alley"
 msgstr "[Çàñ Àļļéý ~]"
 
 #: data/yard_games.json:games[cans].how
-msgid "Knock the tins off the crates"
-msgstr "[Ķñôçķ ţĥé ţîñš ôƒƒ ţĥé çŕàţéš ~~~~~~~]"
+msgid "Knock the cans off the crates"
+msgstr "[Ķñôçķ ţĥé çàñš ôƒƒ ţĥé çŕàţéš ~~~~~~~]"
 
 #: data/yard_games.json:games[cans].unlock
 msgid "Throw farther after Trash Toss"
@@ -36494,8 +36494,8 @@ msgid "Beetle Bop"
 msgstr "[Bééţļé Bôþ ~]"
 
 #: data/yard_games.json:games[bop].how
-msgid "Bump the beetles, not the ducks"
-msgstr "[Bûmþ ţĥé bééţļéš, ñôţ ţĥé ðûçķš ~~~~~~~~]"
+msgid "Bump beetles. Dodge ducks."
+msgstr "[Bûmþ bééţļéš. Ðôðĝé ðûçķš. ~~~~~~]"
 
 #: data/yard_games.json:games[bop].unlock
 msgid "Hold Jump again to glide"
