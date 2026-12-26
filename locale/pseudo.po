@@ -2169,6 +2169,142 @@ msgstr "[{interact}  [k]/ Éšç  [/k]çļôšé ~~~~~~~~]"
 msgid "Close"
 msgstr "[Çļôšé ~]"
 
+#: planet/planets/anvil/fun/favour_words.gd:13
+msgid "The crew at %s left a note under a striped flag."
+msgstr "[Ţĥé çŕéŵ àţ %s ļéƒţ à ñôţé ûñðéŕ à šţŕîþéð ƒļàĝ. ~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:18
+msgid "We need nine stones for the path. The pan holds ten. Use the scoops or take one out by hand."
+msgstr "[Ŵé ñééð ñîñé šţôñéš ƒôŕ ţĥé þàţĥ. Ţĥé þàñ ĥôļðš ţéñ. Ûšé ţĥé šçôôþš ôŕ ţàķé ôñé ôûţ bý ĥàñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:19
+msgid "Three model barges for the lock keeper. Swap neighbours and tie them up, shortest first."
+msgstr "[Ţĥŕéé môðéļ bàŕĝéš ƒôŕ ţĥé ļôçķ ķééþéŕ. Šŵàþ ñéîĝĥbôûŕš àñð ţîé ţĥém ûþ, šĥôŕţéšţ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:20
+msgid "One good vine left in the hall. Take a cutting, tie it to the cane and give it a drink."
+msgstr "[Ôñé ĝôôð vîñé ļéƒţ îñ ţĥé ĥàļļ. Ţàķé à çûţţîñĝ, ţîé îţ ţô ţĥé çàñé àñð ĝîvé îţ à ðŕîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:21
+msgid "The supper bell used to ring at six. Can you set the clock to six again?"
+msgstr "[Ţĥé šûþþéŕ béļļ ûšéð ţô ŕîñĝ àţ šîx. Çàñ ýôû šéţ ţĥé çļôçķ ţô šîx àĝàîñ? ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:22
+msgid "Four litres for the kettle, please. Fill the big can and pour off the extra into the little one."
+msgstr "[Fôûŕ ļîţŕéš ƒôŕ ţĥé ķéţţļé, þļéàšé. Fîļļ ţĥé bîĝ çàñ àñð þôûŕ ôƒƒ ţĥé éxţŕà îñţô ţĥé ļîţţļé ôñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:23
+msgid "Close the damper or the soot blows across. Sweep both flues, then open it again."
+msgstr "[Çļôšé ţĥé ðàmþéŕ ôŕ ţĥé šôôţ bļôŵš àçŕôšš. Šŵééþ bôţĥ ƒļûéš, ţĥéñ ôþéñ îţ àĝàîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:29
+msgid "Nine paving stones. No more muddy wheels at the gate."
+msgstr "[Ñîñé þàvîñĝ šţôñéš. Ñô môŕé mûððý ŵĥééļš àţ ţĥé ĝàţé. ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:30
+msgid "The lock keeper had the same three boats on his windowsill."
+msgstr "[Ţĥé ļôçķ ķééþéŕ ĥàð ţĥé šàmé ţĥŕéé bôàţš ôñ ĥîš ŵîñðôŵšîļļ. ~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:31
+msgid "One day that vine will shade the whole bench."
+msgstr "[Ôñé ðàý ţĥàţ vîñé ŵîļļ šĥàðé ţĥé ŵĥôļé béñçĥ. ~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:32
+msgid "Six on the dot. I can almost smell the soup."
+msgstr "[Šîx ôñ ţĥé ðôţ. Î çàñ àļmôšţ šméļļ ţĥé šôûþ. ~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:33
+msgid "Four litres. Enough tea for the whole shift."
+msgstr "[Fôûŕ ļîţŕéš. Éñôûĝĥ ţéà ƒôŕ ţĥé ŵĥôļé šĥîƒţ. ~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:34
+msgid "I can see daylight through both of them."
+msgstr "[Î çàñ šéé ðàýļîĝĥţ ţĥŕôûĝĥ bôţĥ ôƒ ţĥém. ~~~~~~~~~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:40
+msgid "Read the crew's note"
+msgstr "[Ŕéàð ţĥé çŕéŵ'š ñôţé ~~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:43
+msgid "Add two stones"
+msgstr "[Àðð ţŵô šţôñéš ~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:43
+msgid "Take one out"
+msgstr "[Ţàķé ôñé ôûţ ~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:43
+msgid "Add five stones"
+msgstr "[Àðð ƒîvé šţôñéš ~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:45
+msgid "Swap the first two"
+msgstr "[Šŵàþ ţĥé ƒîŕšţ ţŵô ~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:45
+msgid "Tie up the barges, shortest first"
+msgstr "[Ţîé ûþ ţĥé bàŕĝéš, šĥôŕţéšţ ƒîŕšţ ~~~~~~~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:45
+msgid "Swap the last two"
+msgstr "[Šŵàþ ţĥé ļàšţ ţŵô ~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:47
+msgid "Take a cutting"
+msgstr "[Ţàķé à çûţţîñĝ ~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:47
+msgid "Water the cutting"
+msgstr "[Ŵàţéŕ ţĥé çûţţîñĝ ~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:47
+msgid "Tie it to the cane"
+msgstr "[Ţîé îţ ţô ţĥé çàñé ~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:50
+msgid "Back 15 minutes"
+msgstr "[Bàçķ 15 mîñûţéš ~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:50
+msgid "Ahead one hour"
+msgstr "[Àĥéàð ôñé ĥôûŕ ~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:50
+msgid "Ahead 15 minutes"
+msgstr "[Àĥéàð 15 mîñûţéš ~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:52
+msgid "%d L and %d L"
+msgstr "[%d Ļ àñð %d Ļ ~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:53
+msgid "Fill the 5 L can"
+msgstr "[Fîļļ ţĥé 5 Ļ çàñ ~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:53
+msgid "Pour into the 3 L can"
+msgstr "[Þôûŕ îñţô ţĥé 3 Ļ çàñ ~~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:53
+msgid "Empty the 3 L can"
+msgstr "[Émþţý ţĥé 3 Ļ çàñ ~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:55
+msgid "Close the damper"
+msgstr "[Çļôšé ţĥé ðàmþéŕ ~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:55
+msgid "Open the damper"
+msgstr "[Ôþéñ ţĥé ðàmþéŕ ~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:56
+msgid "Sweep the left flue"
+msgstr "[Šŵééþ ţĥé ļéƒţ ƒļûé ~~~~]"
+
+#: planet/planets/anvil/fun/favour_words.gd:56
+msgid "Sweep the right flue"
+msgstr "[Šŵééþ ţĥé ŕîĝĥţ ƒļûé ~~~~]"
+
 #: planet/planets/anvil/marks/apple_pay.gd:30
 msgid "%s   pass the yellow apple"
 msgstr "[%s   þàšš ţĥé ýéļļôŵ àþþļé ~~~~~~]"

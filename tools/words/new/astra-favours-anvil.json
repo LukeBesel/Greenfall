@@ -1,0 +1,274 @@
+{
+  "%d L and %d L": {
+    "de": "%d l und %d l",
+    "es": "%d l y %d l",
+    "fr": "%d L et %d L",
+    "ja": "%d Lと%d L",
+    "pt_BR": "%d L e %d L",
+    "zh_CN": "%d升和%d升"
+  },
+  "Add five stones": {
+    "de": "Fünf Steine dazu",
+    "es": "Añadir cinco piedras",
+    "fr": "Ajouter cinq pierres",
+    "ja": "石を5個足す",
+    "pt_BR": "Adicionar cinco pedras",
+    "zh_CN": "加五块石头"
+  },
+  "Add two stones": {
+    "de": "Zwei Steine dazu",
+    "es": "Añadir dos piedras",
+    "fr": "Ajouter deux pierres",
+    "ja": "石を2個足す",
+    "pt_BR": "Adicionar duas pedras",
+    "zh_CN": "加两块石头"
+  },
+  "Ahead 15 minutes": {
+    "de": "15 Minuten vor",
+    "es": "Adelantar 15 minutos",
+    "fr": "Avancer de 15 minutes",
+    "ja": "15分進める",
+    "pt_BR": "Adiantar 15 minutos",
+    "zh_CN": "拨快15分钟"
+  },
+  "Ahead one hour": {
+    "de": "Eine Stunde vor",
+    "es": "Adelantar una hora",
+    "fr": "Avancer d'une heure",
+    "ja": "1時間進める",
+    "pt_BR": "Adiantar uma hora",
+    "zh_CN": "拨快一小时"
+  },
+  "Back 15 minutes": {
+    "de": "15 Minuten zurück",
+    "es": "Atrasar 15 minutos",
+    "fr": "Reculer de 15 minutes",
+    "ja": "15分戻す",
+    "pt_BR": "Voltar 15 minutos",
+    "zh_CN": "拨慢15分钟"
+  },
+  "Close the damper": {
+    "de": "Klappe schließen",
+    "es": "Cerrar la compuerta",
+    "fr": "Fermer le clapet",
+    "ja": "仕切りを閉める",
+    "pt_BR": "Fechar a comporta",
+    "zh_CN": "关上风门"
+  },
+  "Close the damper or the soot blows across. Sweep both flues, then open it again.": {
+    "de": "Schließ die Klappe, sonst zieht der Ruß hinüber. Fege beide Schornsteine und öffne die Klappe wieder.",
+    "es": "Cierra la compuerta o el hollín pasará al otro lado. Limpia las dos chimeneas y vuelve a abrirla.",
+    "fr": "Ferme le clapet, sinon la suie passe de l'autre côté. Ramone les deux conduits, puis rouvre le clapet.",
+    "ja": "仕切りを閉めないと、すすが反対側に飛ぶよ。両方の煙突をそうじしたら、また開けてね。",
+    "pt_BR": "Feche a comporta para a fuligem não passar para o outro lado. Limpe as duas chaminés e abra a comporta de novo.",
+    "zh_CN": "先关上风门，免得烟灰吹到另一边。扫干净两条烟道，再打开风门。"
+  },
+  "Empty the 3 L can": {
+    "de": "3-Liter-Kanne leeren",
+    "es": "Vaciar la jarra de 3 l",
+    "fr": "Vider le bidon de 3 L",
+    "ja": "3 Lの缶を空にする",
+    "pt_BR": "Esvaziar a lata de 3 L",
+    "zh_CN": "倒空3升桶"
+  },
+  "Fill the 5 L can": {
+    "de": "5-Liter-Kanne füllen",
+    "es": "Llenar la jarra de 5 l",
+    "fr": "Remplir le bidon de 5 L",
+    "ja": "5 Lの缶を満たす",
+    "pt_BR": "Encher a lata de 5 L",
+    "zh_CN": "装满5升桶"
+  },
+  "Four litres for the kettle, please. Fill the big can and pour off the extra into the little one.": {
+    "de": "Vier Liter für den Kessel, bitte. Füll die große Kanne und gieß den Rest in die kleine.",
+    "es": "Necesitamos cuatro litros para la tetera. Llena la jarra grande y vierte lo que sobre en la pequeña.",
+    "fr": "Quatre litres pour la bouilloire, s'il te plaît. Remplis le grand bidon et verse le surplus dans le petit.",
+    "ja": "やかんに4リットルほしいな。大きい缶をいっぱいにして、余分な水を小さい缶に移してね。",
+    "pt_BR": "Quatro litros para a chaleira, por favor. Encha a lata grande e passe o que sobrar para a pequena.",
+    "zh_CN": "烧水壶要四升水。先装满大桶，再把多余的水倒进小桶。"
+  },
+  "Four litres. Enough tea for the whole shift.": {
+    "de": "Vier Liter. Das reicht für eine Runde Tee für die ganze Schicht.",
+    "es": "Cuatro litros. Hay té para todo el turno.",
+    "fr": "Quatre litres. De quoi faire du thé pour toute l'équipe.",
+    "ja": "4リットル。これでみんなのお茶が入れられるね。",
+    "pt_BR": "Quatro litros. Dá para fazer chá para o turno inteiro.",
+    "zh_CN": "四升水。泡的茶够全班人喝了。"
+  },
+  "I can see daylight through both of them.": {
+    "de": "Jetzt sehe ich durch beide das Tageslicht.",
+    "es": "Veo la luz del día por las dos.",
+    "fr": "Je vois le jour par les deux conduits.",
+    "ja": "どっちの煙突からも空が見えるよ。",
+    "pt_BR": "Consigo ver a luz do dia pelas duas.",
+    "zh_CN": "两条烟道都能透进阳光了。"
+  },
+  "Nine paving stones. No more muddy wheels at the gate.": {
+    "de": "Neun Pflastersteine. Endlich keine schlammigen Räder mehr am Tor.",
+    "es": "Nueve adoquines. Se acabaron las ruedas llenas de barro en la entrada.",
+    "fr": "Neuf pavés. Fini les roues pleines de boue au portail !",
+    "ja": "石が9個。もう門の前で車輪がどろだらけにならないね。",
+    "pt_BR": "Nove pedras no chão. Chega de rodas sujas de lama no portão.",
+    "zh_CN": "九块铺路石。这下过大门，车轮再也不会沾满泥了。"
+  },
+  "One day that vine will shade the whole bench.": {
+    "de": "Irgendwann liegt die ganze Bank im Schatten dieser Ranke.",
+    "es": "Algún día esa enredadera dará sombra a todo el banco.",
+    "fr": "Un jour, cette liane fera de l'ombre sur tout le banc.",
+    "ja": "いつかこのつるがベンチを丸ごと日かげにしてくれるよ。",
+    "pt_BR": "Um dia essa trepadeira vai fazer sombra no banco inteiro.",
+    "zh_CN": "总有一天，这株藤能给整张长椅遮阴。"
+  },
+  "One good vine left in the hall. Take a cutting, tie it to the cane and give it a drink.": {
+    "de": "In der Halle wächst nur noch eine gesunde Ranke. Schneide einen Trieb ab, binde ihn an den Stab und gieß ihn.",
+    "es": "Solo queda una enredadera sana en la nave. Corta un esqueje, átalo a la caña y riégalo.",
+    "fr": "Il reste une seule liane en bonne santé dans la halle. Prends une bouture, attache-la au tuteur et arrose-la.",
+    "ja": "工場に元気なつるが1本だけ残ったよ。枝を切って支柱に結び、水をあげてね。",
+    "pt_BR": "Só sobrou uma trepadeira sadia no galpão. Corte um ramo, amarre na estaca e regue.",
+    "zh_CN": "厂房里只剩一株长得好的藤。剪一根枝条，绑在竹竿上，再浇点水。"
+  },
+  "Open the damper": {
+    "de": "Klappe öffnen",
+    "es": "Abrir la compuerta",
+    "fr": "Ouvrir le clapet",
+    "ja": "仕切りを開ける",
+    "pt_BR": "Abrir a comporta",
+    "zh_CN": "打开风门"
+  },
+  "Pour into the 3 L can": {
+    "de": "In die 3-Liter-Kanne gießen",
+    "es": "Verter en la jarra de 3 l",
+    "fr": "Verser dans le bidon de 3 L",
+    "ja": "3 Lの缶に注ぐ",
+    "pt_BR": "Despejar na lata de 3 L",
+    "zh_CN": "倒入3升桶"
+  },
+  "Read the crew's note": {
+    "de": "Zettel des Teams lesen",
+    "es": "Leer la nota del equipo",
+    "fr": "Lire le mot de l'équipe",
+    "ja": "クルーのメモを読む",
+    "pt_BR": "Ler o bilhete da equipe",
+    "zh_CN": "读队伍的便条"
+  },
+  "Six on the dot. I can almost smell the soup.": {
+    "de": "Punkt sechs. Ich rieche schon fast die Suppe.",
+    "es": "Las seis en punto. Casi puedo oler la sopa.",
+    "fr": "Six heures pile. Je sens presque l'odeur de la soupe.",
+    "ja": "6時ぴったり。スープのにおいがしてきそうだよ。",
+    "pt_BR": "Seis em ponto. Quase dá para sentir o cheiro da sopa.",
+    "zh_CN": "六点整。我好像都闻到汤的香味了。"
+  },
+  "Swap the first two": {
+    "de": "Die ersten zwei tauschen",
+    "es": "Cambiar las dos primeras",
+    "fr": "Permuter les deux premières",
+    "ja": "最初の2そうを入れかえる",
+    "pt_BR": "Trocar as duas primeiras",
+    "zh_CN": "交换前两艘"
+  },
+  "Swap the last two": {
+    "de": "Die letzten zwei tauschen",
+    "es": "Cambiar las dos últimas",
+    "fr": "Permuter les deux dernières",
+    "ja": "最後の2そうを入れかえる",
+    "pt_BR": "Trocar as duas últimas",
+    "zh_CN": "交换后两艘"
+  },
+  "Sweep the left flue": {
+    "de": "Linken Schornstein fegen",
+    "es": "Limpiar la chimenea izquierda",
+    "fr": "Ramoner le conduit gauche",
+    "ja": "左の煙突をそうじする",
+    "pt_BR": "Limpar a chaminé esquerda",
+    "zh_CN": "扫左烟道"
+  },
+  "Sweep the right flue": {
+    "de": "Rechten Schornstein fegen",
+    "es": "Limpiar la chimenea derecha",
+    "fr": "Ramoner le conduit droit",
+    "ja": "右の煙突をそうじする",
+    "pt_BR": "Limpar a chaminé direita",
+    "zh_CN": "扫右烟道"
+  },
+  "Take a cutting": {
+    "de": "Trieb abschneiden",
+    "es": "Cortar un esqueje",
+    "fr": "Prendre une bouture",
+    "ja": "枝を切る",
+    "pt_BR": "Cortar um ramo",
+    "zh_CN": "剪一根枝条"
+  },
+  "Take one out": {
+    "de": "Einen herausnehmen",
+    "es": "Quitar una",
+    "fr": "En enlever une",
+    "ja": "1個取る",
+    "pt_BR": "Tirar uma",
+    "zh_CN": "取出一块"
+  },
+  "The crew at %s left a note under a striped flag.": {
+    "de": "Das Team von %s hat einen Zettel unter einer gestreiften Fahne hinterlassen.",
+    "es": "El equipo de %s ha dejado una nota bajo una bandera de rayas.",
+    "fr": "L'équipe de %s a laissé un mot sous un drapeau rayé.",
+    "ja": "%sのクルーがしま模様の旗の下にメモを残したよ。",
+    "pt_BR": "A equipe de %s deixou um bilhete sob uma bandeira listrada.",
+    "zh_CN": "%s的队伍在条纹旗下留了张便条。"
+  },
+  "The lock keeper had the same three boats on his windowsill.": {
+    "de": "Genau die drei Boote standen beim Schleusenwärter auf der Fensterbank.",
+    "es": "El encargado de la esclusa tenía esos tres barcos en el alféizar.",
+    "fr": "L'éclusier avait les trois mêmes bateaux sur le rebord de sa fenêtre.",
+    "ja": "水門の番人の窓辺にも、同じ船が3そう並んでたよ。",
+    "pt_BR": "O guarda da eclusa tinha esses três barcos no peitoril da janela.",
+    "zh_CN": "看守水闸的人在窗台上也摆了这三艘船。"
+  },
+  "The supper bell used to ring at six. Can you set the clock to six again?": {
+    "de": "Früher läutete die Glocke um sechs zum Abendessen. Stellst du die Uhr wieder auf sechs?",
+    "es": "Antes, la campana de la cena sonaba a las seis. ¿Puedes poner el reloj otra vez a las seis?",
+    "fr": "Avant, la cloche du dîner sonnait à six heures. Tu peux remettre la pendule sur six heures ?",
+    "ja": "昔は6時に夕食の鐘が鳴ったんだ。時計をまた6時に合わせてくれる？",
+    "pt_BR": "O sino do jantar tocava às seis. Pode acertar o relógio para as seis de novo?",
+    "zh_CN": "以前晚饭铃六点响。能把钟调回六点吗？"
+  },
+  "Three model barges for the lock keeper. Swap neighbours and tie them up, shortest first.": {
+    "de": "Drei Modellkähne für den Schleusenwärter. Tausche benachbarte Kähne und mach sie fest, den kürzesten zuerst.",
+    "es": "Tres barcazas de juguete para el encargado de la esclusa. Intercambia las que estén juntas y amárralas de menor a mayor.",
+    "fr": "Trois péniches miniatures pour l'éclusier. Permute deux voisines et amarre-les de la plus courte à la plus longue.",
+    "ja": "水門の番人に模型の船を3そう。となりの船と入れかえて、短い順にロープで結んでね。",
+    "pt_BR": "Três barcaças em miniatura para o guarda da eclusa. Troque as vizinhas de lugar e amarre da mais curta à mais comprida.",
+    "zh_CN": "这三艘模型船要送给看守水闸的人。交换相邻的船，从短到长排好，再系上绳子。"
+  },
+  "Tie it to the cane": {
+    "de": "Am Stab festbinden",
+    "es": "Atarlo a la caña",
+    "fr": "Attacher au tuteur",
+    "ja": "支柱に結ぶ",
+    "pt_BR": "Amarrar na estaca",
+    "zh_CN": "绑到竹竿上"
+  },
+  "Tie up the barges, shortest first": {
+    "de": "Festmachen, kürzester Kahn zuerst",
+    "es": "Amarrar de menor a mayor",
+    "fr": "Amarrer de la plus courte à la plus longue",
+    "ja": "短い順に船を結ぶ",
+    "pt_BR": "Amarrar da mais curta à mais comprida",
+    "zh_CN": "从短到长系好船"
+  },
+  "Water the cutting": {
+    "de": "Trieb gießen",
+    "es": "Regar el esqueje",
+    "fr": "Arroser la bouture",
+    "ja": "枝に水をあげる",
+    "pt_BR": "Regar o ramo",
+    "zh_CN": "给枝条浇水"
+  },
+  "We need nine stones for the path. The pan holds ten. Use the scoops or take one out by hand.": {
+    "de": "Uns fehlen neun Steine für den Weg. Zehn passen auf die Waagschale. Schaufle welche dazu oder nimm einen von Hand heraus.",
+    "es": "Nos hacen falta nueve piedras para el camino. En el plato caben diez. Usa las palas o quita una a mano.",
+    "fr": "Il nous faut neuf pierres pour le chemin. Le plateau en contient dix. Sers-toi des pelles ou enlève une pierre à la main.",
+    "ja": "道に石が9個いるよ。皿にのるのは10個まで。スコップで足すか、手で1個取ってね。",
+    "pt_BR": "Precisamos de nove pedras para o caminho. Cabem dez no prato da balança. Use as pás ou tire uma com a mão.",
+    "zh_CN": "铺路要九块石头，秤盘最多放十块。用铲子加石头，或用手取出一块。"
+  }
+}

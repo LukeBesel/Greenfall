@@ -2172,6 +2172,142 @@ msgstr "{interact}  [k]/ Esc  [/k]cerrar"
 msgid "Close"
 msgstr "Cerrar"
 
+#: planet/planets/anvil/fun/favour_words.gd:13
+msgid "The crew at %s left a note under a striped flag."
+msgstr "El equipo de %s ha dejado una nota bajo una bandera de rayas."
+
+#: planet/planets/anvil/fun/favour_words.gd:18
+msgid "We need nine stones for the path. The pan holds ten. Use the scoops or take one out by hand."
+msgstr "Nos hacen falta nueve piedras para el camino. En el plato caben diez. Usa las palas o quita una a mano."
+
+#: planet/planets/anvil/fun/favour_words.gd:19
+msgid "Three model barges for the lock keeper. Swap neighbours and tie them up, shortest first."
+msgstr "Tres barcazas de juguete para el encargado de la esclusa. Intercambia las que estén juntas y amárralas de menor a mayor."
+
+#: planet/planets/anvil/fun/favour_words.gd:20
+msgid "One good vine left in the hall. Take a cutting, tie it to the cane and give it a drink."
+msgstr "Solo queda una enredadera sana en la nave. Corta un esqueje, átalo a la caña y riégalo."
+
+#: planet/planets/anvil/fun/favour_words.gd:21
+msgid "The supper bell used to ring at six. Can you set the clock to six again?"
+msgstr "Antes, la campana de la cena sonaba a las seis. ¿Puedes poner el reloj otra vez a las seis?"
+
+#: planet/planets/anvil/fun/favour_words.gd:22
+msgid "Four litres for the kettle, please. Fill the big can and pour off the extra into the little one."
+msgstr "Necesitamos cuatro litros para la tetera. Llena la jarra grande y vierte lo que sobre en la pequeña."
+
+#: planet/planets/anvil/fun/favour_words.gd:23
+msgid "Close the damper or the soot blows across. Sweep both flues, then open it again."
+msgstr "Cierra la compuerta o el hollín pasará al otro lado. Limpia las dos chimeneas y vuelve a abrirla."
+
+#: planet/planets/anvil/fun/favour_words.gd:29
+msgid "Nine paving stones. No more muddy wheels at the gate."
+msgstr "Nueve adoquines. Se acabaron las ruedas llenas de barro en la entrada."
+
+#: planet/planets/anvil/fun/favour_words.gd:30
+msgid "The lock keeper had the same three boats on his windowsill."
+msgstr "El encargado de la esclusa tenía esos tres barcos en el alféizar."
+
+#: planet/planets/anvil/fun/favour_words.gd:31
+msgid "One day that vine will shade the whole bench."
+msgstr "Algún día esa enredadera dará sombra a todo el banco."
+
+#: planet/planets/anvil/fun/favour_words.gd:32
+msgid "Six on the dot. I can almost smell the soup."
+msgstr "Las seis en punto. Casi puedo oler la sopa."
+
+#: planet/planets/anvil/fun/favour_words.gd:33
+msgid "Four litres. Enough tea for the whole shift."
+msgstr "Cuatro litros. Hay té para todo el turno."
+
+#: planet/planets/anvil/fun/favour_words.gd:34
+msgid "I can see daylight through both of them."
+msgstr "Veo la luz del día por las dos."
+
+#: planet/planets/anvil/fun/favour_words.gd:40
+msgid "Read the crew's note"
+msgstr "Leer la nota del equipo"
+
+#: planet/planets/anvil/fun/favour_words.gd:43
+msgid "Add two stones"
+msgstr "Añadir dos piedras"
+
+#: planet/planets/anvil/fun/favour_words.gd:43
+msgid "Take one out"
+msgstr "Quitar una"
+
+#: planet/planets/anvil/fun/favour_words.gd:43
+msgid "Add five stones"
+msgstr "Añadir cinco piedras"
+
+#: planet/planets/anvil/fun/favour_words.gd:45
+msgid "Swap the first two"
+msgstr "Cambiar las dos primeras"
+
+#: planet/planets/anvil/fun/favour_words.gd:45
+msgid "Tie up the barges, shortest first"
+msgstr "Amarrar de menor a mayor"
+
+#: planet/planets/anvil/fun/favour_words.gd:45
+msgid "Swap the last two"
+msgstr "Cambiar las dos últimas"
+
+#: planet/planets/anvil/fun/favour_words.gd:47
+msgid "Take a cutting"
+msgstr "Cortar un esqueje"
+
+#: planet/planets/anvil/fun/favour_words.gd:47
+msgid "Water the cutting"
+msgstr "Regar el esqueje"
+
+#: planet/planets/anvil/fun/favour_words.gd:47
+msgid "Tie it to the cane"
+msgstr "Atarlo a la caña"
+
+#: planet/planets/anvil/fun/favour_words.gd:50
+msgid "Back 15 minutes"
+msgstr "Atrasar 15 minutos"
+
+#: planet/planets/anvil/fun/favour_words.gd:50
+msgid "Ahead one hour"
+msgstr "Adelantar una hora"
+
+#: planet/planets/anvil/fun/favour_words.gd:50
+msgid "Ahead 15 minutes"
+msgstr "Adelantar 15 minutos"
+
+#: planet/planets/anvil/fun/favour_words.gd:52
+msgid "%d L and %d L"
+msgstr "%d l y %d l"
+
+#: planet/planets/anvil/fun/favour_words.gd:53
+msgid "Fill the 5 L can"
+msgstr "Llenar la jarra de 5 l"
+
+#: planet/planets/anvil/fun/favour_words.gd:53
+msgid "Pour into the 3 L can"
+msgstr "Verter en la jarra de 3 l"
+
+#: planet/planets/anvil/fun/favour_words.gd:53
+msgid "Empty the 3 L can"
+msgstr "Vaciar la jarra de 3 l"
+
+#: planet/planets/anvil/fun/favour_words.gd:55
+msgid "Close the damper"
+msgstr "Cerrar la compuerta"
+
+#: planet/planets/anvil/fun/favour_words.gd:55
+msgid "Open the damper"
+msgstr "Abrir la compuerta"
+
+#: planet/planets/anvil/fun/favour_words.gd:56
+msgid "Sweep the left flue"
+msgstr "Limpiar la chimenea izquierda"
+
+#: planet/planets/anvil/fun/favour_words.gd:56
+msgid "Sweep the right flue"
+msgstr "Limpiar la chimenea derecha"
+
 #: planet/planets/anvil/marks/apple_pay.gd:30
 msgid "%s   pass the yellow apple"
 msgstr "%s   pasar la manzana amarilla"

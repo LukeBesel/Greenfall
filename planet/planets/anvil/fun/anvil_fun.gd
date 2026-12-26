@@ -13,7 +13,7 @@ extends Node3D
 const FLAG: String = "anvil_fun"
 const DIR: String = "res://planet/planets/anvil/fun/"
 ## In the order they are asked for a word: the first wins when two have something to say.
-const PARTS: Array[String] = ["clock", "machines_a", "machines_b", "counter", "awards", "bowling"]
+const PARTS: Array[String] = ["clock", "machines_a", "machines_b", "counter", "awards", "bowling", "favours"]
 ## Finished but not in the game yet (docs/planets/ANVIL_FUN.md). Only --fun-play=NAME starts one.
 const PARKED: Array[String] = ["finds", "gardens", "life", "events", "spotless"]
 const POLL_S: float = 0.4
