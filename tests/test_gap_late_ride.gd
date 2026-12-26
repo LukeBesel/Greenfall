@@ -50,6 +50,7 @@ func _to_the_slide() -> void:
 func test_a_key_ends_it_on_the_ground_at_the_far_end() -> void:
 	assert_true(bool(_stage.ride.call("start")))
 	assert_false(_stage.lumi.can_process(), "out of play")
+	assert_true(Subtitles.race_holds, "small notices wait until he is down")
 	assert_false(bool(_stage.ride.call("start")), "one ride at a time")
 	assert_true(await wait_until(func() -> bool: return float(_stage.ride.get("clock")) > 1.2, 5.0), "on the lift")
 	await _stage._press(&"pause")
@@ -57,6 +58,7 @@ func test_a_key_ends_it_on_the_ground_at_the_far_end() -> void:
 	var at: Vector3 = _stage.model.global_transform.affine_inverse() * _stage.lumi.global_position
 	assert_gt(at.z, 69.0, "he stands where the slide ends")
 	await _stage._all_back("ended early")
+	assert_false(Subtitles.race_holds, "and come then")
 
 
 func test_a_ride_that_is_taken_away_puts_him_back_where_he_got_on() -> void:
@@ -69,6 +71,7 @@ func test_a_ride_that_is_taken_away_puts_him_back_where_he_got_on() -> void:
 	assert_lt(_stage.lumi.global_position.distance_to(stood), 0.8)
 	assert_eq(_stage.w.interactables.count(), 0, "no prompt is left behind")
 	await _stage._all_back("the ride taken away")
+	assert_false(Subtitles.race_holds)
 
 
 func test_a_save_on_the_way_down_has_him_on_the_ground() -> void:

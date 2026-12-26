@@ -352,6 +352,7 @@ func _isle_material() -> ShaderMaterial:
 		_isle_mat.set_shader_parameter("slope_hi", 0.45)
 		_isle_mat.set_shader_parameter("green_amt", 0.9)
 		_isle_mat.set_shader_parameter("ripple", 0.4)
+		_isle_mat.set_shader_parameter("own_frame", true)
 	return _isle_mat
 
 

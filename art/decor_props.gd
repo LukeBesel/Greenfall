@@ -9,6 +9,8 @@ static var _mats: Dictionary = {}
 
 
 static func build(type_id: String) -> Node3D:
+	if type_id in DecorScrap.KINDS:
+		return DecorScrap.build(type_id)
 	match type_id:
 		"path": return path()
 		"flower_bed": return flower_bed()
@@ -140,6 +142,17 @@ static func bench() -> Node3D:
 	for i: int in 3:
 		n.add_child(EggProps.mesh(ProcMesh.rounded_box(Vector3(1.8, 0.09, 0.035), 0.012, 1), w, Vector3(0, 0.58 + i * 0.12, -0.21 - i * 0.025), Vector3(-12, 0, 0)))
 	EggProps.collider(n, Vector3(1.7, 0.45, 0.45), Vector3(0, 0.22, 0))
+	# Its back: Lumi walked up through it from behind. Just low enough that he still stands on the seat before
+	# it (his body starts 0.25 m over his foot). Not a box, so Decor.solid_boxes leaves the robots the way
+	# round the bench they have in gardens that stand already.
+	var pts := PackedVector3Array()
+	for i: int in 8:
+		pts.append(Vector3(0.8 if i & 1 else -0.8, 0.64 if i & 2 else 0.0, -0.13 if i & 4 else -0.3))
+	var hull := ConvexPolygonShape3D.new()
+	hull.points = pts
+	var back := CollisionShape3D.new()
+	back.shape = hull
+	(n.get_child(-1) as StaticBody3D).add_child(back)
 	return n
 
 
@@ -154,7 +167,7 @@ static func lamp() -> Node3D:
 	n.add_child(EggProps.mesh(ProcMesh.cyl(0.02, 0.13, 0.06, 12), dark, Vector3(0, 2.36, 0)))
 	var l := EggProps.glow(Color(1.0, 0.84, 0.62), 0.9, 5.5, Vector3(0, 2.05, 0))
 	l.name = "Light"
-	l.shadow_enabled = false
+	YardArt.night_light(l, 0.9)  # with the yard's own lamps: it shone all day
 	n.add_child(l)
 	return n
 

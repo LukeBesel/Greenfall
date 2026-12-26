@@ -67,6 +67,7 @@ func throw_switch() -> void:
 	film.world = world
 	add_child(film)
 	film.begin()
+	StoryScene.stand_still(world)
 	film.cam.far = 7000.0
 	var hour: Array = await _evening(film, world)
 	await _show(film)

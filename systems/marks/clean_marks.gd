@@ -31,6 +31,10 @@ const CALL_GAP_S: float = 240.0
 const LINE_S: float = 1.2      # the eye first, then the line
 const LINE_WAIT_S: float = 20.0  # the step's own notice comes at the same time: the line waits for it, so long at most
 const MAX_PLAY_S: float = 60.0  # a longer play() goes on, but no longer holds up the others
+## Air this many times thicker than usual (Rime's ice fog, Tidewell's sea fog) hides a low mark: its moment waits
+## until the fog is over, so long at most.
+const FOG: float = 1.45
+const FOG_WAIT_S: float = 260.0
 
 var world: Node
 var planet: String = ""
@@ -50,6 +54,7 @@ var _play_t: float = 0.0
 var _play_run: int = 0
 var _play_over: bool = false
 var _line_said: bool = false
+var _fog_t: float = 0.0         # so long a moment has waited for clear air
 
 
 func _init() -> void:
@@ -335,6 +340,10 @@ func _moments(pos: Vector3, dt: float) -> void:
 	for id: String in marks:
 		var m: CleanMark = marks[id]
 		if clock >= _next and id in wait and reached(id) and _sees(m, pos) and can_stand(m) and _can_say(m):
+			if _fog_t < FOG_WAIT_S and foggy():
+				_fog_t += dt
+				return
+			_fog_t = 0.0
 			_start(m)
 			return
 	for id: String in marks:
@@ -344,6 +353,11 @@ func _moments(pos: Vector3, dt: float) -> void:
 			_next_call = clock + CALL_GAP_S
 			m.tell(tr(str(m.def["call"])))
 			return
+
+
+func foggy() -> bool:
+	var w: PlanetWeather = PlanetWeather.of(world)
+	return w != null and w.thickness() > FOG
 
 
 ## Seen from here on, also when he leaves or quits in the middle of it.

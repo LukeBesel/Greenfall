@@ -7,7 +7,8 @@ extends Node
 ## What it does when Steam is up:
 ##   - initialises Steam with the app id from project settings (greenfall/steam/app_id, or
 ##     greenfall/steam/demo_app_id in the demo); in the editor steam_appid.txt also works,
-##   - mirrors achievements (data/achievements.json ids upper-cased) on unlock and on load,
+##   - mirrors achievements (data/achievements.json ids upper-cased, not those with "steam": false)
+##     on unlock and on load,
 ##   - mirrors lifetime stats (data/steam.json) on save, storing with a short debounce,
 ##   - Steam Cloud through Remote Storage when greenfall/steam/cloud_mode = "remote_storage":
 ##     newest save wins on start-up, every save is uploaded (steam/steam_cloud.gd),
@@ -34,6 +35,7 @@ var _store_pending: bool = false
 var _store_t: float = 0.0
 var _stats: Array = []
 var _resync: bool = false
+var _arrived: bool = false  # Steam holds the user's achievements: it took one, or knows one as earned
 
 
 func _ready() -> void:
@@ -98,6 +100,7 @@ func attach(s: Object, init: bool = true) -> bool:
 		print("[steam] ", status)
 		return false
 	active = true
+	_arrived = false
 	status = "Steam active (app %d)" % app_id()
 	cloud = SteamCloud.new(api) if cloud_mode() == "remote_storage" else null
 	if cloud and cloud.enabled():
@@ -185,14 +188,20 @@ static func api_name(achievement_id: String) -> String:
 func _on_achievement(id: String) -> void:
 	if not active or PerfBench.active:  # [perf] the speed test's route unlocks nothing (its state is thrown away)
 		return
+	if not Achievements.on_steam(Achievements.def(id)):
+		return
 	_set_ach(api_name(id))
 	_store_soon()
 
 
-## [o183] setAchievement / setStat* answer false before the user's stats arrive: replay later.
+## [o183] setAchievement / setStat* answer false before the user's stats arrive: replay later. Steam
+## answers the same for a name it does not know (not entered in Steamworks yet), and for that no replay
+## helps: it went on every RETRY_S for as long as the game ran. Once one name was taken, a no is final.
 func _set_ach(nm: String) -> void:
 	var ok: Variant = api.call("setAchievement", nm)
-	if ok is bool and not ok:
+	if not (ok is bool) or ok:
+		_arrived = true
+	elif not _arrived:
 		_resync = true
 
 
@@ -205,11 +214,12 @@ func sync_achievements() -> void:
 	var unlocked := Achievements.unlocked_map()
 	for achievement: Dictionary in Achievements.shown_defs():
 		var id := str(achievement["id"])
-		if not unlocked.has(id):
+		if not unlocked.has(id) or not Achievements.on_steam(achievement):
 			continue
 		var nm: String = api_name(id)
 		var have: Variant = api.call("getAchievement", nm) if api.has_method("getAchievement") else {}
 		if have is Dictionary and bool((have as Dictionary).get("achieved", false)):
+			_arrived = true
 			continue
 		_set_ach(nm)
 		n += 1

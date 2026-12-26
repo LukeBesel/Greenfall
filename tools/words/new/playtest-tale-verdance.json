@@ -1,0 +1,322 @@
+{
+ "A new cleaner, built today. I had stopped hoping to see that.": {
+  "de": "Ein neuer Reinigungsroboter, heute gebaut. Ich hatte aufgehört, darauf zu hoffen.",
+  "es": "Un limpiador nuevo, hecho hoy. Ya no esperaba verlo.",
+  "fr": "Un nouveau nettoyeur, construit aujourd'hui. Je n'espérais plus voir ça.",
+  "ja": "今日できたばかりの、新しいそうじロボット。もう見られないと思っていた。",
+  "pt_BR": "Um limpador novo, feito hoje. Eu já não esperava ver isso.",
+  "zh_CN": "一台今天刚造好的清洁机器人。我本来已经不指望能看到了。"
+ },
+ "That street is still there. You have been down it.": {
+  "de": "Diese Straße gibt es noch. Du bist dort gewesen.",
+  "es": "Esa calle sigue ahí. Tú has pasado por ella.",
+  "fr": "Cette rue existe encore. Tu l'as déjà descendue.",
+  "ja": "あの通りはまだある。きみも通ったことがある。",
+  "pt_BR": "Aquela rua ainda existe. Você já passou por ela.",
+  "zh_CN": "那条街还在。你去过那里。"
+ },
+ "They wanted gardens on every roof. We have started with the ground.": {
+  "de": "Sie wollten Gärten auf jedem Dach. Wir haben mit dem Boden angefangen.",
+  "es": "Querían huertos en todos los tejados. Hemos empezado por el suelo.",
+  "fr": "Ils voulaient des jardins sur chaque toit. On a commencé par le sol.",
+  "ja": "どの屋根にも庭がほしかったんだね。まずは地面から始めたよ。",
+  "pt_BR": "Eles queriam jardim em todos os telhados. Nós começamos pelo chão.",
+  "zh_CN": "他们想要每个屋顶上都有花园。我们先从地面开始了。"
+ },
+ "You left them a flower, {name}. It was the best part of a long lunch.": {
+  "de": "Du hast ihnen eine Blume dagelassen, {name}. Das Schönste an einer langen Mittagspause.",
+  "es": "Les has dejado una flor, {name}. Lo mejor de un almuerzo muy largo.",
+  "fr": "Tu leur as laissé une fleur, {name}. Le meilleur moment d'une longue pause déjeuner.",
+  "ja": "花を置いてきたんだね、{name}。長い昼休みの、いちばんいいところだ。",
+  "pt_BR": "Você deixou uma flor para eles, {name}. A melhor parte de um almoço comprido.",
+  "zh_CN": "你给它们留了一朵花，{name}。这是漫长午休里最好的一刻。"
+ },
+ "The tomato that counts as a flower. I hope somebody watered it.": {
+  "de": "Die Tomate, die als Blume zählt. Hoffentlich hat jemand sie gegossen.",
+  "es": "El tomate que cuenta como flor. Espero que alguien lo regara.",
+  "fr": "La tomate qui compte comme une fleur. J'espère que quelqu'un l'a arrosée.",
+  "ja": "花ってことになってるトマト。誰かが水をあげていたらいいな。",
+  "pt_BR": "O tomate que conta como flor. Tomara que alguém tenha regado.",
+  "zh_CN": "算作花的番茄。希望有人给它浇过水。"
+ },
+ "Three beeps. It has been trying to tell somebody for a long time.": {
+  "de": "Dreimal gepiept. Sie versucht schon lange, es jemandem zu sagen.",
+  "es": "Tres pitidos. Lleva mucho tiempo intentando avisar a alguien.",
+  "fr": "Trois bips. Il essaie de prévenir quelqu'un depuis longtemps.",
+  "ja": "3回、鳴った。ずっと前から、誰かに知らせようとしていたんだ。",
+  "pt_BR": "Três apitos. Faz muito tempo que ele tenta avisar alguém.",
+  "zh_CN": "滴了三声。它早就想告诉别人了。"
+ },
+ "One sock is a start.": {
+  "de": "Eine Socke ist ein Anfang.",
+  "es": "Un calcetín ya es algo.",
+  "fr": "Une chaussette, c'est un début.",
+  "ja": "靴下が片方。まずはそこからだ。",
+  "pt_BR": "Uma meia já é um começo.",
+  "zh_CN": "一只袜子，也算个开头。"
+ },
+ "The Settlers never found the other one either. They did look.": {
+  "de": "Die andere haben auch die Siedler nie gefunden. Gesucht haben sie.",
+  "es": "Los Colonos tampoco encontraron nunca el otro. Y lo buscaron.",
+  "fr": "Les Colons n'ont jamais trouvé l'autre non plus. Ils ont pourtant cherché.",
+  "ja": "もう片方は、入植者たちも見つけられなかった。ちゃんと探したんだけどね。",
+  "pt_BR": "Os Colonos também nunca acharam a outra. E procuraram.",
+  "zh_CN": "另一只，定居者也一直没找到。他们真的找过。"
+ },
+ "I did not know they could grow that big.": {
+  "de": "Ich wusste nicht, dass Kartoffeln so groß werden.",
+  "es": "No sabía que podían crecer tanto.",
+  "fr": "Je ne savais pas qu'elles pouvaient devenir si grosses.",
+  "ja": "こんなに大きく育つとは知らなかった。",
+  "pt_BR": "Eu não sabia que elas podiam crescer tanto.",
+  "zh_CN": "我都不知道它能长这么大。"
+ },
+ "That net held on for a very long time. Now it can rest.": {
+  "de": "Dieses Netz hat sehr lange festgehalten. Jetzt darf es sich ausruhen.",
+  "es": "Esa red ha aguantado muchísimo tiempo. Ya puede descansar.",
+  "fr": "Ce filet a tenu bon très longtemps. Il peut se reposer, maintenant.",
+  "ja": "あの網は、ずいぶん長いあいだ放さずにいた。もう休んでいい。",
+  "pt_BR": "Essa rede segurou firme por muito tempo. Agora pode descansar.",
+  "zh_CN": "那张网坚持了很久很久。现在它可以歇歇了。"
+ },
+ "Somebody wrote down how all of this was made.": {
+  "de": "Jemand hat aufgeschrieben, wie das alles entstanden ist.",
+  "es": "Alguien dejó escrito cómo se hizo todo esto.",
+  "fr": "Quelqu'un a noté comment tout ceci a été fait.",
+  "ja": "これがみんなどうやって作られたのか、誰かが書き残していた。",
+  "pt_BR": "Alguém anotou como tudo isto foi feito.",
+  "zh_CN": "有人把这一切是怎么造出来的都记了下来。"
+ },
+ "An old robot in a hat, still on duty.": {
+  "de": "Ein alter Roboter mit Hut, noch immer im Dienst.",
+  "es": "Un viejo robot con sombrero, todavía de servicio.",
+  "fr": "Un vieux robot en chapeau, toujours de service.",
+  "ja": "帽子をかぶった古いロボット。まだ見張りを続けている。",
+  "pt_BR": "Um robô velho de chapéu, ainda de serviço.",
+  "zh_CN": "一台戴帽子的旧机器人，还在站岗。"
+ },
+ "There is an old message here, Lumi. Faint, but still there.": {
+  "de": "Hier ist eine alte Nachricht, Lumi. Schwach, aber noch da.",
+  "es": "Aquí hay un mensaje antiguo, Lumi. Débil, pero sigue ahí.",
+  "fr": "Il y a un vieux message ici, Lumi. Faible, mais toujours là.",
+  "ja": "ここに古いメッセージがある、Lumi。かすかだけど、まだ残っている。",
+  "pt_BR": "Tem uma mensagem antiga aqui, Lumi. Fraca, mas ainda está aí.",
+  "zh_CN": "这里有一条旧消息，Lumi。很微弱，但还在。"
+ },
+ "Another world alive. I wrote it in the log: 'Planet restored by {name}.' I read that page twice.": {
+  "de": "Noch eine Welt lebt. Im Logbuch steht jetzt: „Planet wiederhergestellt von {name}.“ Die Seite habe ich zweimal gelesen.",
+  "es": "Otro mundo vivo. Lo he anotado en el registro: «Planeta restaurado por {name}». Esa página la he leído dos veces.",
+  "fr": "Encore un monde vivant. Je l'ai écrit dans le journal : « Planète restaurée par {name}. » J'ai lu cette page deux fois.",
+  "ja": "また1つ世界が生き返った。記録にこう書いた。「{name}が惑星を再生した」。そのページは2回読んだよ。",
+  "pt_BR": "Mais um mundo vivo. Anotei no registro: \"Planeta restaurado por {name}.\" Li essa página duas vezes.",
+  "zh_CN": "又一个世界活过来了。我在日志里写下：“{name}恢复了这颗星球。”那一页我读了两遍。"
+ },
+ "Dear robot,\n\nMum says the cleaning robots are only asleep, and they will come back when there is enough power. I don't know how much enough is but it sounds like a lot.\n\nWhen you get here, the street with the blue door is ours. The flower box is mine. It has a tomato in it (it is not a flower but it is allowed).\n\nPlease water it. Also don't scoop the cat. He is orange and he is not trash, even when he sits on trash.\n\nThank you for cleaning up,\nPip (age 7)": {
+  "de": "Lieber Roboter,\n\nMama sagt, die Putzroboter schlafen nur, und sie kommen zurück, wenn es genug Strom gibt. Ich weiß nicht, wie viel genug ist, aber es klingt nach viel.\n\nWenn du ankommst: Die Straße mit der blauen Tür ist unsere. Der Blumenkasten gehört mir. Da ist eine Tomate drin (das ist keine Blume, aber das ist erlaubt).\n\nBitte gieß sie. Und bitte schaufel den Kater nicht ein. Er ist orange und er ist kein Müll, auch wenn er auf Müll sitzt.\n\nDanke fürs Aufräumen,\nPip (7 Jahre)",
+  "es": "Querido robot:\n\nMamá dice que los robots de limpieza solo están dormidos y que volverán cuando haya suficiente energía. No sé cuánto es suficiente, pero suena a mucho.\n\nCuando llegues, la calle de la puerta azul es la nuestra. La jardinera es mía. Tiene un tomate (no es una flor, pero está permitido).\n\nRiégalo, por favor. Y por favor, no recojas al gato. Es naranja y no es basura, ni siquiera cuando se sienta encima de la basura.\n\nGracias por limpiar,\nPip (7 años)",
+  "fr": "Cher robot,\n\nMaman dit que les robots nettoyeurs dorment, c'est tout, et qu'ils reviendront quand il y aura assez d'énergie. Je ne sais pas combien ça fait, assez, mais ça a l'air beaucoup.\n\nQuand tu arriveras, la rue avec la porte bleue, c'est la nôtre. La jardinière, c'est la mienne. Il y a une tomate dedans (ce n'est pas une fleur mais c'est permis).\n\nArrose-la, s'il te plaît. Et ne ramasse pas le chat, s'il te plaît. Il est roux et ce n'est pas un déchet, même quand il est assis sur des déchets.\n\nMerci de nettoyer,\nPip (7 ans)",
+  "ja": "ロボットさんへ\n\nママが、おそうじロボットはねむってるだけで、電気がたりるようになったらもどってくるって言ってた。どのくらいあればたりるのかわからないけど、たくさんいりそう。\n\nここに来たら、青いドアの通りがうちだよ。プランターはわたしの。トマトが植えてあるの（花じゃないけど、いいことになってる）。\n\nお水をあげてね。それと、ネコはすくいとらないでね。オレンジ色で、ゴミじゃないよ。ゴミの上に座ってても。\n\nおそうじしてくれてありがとう\nPip（7さい）",
+  "pt_BR": "Querido robô,\n\nA mamãe diz que os robôs de limpeza só estão dormindo e que vão voltar quando tiver energia suficiente. Não sei quanto é suficiente, mas parece muito.\n\nQuando você chegar, a rua com a porta azul é a nossa. A floreira é minha. Tem um tomate nela (não é flor, mas pode).\n\nPor favor, regue. E, por favor, não recolha o gato. Ele é laranja e não é lixo, mesmo quando senta em cima do lixo.\n\nObrigado por limpar,\nPip (7 anos)",
+  "zh_CN": "亲爱的机器人：\n\n妈妈说，清洁机器人只是睡着了，等电够用了，它们就会回来。我不知道多少才够，但听起来要很多很多。\n\n你来的时候，有蓝色门的那条街就是我们家那条。那个花箱是我的。里面种着一棵番茄（它不是花，但是可以种）。\n\n请给它浇水。还有，请不要把猫铲走。他是橘色的，他不是垃圾，就算他坐在垃圾上也不是。\n\n谢谢你打扫卫生，\nPip（7 岁）"
+ },
+ "A hand-painted banner by the old landing field. The ground crew's robots painted it fresh every spring until their batteries ran out. The spelling got better.": {
+  "de": "Ein handgemaltes Banner am alten Landefeld. Die Roboter der Bodencrew malten es jeden Frühling neu, bis ihre Batterien leer waren. Die Rechtschreibung wurde besser.",
+  "es": "Una pancarta pintada a mano junto al viejo campo de aterrizaje. Los robots del equipo de tierra la repintaban cada primavera, hasta que se les acabó la batería. La ortografía fue mejorando.",
+  "fr": "Une banderole peinte à la main près de l'ancien terrain d'atterrissage. Les robots au sol la repeignaient chaque printemps, jusqu'à ce que leurs batteries soient vides. L'orthographe s'est améliorée.",
+  "ja": "古い着陸場のそばの、手描きの横断幕。地上クルーのロボットが、電池が切れるまで毎年春に塗り直した。つづりも上達した。",
+  "pt_BR": "Uma faixa pintada à mão, perto do antigo campo de pouso. Os robôs da equipe de solo a repintavam toda primavera, até a bateria acabar. A ortografia foi melhorando.",
+  "zh_CN": "旧着陆场旁的手绘横幅。地勤的机器人每年春天都重画一遍，直到电池耗尽。错别字也越来越少了。"
+ },
+ "White cranes circle high over the old landing field on slow wingbeats. Nobody knows where they waited all this time. This is the first place they came back to.": {
+  "de": "Weiße Kraniche kreisen mit langsamen Flügelschlägen hoch über dem alten Landefeld. Niemand weiß, wo sie die ganze Zeit gewartet haben. Hierher sind sie zuerst zurückgekommen.",
+  "es": "Grullas blancas giran muy alto sobre el antiguo campo de aterrizaje con aleteos lentos. Nadie sabe dónde esperaron todo este tiempo. Este es el primer lugar al que volvieron.",
+  "fr": "Des grues blanches tournoient à lents battements d'ailes, haut au-dessus du vieux terrain d'atterrissage. Personne ne sait où elles ont attendu tout ce temps. C'est ici qu'elles sont revenues en premier.",
+  "ja": "白いツルがゆっくりと羽ばたきながら、古い着陸場の上空高くに輪をえがく。ずっとどこで待っていたのか、誰も知らない。最初に帰ってきたのが、この場所だ。",
+  "pt_BR": "Grous brancos circulam bem alto sobre o antigo campo de pouso, com batidas de asa lentas. Ninguém sabe onde eles esperaram esse tempo todo. Este é o primeiro lugar para onde voltaram.",
+  "zh_CN": "白鹤缓缓扇动翅膀，在旧着陆场的高空盘旋。没人知道这些年它们在哪里等着。它们最先飞回来的，就是这里。"
+ },
+ "Six bases are awake. Now their crews can show what they can do.": {
+  "de": "Sechs Basen sind wach. Jetzt können ihre Teams zeigen, was sie können.",
+  "es": "Seis bases están despiertas. Ahora sus equipos pueden demostrar lo que saben hacer.",
+  "fr": "Six bases sont réveillées. Leurs équipes peuvent montrer ce qu'elles savent faire.",
+  "ja": "6つの基地が目を覚ました。今度はロボットたちの腕の見せどころだ。",
+  "pt_BR": "Seis bases estão acordadas. Agora as equipes podem mostrar do que são capazes.",
+  "zh_CN": "六座基地都醒了。现在轮到它们的队伍大显身手。"
+ },
+ "With more power, the second base can run a bigger crew.": {
+  "de": "Mit mehr Strom kann die zweite Basis ein größeres Team betreiben.",
+  "es": "Con más energía, la segunda base puede mantener un equipo más grande.",
+  "fr": "Avec plus d'énergie, la deuxième base peut faire tourner une plus grande équipe.",
+  "ja": "電気が増えれば、第二の基地でもっと多くのロボットを動かせる。",
+  "pt_BR": "Com mais energia, a segunda base pode manter uma equipe maior.",
+  "zh_CN": "电更多了，第二座基地就能养更大的队伍。"
+ },
+ "The last bus never left. Switch its lights back on.": {
+  "de": "Der letzte Bus ist nie abgefahren. Schalte sein Licht wieder ein.",
+  "es": "El último autobús nunca salió. Vuelve a encenderle las luces.",
+  "fr": "Le dernier bus n'est jamais parti. Rallume ses lumières.",
+  "ja": "最終バスは、出発しないままだ。もう一度明かりをつけよう。",
+  "pt_BR": "O último ônibus nunca saiu. Acenda as luzes dele de novo.",
+  "zh_CN": "末班车一直没有开走。把它的灯重新点亮吧。"
+ },
+ "There's your first garden, Lumi. One Settler only asked to see grass again. I have ticked it off.": {
+  "de": "Da ist dein erster Garten, Lumi. Ein Siedler wollte nur wieder Gras sehen. Das habe ich abgehakt.",
+  "es": "Ahí está tu primer jardín, Lumi. Un Colono solo pidió volver a ver hierba. Ya lo he tachado de la lista.",
+  "fr": "Voilà ton premier jardin, Lumi. Un Colon voulait seulement revoir de l'herbe. C'est coché.",
+  "ja": "Lumi、きみが初めて作った庭だ。「また草が見たい」とだけ書いた入植者がいてね。印をつけておいたよ。",
+  "pt_BR": "Ali está seu primeiro jardim, Lumi. Um Colono só pediu para ver grama de novo. Já risquei da lista.",
+  "zh_CN": "Lumi，那是你的第一座花园。有位定居者只想再看看青草。我已经打上勾了。"
+ },
+ "Four bases are awake, and the rocket has a star chart.": {
+  "de": "Vier Basen sind wach, und die Rakete hat eine Sternenkarte.",
+  "es": "Hay cuatro bases despiertas, y el cohete tiene una carta estelar.",
+  "fr": "Quatre bases sont réveillées, et la fusée a une carte des étoiles.",
+  "ja": "4つの基地が目を覚まし、ロケットには星図がある。",
+  "pt_BR": "Quatro bases estão acordadas, e o foguete tem um mapa estelar.",
+  "zh_CN": "四座基地都醒了，火箭也有了星图。"
+ },
+ "The Settlers told me what to show them first. The Big Wheel won.": {
+  "de": "Die Siedler haben mir gesagt, was sie zuerst sehen wollen. Das Riesenrad hat gewonnen.",
+  "es": "Los Colonos me dijeron qué querían ver primero. Ganó la Noria.",
+  "fr": "Les Colons m'ont dit ce qu'ils voulaient voir en premier. La Grande roue a gagné.",
+  "ja": "入植者たちに、最初に何を見たいか聞いてある。1位は観覧車だ。",
+  "pt_BR": "Os Colonos me disseram o que querem ver primeiro. A Roda-gigante ganhou.",
+  "zh_CN": "定居者告诉过我，他们醒来最先想看什么。摩天轮得票最多。"
+ },
+ "The Big Wheel turns again, and its lamps are on.": {
+  "de": "Das Riesenrad dreht sich wieder, und seine Lampen leuchten.",
+  "es": "La Noria vuelve a girar, con las luces encendidas.",
+  "fr": "La Grande roue tourne de nouveau, et ses lampes sont allumées.",
+  "ja": "観覧車がまた回りはじめ、明かりもともった。",
+  "pt_BR": "A Roda-gigante voltou a girar, com as luzes acesas.",
+  "zh_CN": "摩天轮又转起来了，灯也亮了。"
+ },
+ "One child wrote: 'The tall chimney. Then I know we are home.'": {
+  "de": "Ein Kind schrieb: „Der hohe Schlot. Dann weiß ich, dass wir zu Hause sind.“",
+  "es": "Un niño escribió: «La chimenea alta. Así sé que estamos en casa».",
+  "fr": "Un enfant a écrit : « La grande cheminée. Comme ça, je sais qu'on est chez nous. »",
+  "ja": "子どもが1人、こう書いていた。「高い煙突。見えたら、おうちだってわかるから」",
+  "pt_BR": "Uma criança escreveu: \"A chaminé alta. Aí eu sei que estamos em casa.\"",
+  "zh_CN": "有个孩子写道：“高高的烟囱。看到它，我就知道到家了。”"
+ },
+ "A card. 'What I want to see first: my own bed.'": {
+  "de": "Eine Karte. „Zuerst will ich sehen: mein eigenes Bett.“",
+  "es": "Una tarjeta. «Lo primero que quiero ver: mi propia cama».",
+  "fr": "Une carte. « Ce que je veux voir en premier : mon lit. »",
+  "ja": "カードだ。「最初に見たいもの：自分のベッド」",
+  "pt_BR": "Um cartão. \"O que quero ver primeiro: minha cama.\"",
+  "zh_CN": "一张卡片。“最想先看到的：我自己的床。”"
+ },
+ "After three hundred years in bed?": {
+  "de": "Nach dreihundert Jahren im Bett?",
+  "es": "¿Después de trescientos años en la cama?",
+  "fr": "Après trois cents ans au lit ?",
+  "ja": "300年もベッドにいたのに？",
+  "pt_BR": "Depois de trezentos anos na cama?",
+  "zh_CN": "在床上躺了三百年之后？"
+ },
+ "They hadn't slept yet when they wrote it.": {
+  "de": "Als sie das schrieben, hatten sie noch nicht geschlafen.",
+  "es": "Cuando lo escribieron, aún no habían dormido.",
+  "fr": "Ils n'avaient pas encore dormi en l'écrivant.",
+  "ja": "書いたときは、まだ寝てなかったからね。",
+  "pt_BR": "Quando escreveram, ainda não tinham dormido.",
+  "zh_CN": "写的时候，他们还没睡呢。"
+ },
+ "A card. 'See first: the lake, with fish in it.'": {
+  "de": "Eine Karte. „Zuerst sehen: den See, mit Fischen drin.“",
+  "es": "Una tarjeta. «Ver primero: el lago, con peces».",
+  "fr": "Une carte. « À voir en premier : le lac, avec des poissons. »",
+  "ja": "カードだ。「最初に見たいもの：魚のいる湖」",
+  "pt_BR": "Um cartão. \"Ver primeiro: o lago, com peixes.\"",
+  "zh_CN": "一张卡片。“先看：有鱼的湖。”"
+ },
+ "There's a tyre in the lake.": {
+  "de": "Im See liegt ein Reifen.",
+  "es": "En el lago hay un neumático.",
+  "fr": "Il y a un pneu dans le lac.",
+  "ja": "湖にはタイヤがあるよ。",
+  "pt_BR": "Tem um pneu no lago.",
+  "zh_CN": "湖里有个轮胎。"
+ },
+ "Then the tyre goes first.": {
+  "de": "Dann kommt zuerst der Reifen raus.",
+  "es": "Pues primero sacamos el neumático.",
+  "fr": "Alors on sort d'abord le pneu.",
+  "ja": "じゃあ、まずタイヤだ。",
+  "pt_BR": "Então o pneu sai primeiro.",
+  "zh_CN": "那先把轮胎弄走。"
+ },
+ "A card in crayon. 'See first: my robot, Helper.'": {
+  "de": "Eine Karte, mit Wachsmalstift geschrieben. „Zuerst sehen: meinen Roboter Helfer.“",
+  "es": "Una tarjeta escrita con ceras. «Ver primero: mi robot, Ayudante».",
+  "fr": "Une carte au crayon de cire. « À voir en premier : mon robot, Aidant. »",
+  "ja": "クレヨンのカード。「最初に見たいもの：わたしのロボット、ヘルパー」",
+  "pt_BR": "Um cartão escrito com giz de cera. \"Ver primeiro: meu robô, Ajudante.\"",
+  "zh_CN": "一张蜡笔写的卡片。“先看：我的机器人小帮手。”"
+ },
+ "Do we know a Helper?": {
+  "de": "Kennen wir einen Helfer?",
+  "es": "¿Conocemos a algún Ayudante?",
+  "fr": "On connaît un Aidant ?",
+  "ja": "ヘルパーって、知ってる？",
+  "pt_BR": "A gente conhece algum Ajudante?",
+  "zh_CN": "我们认识叫小帮手的吗？"
+ },
+ "Not yet. I'll keep the card.": {
+  "de": "Noch nicht. Die Karte behalte ich.",
+  "es": "Todavía no. Me guardo la tarjeta.",
+  "fr": "Pas encore. Je garde la carte.",
+  "ja": "まだ。カードはとっておくよ。",
+  "pt_BR": "Ainda não. Vou guardar o cartão.",
+  "zh_CN": "还没有。卡片我先留着。"
+ },
+ "A card: 'See first: the Big Wheel, with the lamps on.'": {
+  "de": "Eine Karte: „Zuerst sehen: das Riesenrad, mit Licht.“",
+  "es": "Una tarjeta: «Ver primero: la Noria, con las luces encendidas».",
+  "fr": "Une carte : « À voir en premier : la Grande roue, tout allumée. »",
+  "ja": "カードだよ。「最初に見たいもの：明かりのついた観覧車」だって。",
+  "pt_BR": "Um cartão: \"Ver primeiro: a Roda-gigante, com as luzes acesas.\"",
+  "zh_CN": "一张卡片：“先看：亮着灯的摩天轮。”"
+ },
+ "How many cards say that?": {
+  "de": "Auf wie vielen Karten steht das?",
+  "es": "¿Cuántas tarjetas dicen eso?",
+  "fr": "Combien de cartes disent ça ?",
+  "ja": "そう書いたカード、何枚目？",
+  "pt_BR": "Quantos cartões dizem isso?",
+  "zh_CN": "有多少张卡片这么写？"
+ },
+ "This is the eleventh.": {
+  "de": "Das ist die elfte.",
+  "es": "Con esta van once.",
+  "fr": "C'est la onzième.",
+  "ja": "これで11枚目。",
+  "pt_BR": "Este é o décimo primeiro.",
+  "zh_CN": "这是第十一张。"
+ },
+ "A card: 'See first: nothing before ten o'clock.'": {
+  "de": "Eine Karte: „Zuerst sehen: nichts vor zehn Uhr.“",
+  "es": "Una tarjeta: «Ver primero: nada antes de las diez».",
+  "fr": "Une carte : « À voir en premier : rien avant dix heures. »",
+  "ja": "カードだよ。「最初に見たいもの：10時までは、なし」だって。",
+  "pt_BR": "Um cartão: \"Ver primeiro: nada antes das dez.\"",
+  "zh_CN": "一张卡片：“先看：十点以前什么都别让我看。”"
+ },
+ "I like this one.": {
+  "de": "Die hier mag ich.",
+  "es": "Esta me gusta.",
+  "fr": "Celle-là, je l'aime bien.",
+  "ja": "この人、好きだな。",
+  "pt_BR": "Gostei deste.",
+  "zh_CN": "我喜欢这张。"
+ },
+ "The pipe pieces point the wrong way. Each press of {interact} turns one a quarter. The marker shows where the water goes wrong.": {
+  "de": "Die Rohrstücke zeigen in die falsche Richtung. Jeder Druck auf {interact} dreht eines um ein Viertel. Die Markierung zeigt, wo das Wasser falsch läuft.",
+  "es": "Los tramos de tubería apuntan mal. Cada pulsación de {interact} gira uno un cuarto de vuelta. El marcador muestra dónde se desvía el agua.",
+  "fr": "Les morceaux de tuyau sont mal tournés. Chaque appui sur {interact} en tourne un d'un quart. Le repère montre où l'eau se perd.",
+  "ja": "パイプの向きがばらばらだ。{interact}を押すたびに4分の1回転する。水がそれる場所は目印でわかる。",
+  "pt_BR": "Os pedaços de cano apontam para o lado errado. Cada toque em {interact} gira um deles um quarto de volta. O marcador mostra onde a água se desvia.",
+  "zh_CN": "管子的方向不对。每按一次 {interact} 就转四分之一圈。标记会显示水在哪里流错了。"
+ }
+}

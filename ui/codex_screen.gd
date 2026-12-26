@@ -1090,7 +1090,7 @@ func _achievement_card(a: Dictionary) -> Button:
 		var l := UITheme.label(tr("Unlocked  ·  %s") % Time.get_date_string_from_unix_time(int(float(stamp))) if dated else tr("Unlocked"), 14, UITheme.ICE)
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		vb.add_child(l)
-	else:
+	elif not a.has("planet") or Achievements.is_on(str(a["planet"])):  # a planet counts its own only while Lumi is there: no "0 / 16" from afar
 		var row := HBoxContainer.new()
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		vb.add_child(row)

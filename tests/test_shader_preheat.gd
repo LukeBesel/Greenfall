@@ -160,6 +160,10 @@ func test_a_first_visit_is_said_in_the_line_that_changes_anyway() -> void:
 	TranslationServer.set_locale(was[2])
 	ShaderPreheat.first_time = true  # the first start of all has its own words already
 	assert_eq(Loader._status_text(1), plain)
+	var to: String = Loader.flight_destination
+	Loader.flight_destination = "Anvil"  # but a flight in that same session is a first visit all the same
+	assert_string_contains(Loader._status_text(1), "First visit")
+	Loader.flight_destination = to
 	ShaderPreheat.first_time = was[0]
 	ShaderPreheat.first_visit = was[1]
 
