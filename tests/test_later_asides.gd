@@ -1,0 +1,417 @@
+extends GutTest
+## Later planets use the same optional line, with live activities from the nearest base.
+## No scene build or elapsed clock. Use the actual cards, placements, race gates and job records.
+
+const Asides := preload("res://story/asides.gd")
+const TideFavours := preload("res://planet/planets/tidewell/fun_favours.gd")
+const RimeFavours := preload("res://planet/planets/rime/fun/favours.gd")
+const AnvilFavours := preload("res://planet/planets/anvil/fun/favours.gd")
+const WORLDS := ["ochre", "tidewell", "rime", "anvil"]
+
+
+class Yard extends Node3D:
+	var patch: Patch
+	var field: SphereField
+	var objectives: Objectives
+	var orbit: SliceOrbit
+	var music: MusicHooks
+
+
+class Boards extends Races:
+	func _ready() -> void:
+		set_process(false)
+		set_physics_process(false)
+
+
+class QuietMusic extends MusicHooks:
+	func _ready() -> void:
+		set_process(false)
+
+	func _exit_tree() -> void:
+		pass
+
+
+class Discs extends CdFinds:
+	func _ready() -> void:
+		set_process(false)
+
+
+class Evening extends TownEvenings:
+	var interrupted := false
+
+	func _planet_moment() -> bool:
+		return interrupted
+
+
+class Sea extends "res://planet/planets/tidewell/fun.gd":
+	func _ready() -> void:
+		set_process(false)
+
+
+class Works extends AnvilFun:
+	func _ready() -> void:
+		set_process(false)
+
+
+class Mail extends Node:
+	var ready_ := true
+	var boat := {"aboard": false}
+	var delivered := 0
+
+	func leg_now() -> int:
+		return delivered
+
+	func legs() -> int:
+		return 3
+
+
+class Host extends Node3D:
+	var title := ""
+
+	func aside() -> String:
+		return title
+
+
+var _was: Array
+var _world: Yard
+var _frame: HubFrame
+var _purpose: HubPurpose
+var _aside: Asides
+var _goal: Dictionary
+
+
+func before_each() -> void:
+	_was = [GameState.flags, GameState.stats, GameState.orbit, PlanetCfg.current, Tunes.file_override, WindStorm.live]
+	WindStorm.live = null
+	GameState.flags = {"songs": {"first_cd": true, "found": []}}
+	GameState.stats = {}
+	GameState.orbit = {}
+	Tunes.file_override = {}
+	for song: Dictionary in Tunes.songs():
+		Tunes.file_override[song["id"]] = true
+	_aside = Asides.new()
+	_world = Yard.new()
+	add_child_autofree(_world)
+	_world.patch = autofree(Patch.new())
+	_world.objectives = autofree(Objectives.new())
+	_world.objectives.chain = [{"id": "last"}]
+	_world.objectives.step = 1
+	_world.orbit = autofree(SliceOrbit.new())
+	_world.orbit.sites = autofree(OrbitSites.new())
+	_purpose = autofree(HubPurpose.new())
+	_world.orbit.sites.purpose = _purpose
+	var grid := SphereGrid.for_freq(4, 10.0)
+	_world.field = SphereField.new(grid, SphereTerrain.new(grid, 17), SphereCells.new(grid.cell_count()), 17)
+	_world.field.hex_hub[1] = 0
+	_world.field.hex_water[1] = 0
+	_world.field.hex_clean[1] = 1
+	_frame = HubFrame.new()
+	_frame.name = "HubFrame"
+	_frame.set_process(false)
+	_world.add_child(_frame)
+	_world.orbit.hub_frame = _frame
+
+
+func after_each() -> void:
+	GameState.flags = _was[0]
+	GameState.stats = _was[1]
+	GameState.orbit = _was[2]
+	PlanetCfg.current = _was[3]
+	Tunes.file_override = _was[4]
+	WindStorm.live = _was[5]
+
+
+func _visit(planet: String, site: int) -> void:
+	PlanetCfg.current = planet
+	_frame.hub = site
+	_purpose.planet = planet
+	_purpose.site = site
+	HubPlan.state(site)["woken"] = true
+	_goal = {}
+	for d: Dictionary in PlanetSteps.goals([], planet):
+		if d.get("type") == "planet_pct":
+			_goal = d
+			break
+	assert_false(_goal.is_empty(), planet)
+
+
+func _line() -> String:
+	return _aside.line(_goal, _world)
+
+
+func _prop(parent: Node, label: String = "") -> Node3D:
+	var node := Node3D.new()
+	if label != "":
+		node.name = label
+	parent.add_child(node)
+	return node
+
+
+func _place(d: Dictionary, finds: Treasures) -> Dictionary:
+	finds.name = "CrewFinds" if finds is CrewFinds else "Treasures"
+	finds.world = _world
+	finds.planet = PlanetCfg.current
+	finds.hub_index = _frame.hub
+	finds.set_process(false)
+	_frame.add_child(finds)
+	var e := {"def": d, "id": d["id"], "node": _prop(finds), "hex": 1}
+	finds.placed.append(e)
+	return e
+
+
+func test_only_the_real_percentage_cards_get_a_revealed_local_find(planet: String = use_parameters(WORLDS)) -> void:
+	var d: Dictionary = Treasures.list(planet)[1]
+	_visit(planet, int(d["site"]))
+	var e := _place(d, Treasures.new())
+	var title := tr(str(d["name"]))
+	_world.field.hex_clean[1] = 0
+	assert_eq(_line(), "", "still buried despite a visible prop")
+	_world.field.hex_clean[1] = 1
+	(e["node"] as Node3D).hide()
+	assert_eq(_line(), "", "waiting for the reveal")
+	(e["node"] as Node3D).show()
+	for card: Dictionary in PlanetSteps.objectives([], planet) + PlanetSteps.goals([], planet):
+		var line := _aside.line(card, _world)
+		if card.get("type") == "planet_pct":
+			assert_string_contains(line, title, str(card["id"]))
+			assert_string_contains(line, HubPlan.hub_name(planet, _frame.hub))
+		else:
+			assert_eq(line, "", str(card.get("id", "")))
+	e["taken"] = true
+	assert_eq(_line(), "", "same poll as pickup")
+	e["taken"] = false
+	GameState.flags["treasures"] = [d["id"]]
+	assert_eq(_line(), "", "loaded collection with an old prop")
+	GameState.flags["treasures"] = []
+	(e["node"] as Node3D).free()
+	assert_eq(_line(), "", "removed before the host's next refresh")
+
+
+func test_the_disc_really_lies_here_and_has_not_been_claimed(planet: String = use_parameters(WORLDS)) -> void:
+	var discs := Treasures.cds(planet)
+	assert_false(discs.is_empty(), planet)
+	var d: Dictionary = discs[0]
+	_visit(planet, int(d["site"]))
+	assert_eq(_line(), "", "a slot alone is not a disc")
+	_place(d, Treasures.new())
+	GameState.flags["songs"]["first_cd"] = false
+	assert_eq(_line(), "", "first CD still owed")
+	GameState.flags["songs"]["first_cd"] = true
+	assert_string_contains(_line(), Tunes.title(d["cd"]))
+	_frame.hub = 0
+	assert_eq(_line(), "", "a switch before the old props go")
+	_frame.hub = int(d["site"])
+	GameState.flags["songs"]["found"] = [d["cd"]]
+	assert_eq(_line(), "")
+
+
+func test_a_crew_find_and_a_rubble_disc_take_turns_only_while_both_are_here() -> void:
+	_visit("rime", 1)
+	var d: Dictionary = Treasures.crew("rime")[0]
+	_place(d, CrewFinds.new())
+	_world.music = QuietMusic.new()
+	_world.add_child(_world.music)
+	var discs := Discs.new()
+	discs.name = "CdFinds"
+	discs.world = _world
+	_world.music.add_child(discs)
+	var song := "aurora_drift"
+	var spot := {"planet": "rime", "hub": 1.0, "hex": 1.0}
+	Tunes.st()["pending"] = {song: spot}
+	assert_string_contains(_line(), tr(d["name"]))
+	discs._discs[song] = _prop(discs)
+	assert_string_contains(Asides._later(_goal, _world, "rime", 0), tr(d["name"]))
+	assert_string_contains(Asides._later(_goal, _world, "rime", 1), Tunes.title(song))
+	GameState.flags["treasures"] = [d["id"]]
+	assert_string_contains(_line(), Tunes.title(song))
+	spot["hub"] = 2.0
+	assert_eq(_line(), "", "a still-loaded disc belongs to another base")
+	spot["hub"] = 1.0
+	Tunes.st()["pending"] = {}
+	assert_eq(_line(), "", "collected loose disc")
+
+
+func test_only_an_unfinished_evening_that_can_be_joined(planet: String = use_parameters(WORLDS)) -> void:
+	var e := Evening.new()
+	for entry: Dictionary in HubPlan.entries(planet):
+		e.hub_index = int(entry["site"])
+		e.def = TownEvenings.town(e.hub_index, planet)
+		if not e.def.is_empty():
+			break
+	assert_false(e.def.is_empty(), planet)
+	_visit(planet, e.hub_index)
+	e.world = _world
+	e.planet = planet
+	e.name = "TownEvenings"
+	e.set_process(false)
+	_frame.add_child(e)
+	TownEvenings.note(e.hub_index, 0.5, planet)
+	assert_true(TownEvenings.waiting(e.hub_index))
+	assert_eq(_line(), "", "due but not yet standing")
+	e.party = _prop(e)
+	e._anchor = _prop(e.party)
+	assert_string_contains(_line(), tr(e.def["prompt"]).trim_prefix("E ").strip_edges())
+	var storm: WindStorm = autofree(WindStorm.new())
+	storm.weather = autofree(PlanetWeather.new())
+	WindStorm.live = storm
+	storm.weather.coming = "sand_drift"
+	assert_eq(_line(), "", "a storm is on the way")
+	storm.weather.coming = ""
+	e.interrupted = true
+	assert_eq(_line(), "")
+	e.interrupted = false
+	e.dance_t = 0.0
+	assert_eq(_line(), "", "already joining in")
+	e.dance_t = -1.0
+	TownEvenings.state(e.hub_index)["done"] = true
+	assert_eq(_line(), "", "the decoration can still be there")
+
+
+func _board(id: String) -> Boards:
+	var races := Boards.new()
+	races.name = "Races"
+	races.world = _world
+	races.planet = PlanetCfg.current
+	_world.add_child(races)
+	for def: Dictionary in Races.all():
+		if def["id"] == id:
+			races.defs.append(def.duplicate(true))
+			break
+	assert_eq(races.defs.size(), 1, id)
+	races._cells[id] = [1]
+	races._stands[id] = _prop(races)
+	_prop(races._stands[id], "Board")
+	return races
+
+
+func test_the_nearest_base_then_an_open_clear_race_and_no_stale_line() -> void:
+	_visit("ochre", 1)
+	var host := Host.new()
+	host.name = "PlanetHub"
+	_frame.add_child(host)
+	var races := _board("oc_chase")
+	assert_eq(_line(), "", "race base asleep")
+	HubPlan.state(2)["woken"] = true
+	_world.field.hex_clean[1] = 0
+	assert_eq(_line(), "", "blocked course")
+	_world.field.hex_clean[1] = 1
+	assert_string_contains(_line(), tr("Sandstorm Run"))
+	assert_string_contains(_line(), HubPlan.hub_name("ochre", 2))
+	host.title = tr("A favour for the crew")
+	assert_string_contains(_line(), HubPlan.hub_name("ochre", 1))
+	assert_string_contains(_line(), host.title)
+	var film := _prop(_world)
+	film.add_to_group(StoryScene.FILMS)
+	assert_eq(_line(), "", "the film wins immediately")
+	film.free()
+	races.run = {"id": "oc_chase"}
+	assert_eq(_line(), "")
+	races.run.clear()
+	races._result_t = 1.0
+	assert_eq(_line(), "")
+	races._result_t = 0.0
+	for key: String in ["_launch_work", "_survey_stop", "_visit", "_yard_clean"]:
+		var job := _goal.duplicate()
+		job[key] = true
+		assert_eq(_aside.line(job, _world), "", key)
+	host.title = ""
+	assert_string_contains(_line(), tr("Sandstorm Run"))
+	Races.saved("oc_chase")["won"] = true
+	assert_eq(_line(), "")
+
+
+func test_tidewell_races_require_delivered_mail_and_the_boat() -> void:
+	_visit("tidewell", 0)
+	var mail := Mail.new()
+	mail.name = "MailRun"
+	_world.add_child(mail)
+	_board("tw_arches")
+	_world.patch.set_meta("aboard", true)
+	assert_eq(_line(), "")
+	mail.delivered = mail.legs()
+	assert_eq(_line(), "")
+	mail.boat["aboard"] = true
+	assert_string_contains(_line(), tr("Stone Arch Run"))
+	_world.patch.remove_meta("aboard")
+	assert_eq(_line(), "")
+
+
+func test_tidewell_needs_the_answered_harbour_and_this_islands_board() -> void:
+	_visit("tidewell", 6)
+	var fun := Sea.new()
+	fun.world = _world
+	fun.lumi = _world.patch
+	fun.purpose = _purpose
+	fun._site = 6
+	_world.add_child(fun)
+	var part := TideFavours.new()
+	part.name = "Favours"
+	part.id = "favours"
+	part.fun = fun
+	fun.add_child(part)
+	part._board = _prop(part)
+	assert_eq(_line(), "")
+	GameState.flags["tw_harbour_answered"] = true
+	assert_string_contains(_line(), tr("A favour for the crew"))
+	part._play = TideFavours.Play.new()
+	part.add_child(part._play)
+	part._play._load = _prop(part)
+	assert_eq(_line(), "", "carrying a favour on the island")
+	part._play.drop()
+	fun._site = 1
+	assert_eq(_line(), "", "the island changed between polls")
+	fun._site = 6
+	part.state_of("bottles")["done"] = true
+	assert_eq(_line(), "")
+
+
+func test_rime_needs_the_last_chapter_and_the_pennant() -> void:
+	_visit("rime", 1)
+	var part := RimeFavours.new()
+	part.setup("favours", {}, null)
+	_prop(_world, "RimeFun").add_child(part)
+	part.set_process(false)
+	part.open_in(_world)
+	part._site = 1
+	part._key = part._at(1)
+	assert_eq(_line(), "")
+	for i: int in 4:
+		part._anchors.append(_prop(part))
+	_world.objectives.step = 0
+	assert_eq(_line(), "")
+	_world.objectives.step = 1
+	assert_string_contains(_line(), tr("A favour for the crew"))
+	part._load = _prop(part)
+	assert_eq(_line(), "", "already carrying the job")
+	part._drop()
+	part.state[part._key] = {"done": true}
+	assert_eq(_line(), "")
+
+
+func test_anvil_needs_the_home_light_and_a_standing_bench() -> void:
+	_visit("anvil", 4)
+	var fun := Works.new()
+	fun.name = "AnvilFun"
+	fun.world = _world
+	fun.site = _frame.hub
+	fun.purpose = _purpose
+	_purpose.sm = autofree(SiteManager.new())
+	_purpose.sm.prefabs.resize(fun.site + 1)
+	var base: SitePrefab = autofree(SitePrefab.new())
+	_purpose.sm.prefabs[fun.site] = base
+	base.is_built = true
+	_world.add_child(fun)
+	var part := AnvilFavours.new()
+	part.fun = fun
+	part.world = _world
+	fun.parts["favours"] = part
+	fun.add_child(part)
+	part.bench = _prop(part)
+	assert_eq(_line(), "")
+	GameState.stats["anvil_light_lit"] = 1
+	assert_string_contains(_line(), tr("A favour for the crew"))
+	base.is_built = false
+	assert_eq(_line(), "")
+	base.is_built = true
+	AnvilFavours.record(4)["done"] = true
+	assert_eq(_line(), "")
