@@ -55,7 +55,7 @@ func setup() -> void:
 
 
 func _exit_tree() -> void:
-	_release()
+	_disconnect_crew()
 
 
 ## The find that is due: the first one past its share that lies nowhere yet. {} when there is none, or
@@ -204,10 +204,19 @@ func _open_letter() -> void:
 
 func _connect_crew() -> void:
 	var c: SphereCrew = SphereCrew.active
-	if c == _crew_node or not is_instance_valid(c):
+	if c == _crew_node:
 		return
-	_crew_node = c
-	c.cell_cleaned.connect(_on_cell)
+	_disconnect_crew()
+	if is_instance_valid(c):
+		_crew_node = c
+		c.cell_cleaned.connect(_on_cell)
+
+
+func _disconnect_crew() -> void:
+	_release()  # _mine still needs the old crew to let its waiting robot go
+	if is_instance_valid(_crew_node) and _crew_node.cell_cleaned.is_connected(_on_cell):
+		_crew_node.cell_cleaned.disconnect(_on_cell)
+	_crew_node = null
 
 
 func _on_cell(cell: int) -> void:

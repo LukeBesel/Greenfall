@@ -15,9 +15,11 @@ class Finds extends EasterEggs:
 
 
 var _frame: HubFrame
+var _previous_crew: SphereCrew
 
 
 func before_each() -> void:
+	_previous_crew = SphereCrew.active
 	_frame = HubFrame.new()
 	add_child_autofree(_frame)
 	_frame.set_process(false)
@@ -25,6 +27,10 @@ func before_each() -> void:
 	_frame.so.globe = autofree(OrbitPlanet.new())
 	for i: int in 2:
 		_frame.so.globe.sites.append({"transform": Transform3D(Basis(), Vector3.RIGHT * i)})
+
+
+func after_each() -> void:
+	SphereCrew.active = _previous_crew
 
 
 func _eggs(f: HubFrame, _site: int) -> Node:
@@ -59,3 +65,56 @@ func test_three_hub_visits_only_rescan_the_live_finds() -> void:
 		assert_eq(eggs.scans, 2, "initial placement and one live cleanup")
 		assert_eq(eggs.scoops, 1, "only the scoop during that visit")
 	await get_tree().process_frame  # flush the three queued hosts
+
+
+func _crew_finds(f: HubFrame, _site: int) -> Node:
+	var finds := CrewFinds.new()
+	f.add_child(finds)
+	finds.set_process(false)
+	finds.frame_cells = PackedInt32Array([1, 2, 3, 4])
+	finds._gap = 0.0
+	finds._connect_crew()
+	return finds
+
+
+func test_three_hub_visits_drop_the_previous_cell_listener() -> void:
+	var crew: SphereCrew = autofree(SphereCrew.new())
+	SphereCrew.active = crew
+	var visits: Array[CrewFinds] = []
+	_frame.host("CrewFinds", _crew_finds)
+	for i: int in 3:
+		_frame._set_hub(i % 2)
+		visits.append(_frame.node("CrewFinds") as CrewFinds)
+		assert_eq(crew.cell_cleaned.get_connections().size(), 1)
+		crew.cell_cleaned.emit(i + 1)
+	_frame._set_hub(-1)
+	assert_eq(crew.cell_cleaned.get_connections().size(), 0)
+	crew.cell_cleaned.emit(4)
+	for i: int in visits.size():
+		assert_eq(visits[i]._fresh, [i + 1], "only the hex cleaned during this visit")
+	SphereCrew.active = _previous_crew
+	await get_tree().process_frame
+
+
+func test_crew_change_releases_the_previous_source_even_if_it_survives() -> void:
+	var first: SphereCrew = autofree(SphereCrew.new())
+	var second: SphereCrew = autofree(SphereCrew.new())
+	SphereCrew.active = first
+	_frame.host("CrewFinds", _crew_finds)
+	_frame._set_hub(0)
+	var finds := _frame.node("CrewFinds") as CrewFinds
+	first.cell_cleaned.emit(1)
+	SphereCrew.active = second
+	finds._connect_crew()
+	first.cell_cleaned.emit(4)
+	second.cell_cleaned.emit(2)
+	SphereCrew.active = first
+	finds._connect_crew()
+	finds._connect_crew()
+	first.cell_cleaned.emit(3)
+	second.cell_cleaned.emit(4)
+	assert_eq(finds._fresh, [1, 2, 3])
+	SphereCrew.active = null
+	finds._connect_crew()
+	assert_eq(first.cell_cleaned.get_connections().size(), 0)
+	assert_eq(second.cell_cleaned.get_connections().size(), 0)
