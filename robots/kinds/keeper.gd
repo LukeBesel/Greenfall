@@ -126,7 +126,7 @@ static func build(v: RobotVisual) -> void:
 	bar.scale.x = 0.4
 	kp["bar"] = bar
 	if look_has_stencil(v.look):
-		v._stencil(b, "KPR-%d" % (1 if salv else 2), Vector3(_col_r(0.42) + 0.004, 0.42, 0.0), Vector3(0, 90, 0), 30, Color(0.93, 0.9, 0.8, 0.8))
+		v._stencil(b, "KPR-%d" % (1 if salv else 2), Vector3(0.182, 0.42, 0.059), Vector3(0, 72, 0), 30, Color(0.93, 0.9, 0.8, 0.8))
 
 	# --- Neck and head: the family face, big and round on a short dark neck. The neck node turns
 	# it to look round the base; RobotVisual's own glance moves the head a little on top.

@@ -128,10 +128,10 @@ function mast(m){
   m.box([60,661,230],[72,127,221],"trim",m.mid?18:0);
   m.drum([60,1025,310],m.far?25:19,850,m.choose(5,7,11),"brushed");
   m.beam([60,1195,310],[300,1195,310],27,25,"slate");
-  m.drum([300,1243,310],18,m.far?183:125,m.choose(5,6,9),"trim");
+  m.drum([300,1243,310],18,m.far?183:90,m.choose(5,6,9),"trim");
   if(m.far)return;
   m.drum([60,659,310],47,146,m.near?11:7,"paint",[],"grip");
-  m.drum([60,1194,310],34,82,m.near?11:7,"paint");
+  m.drum([60,1194,310],28,82,m.near?11:7,"paint");
   m.drum([300,1195,310],28,37,m.near?10:6,"brushed");
   m.beam([60,1094,310],[237,1191,310],17,19,"brushed");
   if(!m.near)return;
@@ -141,7 +141,7 @@ function mast(m){
   for(const y of [602,708,782,968,1093,1154,1241,1414])
     m.drum([60,y,310],y<750?50:26,16,8,"zinc",[],"brushed");
   m.box([191,1197,310],[92,34,35],"paint");
-  m.hub([98,1191,310],21,8);
+  m.hub([92,1191,310],21,8);
   for(const s of both)m.drum([60+s*19,665,362],9,16,6,"zinc",[90]);
 }
 function yoke(m){
