@@ -112,6 +112,17 @@ class LastLook extends ParcelWork:
 		returned = true
 
 
+class Ice extends "res://story/parcels/anvil_ice.gd":
+	var finishes := 0
+	var bloomed: Node3D
+
+	func finish(_a: Vector3, _z: Vector3, _look: Vector3) -> void:
+		finishes += 1
+
+	func _bloom(_k: float, pot: Node3D) -> void:
+		bloomed = pot
+
+
 func test_a_reopened_camera_does_not_inherit_the_previous_shot() -> void:
 	var mode: Shutter = add_child_autofree(Shutter.new())
 	mode.set_process(false)
@@ -357,3 +368,42 @@ func test_a_parcel_stops_polling_when_the_world_is_freed() -> void:
 	work.add_child(piece)
 	work.free_thing(piece)  # the caller still cleans up after finish returns
 	assert_true(piece.is_queued_for_deletion())
+
+
+func test_the_bloom_wait_cannot_finish_a_rebuilt_spring() -> void:
+	var stage: Stage = add_child_autofree(Stage.new())
+	var ice := Ice.new()
+	stage.process_mode = Node.PROCESS_MODE_DISABLED
+	ice.world = stage
+	stage.add_child(ice)
+	var first := Node3D.new()
+	ice.add_child(first)
+	ice._spring = first
+	var next := Node3D.new()
+	ice.add_child(next)
+	_advance(func() -> void:
+		ice._close_up()
+		ice.close()
+		first.free()
+		ice._spring = next, Ice.BLOOM_S + 0.1)
+	assert_eq(ice.finishes, 0)
+	assert_false(ice.busy)
+	assert_false(ice._hide_new)
+	_advance(ice._close_up, Ice.BLOOM_S + 0.1)
+	assert_eq(ice.finishes, 1)
+
+
+func test_a_delayed_bloom_does_not_use_the_new_pot_at_the_same_index() -> void:
+	var ice: Ice = add_child_autofree(Ice.new())
+	var first := Node3D.new()
+	var next := Node3D.new()
+	ice.add_child(first)
+	ice.add_child(next)
+	ice._pots.append(first)
+	var stream := Ice.Props.thread(0)
+	ice.add_child(stream)
+	ice._threads.append(stream)
+	_advance(func() -> void:
+		ice._water_pot(0)
+		ice._pots[0] = next, 1.0)
+	assert_eq(ice.bloomed, first)
