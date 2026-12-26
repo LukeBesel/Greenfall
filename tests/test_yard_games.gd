@@ -88,7 +88,7 @@ func test_the_two_long_throws_are_secret_until_done() -> void:
 		assert_true(Achievements.secret(a), id)
 		assert_false(Achievements.on_steam(a), "%s: Steam's list is full" % id)
 		assert_false(Achievements.met(a))
-	YardGames.note_throw("far", 41.0)
+	YardGames.note_throw("far", 36.0)
 	Achievements.check_all(100.0)
 	assert_true(Achievements.is_unlocked("throw_far"))
 	assert_false(Achievements.secret(Achievements.def("throw_far")), "now the Codex tells what it was")

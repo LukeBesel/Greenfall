@@ -1,6 +1,6 @@
 # Greenfall architecture
 
-How the code is put together. Checked against the code on 22 Dec 2026 (Godot 4.7.2); counts are approximate.
+How the code is put together. Checked against the code on 25 Dec 2026 (Godot 4.7.2); counts are approximate.
 Rules and commands are in [AGENTS.md](../AGENTS.md); [README.md](README.md) says which document covers what else.
 
 ## 1. Big picture
@@ -18,7 +18,7 @@ Rules and commands are in [AGENTS.md](../AGENTS.md); [README.md](README.md) says
 
 Change scenes with `Loader.goto(path)`, not `change_scene_to_file`. The loader (`ui/loading_screen.gd`) loads on a thread, opens a `BuildBudget` so the world builds across frames, warms shaders, then fades out.
 
-Flying between bases on a planet does not change scene (`planet/sites/hub_hop.gd`). Flying to another planet does: `Homeward.travel_to_planet` saves, switches to that planet's save slot and reloads the slice. Only Verdance is open in this release (`"open"` in `data/homeward.json`, see [ADJUSTING.md](ADJUSTING.md)).
+Flying between bases on a planet does not change scene (`planet/sites/hub_hop.gd`). Flying to another planet does: `Homeward.travel_to_planet` saves, switches to that planet's save slot and reloads the slice. All five planets are open; `"open": false` closes one (see [ADJUSTING.md](ADJUSTING.md), "Which planets are open").
 
 ### Folder map
 
@@ -26,29 +26,29 @@ Script counts include subfolders.
 
 | Folder | Scripts | What lives there |
 |---|---|---|
-| `autoload/` | 8 | most of the singletons (section 2) |
+| `autoload/` | 9 | most of the singletons (section 2) |
 | `scenes/` | 13 | `boot.gd`, `slice.gd` and `slice_orbit.gd` are the game; the rest are preview and lineup scenes |
-| `core/` | 15 | rules and data with no nodes: `BigNum`, `Currencies`, `Pace`, `PlanetCfg`, `GeoSphere`, `OrbitSave`, `OrbitMigrate`, `SphereWork` |
-| `planet/` | 166 | the world: `planet/sphere/` (grid, terrain, movement), `planet/orbit/` (the globe the game uses), `planet/sites/` (bases and towns), `planet/bellford/` (start city river and bridge), `planet/planets/` (each later planet's look and prefabs); sky, junk looks and batching at the top level |
-| `player/` | 18 | `Patch` (Lumi), `PatchModel`, input sources, `HoverSled`, idle and photo poses, designs |
-| `robots/` | 37 | `robots/sphere/` (the crew that plays), `robots/kinds/` (planet robots), `robots/fabricator/`; robot models and the `Fleet` base class at the top level |
+| `core/` | 19 | rules and data with no nodes: `BigNum`, `Currencies`, `Pace`, `PlanetCfg`, `GeoSphere`, `OrbitSave`, `OrbitMigrate`, `SphereWork` |
+| `planet/` | 558 | the world: `planet/sphere/` (grid, terrain, movement), `planet/orbit/` (the globe the game uses), `planet/sites/` (bases and towns), `planet/bellford/` (start city river and bridge), `planet/planets/` (each later planet's look, prefabs, jobs and story chapters); sky, junk looks and batching at the top level |
+| `player/` | 21 | `Patch` (Lumi), `PatchModel`, input sources, `HoverSled`, idle and photo poses, designs |
+| `robots/` | 46 | `robots/sphere/` (the crew that plays), `robots/kinds/` (planet robots), `robots/fabricator/`; robot models and the `Fleet` base class at the top level |
 | `automation/` | 18 | `Hub` (base levels), `Depot`, `Stations`, `JunkCube` (bales), `Outposts`, `Telescope`, ship and landing pad |
-| `plants/` | 16 | `AutoGrow`, `CellVerdure`, `HexLevels`, `Garden`, town greenery |
-| `fauna/` | 17 | animals, their sounds and the rules for who lives where |
-| `story/` | 46 | `Wren`, `Intro`, `Objectives`, `Goals`, `Interactables`, eggs, shards, treasures, endings |
-| `systems/` | 93 | `Research`, `WorldEvents`, `Contracts`, `Homeward` (campaign), `CradleMode` (worlds and profile), loading and quality helpers; `systems/camp/` (start yard), `systems/glim/` (Juno), `systems/extras/` (radio, nursery, album) |
-| `ui/` | 129 | HUD, workbench tabs, map, menus, loading screen, `UITheme` |
-| `audio/` | 21 | music director, synths, ambience, crew sounds |
-| `art/` | 21 | `AssetLib` (model loading), `Mats`, `ProcMesh`, `MeshBatch`, effects, the building kit in `art/kit/`; also models and shaders |
-| `steam/` | 6 | Steam wrapper, cloud sync, demo limits |
-| `tools/` | 134 | autoplay bot, scripted walks, audits, shots ([TOOLS.md](TOOLS.md)) |
-| `tests/` | 355 | GUT unit tests, plus old saves in `tests/fixtures/` |
+| `plants/` | 17 | `AutoGrow`, `CellVerdure`, `HexLevels`, `Garden`, town greenery |
+| `fauna/` | 27 | animals, their sounds and the rules for who lives where |
+| `story/` | 98 | `Wren`, `Intro`, `Objectives`, `Goals`, `Interactables`, eggs, shards, treasures, endings |
+| `systems/` | 132 | `Research`, `WorldEvents`, `Contracts`, `Homeward` (campaign), `CradleMode` (worlds and profile), loading and quality helpers; `systems/camp/` (start yard), `systems/glim/` (Juno), `systems/extras/` (radio, nursery, album) |
+| `ui/` | 149 | HUD, workbench tabs, map, menus, loading screen, `UITheme` |
+| `audio/` | 24 | music director, synths, ambience, crew sounds |
+| `art/` | 26 | `AssetLib` (model loading), `Mats`, `ProcMesh`, `MeshBatch`, effects, the building kit in `art/kit/`; also models and shaders |
+| `steam/` | 7 | Steam wrapper, cloud sync, demo limits |
+| `tools/` | 288 | autoplay bot, scripted walks, audits, shots ([TOOLS.md](TOOLS.md)) |
+| `tests/` | 788 | GUT unit tests, plus old saves in `tests/fixtures/` |
 
 `assets/` holds newer art (see AGENTS.md for who edits it), `data/` the JSON, `locale/` the translations.
 
 ### Data and text
 
-- Numbers and content live in `data/*.json`, in English. `Economy.read_json()` is the plain reader; many systems cache their own file. `PlanetCfg` answers "what does the current planet's data say" from `data/planets.json`.
+- Numbers and content live in `data/*.json`, in English. `Economy.read_json()` is the plain reader; many systems cache their own file. `PlanetCfg` answers "what does the current planet's data say" from `data/planets.json` and, for the later planets, `data/planets/<id>/`.
 - Player text goes through `tr()`, or `TranslationServer.translate()` in static functions. The English text is the key. See [LOCALIZATION.md](LOCALIZATION.md).
 - [ADJUSTING.md](ADJUSTING.md) lists what each data file changes. [NEW_PLANET.md](NEW_PLANET.md) is the recipe for a planet.
 
@@ -56,6 +56,7 @@ Script counts include subfolders.
 
 | Autoload | Role | Notes |
 |---|---|---|
+| `FirstPicture` | shows the loading picture at once while the scripts compile (`autoload/FirstPicture.gd`) | first in the list; it must not name any other class of the game |
 | `EventBus` | global signals (`hex_cleaned`, `toast`, `sim_tick`, ...) | gameplay emits; UI, audio and story listen |
 | `Settings` | player settings, input map, key glyphs, quality presets | `bind_text()` keeps a label's key prompt current |
 | `GameState` | all persistent state as plain data: currencies, `upgrades`, `flags`, `stats`, `world`, `orbit` | runs the 10 Hz `sim_tick`, which stands still behind the loader |
@@ -66,6 +67,7 @@ Script counts include subfolders.
 | `Story` | the one-time story beat for the first clean ground | |
 | `Vfx` | pooled particle bursts and floating numbers (`art/vfx.gd`) | |
 | `DevHooks` | command-line flags | many flags are listed in its header; the rest are described where they are read |
+| `PhysicsGuard` | skips a physics step while the engine's workers have a queue (`systems/physics_guard.gd`) | only bales are rigid bodies |
 | `CradleBoot` | loads the profile and picks the world slot before any save is read (`systems/cradle_boot.gd`) | |
 | `Loader` | the loading screen (`ui/loading_screen.gd`) | |
 | `MixBarrier` | prevents an audio-thread crash (`audio/mix_barrier.gd`) | leave it on |
@@ -128,7 +130,7 @@ Systems hold a `world` reference to the slice and reach each other through it: `
 
 ## 4. The planned split of `slice.gd`
 
-The November plan to split `slice.gd` into a `world/` folder was never carried out. The round world replaced the code it described: `slice.gd` is now a short facade and the assembly is in `slice_orbit.gd` (about 1,600 lines). There is no current plan to split that file.
+The November plan to split `slice.gd` into a `world/` folder was never carried out. The round world replaced the code it described: `slice.gd` is now a short facade and the assembly is in `slice_orbit.gd` (about 1,800 lines). There is no current plan to split that file.
 
 ## 5. Health rules
 

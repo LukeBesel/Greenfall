@@ -28,7 +28,7 @@ This Linux example isolates the run from player data.
 )
 ```
 
-For the save comparison, keep copies of the [earned route](../PACING.md#earned-route-checks)
+For the save comparison, keep copies of the [earned route](../archive/PACING_2026-12-13.md#earned-route-checks)
 profiles at each stop. The two temporary GUT probes used seed 4471, grid
 frequency 128 and shoreline version 5. They ran headless one at a time
 under the shared launch and memory guards. To repeat with other saves,

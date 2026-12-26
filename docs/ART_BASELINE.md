@@ -113,7 +113,7 @@ Reference frames: `docs/art/baseline_views.jpg` (one sheet). Full size: `ART_GUA
 
 Not measured: the exported game's size (disk on the box is too tight for an export); anything on real hardware.
 
-## Wanted from the Mac (docs/art/mac/REPORT.md)
+## Wanted from the Mac
 
 The only real-hardware evidence. At the High preset (and Low for the Deck-class number), Forward+/Metal, 1080p:
 1. Frame rate (mean and 1% low over 20 s) at the guard's fixed views: Lumi close by day, the yard from above the bench, the town from 55 m, a street at eye height; and the yard and town at dusk (0.77) and night (0.95). The views are in tools/art_guard.gd `run_views` (`--art-guard-views=DIR` prints draw calls and memory for each).

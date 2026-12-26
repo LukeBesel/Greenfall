@@ -91,22 +91,20 @@ static func _mat(key: String) -> Material:
 			"paint": m = EggProps.paint(0.42)
 			"matt": m = EggProps.paint(0.88)
 			"glow": m = Mats.lamp(Color(1.0, 0.72, 0.4), 1.5)
-			"dark": m = _weathered("dark_steel", 1.0)
-			"steel": m = _weathered("steel", 0.5)
+			"dark": m = _old_metal("dark_steel", Color(0.5, 0.5, 0.52))
+			"steel": m = _old_metal("steel", Color(1.3, 1.3, 1.32))
 			_: m = Mats.metal(key)  # chrome, brass
 		_mats[key] = m
 	return _mats[key]
 
 
-## Steel that has stood outside: half as shiny, so that it has a grey of its own. Bare metal only mirrors the sky,
-## and thin rods and blades out in a yard were black.
-static func _weathered(kind: String, light: float) -> Material:
+## Bare metal shows only what it mirrors, and thin rods and blades in the open mirror the dark ground: they
+## stood there black by day. Weathered metal scatters light too.
+static func _old_metal(kind: String, col: Color) -> Material:
 	var m: StandardMaterial3D = Mats.metal(kind).duplicate()
-	if kind == "steel":
-		m.albedo_texture = null  # its picture is of rusty plate: that is for the dark iron
 	m.metallic = 0.45
-	m.roughness = 0.5
-	m.albedo_color = Color(light, light * 1.01, light * 1.04)
+	m.roughness = 0.55
+	m.albedo_color = col
 	return m
 
 
