@@ -41,18 +41,19 @@ static func baler_unlocked() -> bool:
 ## A fitted press is always available. Switching to hand pressing restores
 ## the Perfect cue and pause without removing or rebuying the upgrade.
 const HAND_PRESS := "hand_press"
+const MANUAL_COLLECT := "manual_collect"  # Auto Collect switched off: scoop by hand
 
 
 static func auto_collect() -> bool:
-	return GameState.level_of("auto_collect") > 0 and not CradleMode.profile.get("manual_collect", false)
+	return GameState.level_of("auto_collect") > 0 and not CradleMode.profile.get(MANUAL_COLLECT, false)
 
 
 static func set_auto_collect(enabled: bool) -> bool:
 	if GameState.level_of("auto_collect") < 1 or auto_collect() == enabled:
 		return false
-	CradleMode.profile["manual_collect"] = not enabled
+	CradleMode.profile[MANUAL_COLLECT] = not enabled
 	if CradleMode.persist and not CradleMode.save_profile():
-		CradleMode.profile["manual_collect"] = enabled
+		CradleMode.profile[MANUAL_COLLECT] = enabled
 		return false
 	return true
 

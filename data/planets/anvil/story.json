@@ -52,7 +52,7 @@
     "hub_fly_5": "Slagback Quarry next. Look for flower pots on the slag.",
     "anvil_hex60": "Sixty hexes. Every base's crew is helping.",
     "hub_fly_6": "Follow the big pipes to Stillwater Towers.",
-    "anvil_cutters3": "Two more Scrap Cutters. Any Bot Bay can build them.",
+    "anvil_cutters3": "We need three Scrap Cutters in all. Any Bot Bay can build them.",
     "anvil_crew14": "Fourteen robots. Build some at each Bot Bay.",
     "anvil_stamp": "Something small is under the trash here. Clean the marked hexes.",
     "anvil_roll": "Another of Edwin's things is under the trash at Coilworks.",
@@ -94,7 +94,8 @@
     "anvil_light_bronze": "Three of copper, one of tin. I'll count with you.",
     "anvil_light_cold": "Watch the colours. Cool the bright side first.",
     "anvil_light_steel": "The big one. Follow the mould round.",
-    "anvil_light_on": "The lamp goes on top. The switch is at the foot of the mast."
+    "anvil_light_on": "The lamp goes on top. The switch is at the foot of the mast.",
+    "rocket_tier_2": "More towns need supplies. Let's upgrade the rocket at the workbench."
   },
   "_counting_robot": {"_doc": "The counting robot (COUNTING ROBOT 0001, 'he'). Never seen: no model, no voice, no new character. The player meets him through documents and places only. Each entry: where, what the player finds there, and which text carries it today.", "who": "The mine's last counting robot. Nobody told him the company closed, so he still walks his round and counts. Long ago he found a garden he was meant to report. He counted it and left it alone. Now there are 215.", "trail": [{"at": "Cinder Gate", "sign": "One window is lit in the head office."}, {"at": "Cinder Gate, Coilworks, Furnace Row", "sign": "Edwin Marsh's things. His letter asks someone to tell the counting robot it can stop."}, {"at": "Furnace Row", "sign": "The canteen steps are swept every morning."}, {"at": "Slagback Quarry, Blackglass Cut", "sign": "Flower pots along the slag, each with a number."}, {"at": "The signal tower, level 2", "sign": "WREN hears a second signal: counting."}, {"at": "Roundhouse End", "sign": "Fresh wheel tracks up to the last stop."}, {"at": "Engine Nine", "sign": "He was the driver. Told to stay at his desk, he only rolls the engine out and back now, so the wheels stay round. The pots he ordered start at 216: he has 215 gardens."}, {"at": "Pipe Orchard", "sign": "A fruit tree between the pipes."}, {"at": "Lantern Court", "sign": "Lanterns nobody lit. When they shine, the counting stops for a minute."}, {"at": "The signal tower, level 3", "sign": "WREN can talk to him and reads him Edwin's letter (chapter last_furnace)."}, {"at": "The Pour", "sign": "The last furnace, kept burning because nobody told him to stop."}, {"at": "The home light", "sign": "His window goes dark: he has gone outside to look, and left the door open (chapter open_door)."}, {"at": "50% clean", "sign": "His last report. He is sitting in a garden."}, {"at": "After that", "sign": "He asks for flower names and gets lost in a garden (chapters flower_names, lost_in_a_garden)."}, {"at": "100% clean", "sign": "The furnace goes out (the finish moment) and the clerk's letter comes."}], "props_wanted": ["Numbered clay pots on the Slagback terraces (art request, not built)", "A swept patch and a broom by the Furnace Row canteen (art request, not built)", "One lit window in the Cinder Gate office (art request, not built)"]}
 }

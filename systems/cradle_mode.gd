@@ -416,8 +416,9 @@ static func from_dict(d: Dictionary) -> Dictionary:
 		p["name"] = d["name"]
 	if d.get("locker") is Dictionary:
 		p["locker"] = d["locker"].duplicate(true)
-	if d.get(Pace.HAND_PRESS) is bool:
-		p[Pace.HAND_PRESS] = d[Pace.HAND_PRESS]
+	for k: String in [Pace.HAND_PRESS, Pace.MANUAL_COLLECT]:
+		if d.get(k) is bool:
+			p[k] = d[k]
 	if d.get("travel_upgrades") is Dictionary:
 		p["travel_upgrades"] = d["travel_upgrades"].duplicate(true)
 	if d.get(Homeward.PAID_DRIVE) is Dictionary:
