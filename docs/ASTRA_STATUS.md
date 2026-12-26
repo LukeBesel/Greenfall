@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 05:56 UTC
+26 December 2026 · 05:58 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -25,5 +25,6 @@
 | G16 · goals-tidewell | `team/astra-goals-tidewell` | claimed | — | None, starting at `2bfecae1e` | Every goal can be reached, none is done by itself, pay has `pay_least` | None |
 | G17 · goals-ochre-anvil | `team/astra-goals-ochre-anvil` | claimed | — | None, starting at `2bfecae1e` | as above | None |
 | G39 · robot-talk | `team/astra-robot-talk` | claimed | — | None, starting at `2bfecae1e` | Never two at once, never during a film or a story line | None |
+| G28 · bugs-new-bodies | `team/astra-bugs-new-bodies` | claimed | — | None, starting at `2bfecae1e` | as above | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
