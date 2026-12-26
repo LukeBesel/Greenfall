@@ -17996,6 +17996,190 @@ msgstr "In der Schublade ist eine Ente."
 msgid "Close it. He's working."
 msgstr "Mach zu. Sie arbeitet."
 
+#: data/banter.json:moments[ochre_suns].beats[0].lumi
+msgid "Which sun do I say good morning to?"
+msgstr "Welcher Sonne sag ich guten Morgen?"
+
+#: data/banter.json:moments[ochre_suns].beats[1].juno
+msgid "The first one up."
+msgstr "Der, die zuerst aufgeht."
+
+#: data/banter.json:moments[ochre_suns].beats[2].lumi
+msgid "The other one's looking at me."
+msgstr "Die andere schaut mich an."
+
+#: data/banter.json:moments[ochre_tenant].beats[0].juno
+msgid "You'd live under a haul truck?"
+msgstr "Du würdest unter einem Muldenkipper wohnen?"
+
+#: data/banter.json:moments[ochre_tenant].beats[1].lumi
+msgid "If the lizard moved over."
+msgstr "Wenn die Eidechse ein Stück rückt."
+
+#: data/banter.json:moments[ochre_race].beats[0].juno
+msgid "I could outrun that digger wheel."
+msgstr "Ich bin schneller als das Baggerrad."
+
+#: data/banter.json:moments[ochre_race].beats[1].lumi
+msgid "When do you want to start?"
+msgstr "Wann willst du los?"
+
+#: data/banter.json:moments[ochre_race].beats[2].juno
+msgid "While it's lying down."
+msgstr "Solange es noch liegt."
+
+#: data/banter.json:moments[ochre_polish].beats[0].lumi
+msgid "I polished a sun mirror."
+msgstr "Ich hab einen Sonnenspiegel poliert."
+
+#: data/banter.json:moments[ochre_polish].beats[1].juno
+msgid "How does it look?"
+msgstr "Wie sieht er aus?"
+
+#: data/banter.json:moments[ochre_polish].beats[2].lumi
+msgid "I can't see a thing."
+msgstr "Ich seh gar nichts mehr."
+
+#: data/banter.json:moments[tidewell_salt].beats[0].juno
+msgid "You've got salt in your hinges."
+msgstr "Du hast Salz in den Scharnieren."
+
+#: data/banter.json:moments[tidewell_salt].beats[1].lumi
+msgid "How can you tell?"
+msgstr "Woher weißt du das?"
+
+#: data/banter.json:moments[tidewell_salt].beats[2].juno
+msgid "I heard you blink."
+msgstr "Ich hab dich blinzeln hören."
+
+#: data/banter.json:moments[tidewell_raft].beats[0].lumi
+msgid "Would the raft hold us both?"
+msgstr "Trägt das Floß uns beide?"
+
+#: data/banter.json:moments[tidewell_raft].beats[1].juno
+msgid "You, me and how many fridges?"
+msgstr "Dich, mich und wie viele Kühlschränke?"
+
+#: data/banter.json:moments[tidewell_chick].beats[0].lumi
+msgid "A tern chick followed me."
+msgstr "Ein Seeschwalbenküken ist mir gefolgt."
+
+#: data/banter.json:moments[tidewell_chick].beats[1].juno
+msgid "Did you take it home?"
+msgstr "Hast du es heimgebracht?"
+
+#: data/banter.json:moments[tidewell_chick].beats[2].lumi
+msgid "I thought it was taking me home."
+msgstr "Ich dachte, es bringt mich heim."
+
+#: data/banter.json:moments[tidewell_roots].beats[0].juno
+msgid "What would you do with mangrove roots?"
+msgstr "Was würdest du mit Mangrovenwurzeln machen?"
+
+#: data/banter.json:moments[tidewell_roots].beats[1].lumi
+msgid "Hold on to this island."
+msgstr "Diese Insel festhalten."
+
+#: data/banter.json:moments[tidewell_roots].beats[2].juno
+msgid "I'll take the other end."
+msgstr "Ich nehm das andere Ende."
+
+#: data/banter.json:moments[rime_cold].beats[0].lumi
+msgid "A cold store. On Rime."
+msgstr "Ein Kühlhaus. Auf Rime."
+
+#: data/banter.json:moments[rime_cold].beats[1].juno
+msgid "They must have got a good price on the cold."
+msgstr "Die Kälte gab's bestimmt im Sonderangebot."
+
+#: data/banter.json:moments[rime_kettle].beats[0].juno
+msgid "What are you listening for?"
+msgstr "Worauf lauschst du?"
+
+#: data/banter.json:moments[rime_kettle].beats[1].lumi
+msgid "The kettle."
+msgstr "Auf den Wasserkessel."
+
+#: data/banter.json:moments[rime_kettle].beats[2].juno
+msgid "Did you put it on?"
+msgstr "Hast du ihn aufgesetzt?"
+
+#: data/banter.json:moments[rime_kettle].beats[3].lumi
+msgid "I was hoping you had."
+msgstr "Ich hatte gehofft, du hättest das getan."
+
+#: data/banter.json:moments[rime_pedals].beats[0].lumi
+msgid "I tried a snowcat."
+msgstr "Ich hab eine Schneeraupe ausprobiert."
+
+#: data/banter.json:moments[rime_pedals].beats[1].juno
+msgid "Could you reach the pedals?"
+msgstr "Kamst du an die Pedale?"
+
+#: data/banter.json:moments[rime_pedals].beats[2].lumi
+msgid "I could see the pedals."
+msgstr "Ich konnte die Pedale sehen."
+
+#: data/banter.json:moments[rime_lake].beats[0].lumi
+msgid "The lake made a noise."
+msgstr "Der See hat ein Geräusch gemacht."
+
+#: data/banter.json:moments[rime_lake].beats[1].juno
+msgid "Ice does that."
+msgstr "Das macht Eis so."
+
+#: data/banter.json:moments[rime_lake].beats[2].lumi
+msgid "I said hello anyway."
+msgstr "Ich hab trotzdem Hallo gesagt."
+
+#: data/banter.json:moments[anvil_ribbon].beats[0].juno
+msgid "I made you a bow out of steel ribbon."
+msgstr "Ich hab dir eine Schleife aus Stahlband gebunden."
+
+#: data/banter.json:moments[anvil_ribbon].beats[1].lumi
+msgid "I love it."
+msgstr "Die ist wunderschön."
+
+#: data/banter.json:moments[anvil_ribbon].beats[2].juno
+msgid "Good. It won't come off."
+msgstr "Gut. Die geht nicht mehr ab."
+
+#: data/banter.json:moments[anvil_crane].beats[0].lumi
+msgid "Can the crane at Coilworks lift anything?"
+msgstr "Kann der Kran im Walzwerk alles heben?"
+
+#: data/banter.json:moments[anvil_crane].beats[1].juno
+msgid "Stay right there."
+msgstr "Bleib genau da."
+
+#: data/banter.json:moments[anvil_crane].beats[2].lumi
+msgid "I was only asking."
+msgstr "Ich hab nur gefragt."
+
+#: data/banter.json:moments[anvil_turntable].beats[0].lumi
+msgid "I'd like a turntable like the one in the yard."
+msgstr "So eine Drehscheibe wie am Bahnhof hätte ich gern."
+
+#: data/banter.json:moments[anvil_turntable].beats[1].juno
+msgid "What for?"
+msgstr "Wozu denn?"
+
+#: data/banter.json:moments[anvil_turntable].beats[2].lumi
+msgid "To turn over in bed."
+msgstr "Zum Umdrehen im Bett."
+
+#: data/banter.json:moments[anvil_echo].beats[0].juno
+msgid "I could live in a cooling tower."
+msgstr "Ich könnte in einem Kühlturm wohnen."
+
+#: data/banter.json:moments[anvil_echo].beats[1].lumi
+msgid "What about the echo?"
+msgstr "Und das Echo?"
+
+#: data/banter.json:moments[anvil_echo].beats[2].juno
+msgid "We get along."
+msgstr "Wir verstehen uns gut."
+
 #: data/bloom.json:milestones[first_meadow].desc
 msgid "25 Thriving hexes anywhere on Verdance."
 msgstr "25 blühende Hexfelder irgendwo auf Verdance."

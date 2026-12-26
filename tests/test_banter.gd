@@ -6,7 +6,10 @@ const TAGS: Array[String] = ["juno", "idle", "walking", "full", "music", "night"
 	"verdance", "greener", "grounded", "metal", "plastic", "glass", "rubber", "electronics", "paper", "bale",
 	"cleaned", "upgrade", "new_robot", "rained", "hiccup", "hops", "landed", "bin_spit", "bin_lick", "receipt", "bay_claw", "drawer_duck"]
 
+const LATER: Array[String] = ["ochre", "tidewell", "rime", "anvil"]
+
 var _saved: Dictionary
+var _planet: String
 
 
 ## Every tag is set by hand, and play is free unless a test says otherwise.
@@ -29,11 +32,14 @@ class Free extends Banter:
 
 func before_each() -> void:
 	_saved = GameState.to_dict()
+	_planet = PlanetCfg.current
 	GameState.new_game()
+	PlanetCfg.current = "verdance"
 
 
 func after_each() -> void:
 	Subtitles.chat_up = false
+	PlanetCfg.current = _planet
 	GameState.from_dict(_saved)
 
 
@@ -100,7 +106,8 @@ func test_the_rest_are_far_apart() -> void:
 func test_none_repeats_until_all_are_heard() -> void:
 	var b := _new(TAGS.filter(func(t: String) -> bool: return t not in ["music", "grounded"]))
 	b.on.append("music")
-	var all: Array = Banter.moments().filter(func(m: Dictionary) -> bool: return not m.get("react", false) and not "!music" in m.get("when", []))
+	var all: Array = Banter.moments().filter(func(m: Dictionary) -> bool:
+		return not m.has("planet") and not m.get("react", false) and not "!music" in m.get("when", []))
 	var got: Array = []
 	while got.size() < all.size():
 		var m: Dictionary = b.pick(true)
@@ -120,6 +127,81 @@ func test_none_repeats_until_all_are_heard() -> void:
 	assert_false(again.is_empty(), "then they start over")
 	assert_ne(again["id"], "humming", "but not with the one just heard")
 	assert_false(again.get("react", false), "a reaction stays once a game")
+
+
+func test_local_chats_only_fit_their_planet_and_need_juno() -> void:
+	var b := _new(["juno", "walking", "idle", "greener", "night", "full"])
+	for planet: String in ["", "verdance", "ochre", "tidewell", "rime", "anvil"]:
+		PlanetCfg.current = planet
+		var count: int = 0
+		for m: Dictionary in Banter.moments():
+			if not m.has("planet"):
+				continue
+			assert_has(LATER, str(m["planet"]))
+			assert_false(m.get("first", false) or m.get("react", false) or m.get("aside", false))
+			assert_eq(b.fits(m), m["planet"] == planet, str(m["id"]))
+			if b.fits(m):
+				count += 1
+			b.on.erase("juno")
+			assert_false(b.fits(m))
+			b.on.append("juno")
+		assert_eq(count, 4 if planet in LATER else 0, planet)
+		assert_true(b.pick(true).get("first", false), "original openings only")
+
+
+func test_without_a_globe_the_picker_cannot_fall_back_to_a_local_chat() -> void:
+	PlanetCfg.current = ""
+	var b := _new(["juno", "idle", "walking", "greener", "night", "full"])
+	var memory: Dictionary = Banter.st()
+	for m: Dictionary in Banter.moments():
+		if not m.has("planet"):
+			memory["seen"].append(m["id"])
+	memory["heard"] = memory["seen"].size()
+	assert_eq(b.pick(true), {}, "the original cycle ends")
+	var next: Dictionary = b.pick(true)
+	assert_false(next.is_empty() or next.has("planet"))
+
+
+func test_old_save_gets_reactions_then_old_chats_then_the_four_here() -> void:
+	for planet: String in LATER:
+		GameState.new_game()
+		PlanetCfg.current = planet
+		var b := _new(["juno", "walking", "idle", "greener", "night", "full", "egg_wet_floor"])
+		var memory: Dictionary = Banter.st()
+		# One reaction and one older chat left to hear. A couple on
+		# Verdance are still unheard, but we cannot hear them here.
+		for m: Dictionary in Banter.moments():
+			if not m.has("planet") and m["id"] not in ["dry_floor", "count", "suspect_a_city", "pigeon"]:
+				memory["seen"].append(m["id"])
+		memory["heard"] = memory["seen"].size()
+		GameState.from_dict(JSON.parse_string(JSON.stringify(GameState.to_dict())))
+		for id: String in ["dry_floor", "count"]:
+			var old: Dictionary = b.pick(true)
+			assert_eq(old.get("id", ""), id)
+			if old.is_empty():
+				return
+			_heard(b, old)
+		var got: Array = []
+		for i: int in 4:
+			assert_eq(b.pick(false), {}, "the long gap still applies")
+			var m: Dictionary = b.pick(true)
+			assert_eq(m.get("planet", ""), planet)
+			if m.is_empty():
+				return
+			assert_false(m["id"] in got)
+			got.append(m["id"])
+			_heard(b, m)
+		# Keep a chat from a different planet across the local reset.
+		var foreign: String = "anvil_ribbon" if planet != "anvil" else "ochre_suns"
+		assert_false(Banter._by_id(foreign).is_empty())
+		Banter.st()["seen"].push_front(foreign)
+		assert_eq(b.pick(true), {}, "unheard foreign chats do not block a reset")
+		assert_has(Banter.st()["seen"], foreign)
+		assert_has(Banter.st()["seen"], got[-1])
+		assert_has(Banter.st()["seen"], "dry_floor")
+		var again: Dictionary = b.pick(true)
+		assert_false(again.is_empty())
+		assert_false(again.has("planet") or again.get("react", false))
 
 
 func test_what_just_happened_goes_first() -> void:

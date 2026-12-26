@@ -17546,6 +17546,190 @@ msgstr ""
 msgid "Close it. He's working."
 msgstr ""
 
+#: data/banter.json:moments[ochre_suns].beats[0].lumi
+msgid "Which sun do I say good morning to?"
+msgstr ""
+
+#: data/banter.json:moments[ochre_suns].beats[1].juno
+msgid "The first one up."
+msgstr ""
+
+#: data/banter.json:moments[ochre_suns].beats[2].lumi
+msgid "The other one's looking at me."
+msgstr ""
+
+#: data/banter.json:moments[ochre_tenant].beats[0].juno
+msgid "You'd live under a haul truck?"
+msgstr ""
+
+#: data/banter.json:moments[ochre_tenant].beats[1].lumi
+msgid "If the lizard moved over."
+msgstr ""
+
+#: data/banter.json:moments[ochre_race].beats[0].juno
+msgid "I could outrun that digger wheel."
+msgstr ""
+
+#: data/banter.json:moments[ochre_race].beats[1].lumi
+msgid "When do you want to start?"
+msgstr ""
+
+#: data/banter.json:moments[ochre_race].beats[2].juno
+msgid "While it's lying down."
+msgstr ""
+
+#: data/banter.json:moments[ochre_polish].beats[0].lumi
+msgid "I polished a sun mirror."
+msgstr ""
+
+#: data/banter.json:moments[ochre_polish].beats[1].juno
+msgid "How does it look?"
+msgstr ""
+
+#: data/banter.json:moments[ochre_polish].beats[2].lumi
+msgid "I can't see a thing."
+msgstr ""
+
+#: data/banter.json:moments[tidewell_salt].beats[0].juno
+msgid "You've got salt in your hinges."
+msgstr ""
+
+#: data/banter.json:moments[tidewell_salt].beats[1].lumi
+msgid "How can you tell?"
+msgstr ""
+
+#: data/banter.json:moments[tidewell_salt].beats[2].juno
+msgid "I heard you blink."
+msgstr ""
+
+#: data/banter.json:moments[tidewell_raft].beats[0].lumi
+msgid "Would the raft hold us both?"
+msgstr ""
+
+#: data/banter.json:moments[tidewell_raft].beats[1].juno
+msgid "You, me and how many fridges?"
+msgstr ""
+
+#: data/banter.json:moments[tidewell_chick].beats[0].lumi
+msgid "A tern chick followed me."
+msgstr ""
+
+#: data/banter.json:moments[tidewell_chick].beats[1].juno
+msgid "Did you take it home?"
+msgstr ""
+
+#: data/banter.json:moments[tidewell_chick].beats[2].lumi
+msgid "I thought it was taking me home."
+msgstr ""
+
+#: data/banter.json:moments[tidewell_roots].beats[0].juno
+msgid "What would you do with mangrove roots?"
+msgstr ""
+
+#: data/banter.json:moments[tidewell_roots].beats[1].lumi
+msgid "Hold on to this island."
+msgstr ""
+
+#: data/banter.json:moments[tidewell_roots].beats[2].juno
+msgid "I'll take the other end."
+msgstr ""
+
+#: data/banter.json:moments[rime_cold].beats[0].lumi
+msgid "A cold store. On Rime."
+msgstr ""
+
+#: data/banter.json:moments[rime_cold].beats[1].juno
+msgid "They must have got a good price on the cold."
+msgstr ""
+
+#: data/banter.json:moments[rime_kettle].beats[0].juno
+msgid "What are you listening for?"
+msgstr ""
+
+#: data/banter.json:moments[rime_kettle].beats[1].lumi
+msgid "The kettle."
+msgstr ""
+
+#: data/banter.json:moments[rime_kettle].beats[2].juno
+msgid "Did you put it on?"
+msgstr ""
+
+#: data/banter.json:moments[rime_kettle].beats[3].lumi
+msgid "I was hoping you had."
+msgstr ""
+
+#: data/banter.json:moments[rime_pedals].beats[0].lumi
+msgid "I tried a snowcat."
+msgstr ""
+
+#: data/banter.json:moments[rime_pedals].beats[1].juno
+msgid "Could you reach the pedals?"
+msgstr ""
+
+#: data/banter.json:moments[rime_pedals].beats[2].lumi
+msgid "I could see the pedals."
+msgstr ""
+
+#: data/banter.json:moments[rime_lake].beats[0].lumi
+msgid "The lake made a noise."
+msgstr ""
+
+#: data/banter.json:moments[rime_lake].beats[1].juno
+msgid "Ice does that."
+msgstr ""
+
+#: data/banter.json:moments[rime_lake].beats[2].lumi
+msgid "I said hello anyway."
+msgstr ""
+
+#: data/banter.json:moments[anvil_ribbon].beats[0].juno
+msgid "I made you a bow out of steel ribbon."
+msgstr ""
+
+#: data/banter.json:moments[anvil_ribbon].beats[1].lumi
+msgid "I love it."
+msgstr ""
+
+#: data/banter.json:moments[anvil_ribbon].beats[2].juno
+msgid "Good. It won't come off."
+msgstr ""
+
+#: data/banter.json:moments[anvil_crane].beats[0].lumi
+msgid "Can the crane at Coilworks lift anything?"
+msgstr ""
+
+#: data/banter.json:moments[anvil_crane].beats[1].juno
+msgid "Stay right there."
+msgstr ""
+
+#: data/banter.json:moments[anvil_crane].beats[2].lumi
+msgid "I was only asking."
+msgstr ""
+
+#: data/banter.json:moments[anvil_turntable].beats[0].lumi
+msgid "I'd like a turntable like the one in the yard."
+msgstr ""
+
+#: data/banter.json:moments[anvil_turntable].beats[1].juno
+msgid "What for?"
+msgstr ""
+
+#: data/banter.json:moments[anvil_turntable].beats[2].lumi
+msgid "To turn over in bed."
+msgstr ""
+
+#: data/banter.json:moments[anvil_echo].beats[0].juno
+msgid "I could live in a cooling tower."
+msgstr ""
+
+#: data/banter.json:moments[anvil_echo].beats[1].lumi
+msgid "What about the echo?"
+msgstr ""
+
+#: data/banter.json:moments[anvil_echo].beats[2].juno
+msgid "We get along."
+msgstr ""
+
 #: data/bloom.json:milestones[first_meadow].desc
 msgid "25 Thriving hexes anywhere on Verdance."
 msgstr ""

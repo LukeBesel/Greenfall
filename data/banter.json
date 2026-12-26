@@ -81,6 +81,22 @@
     {"id": "bin_lick", "when": ["juno", "bin_lick"], "react": true, "beats": [{"juno": "The bin just licked its rim clean."}, {"lumi": "I'd do that too, if I had a tongue."}]},
     {"id": "receipt", "when": ["juno", "receipt"], "react": true, "beats": [{"juno": "The scale printed a receipt. What does it say?"}, {"lumi": "'Heavy.'"}]},
     {"id": "bay_claw", "when": ["juno", "bay_claw"], "react": true, "beats": [{"juno": "Something waved at us from inside the bay."}, {"lumi": "I waved back."}]},
-    {"id": "drawer_duck", "when": ["juno", "drawer_duck"], "react": true, "beats": [{"lumi": "There's a duck in the drawer."}, {"juno": "Close it. He's working."}]}
+    {"id": "drawer_duck", "when": ["juno", "drawer_duck"], "react": true, "beats": [{"lumi": "There's a duck in the drawer."}, {"juno": "Close it. He's working."}]},
+    {"id": "ochre_suns", "planet": "ochre", "when": ["juno"], "beats": [{"lumi": "Which sun do I say good morning to?"}, {"juno": "The first one up."}, {"lumi": "The other one's looking at me."}]},
+    {"id": "ochre_tenant", "planet": "ochre", "when": ["juno", "idle"], "beats": [{"juno": "You'd live under a haul truck?"}, {"lumi": "If the lizard moved over."}]},
+    {"id": "ochre_race", "planet": "ochre", "when": ["juno", "walking"], "beats": [{"juno": "I could outrun that digger wheel."}, {"lumi": "When do you want to start?"}, {"juno": "While it's lying down."}]},
+    {"id": "ochre_polish", "planet": "ochre", "when": ["juno", "greener"], "beats": [{"lumi": "I polished a sun mirror."}, {"juno": "How does it look?"}, {"lumi": "I can't see a thing."}]},
+    {"id": "tidewell_salt", "planet": "tidewell", "when": ["juno"], "beats": [{"juno": "You've got salt in your hinges."}, {"lumi": "How can you tell?"}, {"juno": "I heard you blink."}]},
+    {"id": "tidewell_raft", "planet": "tidewell", "when": ["juno", "full"], "beats": [{"lumi": "Would the raft hold us both?"}, {"juno": "You, me and how many fridges?"}]},
+    {"id": "tidewell_chick", "planet": "tidewell", "when": ["juno", "walking"], "beats": [{"lumi": "A tern chick followed me."}, {"juno": "Did you take it home?"}, {"lumi": "I thought it was taking me home."}]},
+    {"id": "tidewell_roots", "planet": "tidewell", "when": ["juno", "greener"], "beats": [{"juno": "What would you do with mangrove roots?"}, {"lumi": "Hold on to this island."}, {"juno": "I'll take the other end."}]},
+    {"id": "rime_cold", "planet": "rime", "when": ["juno"], "beats": [{"lumi": "A cold store. On Rime."}, {"juno": "They must have got a good price on the cold."}]},
+    {"id": "rime_kettle", "planet": "rime", "when": ["juno", "idle"], "beats": [{"juno": "What are you listening for?"}, {"lumi": "The kettle."}, {"juno": "Did you put it on?"}, {"lumi": "I was hoping you had."}]},
+    {"id": "rime_pedals", "planet": "rime", "when": ["juno", "greener"], "beats": [{"lumi": "I tried a snowcat."}, {"juno": "Could you reach the pedals?"}, {"lumi": "I could see the pedals."}]},
+    {"id": "rime_lake", "planet": "rime", "when": ["juno", "night"], "beats": [{"lumi": "The lake made a noise."}, {"juno": "Ice does that."}, {"lumi": "I said hello anyway."}]},
+    {"id": "anvil_ribbon", "planet": "anvil", "when": ["juno"], "beats": [{"juno": "I made you a bow out of steel ribbon."}, {"lumi": "I love it."}, {"juno": "Good. It won't come off."}]},
+    {"id": "anvil_crane", "planet": "anvil", "when": ["juno", "full"], "beats": [{"lumi": "Can the crane at Coilworks lift anything?"}, {"juno": "Stay right there."}, {"lumi": "I was only asking."}]},
+    {"id": "anvil_turntable", "planet": "anvil", "when": ["juno", "idle"], "beats": [{"lumi": "I'd like a turntable like the one in the yard."}, {"juno": "What for?"}, {"lumi": "To turn over in bed."}]},
+    {"id": "anvil_echo", "planet": "anvil", "when": ["juno", "greener"], "beats": [{"juno": "I could live in a cooling tower."}, {"lumi": "What about the echo?"}, {"juno": "We get along."}]}
   ]
 }
