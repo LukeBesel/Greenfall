@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 14:47 UTC
+26 December 2026 · 14:48 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -167,7 +167,7 @@ G181 covers both Parts balances on the survey and the flight card in #619. X07 i
 | G177 · own-bale-words | `team/astra-own-bale-words` · [06bd6656d](https://github.com/LukeBesel/Greenfall/commit/06bd6656df673eebe00324d3ebdcf79c2ef91e4d) | DONE | [#612](https://github.com/LukeBesel/Greenfall/pull/612) | Claude marked this merged. Two readers. Checked five rates, 10,240 modeled welcome schedules and 24 translations. Added WREN output, silent tower, repeat, return and rate override checks. Updated both Rime counts while preserving the original lines. | Astra had no runner. | None |
 | G171 · album-dpad | `team/astra-album-dpad` · [f2b1c4b7c](https://github.com/LukeBesel/Greenfall/commit/f2b1c4b7cca7ba4a38231a2781f566087671c689) | DONE | [#615](https://github.com/LukeBesel/Greenfall/pull/615) | Claude marked this merged. Two readers. Checked disabled focus rules, map threshold and real action paths. 91 signatures, 12 translations and 58,280 modeled focus states. Seven GUT cases added for all four pages. | Astra had no runner. | None |
 | G172 · letter-over-line | `team/astra-letter-over-line` · [58db9d0ff](https://github.com/LukeBesel/Greenfall/commit/58db9d0fff1ef25c8030d0fcda4ab71d9ca2e16e) | DONE | [#614](https://github.com/LukeBesel/Greenfall/pull/614) | Claude marked this merged. Two readers. Inspected deferred setup, save and reader guards, paused modal and final page handling. Modeled 10,044 schedules. Five new GUT cases and two late-save fixtures with original checks retained. | Astra had no runner. | None |
-| G159 · weather-lines | `team/astra-weather-lines` | claimed | — | None, starting at `20c122b26` | tests/test_banter.gd; every weather id exists | None |
+| G159 · weather-lines | `team/astra-weather-lines` · [2cf4e8881](https://github.com/LukeBesel/Greenfall/commit/2cf4e888173ae1ecffc7ffbb130e09d9a82cdd9c) | CODE READY | [#621](https://github.com/LukeBesel/Greenfall/pull/621) | Two readers. 27 weather IDs, 26 lines and 156 translations checked. Sandstorm Run is silent. Original 112 moments unchanged. | Needs X07 for delivery. Extraction, GUT, race, WREN, movie, save/return and High/Low checks pending. | Apply with X07, the separate reader for the weather table. |
 | G168 · first-minute-planets | `team/astra-first-minute-planets` | claimed | — | None, starting at `20c122b26` | By second, by planet; three proposals each | None |
 | G167 · unused-files | `team/astra-unused-files` | claimed | — | None, starting at `20c122b26` | How names put together in code were followed | None |
 | G154 · glued-words | `team/astra-glued-words` | claimed | — | None, starting at `20c122b26` | Examples before and after in all six languages | None |
