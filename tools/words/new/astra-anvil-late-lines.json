@@ -1,0 +1,58 @@
+{
+  "I found the first order, Lumi. All those furnaces for one garden gate.": {
+    "de": "Ich hab den ersten Auftrag gefunden, Lumi. So viele Öfen für ein einziges Gartentor.",
+    "es": "Encontré el primer encargo, Lumi. Tantos hornos para una sola puerta de jardín.",
+    "fr": "J'ai trouvé la première commande, Lumi. Tous ces fours pour un seul portail de jardin.",
+    "ja": "最初の注文を見つけたよ、Lumi。あれだけの炉で作ったのは、庭の門ひとつ。",
+    "pt_BR": "Achei o primeiro pedido, Lumi. Tanto forno pra um portão de jardim.",
+    "zh_CN": "我找到第一张订单了，Lumi。这么多炉子，就为做一扇花园门。"
+  },
+  "I checked the price twice. They paid in apples.": {
+    "de": "Ich hab zweimal nachgelesen. Sie haben mit Äpfeln bezahlt.",
+    "es": "Miré el precio dos veces. Pagaron con manzanas.",
+    "fr": "J'ai vérifié le prix deux fois. Ils ont payé en pommes.",
+    "ja": "代金のところを二度読んだよ。リンゴで払ったんだ。",
+    "pt_BR": "Conferi o preço duas vezes. Pagaram em maçãs.",
+    "zh_CN": "价钱我看了两遍。他们用苹果付的账。"
+  },
+  "That squeak at Cinder Gate? Both halves of the gate swing now.": {
+    "de": "Hörst du das Quietschen am Schlackentor? Jetzt schwingen beide Torflügel.",
+    "es": "¿Oyes ese chirrido en la Puerta de Ceniza? Ya se abren las dos hojas.",
+    "fr": "Tu entends grincer la Porte des Cendres ? Les deux battants s'ouvrent maintenant.",
+    "ja": "シンダーゲートでキイッて聞こえた？ もう門の両側が開くよ。",
+    "pt_BR": "Ouviu o rangido no Portão das Cinzas? Agora os dois lados do portão abrem.",
+    "zh_CN": "听见煤渣门那边的声音了吗？两扇门现在都能推开了。"
+  },
+  "The counting robot needs a name for a little yellow flower. I'm thinking.": {
+    "de": "Der Zählroboter sucht einen Namen für eine kleine gelbe Blume. Ich überlege noch.",
+    "es": "El robot contador busca un nombre para una florecita amarilla. Me lo estoy pensando.",
+    "fr": "Le robot compteur cherche un nom pour une petite fleur jaune. J'y réfléchis.",
+    "ja": "計数ロボットに、小さな黄色い花の名前を頼まれたよ。今考えてる。",
+    "pt_BR": "O robô contador quer um nome pra uma florzinha amarela. Estou pensando.",
+    "zh_CN": "计数机器人要给一朵小黄花起名字。我还在想。"
+  },
+  "I know this one. Apple blossom, just behind the gate.": {
+    "de": "Die hier kenne ich. Apfelblüten, gleich hinter dem Tor.",
+    "es": "Esta sí la conozco. Flor de manzano, justo detrás de la puerta.",
+    "fr": "Celle-ci, je la connais. Une fleur de pommier, juste derrière le portail.",
+    "ja": "この花ならわかるよ。門のすぐ向こうの、リンゴの花だ。",
+    "pt_BR": "Essa eu conheço. Flor de macieira, logo atrás do portão.",
+    "zh_CN": "这种花我认识。就在门后，是苹果花。"
+  },
+  "The bell by the bench used to start a shift. Now it calls you to tea.": {
+    "de": "Die Glocke an der Bank rief früher zur Schicht. Jetzt ruft sie zum Tee.",
+    "es": "La campana del banco antes anunciaba el cambio de turno. Ahora anuncia la hora del té.",
+    "fr": "La cloche près du banc sonnait la prise de poste. Maintenant, elle sonne l'heure du thé.",
+    "ja": "ベンチの横の鐘、昔は仕事始めの合図だった。今はお茶の時間を知らせてるよ。",
+    "pt_BR": "O sino junto ao banco chamava pro começo do turno. Agora chama pro chá.",
+    "zh_CN": "长椅旁的钟从前叫大家上工。现在叫大家喝茶。"
+  },
+  "I wrote down what's left to clean, Lumi. It fits in the margin.": {
+    "de": "Ich hab aufgeschrieben, was noch zu säubern ist, Lumi. Es passt auf den Seitenrand.",
+    "es": "Apunté lo que queda por limpiar, Lumi. Cabe en el margen.",
+    "fr": "J'ai noté ce qu'il reste à nettoyer, Lumi. Ça tient dans la marge.",
+    "ja": "あとどこを掃除するか書き出したよ、Lumi。紙のすみに全部入った。",
+    "pt_BR": "Anotei o que falta limpar, Lumi. Coube na margem da folha.",
+    "zh_CN": "我把还要清理的地方都写下来了，Lumi。写在纸边上就够了。"
+  }
+}
