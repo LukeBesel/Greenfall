@@ -11,7 +11,8 @@ static func after(owner: Node, seconds: float, cue: Callable, world: Node = null
 	# The incoming slice is disabled too, sometimes for longer than the delay.
 	# Its built signal fires just after it starts processing (scenes/slice.gd).
 	if world and world.has_signal(&"built") and world.get("building") == true:
-		world.connect(&"built", _start.bind(watch, seconds, cue), CONNECT_ONE_SHOT)
+		# Bound arguments do not distinguish two connections to the same method.
+		world.connect(&"built", func() -> void: _start(watch, seconds, cue), CONNECT_ONE_SHOT)
 	else:
 		_start(watch, seconds, cue)
 

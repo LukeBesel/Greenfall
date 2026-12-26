@@ -73,14 +73,16 @@ func test_incoming_crew_report_waits_until_the_new_planet_is_built() -> void:
 	yard.add_child(speaker)
 	var heard: Array[String] = []
 	SceneCue.after(speaker, 0.0, func() -> void: heard.append("arrived"), yard)
+	SceneCue.after(yard, 0.0, func() -> void: heard.append("crew"), yard)
 	await wait_process_frames(2)
 	assert_true(heard.is_empty())
 	yard.building = false
 	yard.process_mode = Node.PROCESS_MODE_INHERIT
 	yard.built.emit()
 	await wait_process_frames(2)
-	assert_eq(heard, ["arrived"] as Array[String])
+	assert_eq(heard.count("arrived"), 1)
+	assert_eq(heard.count("crew"), 1)
 	yard.built.emit()
 	await wait_process_frames(2)
-	assert_eq(heard.size(), 1, "the arrival is not repeated")
+	assert_eq(heard.size(), 2, "each cue fires only once")
 	yard.free()
