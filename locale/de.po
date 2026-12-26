@@ -9176,47 +9176,47 @@ msgstr "GAME OVER  ·  PUNKTE 12"
 msgid "hi, Gus"
 msgstr "hallo, Gus"
 
-#: story/eggs.gd:1076
+#: story/eggs.gd:1080
 msgid "CONFETTI"
 msgstr "KONFETTI"
 
-#: story/eggs.gd:1076
+#: story/eggs.gd:1080
 msgid "LIGHT JAZZ"
 msgstr "LEICHTER JAZZ"
 
-#: story/eggs.gd:1076
+#: story/eggs.gd:1080
 msgid "99% DUCKS"
 msgstr "99 % ENTEN"
 
-#: story/eggs.gd:1076
+#: story/eggs.gd:1080
 msgid "SUNNY (INDOORS)"
 msgstr "SONNIG (DRINNEN)"
 
-#: story/eggs.gd:1076
+#: story/eggs.gd:1080
 msgid "FOG OF NOODLES"
 msgstr "NUDELNEBEL"
 
-#: story/eggs.gd:1077
+#: story/eggs.gd:1081
 msgid "FORECAST: %s"
 msgstr "VORHERSAGE: %s"
 
-#: story/eggs.gd:1082
+#: story/eggs.gd:1086
 msgid "1ST PLACE"
 msgstr "1. PLATZ"
 
-#: story/eggs.gd:1140
+#: story/eggs.gd:1144
 msgid "The duck squeaks a secret: \"%s\" unlocks the %s design."
 msgstr "Die Ente quietscht ein Geheimnis: „%s“ schaltet das Design %s frei."
 
-#: story/eggs.gd:1141
+#: story/eggs.gd:1145
 msgid "The duck has taught you everything it knows."
 msgstr "Die Ente hat dir alles beigebracht, was sie weiß."
 
-#: story/eggs.gd:1408
+#: story/eggs.gd:1433
 msgid "Curiosity found: %s  (%d / %d)   %s"
 msgstr "Kuriosität gefunden: %s  (%d / %d)   %s"
 
-#: story/eggs.gd:1420
+#: story/eggs.gd:1445
 msgid "Every curiosity on the list is found."
 msgstr "Jede Kuriosität auf der Liste ist gefunden."
 
@@ -15762,7 +15762,7 @@ msgstr "Foto misslungen. Versuch es noch mal."
 msgid "Couldn't save the photo (%s)."
 msgstr "Das Foto konnte nicht gespeichert werden (%s)."
 
-#: ui/photo_mode.gd:892
+#: ui/photo_mode.gd:888
 msgid "Saved  %s  (%dx%d)"
 msgstr "Gespeichert  %s  (%dx%d)"
 

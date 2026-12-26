@@ -126,9 +126,18 @@ func rise(depth: float, r: float) -> void:
 	mound.queue_free()
 
 
+var _wobble_tw: Tween
+
+
 ## Rocks a thing a little where it stands.
 func wobble(n: Node3D, deg: float = 9.0, times: int = 3) -> void:
+	if _wobble_tw != null and _wobble_tw.is_running():
+		_wobble_tw.kill()
+	if Settings.reduced_motion:
+		n.rotation.x = 0.0
+		return
 	var tw: Tween = create_tween()
+	_wobble_tw = tw
 	for k: int in times:
 		tw.tween_property(n, "rotation:x", deg_to_rad(deg * (1.0 - float(k) / times)) * (1.0 if k % 2 == 0 else -1.0), 0.09)
 	tw.tween_property(n, "rotation:x", 0.0, 0.12)

@@ -9176,47 +9176,47 @@ msgstr "FIM DE JOGO  ·  12 PONTOS"
 msgid "hi, Gus"
 msgstr "oi, Gus"
 
-#: story/eggs.gd:1076
+#: story/eggs.gd:1080
 msgid "CONFETTI"
 msgstr "CONFETE"
 
-#: story/eggs.gd:1076
+#: story/eggs.gd:1080
 msgid "LIGHT JAZZ"
 msgstr "JAZZ SUAVE"
 
-#: story/eggs.gd:1076
+#: story/eggs.gd:1080
 msgid "99% DUCKS"
 msgstr "PATOS: 99%"
 
-#: story/eggs.gd:1076
+#: story/eggs.gd:1080
 msgid "SUNNY (INDOORS)"
 msgstr "SOL (DENTRO DE CASA)"
 
-#: story/eggs.gd:1076
+#: story/eggs.gd:1080
 msgid "FOG OF NOODLES"
 msgstr "NÉVOA DE MACARRÃO"
 
-#: story/eggs.gd:1077
+#: story/eggs.gd:1081
 msgid "FORECAST: %s"
 msgstr "PREVISÃO: %s"
 
-#: story/eggs.gd:1082
+#: story/eggs.gd:1086
 msgid "1ST PLACE"
 msgstr "1º LUGAR"
 
-#: story/eggs.gd:1140
+#: story/eggs.gd:1144
 msgid "The duck squeaks a secret: \"%s\" unlocks the %s design."
 msgstr "O pato apita um segredo: \"%s\" desbloqueia o visual %s."
 
-#: story/eggs.gd:1141
+#: story/eggs.gd:1145
 msgid "The duck has taught you everything it knows."
 msgstr "O pato ensinou a você tudo o que sabe."
 
-#: story/eggs.gd:1408
+#: story/eggs.gd:1433
 msgid "Curiosity found: %s  (%d / %d)   %s"
 msgstr "Curiosidade encontrada: %s  (%d / %d)   %s"
 
-#: story/eggs.gd:1420
+#: story/eggs.gd:1445
 msgid "Every curiosity on the list is found."
 msgstr "Todas as curiosidades da lista foram encontradas."
 
@@ -15762,7 +15762,7 @@ msgstr "A foto falhou. Tente de novo."
 msgid "Couldn't save the photo (%s)."
 msgstr "Não foi possível salvar a foto (%s)."
 
-#: ui/photo_mode.gd:892
+#: ui/photo_mode.gd:888
 msgid "Saved  %s  (%dx%d)"
 msgstr "Salva  %s  (%dx%d)"
 

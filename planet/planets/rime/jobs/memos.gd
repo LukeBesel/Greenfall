@@ -480,6 +480,8 @@ func _leave() -> void:
 		cam.target = body
 		for key: String in ["distance", "collide_mask", "prop_mask", "pitch"]:
 			cam.set(key, _was[key])
+		if Settings.reduced_motion and body.is_inside_tree() and cam.is_inside_tree() and is_inside_tree():
+			cam.snap()
 	_was = {}
 
 
@@ -655,9 +657,18 @@ func _turn_to_sky() -> void:
 	var go: Tween = create_tween()
 	go.tween_method(_set_sky, 0.0, 1.0, secs).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT).set_delay(0.8)
 	var up: Vector3 = (_desk["root"] as Node3D).to_global(Vector3(0, 3.4, -3.0))
-	go.parallel().tween_property(_eye, "global_position", up, secs * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	if not on_stage() and not _was.is_empty():
-		go.parallel().tween_property(_cam(), "distance", 11.0, secs * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	# Keep the dish, lamp and return on their own clock even when the view cuts.
+	var cam: SphereCam = _cam() if not on_stage() and not _was.is_empty() else null
+	if Settings.reduced_motion:
+		_eye.global_position = up
+		if cam:
+			cam.distance = 11.0
+			if cam.target == _eye:
+				cam.snap()
+	else:
+		go.parallel().tween_property(_eye, "global_position", up, secs * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		if cam:
+			go.parallel().tween_property(cam, "distance", 11.0, secs * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	go.tween_callback(func() -> void: sound("ri_memos_lamp", "chime", 0.7, -14.0))
 	go.tween_interval(1.2)
 	go.tween_callback(_leave)

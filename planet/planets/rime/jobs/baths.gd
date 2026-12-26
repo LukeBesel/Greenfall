@@ -324,8 +324,10 @@ func _let_go(gone: bool = false) -> void:
 		cam.target = lumi()
 		for key: String in ["distance", "prop_mask"]:
 			cam.set(key, saved[key])
-		if gone:
+		if gone or Settings.reduced_motion:
 			cam.pitch = saved["pitch"]
+			if not gone and is_instance_valid(cam.target) and cam.target.is_inside_tree():
+				cam.snap()
 		else:
 			create_tween().tween_property(cam, "pitch", float(saved["pitch"]), 0.7).set_trans(Tween.TRANS_SINE)
 
@@ -424,7 +426,7 @@ func _tidy() -> void:
 
 func _hold(delta: float) -> void:
 	if _turned < 1.0 and not _saved.is_empty():
-		_turned = minf(_turned + delta / 0.9, 1.0)
+		_turned = 1.0 if Settings.reduced_motion else minf(_turned + delta / 0.9, 1.0)
 		var e: float = smoothstep(0.0, 1.0, _turned)
 		var cam: SphereCam = _cam()
 		var up: Vector3 = _eye.global_position.normalized()
@@ -432,6 +434,8 @@ func _hold(delta: float) -> void:
 		var was: Basis = SphereMath.basis_from_up_fwd(up, -_from.z)
 		cam.frame = Basis(was.get_rotation_quaternion().slerp(to.get_rotation_quaternion(), e))
 		cam.pitch = lerpf(float(_saved["pitch"]), VIEW_PITCH, e)
+		if Settings.reduced_motion:
+			cam.reset_frame(-to.z)  # The new frame already uses the tap's local up.
 	if _off >= 0.0:
 		_off -= delta
 		if _off < 0.0:
@@ -464,7 +468,16 @@ func _right(k: int) -> void:
 	_off = 4.5  # a look over to the last bath, where the duck floats
 	sound("ri_baths_all", "chime", 0.9, -6.0)
 	var last: Bath = _baths[int(step["duck"]["bath"])]
-	_eye.create_tween().tween_property(_eye, "global_position", last.disc.global_position, 1.8).set_trans(Tween.TRANS_SINE)
+	_show_duck(last.disc.global_position)
+
+
+func _show_duck(at: Vector3) -> void:
+	if Settings.reduced_motion:
+		_eye.global_position = at
+		if not _saved.is_empty() and _cam().target == _eye:
+			_cam().snap()
+	else:
+		_eye.create_tween().tween_property(_eye, "global_position", at, 1.8).set_trans(Tween.TRANS_SINE)
 
 
 ## The gauges, wheels and the water follow the sums, unhurried.
