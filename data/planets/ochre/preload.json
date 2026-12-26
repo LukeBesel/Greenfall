@@ -22,7 +22,8 @@
     "res://planet/planets/ochre/marks/marks_early_window.gdshader",
     "res://planet/planets/ochre/marks/marks_early_light.gdshader",
     "res://planet/planets/ochre/marks/marks_early_pour.gdshader",
-    "res://planet/planets/ochre/marks/marks_late_rake.gdshader"
+    "res://planet/planets/ochre/marks/marks_late_rake.gdshader",
+    {"ao_enabled":true,"emission_enabled":true,"emission_operator":1,"metallic_texture_channel":2,"normal_enabled":true,"roughness_texture_channel":1}
   ],
   "film_shaders": [
     "res://story/finish/ochre_finish_dust.gdshader",

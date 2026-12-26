@@ -30,6 +30,7 @@ static func build(kind: String) -> Node3D:
 		"hat_hard": _hard(b)
 		"hat_bucket": _bucket(b)
 		"hat_propeller": _propeller(b)
+		"hat_feelers": _feelers(b)
 	var m: MeshInstance3D = KitMesh.instance(b, "restored", true)
 	m.layers = 1 | PatchModel.HERO_LAYER
 	m.scale = Vector3.ONE * SIZE
@@ -149,3 +150,19 @@ static func _propeller(b: KitMesh.Builder) -> void:
 	b.cyl(YELLOW, 0.02, 0.022, KitMesh.xf(Vector3(0, 0.188, 0)), 0.006, 12)
 	for s: float in [-1.0, 1.0]:
 		b.box(KNIT if s > 0.0 else RED, Vector3(0.125, 0.008, 0.042), KitMesh.xf(Vector3(s * 0.075, 0.19, 0), Vector3(s * 16.0, 24, 0)), 0.003)
+
+
+## A band with two beetle feelers that end in little balls.
+static func _feelers(b: KitMesh.Builder) -> void:
+	var band := PackedVector3Array()
+	for i: int in 17:
+		var a: float = PI * i / 16.0
+		band.append(Vector3(cos(a) * 0.2, -0.06 + sin(a) * 0.075, 0.0))
+	b.tube(KNIT, band, 0.014, 8)
+	for s: float in [-1.0, 1.0]:
+		var stalk := PackedVector3Array()
+		for i: int in 9:
+			var t: float = i / 8.0
+			stalk.append(Vector3(s * (0.075 + 0.1 * t * t), 0.005 + 0.2 * t, -0.07 * t * t))
+		b.tube("steel", stalk, 0.008, 6)
+		b.cyl(YELLOW, 0.032, 0.056, KitMesh.xf(Vector3(s * 0.177, 0.187, -0.072)), 0.026, 14)

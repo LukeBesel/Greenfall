@@ -119,6 +119,30 @@ static func tin(seed_: int) -> Node3D:
 const PIPE_R: float = 0.62
 const PIPE_HIGH: float = 0.34
 
+static func pipe(seed_: int) -> Node3D:
+	var root := Node3D.new()
+	var b := _builder(6480 + seed_)
+	b.cyl("steel", PIPE_R, PIPE_HIGH, KitMesh.xf(Vector3.ZERO), 0.03, 28)
+	b.cyl("pad:#0d0b0a", PIPE_R - 0.075, 0.03, KitMesh.xf(Vector3(0, PIPE_HIGH - 0.015, 0)), 0.002, 28)  # its dark inside, just under the rim
+	var ring := PackedVector3Array()
+	for i: int in 29:
+		ring.append(Vector3(cos(TAU * i / 28.0) * (PIPE_R - 0.03), PIPE_HIGH, sin(TAU * i / 28.0) * (PIPE_R - 0.03)))
+	b.tube(CLOTH[seed_ % 3], ring, 0.06, 8)
+	_done(root, b)
+	var body := StaticBody3D.new()
+	body.collision_layer = PhysLayers.PROP
+	body.collision_mask = 0
+	var c := CollisionShape3D.new()
+	var shape := CylinderShape3D.new()
+	shape.radius = PIPE_R
+	shape.height = PIPE_HIGH
+	c.shape = shape
+	c.position.y = PIPE_HIGH * 0.5
+	body.add_child(c)
+	root.add_child(body)
+	return root
+
+
 const BALE := Vector3(1.5, 0.8, 1.1)
 
 ## The trolley with its hook, the bale hangs HOOK_M under it.
