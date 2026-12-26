@@ -294,6 +294,27 @@ func test_never_in_the_water_and_not_lost_in_it() -> void:
 	assert_eq(int(Lifts.kept(id)["s"]), 2)
 
 
+## A race runs over the very place it had: it goes elsewhere, clear of the course.
+func test_never_on_a_race_course() -> void:
+	var pid := PLANETS[0]
+	var id: String = _folk(pid).keys()[0]
+	var from: int = _folk(pid)[id]["from"]
+	var was := TrashPileView.keep_free
+	TrashPileView.keep_free = Callable()
+	var s := _stage(pid, _field(), _road(from, 7))
+	_stay(s, _pad(from), 60)
+	var first := s._kept_dir(id)
+	s.free()
+	assert_ne(first, Vector3.ZERO)
+	TrashPileView.keep_free = func(at: Vector3, room: float) -> bool: return at.normalized().angle_to(first) * terrain.R < room + 12.0
+	s = _stage(pid, _field(), _road(from, 7))
+	_stay(s, _pad(from), 60)
+	var now := s._kept_dir(id)
+	TrashPileView.keep_free = was
+	assert_ne(now, Vector3.ZERO, "it has another place")
+	assert_gt(now.angle_to(first) * terrain.R, 12.0 + Lifts.ROOM_M - 0.1)
+
+
 ## Where things can be put down round a pier: on its planks, and in the sea 0.75 m below them.
 class Pier extends TargetReach:
 	var pad: Transform3D
@@ -365,5 +386,6 @@ func test_ochre_beside_a_real_haul_road() -> void:
 		s._look(lumi)
 	var at := s._kept_dir("boat")
 	assert_ne(at, Vector3.ZERO)
+	gut.p("the boat waits %.0f m from the pad" % (hubs[0].angle_to(at) * t.R))
 	assert_true(land.is_track_cell(g.cell_at(at)), "a road runs over its hex")
 	assert_false(land.on_road(at), "and it stands beside it")

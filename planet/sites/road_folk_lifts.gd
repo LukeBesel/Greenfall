@@ -6,7 +6,8 @@ extends "res://planet/sites/road_folk.gd"
 ## pay nothing and nobody asks for them.
 ## Their looks are planet/planets/<id>/road_folk_props.gd: make(id, home) and move(id, thing, t, home, calm).
 ## The place by the road is looked for once, when Lumi first comes near the base it waits at: on dry open
-## ground he can walk to, off the road's lane, on a road's hex where there is one. It is kept in the save.
+## ground he can walk to, off the road's lane and off every race course, on a road's hex where there is one. It is
+## kept in the save.
 ## While one rides along it is only a number in the save, so no water, slag or crash can take it.
 ## GameState.flags.road_lifts: {id: {s (0 waits, 1 along, 2 home), met, at ([x, y, z], the way to its place)}}.
 ## Dev: --orbit-planet=<id> --road-folk=ID stands Lumi 9 m before that one; with --road-folk-home it rides
@@ -24,8 +25,10 @@ const MIN_M: float = 60.0
 const SPREAD_M: float = 45.0
 const HEXES_A_LOOK: int = 24
 const PLACES_A_LOOK: int = 2
-## Metres kept from anything else E is for.
+## Metres kept from anything else E is for, and from the ground a race course needs.
 const ROOM_M: float = 5.0
+## How far from a hex's middle a place may lie.
+const BESIDE_M: Array[float] = [0.0, 3.5, 5.0, 6.5]
 ## Quarter seconds an arrival waits for the base's yard to be laid out.
 const PATIENCE: int = 40
 
@@ -277,11 +280,12 @@ func _hexes(id: String) -> Array:
 func _beside(c: int) -> Vector3:
 	var up: Vector3 = terrain.grid.centers[c]
 	var f: Basis = SphereGrid.frame(up)
-	for r: float in [0.0, 3.5, 5.0, 6.5]:
+	var race: bool = _on_course(up, ROOM_M + BESIDE_M[BESIDE_M.size() - 1])  # asks the whole course: place by place only near one
+	for r: float in BESIDE_M:
 		for k: int in (1 if r == 0.0 else 8):
 			var a: float = TAU * k / 8.0
 			var p: Vector3 = (up * terrain.R + (f.x * cos(a) + f.z * sin(a)) * r).normalized()
-			if _is_free(p):
+			if not (race and _on_course(p, ROOM_M)) and _is_free(p):
 				return Vector3.ZERO if _cut_off(p) else p
 	return Vector3.ZERO
 
@@ -297,7 +301,7 @@ func _is_free(p: Vector3) -> bool:
 
 
 func _ground_fault(p: Vector3) -> bool:
-	return _reach().why_ground(p) != ""
+	return _reach().why_ground(p) != "" or _on_course(p, ROOM_M - 1.0)
 
 
 ## No heap and no wreck where it stands (as at the bases' own jobs).
@@ -357,6 +361,11 @@ func _is_road(c: int) -> bool:
 func _on_road(p: Vector3) -> bool:
 	var land := orbit.sites.outskirts
 	return is_instance_valid(land) and land.has_method("on_road") and bool(land.call("on_road", p))
+
+
+## Within `room` metres of the ground a race on land needs (planet/races/races.gd says so for the junk's cars too).
+func _on_course(p: Vector3, room: float) -> bool:
+	return TrashPileView.keep_free.is_valid() and bool(TrashPileView.keep_free.call(p, room))
 
 
 ## An islet no base stands on.
