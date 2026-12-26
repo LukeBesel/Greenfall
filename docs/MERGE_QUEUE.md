@@ -361,6 +361,13 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-rime-leads-early` a760f6878 (PR 637) | Rime, bases 1 to 5: a quiet line on the card names the keepsake that lies there |
 | `team/astra-ochre-tidewell-between` a4eba28a9 (PR 638) | docs/audit/ochre_between_bases.md and tidewell_between_bases.md |
 | `team/kite-leaves` 84aa11ea2 (PR 639) | The lead: leaves on the kite tree, the reason on the card of an event that ran out |
+| `team/astra-rime-leads-late` 9effedfdd (PR 640) | Rime, bases 6 to 11: the same quiet line on the card |
+| `team/astra-first-buy-planets` c64164a7a (PR 641) | Planets 2 to 5: Juno says once what to build first, while Lumi stands still |
+| `team/astra-return-finds-verdance` d302a5e5a (PR 642) | Three seed tickets on Verdance have a back to read after the first trip to Ochre |
+| `team/astra-return-find-reader` cbefdbce8 (PR 643) | Finds that show up only after a planet's story; a finished Museum stays finished |
+| `team/astra-return-finds-ochre-tidewell` 126f28154 (PR 644) | Spare Digger Bolt at the Fallen Wheel, Mouse's Lifeboat at Sunk Pier |
+| `team/astra-return-finds-rime` da2c63fe7 (PR 645) | Four finds on Rime after its story |
+| `team/astra-treasure-tab-count` 54aa79433 (PR 646) | The Keepsakes tab counts the robots' finds too |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |
