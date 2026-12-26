@@ -41093,6 +41093,26 @@ msgstr "从桅杆上看，平原就像水面。所以我造了一条船，以防
 msgid "It has never been wet. It still looks ready."
 msgstr "它从没沾过水，看上去却随时可以出发。"
 
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].owner
+msgid "The little digger's builder"
+msgstr "造小挖掘机的人"
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].name
+msgid "Spare Digger Bolt"
+msgstr "挖掘机的备用螺栓"
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].note
+msgid "Too small for the big digger. Too big for the little one. I've started drawing a third."
+msgstr "大挖掘机嫌它太小，小挖掘机嫌它太大。我已经开始画第三台的图纸了。"
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].lumi
+msgid "I could drive the middle one."
+msgstr "中间那台我应该能开。"
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].hint
+msgid "After Ochre's story, look in the sand at the Fallen Wheel."
+msgstr "Ochre的故事结束后，去倒下的巨轮旁的沙地里找找。"
+
 #: data/planets/ochre/visions.json:visions[ochre_river].name
 msgid "The river"
 msgstr "河流"
@@ -46236,6 +46256,26 @@ msgstr "在远海平台的高处，垃圾下面。"
 #: data/planets/tidewell/treasures.json:treasures[rail_lantern].juno
 msgid "The soup is cold by now, Lumi. But somebody did come."
 msgstr "汤早就凉了，Lumi。可还是有人来了。"
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].owner
+msgid "The cannery kitchen"
+msgstr "罐头厂的厨房"
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].name
+msgid "Mouse's Lifeboat"
+msgstr "老鼠的救生艇"
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].note
+msgid "The tide was up to line two. I folded my lunch ticket into a boat. The mouse went first."
+msgstr "潮水涨到二号线了。我用饭票折了只小船。老鼠先上了船。"
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].hint
+msgid "After Tidewell's story, look by the water at Sunk Pier."
+msgstr "Tidewell的故事结束后，到沉没的栈桥水边找找。"
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].juno
+msgid "There was room for the mouse. What about the bed?"
+msgstr "老鼠坐得下。那张床呢？"
 
 #: data/planets/tidewell/visions.json:visions[tidewell_reef].name
 msgid "The reef awake"

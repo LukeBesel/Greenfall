@@ -40308,6 +40308,26 @@ msgstr ""
 msgid "It has never been wet. It still looks ready."
 msgstr ""
 
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].owner
+msgid "The little digger's builder"
+msgstr ""
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].name
+msgid "Spare Digger Bolt"
+msgstr ""
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].note
+msgid "Too small for the big digger. Too big for the little one. I've started drawing a third."
+msgstr ""
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].lumi
+msgid "I could drive the middle one."
+msgstr ""
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].hint
+msgid "After Ochre's story, look in the sand at the Fallen Wheel."
+msgstr ""
+
 #: data/planets/ochre/visions.json:visions[ochre_river].name
 msgid "The river"
 msgstr ""
@@ -45438,6 +45458,26 @@ msgstr ""
 
 #: data/planets/tidewell/treasures.json:treasures[rail_lantern].juno
 msgid "The soup is cold by now, Lumi. But somebody did come."
+msgstr ""
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].owner
+msgid "The cannery kitchen"
+msgstr ""
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].name
+msgid "Mouse's Lifeboat"
+msgstr ""
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].note
+msgid "The tide was up to line two. I folded my lunch ticket into a boat. The mouse went first."
+msgstr ""
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].hint
+msgid "After Tidewell's story, look by the water at Sunk Pier."
+msgstr ""
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].juno
+msgid "There was room for the mouse. What about the bed?"
 msgstr ""
 
 #: data/planets/tidewell/visions.json:visions[tidewell_reef].name

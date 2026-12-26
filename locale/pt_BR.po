@@ -41127,6 +41127,26 @@ msgstr "Do mastro, a planície parece água. Então fiz um barco, por via das d�
 msgid "It has never been wet. It still looks ready."
 msgstr "Nunca se molhou. Mesmo assim, parece pronto."
 
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].owner
+msgid "The little digger's builder"
+msgstr "Quem construiu a escavadeira pequena"
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].name
+msgid "Spare Digger Bolt"
+msgstr "Parafuso reserva da escavadeira"
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].note
+msgid "Too small for the big digger. Too big for the little one. I've started drawing a third."
+msgstr "Pequeno demais para a escavadeira grande. Grande demais para a pequena. Já comecei a desenhar uma terceira."
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].lumi
+msgid "I could drive the middle one."
+msgstr "Eu poderia dirigir a do meio."
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].hint
+msgid "After Ochre's story, look in the sand at the Fallen Wheel."
+msgstr "Quando a história de Ochre terminar, procure na areia da Roda Caída."
+
 #: data/planets/ochre/visions.json:visions[ochre_river].name
 msgid "The river"
 msgstr "O rio"
@@ -46270,6 +46290,26 @@ msgstr "Debaixo do lixo, na parte alta da Plataforma Distante."
 #: data/planets/tidewell/treasures.json:treasures[rail_lantern].juno
 msgid "The soup is cold by now, Lumi. But somebody did come."
 msgstr "A sopa já esfriou, Lumi. Mas alguém veio, sim."
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].owner
+msgid "The cannery kitchen"
+msgstr "A cozinha da fábrica de conservas"
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].name
+msgid "Mouse's Lifeboat"
+msgstr "Bote salva-vidas do camundongo"
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].note
+msgid "The tide was up to line two. I folded my lunch ticket into a boat. The mouse went first."
+msgstr "A maré chegou à linha dois. Dobrei meu vale-refeição e fiz um barco. O camundongo embarcou primeiro."
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].hint
+msgid "After Tidewell's story, look by the water at Sunk Pier."
+msgstr "Quando a história de Tidewell terminar, procure perto da água no Píer Submerso."
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].juno
+msgid "There was room for the mouse. What about the bed?"
+msgstr "O camundongo coube. E a cama?"
 
 #: data/planets/tidewell/visions.json:visions[tidewell_reef].name
 msgid "The reef awake"

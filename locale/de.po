@@ -41127,6 +41127,26 @@ msgstr "Vom Mast aus sieht die Ebene wie Wasser aus. Also habe ich ein Boot geba
 msgid "It has never been wet. It still looks ready."
 msgstr "Es war noch nie nass. Es sieht trotzdem bereit aus."
 
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].owner
+msgid "The little digger's builder"
+msgstr "Wer den kleinen Bagger gebaut hat"
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].name
+msgid "Spare Digger Bolt"
+msgstr "Ersatzschraube für den Bagger"
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].note
+msgid "Too small for the big digger. Too big for the little one. I've started drawing a third."
+msgstr "Für den großen Bagger zu klein. Für den kleinen zu groß. Ich zeichne schon einen dritten."
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].lumi
+msgid "I could drive the middle one."
+msgstr "Den mittleren könnte ich fahren."
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].hint
+msgid "After Ochre's story, look in the sand at the Fallen Wheel."
+msgstr "Wenn die Geschichte auf Ochre zu Ende ist, such im Sand am Gefallenen Rad."
+
 #: data/planets/ochre/visions.json:visions[ochre_river].name
 msgid "The river"
 msgstr "Der Fluss"
@@ -46270,6 +46290,26 @@ msgstr "Unter dem Müll weiter oben, an der Fernen Plattform."
 #: data/planets/tidewell/treasures.json:treasures[rail_lantern].juno
 msgid "The soup is cold by now, Lumi. But somebody did come."
 msgstr "Die Suppe ist inzwischen kalt, Lumi. Aber es ist jemand gekommen."
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].owner
+msgid "The cannery kitchen"
+msgstr "Die Küche der Konservenfabrik"
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].name
+msgid "Mouse's Lifeboat"
+msgstr "Rettungsboot der Maus"
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].note
+msgid "The tide was up to line two. I folded my lunch ticket into a boat. The mouse went first."
+msgstr "Die Flut stand schon an Band zwei. Ich faltete aus meiner Essensmarke ein Boot. Die Maus fuhr zuerst."
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].hint
+msgid "After Tidewell's story, look by the water at Sunk Pier."
+msgstr "Wenn die Geschichte auf Tidewell zu Ende ist, such am Versunkenen Steg direkt am Wasser."
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].juno
+msgid "There was room for the mouse. What about the bed?"
+msgstr "Die Maus hatte Platz. Aber wo blieb das Bett?"
 
 #: data/planets/tidewell/visions.json:visions[tidewell_reef].name
 msgid "The reef awake"

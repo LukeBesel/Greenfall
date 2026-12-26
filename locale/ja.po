@@ -41093,6 +41093,26 @@ msgstr "マストから見ると、平原が水みたいだ。だから船を作
 msgid "It has never been wet. It still looks ready."
 msgstr "一度もぬれたことがないのに、いつでも出発できそうだね。"
 
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].owner
+msgid "The little digger's builder"
+msgstr "小さい掘削機を作った人"
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].name
+msgid "Spare Digger Bolt"
+msgstr "掘削機の予備のボルト"
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].note
+msgid "Too small for the big digger. Too big for the little one. I've started drawing a third."
+msgstr "大きい掘削機には小さすぎる。小さいのには大きすぎる。3台目の図面を描き始めた。"
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].lumi
+msgid "I could drive the middle one."
+msgstr "まんなかのなら、ぼくにも運転できそう。"
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].hint
+msgid "After Ochre's story, look in the sand at the Fallen Wheel."
+msgstr "Ochreの物語が終わったら、倒れた大車輪のそばの砂を探そう。"
+
 #: data/planets/ochre/visions.json:visions[ochre_river].name
 msgid "The river"
 msgstr "川"
@@ -46236,6 +46256,26 @@ msgstr "沖のリグの高いところ、ゴミの下。"
 #: data/planets/tidewell/treasures.json:treasures[rail_lantern].juno
 msgid "The soup is cold by now, Lumi. But somebody did come."
 msgstr "スープはもう冷めちゃったね、Lumi。でも、ちゃんと来た人がいるよ。"
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].owner
+msgid "The cannery kitchen"
+msgstr "缶詰工場の調理場"
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].name
+msgid "Mouse's Lifeboat"
+msgstr "ネズミの救命ボート"
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].note
+msgid "The tide was up to line two. I folded my lunch ticket into a boat. The mouse went first."
+msgstr "潮が2番ラインまで来た。食券を折って舟を作った。先に乗ったのはネズミだ。"
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].hint
+msgid "After Tidewell's story, look by the water at Sunk Pier."
+msgstr "Tidewellの物語が終わったら、沈んだ桟橋の水ぎわを探そう。"
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].juno
+msgid "There was room for the mouse. What about the bed?"
+msgstr "ネズミは乗れたね。ベッドはどうしたんだろう。"
 
 #: data/planets/tidewell/visions.json:visions[tidewell_reef].name
 msgid "The reef awake"

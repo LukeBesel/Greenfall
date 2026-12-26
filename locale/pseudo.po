@@ -41124,6 +41124,26 @@ msgstr "[Fŕôm ţĥé màšţ ţĥé ƒļàţš ļôôķ ļîķé ŵàţéŕ. �
 msgid "It has never been wet. It still looks ready."
 msgstr "[Îţ ĥàš ñévéŕ bééñ ŵéţ. Îţ šţîļļ ļôôķš ŕéàðý. ~~~~~~~~~~~~]"
 
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].owner
+msgid "The little digger's builder"
+msgstr "[Ţĥé ļîţţļé ðîĝĝéŕ'š bûîļðéŕ ~~~~~~]"
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].name
+msgid "Spare Digger Bolt"
+msgstr "[Šþàŕé Ðîĝĝéŕ Bôļţ ~~~]"
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].note
+msgid "Too small for the big digger. Too big for the little one. I've started drawing a third."
+msgstr "[Ţôô šmàļļ ƒôŕ ţĥé bîĝ ðîĝĝéŕ. Ţôô bîĝ ƒôŕ ţĥé ļîţţļé ôñé. Î'vé šţàŕţéð ðŕàŵîñĝ à ţĥîŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].lumi
+msgid "I could drive the middle one."
+msgstr "[Î çôûļð ðŕîvé ţĥé mîððļé ôñé. ~~~~~~~]"
+
+#: data/planets/ochre/treasures.json:treasures[wheel_spare_bolt].hint
+msgid "After Ochre's story, look in the sand at the Fallen Wheel."
+msgstr "[Àƒţéŕ Ôçĥŕé'š šţôŕý, ļôôķ îñ ţĥé šàñð àţ ţĥé Fàļļéñ Ŵĥééļ. ~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/ochre/visions.json:visions[ochre_river].name
 msgid "The river"
 msgstr "[Ţĥé ŕîvéŕ ~]"
@@ -46267,6 +46287,26 @@ msgstr "[Ûñðéŕ ţĥé ţŕàšĥ ôñ ĥîĝĥéŕ ĝŕôûñð àţ Fàŕ 
 #: data/planets/tidewell/treasures.json:treasures[rail_lantern].juno
 msgid "The soup is cold by now, Lumi. But somebody did come."
 msgstr "[Ţĥé šôûþ îš çôļð bý ñôŵ, Ļûmî. Bûţ šômébôðý ðîð çômé. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].owner
+msgid "The cannery kitchen"
+msgstr "[Ţĥé çàññéŕý ķîţçĥéñ ~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].name
+msgid "Mouse's Lifeboat"
+msgstr "[Môûšé'š Ļîƒébôàţ ~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].note
+msgid "The tide was up to line two. I folded my lunch ticket into a boat. The mouse went first."
+msgstr "[Ţĥé ţîðé ŵàš ûþ ţô ļîñé ţŵô. Î ƒôļðéð mý ļûñçĥ ţîçķéţ îñţô à bôàţ. Ţĥé môûšé ŵéñţ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].hint
+msgid "After Tidewell's story, look by the water at Sunk Pier."
+msgstr "[Àƒţéŕ Ţîðéŵéļļ'š šţôŕý, ļôôķ bý ţĥé ŵàţéŕ àţ Šûñķ Þîéŕ. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[mouse_lifeboat].juno
+msgid "There was room for the mouse. What about the bed?"
+msgstr "[Ţĥéŕé ŵàš ŕôôm ƒôŕ ţĥé môûšé. Ŵĥàţ àbôûţ ţĥé béð? ~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/visions.json:visions[tidewell_reef].name
 msgid "The reef awake"
