@@ -24,8 +24,9 @@ func after_each() -> void:
 func _landmarks_laid() -> Array[String]:
 	var out: Array[String] = []
 	for pid: String in PLANETS:
-		var bs: Dictionary = PlanetLook.register_junk(pid)
-		for d: Dictionary in bs.get("landmarks", Economy.landmarks):
+		PlanetLook.register_junk(pid)
+		# As the globe does (orbit_planet.gd): by the biome's name. Ochre's loose junk comes from another set.
+		for d: Dictionary in Economy.landmarks_for(str(PlanetLook.junk(pid).get("biome", ""))):
 			out.append(str(d["id"]))
 	return out
 
