@@ -98,9 +98,12 @@ func test_research_unlocks_and_workbench() -> void:
 					_check(at + ".effects.stat " + stat, stat.substr(stat.find(".") + 1), bot.get("stats", {}))
 				elif effect.has("stat"):
 					_check(at + ".effects.stat", stat, Economy.patch_base.keys() + Research.STAT_NAMES.keys())
+	var stations := _data("stations").keys()
+	stations.erase("_doc")
 	for upgrade: Dictionary in _data("upgrades")["upgrades"]:
 		var at := "upgrades.json.upgrades[%s]" % upgrade["id"]
-		_fields(at, upgrade, {"requires": Economy.upgrade_defs, "stat": Economy.patch_base, "requires_research": _research})
+		_fields(at, upgrade, {"requires": Economy.upgrade_defs, "stat": Economy.patch_base,
+			"requires_research": _research, "requires_station": stations})
 		for level: Dictionary in upgrade.get("chart_levels", []):
 			_check(at + ".chart_levels.planet", level["planet"], _planets)
 	var bench := _data("workbench")
@@ -199,6 +202,12 @@ func test_planet_routes_chapters_and_departures() -> void:
 
 
 func test_planet_bases_and_local_finds() -> void:
+	var frontier: Dictionary = _data("eggs")["frontier_sites"]
+	for biome: String in frontier:
+		var loc: Dictionary = frontier[biome]
+		var spot := "eggs.json.frontier_sites." + biome
+		_check(spot + ".planet", loc.get("planet"), _planets)
+		_check(spot + ".site", loc.get("site"), _sites.get(loc.get("planet", ""), []))
 	var treasures: Dictionary = _data("treasures")["planets"]
 	_check("treasures.json.planets", treasures, _planets)
 	for p: String in _planets:
@@ -407,6 +416,7 @@ func test_collection_and_achievement_references() -> void:
 		var at := "achievements.json.achievements[%s]" % award["id"]
 		_fields(at, award, {"planet": _planets})
 		var cond: Dictionary = award["cond"]
+		_fields(at + ".cond", cond, {"on": _planets})
 		if conditions.has(cond["type"]):
 			_check(at + ".cond.key", cond.get("key"), conditions[cond["type"]])
 	var eggs := _column(_data("eggs")["eggs"])
