@@ -1,0 +1,266 @@
+{
+ "The bath duck has company. Bring both ducklings to the tub, one at a time.": {
+  "de": "Die Badeente hat Besuch. Bring beide Küken einzeln in den Zuber.",
+  "es": "El pato del baño tiene compañía. Lleva los dos patitos a la tina, de uno en uno.",
+  "fr": "Le canard du bain a de la visite. Porte les deux canetons au baquet, un par un.",
+  "ja": "お風呂のアヒルに仲間ができたよ。ひなを2羽、1羽ずつおけに入れてね。",
+  "pt_BR": "O pato do banho tem companhia. Leve os dois patinhos à tina, um por vez.",
+  "zh_CN": "浴池里的鸭子有伴了。把两只小鸭送进木桶，一次一只。"
+ },
+ "The ferry needs all three lamps lit. Each switch flips its neighbours too.": {
+  "de": "Die Fähre braucht alle drei Lampen. Jeder Schalter schaltet die Lampen nebenan mit.",
+  "es": "El ferry necesita los tres faroles encendidos. Cada interruptor cambia también los de al lado.",
+  "fr": "Le bac a besoin des trois lampes allumées. Chaque bouton actionne aussi les lampes voisines.",
+  "ja": "渡し船に目印を。ランプを3つともつけて。スイッチを押すと隣の灯りも切り替わるよ。",
+  "pt_BR": "A balsa precisa das três lanternas acesas. Cada botão também muda as lanternas ao lado.",
+  "zh_CN": "渡船要靠这三盏灯引路。把灯都点亮吧。按下开关，旁边的灯也会跟着切换。"
+ },
+ "Two bean pots per stand, please. Pass them from 1 to 2 to 3 and back to 1.": {
+  "de": "Zwei Bohnentöpfe pro Tisch, bitte. Von 1 zu 2, von 2 zu 3 und wieder zurück zu 1.",
+  "es": "Dos macetas de judías por mesa. Pásalas de la 1 a la 2, luego a la 3 y de vuelta a la 1.",
+  "fr": "Deux pots de haricots par table. Passe-les de la 1 à la 2, puis à la 3 et retour à la 1.",
+  "ja": "豆の鉢は台ごとに2つずつ。1から2、2から3、3から1へ回してね。",
+  "pt_BR": "Dois vasos de feijão por mesa. Passe da 1 para a 2, depois para a 3 e de volta para a 1.",
+  "zh_CN": "每张台子放两盆豆苗。从1传到2，再传到3，然后传回1。"
+ },
+ "Roof leak. Move the stack to stand 3. Only smaller crates go on bigger ones.": {
+  "de": "Das Dach tropft. Staple die Kisten auf Tisch 3. Oben darf nur eine kleinere stehen.",
+  "es": "Hay goteras. Pasa la pila a la mesa 3. Pon siempre la caja más pequeña encima.",
+  "fr": "Le toit fuit. Déplace la pile sur la table 3. La caisse du dessus doit être plus petite.",
+  "ja": "雨もりだ。木箱を台3に積み直して。大きい箱の上には小さい箱だけね。",
+  "pt_BR": "Tem goteira. Mude a pilha para a mesa 3. A caixa de cima sempre tem que ser menor.",
+  "zh_CN": "屋顶漏水。把木箱搬到3号台上叠好。大箱子上只能放小箱子。"
+ },
+ "Pack the night shift's order. Bread, carrots, soup, bread. Yes, twice.": {
+  "de": "Pack die Bestellung der Nachtschicht ein. Brot, Karotten, Suppe, Brot. Ja, zweimal.",
+  "es": "Prepara el pedido del turno de noche. Pan, zanahorias, sopa, pan. Sí, dos veces.",
+  "fr": "Prépare la commande de nuit. Pain, carottes, soupe, pain. Oui, deux fois.",
+  "ja": "夜勤の注文を包んで。パン、ニンジン、スープ、パン。そう、パンは2回だよ。",
+  "pt_BR": "Embale o pedido do turno da noite. Pão, cenoura, sopa, pão. Isso, duas vezes.",
+  "zh_CN": "请打包夜班的餐点。面包、胡萝卜、汤、面包。没错，面包要两份。"
+ },
+ "Three winds at one hut? Turn the arrows to point the way the flag flies.": {
+  "de": "Eine Hütte, drei Windrichtungen? Dreh die Pfeile so, wie die Fahne weht.",
+  "es": "¿Tres vientos en una sola cabaña? Gira las flechas en la dirección del banderín.",
+  "fr": "Trois vents pour une seule cabane ? Oriente les flèches dans le sens du fanion.",
+  "ja": "小屋は1つなのに風向きが3つ？ 矢印を旗がなびく向きにそろえてね。",
+  "pt_BR": "Três ventos numa cabana só? Vire as setas na direção da bandeira.",
+  "zh_CN": "一间小屋竟有三种风向？转动箭头，让它们都指向旗子飘动的方向。"
+ },
+ "Three ducks in a tub. We'll have to book another bath.": {
+  "de": "Drei Enten in einem Zuber. Wir müssen wohl noch ein Bad buchen.",
+  "es": "Tres patos en una tina. Tendremos que reservar otro baño.",
+  "fr": "Trois canards dans un baquet. Il va falloir réserver un autre bain.",
+  "ja": "おけにアヒルが3羽。もう1つお風呂を予約しなきゃ。",
+  "pt_BR": "Três patos numa tina. Vamos ter que reservar outro banho.",
+  "zh_CN": "一桶三只鸭。看来还得再订个浴池了。"
+ },
+ "I can see the ferry landing from the far bank again.": {
+  "de": "Vom anderen Ufer sehe ich den Fähranleger wieder.",
+  "es": "Ya se ve el embarcadero del ferry desde la otra orilla.",
+  "fr": "Je vois à nouveau le ponton du bac depuis l'autre rive.",
+  "ja": "向こう岸からも渡し船の乗り場が見えるようになったよ。",
+  "pt_BR": "Voltei a ver o cais da balsa lá da outra margem.",
+  "zh_CN": "我又能从对岸看见渡口了。"
+ },
+ "Six little bean plants. The keeper would have counted them twice.": {
+  "de": "Sechs kleine Bohnenpflanzen. Der Gärtner hätte sie zweimal gezählt.",
+  "es": "Seis plantitas de judías. El cuidador las habría contado dos veces.",
+  "fr": "Six petits plants de haricots. Le gardien les aurait comptés deux fois.",
+  "ja": "豆の苗が6本。あの世話係なら2回数えただろうね。",
+  "pt_BR": "Seis pezinhos de feijão. O jardineiro teria contado duas vezes.",
+  "zh_CN": "六株小豆苗。要是看守人在，肯定会数两遍。"
+ },
+ "Dry flour all winter. You can smell the bread already.": {
+  "de": "Trockenes Mehl für den ganzen Winter. Man riecht schon das Brot.",
+  "es": "Harina seca todo el invierno. Ya huele a pan.",
+  "fr": "De la farine au sec tout l'hiver. On sent déjà le pain.",
+  "ja": "これで冬の間も小麦粉がぬれない。もうパンのにおいがするよ。",
+  "pt_BR": "Farinha seca o inverno inteiro. Já dá para sentir o cheiro do pão.",
+  "zh_CN": "整个冬天面粉都不会受潮了。我已经闻到面包香了。"
+ },
+ "The second loaf is for the driver. He always shares his first.": {
+  "de": "Das zweite Brot ist für den Fahrer. Das erste teilt er immer mit allen.",
+  "es": "El segundo pan es para el conductor. El primero siempre lo reparte.",
+  "fr": "Le deuxième pain est pour le chauffeur. Il partage toujours le premier.",
+  "ja": "2つ目のパンは運転手の分。いつも最初のをみんなに分けるんだ。",
+  "pt_BR": "O segundo pão é para o motorista. Ele sempre divide o primeiro.",
+  "zh_CN": "第二个面包是给司机的。他总把第一个分给大家。"
+ },
+ "All three agree. Now we know which side to hang the washing on.": {
+  "de": "Alle drei sind sich einig. Jetzt wissen wir, wo wir die Wäsche aufhängen.",
+  "es": "Las tres coinciden. Ya sabemos de qué lado colgar la ropa.",
+  "fr": "Les trois sont d'accord. On sait enfin de quel côté étendre le linge.",
+  "ja": "3つとも同じ向きだ。これで洗濯物をどっちに干せばいいかわかったよ。",
+  "pt_BR": "Os três concordam. Agora sabemos de que lado estender a roupa.",
+  "zh_CN": "三个风向标终于一致了。这下知道该在哪一边晾衣服了。"
+ },
+ "put the duckling in the tub": {
+  "de": "Küken in den Zuber setzen",
+  "es": "poner el patito en la tina",
+  "fr": "mettre le caneton dans le baquet",
+  "ja": "ひなをおけに入れる",
+  "pt_BR": "pôr o patinho na tina",
+  "zh_CN": "把小鸭放进木桶"
+ },
+ "carry the duckling to the tub": {
+  "de": "Küken zum Zuber tragen",
+  "es": "llevar el patito a la tina",
+  "fr": "porter le caneton au baquet",
+  "ja": "ひなをおけまで運ぶ",
+  "pt_BR": "levar o patinho até a tina",
+  "zh_CN": "把小鸭送到木桶边"
+ },
+ "pick up a duckling": {
+  "de": "Küken aufheben",
+  "es": "recoger un patito",
+  "fr": "prendre un caneton",
+  "ja": "ひなを抱き上げる",
+  "pt_BR": "pegar um patinho",
+  "zh_CN": "抱起一只小鸭"
+ },
+ "look for a duckling": {
+  "de": "Küken suchen",
+  "es": "buscar un patito",
+  "fr": "chercher un caneton",
+  "ja": "ひなを探す",
+  "pt_BR": "procurar um patinho",
+  "zh_CN": "找一只小鸭"
+ },
+ "flip the lit lamp and its neighbours": {
+  "de": "brennende Lampe und ihre Nachbarn umschalten",
+  "es": "accionar el farol encendido y los de al lado",
+  "fr": "actionner la lampe allumée et ses voisines",
+  "ja": "点灯中のランプと隣の灯りを切り替える",
+  "pt_BR": "acionar a lanterna acesa e as vizinhas",
+  "zh_CN": "切换这盏亮灯和相邻的灯"
+ },
+ "flip the dark lamp and its neighbours": {
+  "de": "dunkle Lampe und ihre Nachbarn umschalten",
+  "es": "accionar el farol apagado y los de al lado",
+  "fr": "actionner la lampe éteinte et ses voisines",
+  "ja": "消えているランプと隣の灯りを切り替える",
+  "pt_BR": "acionar a lanterna apagada e as vizinhas",
+  "zh_CN": "切换这盏熄灭的灯和相邻的灯"
+ },
+ "pass a bean pot to stand %d": {
+  "de": "Bohnentopf an Tisch %d weitergeben",
+  "es": "pasar una maceta de judías a la mesa %d",
+  "fr": "passer un pot de haricots à la table %d",
+  "ja": "豆の鉢を台%dに渡す",
+  "pt_BR": "passar um vaso de feijão para a mesa %d",
+  "zh_CN": "传一盆豆苗到%d号台"
+ },
+ "no pots here": {
+  "de": "hier steht kein Topf",
+  "es": "aquí no hay macetas",
+  "fr": "aucun pot ici",
+  "ja": "ここに鉢はない",
+  "pt_BR": "não há vasos aqui",
+  "zh_CN": "这里没有花盆"
+ },
+ "lift the top crate": {
+  "de": "oberste Kiste anheben",
+  "es": "levantar la caja de arriba",
+  "fr": "soulever la caisse du dessus",
+  "ja": "一番上の木箱を持ち上げる",
+  "pt_BR": "levantar a caixa de cima",
+  "zh_CN": "搬起最上面的木箱"
+ },
+ "empty stand": {
+  "de": "leerer Tisch",
+  "es": "mesa vacía",
+  "fr": "table vide",
+  "ja": "空の台",
+  "pt_BR": "mesa vazia",
+  "zh_CN": "空台子"
+ },
+ "set down the crate": {
+  "de": "Kiste absetzen",
+  "es": "dejar la caja",
+  "fr": "poser la caisse",
+  "ja": "木箱を置く",
+  "pt_BR": "pôr a caixa na mesa",
+  "zh_CN": "放下木箱"
+ },
+ "that crate is too small": {
+  "de": "diese Kiste ist zu klein",
+  "es": "esa caja es demasiado pequeña",
+  "fr": "cette caisse est trop petite",
+  "ja": "その木箱は小さすぎる",
+  "pt_BR": "essa caixa é pequena demais",
+  "zh_CN": "那个木箱太小了"
+ },
+ "pack bread": {
+  "de": "Brot einpacken",
+  "es": "empaquetar pan",
+  "fr": "emballer le pain",
+  "ja": "パンを包む",
+  "pt_BR": "embalar pão",
+  "zh_CN": "打包面包"
+ },
+ "pack soup": {
+  "de": "Suppe einpacken",
+  "es": "envasar la sopa",
+  "fr": "mettre la soupe en boîte",
+  "ja": "スープを詰める",
+  "pt_BR": "embalar sopa",
+  "zh_CN": "打包汤"
+ },
+ "pack carrots": {
+  "de": "Karotten einpacken",
+  "es": "empaquetar zanahorias",
+  "fr": "emballer les carottes",
+  "ja": "ニンジンを包む",
+  "pt_BR": "embalar cenoura",
+  "zh_CN": "打包胡萝卜"
+ },
+ "turn the vane": {
+  "de": "Windfahne drehen",
+  "es": "girar la veleta",
+  "fr": "tourner la girouette",
+  "ja": "風見を回す",
+  "pt_BR": "girar o cata-vento",
+  "zh_CN": "转动风向标"
+ },
+ "vane lined up": {
+  "de": "Windfahne ausgerichtet",
+  "es": "veleta alineada",
+  "fr": "girouette alignée",
+  "ja": "風見の向きは合っている",
+  "pt_BR": "cata-vento alinhado",
+  "zh_CN": "风向标已对齐"
+ },
+ "A note from the crew. Look for the red pennant.": {
+  "de": "Ein Zettel von der Mannschaft. Such den roten Wimpel.",
+  "es": "Una nota del equipo. Busca el banderín rojo.",
+  "fr": "Un mot de l'équipe. Cherche le fanion rouge.",
+  "ja": "仲間からのメモだ。赤い三角旗を探してね。",
+  "pt_BR": "Um bilhete da equipe. Procure a bandeira vermelha.",
+  "zh_CN": "队员们留了张字条。找找红色三角旗。"
+ },
+ "The crew at %s left a note on a red pennant.": {
+  "de": "Die Mannschaft von %s hat einen Zettel am roten Wimpel hinterlassen.",
+  "es": "El equipo de %s dejó una nota en un banderín rojo.",
+  "fr": "L'équipe de %s a laissé un mot sur un fanion rouge.",
+  "ja": "%sの仲間が赤い三角旗にメモを残したよ。",
+  "pt_BR": "A equipe de %s deixou um bilhete numa bandeira vermelha.",
+  "zh_CN": "%s的队员们在红色三角旗上留了张字条。"
+ },
+ "read the thank-you note": {
+  "de": "Dankesbrief lesen",
+  "es": "leer la nota de agradecimiento",
+  "fr": "lire le mot de remerciement",
+  "ja": "お礼のメモを読む",
+  "pt_BR": "ler o bilhete de agradecimento",
+  "zh_CN": "读感谢信"
+ },
+ "read the crew's note": {
+  "de": "Zettel der Mannschaft lesen",
+  "es": "leer la nota del equipo",
+  "fr": "lire le mot de l'équipe",
+  "ja": "仲間のメモを読む",
+  "pt_BR": "ler o bilhete da equipe",
+  "zh_CN": "读队员的字条"
+ }
+}
