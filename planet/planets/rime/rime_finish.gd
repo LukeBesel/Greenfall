@@ -250,15 +250,34 @@ func _build_all() -> void:
 ## Wild plants keep off the water and its ice (CellVerdure asks its own-ground nodes): grass stood in the
 ## open lead. The cells near it choose their spots again.
 func grows_at(p: Vector3) -> bool:
-	if p.z < -5.0 or p.z > _len + 5.0:
+	# The far side of the globe can have the same x and z.
+	if absf(p.y) > 40.0 or p.z < -5.0 or p.z > _len + 5.0:
 		return true
 	return absf(p.x - _path_at(clampf(p.z, 0.0, _len)).x) > _reach(clampf(p.z, 0.0, _len)) + _f("pan_m", 8.0) * 0.6
 
 
+## The water can return before the plants. In slice_orbit the node enters the world before setup
+## gives it a name, so watch for its type until it arrives.
 func _clear_plants() -> void:
-	var cv := world.get_node_or_null("CellVerdure") as CellVerdure if is_instance_valid(world) else null
-	if cv and _path.size() >= 2:
-		cv.keep_ground(self, global_transform * _path_at(_len * 0.5), _len * 0.5 + 12.0)
+	if not is_instance_valid(world) or _path.size() < 2:
+		return
+	var cv := world.get_node_or_null("CellVerdure") as CellVerdure
+	if cv:
+		_keep_bare(cv)
+	elif not DevHooks.has("life-off") and not world.child_entered_tree.is_connected(_keep_bare):
+		world.child_entered_tree.connect(_keep_bare)
+
+
+func _keep_bare(plants: Node) -> void:
+	if not plants is CellVerdure:
+		return
+	_stop_waiting_for_plants()
+	(plants as CellVerdure).keep_ground(self, global_transform * _path_at(_len * 0.5), _len * 0.5 + 12.0)
+
+
+func _stop_waiting_for_plants() -> void:
+	if is_instance_valid(world) and world.child_entered_tree.is_connected(_keep_bare):
+		world.child_entered_tree.disconnect(_keep_bare)
 
 
 func _sm() -> SiteManager:
@@ -1175,6 +1194,7 @@ func _lap_step(delta: float) -> void:
 
 
 func _exit_tree() -> void:
+	_stop_waiting_for_plants()
 	_close_set()  # freed or left midway: the world is drawn again
 	if _lap and is_instance_valid(_lap):
 		_lap.stop()
