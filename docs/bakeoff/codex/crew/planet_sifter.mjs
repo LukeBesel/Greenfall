@@ -6,11 +6,11 @@ const both=[-1,1], axle=[0,0,-90], shaft=[90];
 const wheelCenters=fn=>both.forEach(s=>both.forEach(t=>fn(s,t,s*355,t*400)));
 function wheel(m){
   const profile=m.choose([[-106,177],[106,177]],
-    [[-104,145],[-70,180],[70,180],[104,145]],
+    [[-104,145],[-70,180],[70,180],[104,145],[106,81]],
     [[-94,119],[-82,159],[-59,174],[53,174],[91,156],[108,107],[108,77],[88,74]]);
-  m.turn([0,0,0],profile,m.choose(7,8,14),"tyre",axle,m.far?"tyre":"brushed");
-  if(m.mid)m.hub([m.near?99:105,0,0],m.near?72:81,m.near?12:8);
+  m.turn([0,0,0],profile,m.choose(7,8,14),"tyre",axle,m.choose("tyre","hub","brushed"));
   if(!m.near)return;
+  m.hub([99,0,0],72,12);
   m.turn([108,0,0],[[-7,27],[8,28],[14,22]],8,["slate","zinc"],axle,"brass");
   // Sand escapes to the outside between low lugs.
   for(let i=0;i<12;i++)m.at([0,0,0],[30*i],()=>{
@@ -23,7 +23,7 @@ function guards(m){
     else if(m.mid)m.box([0,180,z],[596,58,58],"slate");
   }
   wheelCenters((s,t,x,z)=>{
-    const n=m.choose(1,2,6);
+    const n=m.choose(1,3,6);
     for(let i=0;i<n;i++){
       const a=-54+(i+.5)*108/n;
       m.at([x,180,z],[a],()=>{
@@ -33,7 +33,11 @@ function guards(m){
       });
     }
     if(!m.mid)return;
-    m.plate([s*229,300,z],[[-132,-30],[132,-30],[54,95],[-61,95]],30,"paint",[0,-90]);
+    // Feet overlap the chassis rails. The aft bracket steps behind the
+    // rotating hoop, with enough clearance for Mk I's bent retaining ring.
+    const profile=t>0?[[0,-52],[128,-52],[77,95],[6,95]]:
+      [[-132,-52],[132,-52],[54,95],[-61,95]];
+    m.plate([s*229,300,z],profile,30,"paint",[0,-90]);
     if(m.near){
       m.box([x,388,z],[130,10,56],"grip");
       m.box([x,283,z+t*169],[216,41,15],"rubber",0,[t*33]);
@@ -111,7 +115,7 @@ function body(m){
 }
 function strips(m){
   if(!m.mid)return;
-  for(const s of both)m.box([s*229,430,-316],[7,11,428],"glow",0,[-10]);
+  for(const s of both)m.box([s*229,426,-316],[7,11,428],"glow",0,[-10]);
   m.box([0,380,-653],[250,11,12],"glow");
 }
 function brim(m){

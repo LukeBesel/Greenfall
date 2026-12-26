@@ -68,6 +68,10 @@ export const parts={
   seal(m){
     if(m.far)return;
     bezel(m);
+    // Threaded aerial socket. It remains capped on Keeper and on the
+    // salvaged plow. Its sleeve also spans the flatter Low crown.
+    m.turn([160,365,80],m.near?[[-55,44],[5,43],[16,35],[28,32]]:[[-51,42],[27,33]],
+      m.near?8:5,m.near?["slate","zinc","brushed"]:"slate",[19,0,-16],"rubber");
     // Rear air intake follows the service seam, below the antenna foot.
     m.box([0,-34,413],[300,115,35],"slate",m.near?16:0);
     m.box([0,-34,432],[251,76,9],"vent");
