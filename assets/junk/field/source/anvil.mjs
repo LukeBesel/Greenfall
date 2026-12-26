@@ -322,13 +322,76 @@ function bentRail(m) {
   m.beam([-192,167,-94],[-137,172,-25],14,16,steel);
 }
 
+function flatTongs(m) {
+  // Broad jaws seized around a short cutoff. The pivot carries one arm
+  // over the other, the handles have different heat-bleached grips.
+  if(m.far){
+    for(const s of pair) {
+      m.beam([-278,51,s*94],[341,18,-s*92],39,34,iron);
+      m.box([-247,51,s*87],[164,68,48],burn);
+    }
+    m.box([-249,48,0],[133,96,147],rust);
+    m.drum([-101,47,0],54,92,6,steel);
+    return;
+  }
+  m.shell([-261,0,0],[[0,134,134,15],[81,164,152,18],[103,145,120,24]],
+    [stain,oxide],[0,6,0],steel);
+  for(const s of pair) {
+    const y=s<0?65:30;
+    const arm=(x,h,z)=>[x,h,s*z];
+    if(m.low){
+      m.beam(arm(-227,45,92),arm(-97,y,0),34,36,iron);
+      m.beam(arm(-104,y,0),arm(338,16,-105),29,32,steel);
+      m.box(arm(-262,53,89),[137,80,35],burn,0,[0,s*6,0]);
+      m.beam(arm(167,24,-65),arm(354,18,-107),44,36,s>0?red:dark);
+      continue;
+    }
+    m.box(arm(-257,53,87),[132,78,42],burn,9,[0,s*6,0]);
+    m.plate(arm(-176,46,93),[[-72,-23],[39,-15],[73,4],[51,21],[-48,29]],36,
+      iron,[-s*90,0,0]);
+    m.beam(arm(-149,53,95),arm(-93,y,4),43,35,iron);
+    m.beam(arm(-104,y,10),arm(18,y,-38),41,33,steel);
+    m.tube([arm(-3,y,-34),arm(68,37,-51),arm(196,24,-74),
+      arm(289,22,-97),arm(358,25,-99)],16,5,steel);
+    m.beam(arm(169,24,-69),arm(318,23,-101),48,40,s>0?red:belt);
+    m.beam(arm(307,24,-98),arm(352,25,-102),43,49,s>0?oxide:iron);
+    if(m.near){
+      for(const [x,z] of [[171,-69],[298,-96]])m.box(arm(x,24,z),[13,43,53],brass,0,[0,s*11,0]);
+      m.stamp(arm(232,45,-83),65,29,ink.tape,s<0?cyan:lemon,[-90,s*12,0]);
+      m.drum(arm(-244,85,86),14,35,6,steel,[],cut);
+    }
+  }
+  m.drum([-94,47,0],49,82,m.low?7:10,iron,[],burn);
+  m.drum([-94,51,0],26,102,6,steel,[],cut);
+  if(m.low)return;
+  m.stamp([-94,103,0],32,32,ink.bolt,iron,top);
+  m.box([-264,105,3],[86,12,61],blue,0,[0,6,0]);
+  m.stamp([-264,112,3],72,49,ink.tag,pale,[-90,6,0]);
+  if(m.near){
+    // A broken keeper hangs from one rein. Its other end used to snap
+    // around the second handle to clamp a forging under the hammer.
+    m.drum([131,30,62],19,44,6,iron,[],cut);
+    m.tube([[134,48,62],[125,55,29],[99,55,-3],[85,45,-48],
+      [68,37,-52]],8,5,copper);
+    m.drum([-94,86,0],39,11,10,brass,[],bronz);
+    m.box([-228,27,109],[86,24,16],steel,0,[0,8,0]);
+    m.drum([-282,82,-91],12,28,6,oxide,[],steel);
+    m.drum([-290,86,90],13,31,6,oxide,[],iron);
+    m.beam([-323,101,54],[-316,103,8],8,6,stain);
+    m.beam([-318,104,14],[-296,103,-28],9,7,stain);
+    m.beam([-341,96,-12],[-290,52,-37],12,14,hot);
+    m.box([-252,21,55],[111,29,42],rust,0,[0,5,0]);
+  }
+}
+
 const parts={
   anvil_crucible: crucible,
   anvil_flask: castingFlask,
   anvil_lift_chain: liftChain,
   anvil_slag_cake: slagCake,
   anvil_gear_blank: gearBlank,
-  anvil_bent_rail: bentRail
+  anvil_bent_rail: bentRail,
+  anvil_flat_tongs: flatTongs
 };
 
 const pack = models(parts);
