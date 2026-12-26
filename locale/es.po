@@ -40247,6 +40247,18 @@ msgstr "Nueve décimas partes. Solo queda la tierra cocida alrededor de la fundi
 msgid "Look down into the pool below the spring, Lumi. There's a second sky."
 msgstr "Mira la poza bajo el manantial, Lumi. Hay otro cielo."
 
+#: data/planets/ochre/route.json:goals[ochre_g_four_kinds].text
+msgid "Place four kinds of decoration"
+msgstr "Coloca cuatro tipos de adornos"
+
+#: data/planets/ochre/route.json:goals[ochre_g_four_kinds].short
+msgid "Four kinds of decor"
+msgstr "Cuatro tipos de adornos"
+
+#: data/planets/ochre/route.json:goals[ochre_g_four_kinds].why
+msgid "The path counts. In Garden Mode, try a bench, a lamp and a flower bed."
+msgstr "El sendero cuenta. En modo jardín, prueba un banco, un farol y un parterre."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_95].text
 msgid "Clean 95% of Ochre"
 msgstr "Limpia el 95% de Ochre"
@@ -42887,6 +42899,18 @@ msgstr "Cuatro quintas partes de la luna. De noche cruje el hielo. Solo se está
 msgid "I counted seven flowers in that kettle under the glass. Did I miss one?"
 msgstr "Conté siete flores en la tetera bajo el cristal. ¿Me dejé alguna?"
 
+#: data/planets/rime/route.json:goals[rime_g_nine_finds].text
+msgid "Find nine things people left behind"
+msgstr "Encuentra nueve cosas olvidadas"
+
+#: data/planets/rime/route.json:goals[rime_g_nine_finds].short
+msgid "Nine things left behind"
+msgstr "Nueve objetos perdidos"
+
+#: data/planets/rime/route.json:goals[rime_g_nine_finds].why
+msgid "Look for glints near the later bases. The cook left a timer at the Mess Hall."
+msgstr "Busca destellos en las últimas bases. El reloj del café está en el Comedor."
+
 #: data/planets/rime/route.json:goals[rime_pct90].text
 msgid "Clean 90% of Rime"
 msgstr "Limpia el 90% de Rime"
@@ -45286,6 +45310,22 @@ msgstr "Para restaurar más del 75% de Tidewell, consigue la Baliza criogénica 
 #: data/planets/tidewell/route.json:goals[tw_g_pct90].lines
 msgid "At low tide I can read the names on the hulls."
 msgstr "Con la marea baja puedo leer los nombres en los cascos de los barcos."
+
+#: data/planets/tidewell/route.json:goals[tw_g_robot_part].text
+msgid "Fit a part to one of your robots"
+msgstr "Ponle una pieza a uno de tus robots"
+
+#: data/planets/tidewell/route.json:goals[tw_g_robot_part].short
+msgid "Fit a part in the Locker"
+msgstr "Equipa un robot"
+
+#: data/planets/tidewell/route.json:goals[tw_g_robot_part].desc data/planets/tidewell/route.json:goals[tw_g_robot_part].why
+msgid "Choose Robots in the Locker. Try the Bobble Plant on a Dredger."
+msgstr "Elige Robots en la taquilla. Prueba la Planta saltarina en un Dredger."
+
+#: data/planets/tidewell/route.json:goals[tw_g_robot_part].lines
+msgid "I'd tie that on. It's windy out there."
+msgstr "Yo lo ataría bien. Ahí fuera hace viento."
 
 #: data/planets/tidewell/route.json:goals[tw_sea100].text
 msgid "Clean 100% of Tidewell"

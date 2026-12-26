@@ -1350,6 +1350,22 @@
       ]
     },
     {
+      "id": "tw_g_robot_part",
+      "text": "Fit a part to one of your robots",
+      "short": "Fit a part in the Locker",
+      "desc": "Choose Robots in the Locker. Try the Bobble Plant on a Dredger.",
+      "why": "Choose Robots in the Locker. Try the Bobble Plant on a Dredger.",
+      "type": "stat",
+      "key": "builder_parts_fitted",
+      "target": 1,
+      "reward": {
+        "parts": 120
+      },
+      "lines": [
+        "I'd tie that on. It's windy out there."
+      ]
+    },
+    {
       "id": "tw_sea100",
       "text": "Clean 100% of Tidewell",
       "short": "Tidewell to 100%",

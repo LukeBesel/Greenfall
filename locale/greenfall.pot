@@ -39436,6 +39436,18 @@ msgstr ""
 msgid "Look down into the pool below the spring, Lumi. There's a second sky."
 msgstr ""
 
+#: data/planets/ochre/route.json:goals[ochre_g_four_kinds].text
+msgid "Place four kinds of decoration"
+msgstr ""
+
+#: data/planets/ochre/route.json:goals[ochre_g_four_kinds].short
+msgid "Four kinds of decor"
+msgstr ""
+
+#: data/planets/ochre/route.json:goals[ochre_g_four_kinds].why
+msgid "The path counts. In Garden Mode, try a bench, a lamp and a flower bed."
+msgstr ""
+
 #: data/planets/ochre/route.json:goals[ochre_pct_95].text
 msgid "Clean 95% of Ochre"
 msgstr ""
@@ -42064,6 +42076,18 @@ msgstr ""
 msgid "I counted seven flowers in that kettle under the glass. Did I miss one?"
 msgstr ""
 
+#: data/planets/rime/route.json:goals[rime_g_nine_finds].text
+msgid "Find nine things people left behind"
+msgstr ""
+
+#: data/planets/rime/route.json:goals[rime_g_nine_finds].short
+msgid "Nine things left behind"
+msgstr ""
+
+#: data/planets/rime/route.json:goals[rime_g_nine_finds].why
+msgid "Look for glints near the later bases. The cook left a timer at the Mess Hall."
+msgstr ""
+
 #: data/planets/rime/route.json:goals[rime_pct90].text
 msgid "Clean 90% of Rime"
 msgstr ""
@@ -44462,6 +44486,22 @@ msgstr ""
 
 #: data/planets/tidewell/route.json:goals[tw_g_pct90].lines
 msgid "At low tide I can read the names on the hulls."
+msgstr ""
+
+#: data/planets/tidewell/route.json:goals[tw_g_robot_part].text
+msgid "Fit a part to one of your robots"
+msgstr ""
+
+#: data/planets/tidewell/route.json:goals[tw_g_robot_part].short
+msgid "Fit a part in the Locker"
+msgstr ""
+
+#: data/planets/tidewell/route.json:goals[tw_g_robot_part].desc data/planets/tidewell/route.json:goals[tw_g_robot_part].why
+msgid "Choose Robots in the Locker. Try the Bobble Plant on a Dredger."
+msgstr ""
+
+#: data/planets/tidewell/route.json:goals[tw_g_robot_part].lines
+msgid "I'd tie that on. It's windy out there."
 msgstr ""
 
 #: data/planets/tidewell/route.json:goals[tw_sea100].text

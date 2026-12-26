@@ -40213,6 +40213,18 @@ msgstr "十分の九。残るのは、製錬所のまわりの焼き固まった
 msgid "Look down into the pool below the spring, Lumi. There's a second sky."
 msgstr "泉の下の池をのぞいて、Lumi。もう一つ空があるよ。"
 
+#: data/planets/ochre/route.json:goals[ochre_g_four_kinds].text
+msgid "Place four kinds of decoration"
+msgstr "飾りを4種類置く"
+
+#: data/planets/ochre/route.json:goals[ochre_g_four_kinds].short
+msgid "Four kinds of decor"
+msgstr "4種類の飾り"
+
+#: data/planets/ochre/route.json:goals[ochre_g_four_kinds].why
+msgid "The path counts. In Garden Mode, try a bench, a lamp and a flower bed."
+msgstr "石の小道も数に入るよ。ガーデンモードでベンチ、ランプ、花壇を置いてみて。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_95].text
 msgid "Clean 95% of Ochre"
 msgstr "Ochreの95%をきれいにする"
@@ -42853,6 +42865,18 @@ msgstr "月の5分の4。夜になると氷がきしむ。のびをしている�
 msgid "I counted seven flowers in that kettle under the glass. Did I miss one?"
 msgstr "ガラスの中のやかんに花が七つ。数え落としはないかな？"
 
+#: data/planets/rime/route.json:goals[rime_g_nine_finds].text
+msgid "Find nine things people left behind"
+msgstr "人々が残していった物を9つ見つける"
+
+#: data/planets/rime/route.json:goals[rime_g_nine_finds].short
+msgid "Nine things left behind"
+msgstr "9つの忘れ物"
+
+#: data/planets/rime/route.json:goals[rime_g_nine_finds].why
+msgid "Look for glints near the later bases. The cook left a timer at the Mess Hall."
+msgstr "後半の拠点で光る物を探そう。食堂には料理人のコーヒータイマーがあるよ。"
+
 #: data/planets/rime/route.json:goals[rime_pct90].text
 msgid "Clean 90% of Rime"
 msgstr "Rimeの90%をきれいにする"
@@ -45252,6 +45276,22 @@ msgstr "Tidewellの復元率を75%より上げるには、Rimeで25%に達して
 #: data/planets/tidewell/route.json:goals[tw_g_pct90].lines
 msgid "At low tide I can read the names on the hulls."
 msgstr "潮が引くと船の名前が読めるよ。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_robot_part].text
+msgid "Fit a part to one of your robots"
+msgstr "ロボットにパーツをつける"
+
+#: data/planets/tidewell/route.json:goals[tw_g_robot_part].short
+msgid "Fit a part in the Locker"
+msgstr "ロッカーでパーツをつける"
+
+#: data/planets/tidewell/route.json:goals[tw_g_robot_part].desc data/planets/tidewell/route.json:goals[tw_g_robot_part].why
+msgid "Choose Robots in the Locker. Try the Bobble Plant on a Dredger."
+msgstr "ロッカーで「ロボット」を選んで、Dredgerにゆらゆら草をつけてみよう。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_robot_part].lines
+msgid "I'd tie that on. It's windy out there."
+msgstr "ひもで結んでおいたら？ 外は風が強いよ。"
 
 #: data/planets/tidewell/route.json:goals[tw_sea100].text
 msgid "Clean 100% of Tidewell"

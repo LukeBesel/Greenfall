@@ -40213,6 +40213,18 @@ msgstr "十分之九了。只剩冶炼厂周围那片烤硬的地面。"
 msgid "Look down into the pool below the spring, Lumi. There's a second sky."
 msgstr "往泉水下面的池子里看，Lumi。那儿还有一片天。"
 
+#: data/planets/ochre/route.json:goals[ochre_g_four_kinds].text
+msgid "Place four kinds of decoration"
+msgstr "放置四种不同的装饰"
+
+#: data/planets/ochre/route.json:goals[ochre_g_four_kinds].short
+msgid "Four kinds of decor"
+msgstr "四种装饰"
+
+#: data/planets/ochre/route.json:goals[ochre_g_four_kinds].why
+msgid "The path counts. In Garden Mode, try a bench, a lamp and a flower bed."
+msgstr "石径也算。打开花园模式，试着摆上长椅、花园灯和花坛。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_95].text
 msgid "Clean 95% of Ochre"
 msgstr "把 Ochre 清理到 95%"
@@ -42853,6 +42865,18 @@ msgstr "这颗卫星的五分之四。夜里冰会吱嘎作响，它只是在舒
 msgid "I counted seven flowers in that kettle under the glass. Did I miss one?"
 msgstr "玻璃罩下的水壶里，我数到七朵花。有漏掉的吗？"
 
+#: data/planets/rime/route.json:goals[rime_g_nine_finds].text
+msgid "Find nine things people left behind"
+msgstr "找到人们留下的九件东西"
+
+#: data/planets/rime/route.json:goals[rime_g_nine_finds].short
+msgid "Nine things left behind"
+msgstr "九件遗失物"
+
+#: data/planets/rime/route.json:goals[rime_g_nine_finds].why
+msgid "Look for glints near the later bases. The cook left a timer at the Mess Hall."
+msgstr "在后面的基地附近找找闪光的东西。厨师把咖啡计时器落在食堂了。"
+
 #: data/planets/rime/route.json:goals[rime_pct90].text
 msgid "Clean 90% of Rime"
 msgstr "把 Rime 清理到 90%"
@@ -45252,6 +45276,22 @@ msgstr "要让 Tidewell 的修复进度超过 75%，先在 Rime 达到 25%，拿
 #: data/planets/tidewell/route.json:goals[tw_g_pct90].lines
 msgid "At low tide I can read the names on the hulls."
 msgstr "退潮时，船身上的名字都能看清。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_robot_part].text
+msgid "Fit a part to one of your robots"
+msgstr "给你的机器人装上零件"
+
+#: data/planets/tidewell/route.json:goals[tw_g_robot_part].short
+msgid "Fit a part in the Locker"
+msgstr "在储物柜里装零件"
+
+#: data/planets/tidewell/route.json:goals[tw_g_robot_part].desc data/planets/tidewell/route.json:goals[tw_g_robot_part].why
+msgid "Choose Robots in the Locker. Try the Bobble Plant on a Dredger."
+msgstr "在储物柜里选“机器人”，试试给 Dredger 装上弹簧小苗。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_robot_part].lines
+msgid "I'd tie that on. It's windy out there."
+msgstr "我看还是绑紧点吧。外面风大。"
 
 #: data/planets/tidewell/route.json:goals[tw_sea100].text
 msgid "Clean 100% of Tidewell"

@@ -4,6 +4,7 @@ extends GutTest
 ## for the globe. Garden placement uses the same small field as test_decor.gd.
 
 const WORDS := "res://tools/words/new/astra-goals-ochre-anvil.json"
+const LATE_WORDS := "res://tools/words/new/astra-late-hands.json"
 const STATE := ["currencies", "upgrades", "stats", "flags", "world", "parts", "districts", "current_hub",
 	"planet_state", "orbit", "flat_world", "unknown_keys", "created_unix", "saved_unix"]
 const LEGACY := {
@@ -241,7 +242,7 @@ func test_new_cards_and_cleanup_to_the_last_hex(pid: String = use_parameters(["o
 			_reload()
 			assert_true(_goals.is_done(i), id)
 			assert_eq((GameState.flags["goals_done"] as Array).count(id), 1, id)
-	assert_eq(jobs, 5 if pid == "ochre" else 4)
+	assert_eq(jobs, 6 if pid == "ochre" else 4)
 	assert_eq(_survey.share, 1.0)
 	_reload()
 	assert_eq(_card._goal_index(), -1)
@@ -374,6 +375,35 @@ func test_paid_ids_survive_an_old_completed_save(pid: String = use_parameters(["
 		assert_eq(_goals.is_done(i), id in LEGACY[pid], id)
 
 
+func test_ochre_counts_four_kinds_already_placed_before_the_card_existed() -> void:
+	_land("ochre")
+	var id := "ochre_g_four_kinds"
+	var paid: Array = _goals.chain.map(func(d: Dictionary) -> String: return str(d["id"]))
+	paid.erase(id)
+	GameState.flags["goals_done"] = paid
+	GameState.flags["decor_kinds"] = ["path", "bench", "lamp", "flower_bed"]
+	GameState.stats["decor_kinds"] = 4.0
+	GameState.stats["cubes_earned_total"] = BigNum.from_float(1.8e15).serialize()
+	_survey.share = 1.0
+	_card.step = _card.chain.size()
+	_reload()
+	var i := _card._goal_index()
+	assert_gte(i, 0, id)
+	if i < 0:
+		return
+	assert_eq(_goals.chain[i]["id"], id)
+	assert_eq(_goals.chain[i]["key"], "decor_kinds")
+	assert_eq(_goals.target_of(i), 4.0)
+	assert_eq(_goals.reward_of(i).keys(), ["parts"])
+	var before := GameState.get_currency("parts").to_float()
+	assert_true(_card._fold_front())
+	assert_almost_eq(GameState.get_currency("parts").to_float() - before, 120.0, 0.01)
+	_reload()
+	assert_false(_card._fold_front())
+	assert_eq((GameState.flags["goals_done"] as Array).count(id), 1)
+	assert_almost_eq(GameState.get_currency("parts").to_float() - before, 120.0, 0.01)
+
+
 func test_every_payment_has_the_right_bounds(pid: String = use_parameters(["ochre", "anvil"])) -> void:
 	_land(pid)
 	for i: int in _goals.chain.size():
@@ -397,6 +427,8 @@ func test_every_payment_has_the_right_bounds(pid: String = use_parameters(["ochr
 
 func test_cards_have_short_distinct_reasons_and_translations() -> void:
 	var fresh: Dictionary = Economy.read_json(WORDS) if FileAccess.file_exists(WORDS) else {}
+	if FileAccess.file_exists(LATE_WORDS):
+		fresh.merge(Economy.read_json(LATE_WORDS))
 	var reasons := {}
 	for pid: String in ["ochre", "anvil"]:
 		for d: Dictionary in PlanetSteps.goals([], pid):

@@ -40244,6 +40244,18 @@ msgstr "[Ñîñé ţéñţĥš. Ôñļý ţĥé bàķéð ĝŕôûñð ŕôûñ�
 msgid "Look down into the pool below the spring, Lumi. There's a second sky."
 msgstr "[Ļôôķ ðôŵñ îñţô ţĥé þôôļ béļôŵ ţĥé šþŕîñĝ, Ļûmî. Ţĥéŕé'š à šéçôñð šķý. ~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/ochre/route.json:goals[ochre_g_four_kinds].text
+msgid "Place four kinds of decoration"
+msgstr "[Þļàçé ƒôûŕ ķîñðš ôƒ ðéçôŕàţîôñ ~~~~~~~]"
+
+#: data/planets/ochre/route.json:goals[ochre_g_four_kinds].short
+msgid "Four kinds of decor"
+msgstr "[Fôûŕ ķîñðš ôƒ ðéçôŕ ~~~~]"
+
+#: data/planets/ochre/route.json:goals[ochre_g_four_kinds].why
+msgid "The path counts. In Garden Mode, try a bench, a lamp and a flower bed."
+msgstr "[Ţĥé þàţĥ çôûñţš. Îñ Ĝàŕðéñ Môðé, ţŕý à béñçĥ, à ļàmþ àñð à ƒļôŵéŕ béð. ~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_95].text
 msgid "Clean 95% of Ochre"
 msgstr "[Çļéàñ 95% oƒ Ôçĥŕé ~~~]"
@@ -42884,6 +42896,18 @@ msgstr "[Fôûŕ ƒîƒţĥš ôƒ ţĥé môôñ. Àţ ñîĝĥţ ţĥé îçé
 msgid "I counted seven flowers in that kettle under the glass. Did I miss one?"
 msgstr "[Î çôûñţéð šévéñ ƒļôŵéŕš îñ ţĥàţ ķéţţļé ûñðéŕ ţĥé ĝļàšš. Ðîð Î mîšš ôñé? ~~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/rime/route.json:goals[rime_g_nine_finds].text
+msgid "Find nine things people left behind"
+msgstr "[Fîñð ñîñé ţĥîñĝš þéôþļé ļéƒţ béĥîñð ~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_nine_finds].short
+msgid "Nine things left behind"
+msgstr "[Ñîñé ţĥîñĝš ļéƒţ béĥîñð ~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_nine_finds].why
+msgid "Look for glints near the later bases. The cook left a timer at the Mess Hall."
+msgstr "[Ļôôķ ƒôŕ ĝļîñţš ñéàŕ ţĥé ļàţéŕ bàšéš. Ţĥé çôôķ ļéƒţ à ţîméŕ àţ ţĥé Méšš Ĥàļļ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/rime/route.json:goals[rime_pct90].text
 msgid "Clean 90% of Rime"
 msgstr "[Çļéàñ 90% oƒ Ŕîmé ~~~]"
@@ -45283,6 +45307,22 @@ msgstr "[Ţô ŕéšţôŕé Ţîðéŵéļļ þàšţ 75%, ĝéţ ţĥé Çŕý
 #: data/planets/tidewell/route.json:goals[tw_g_pct90].lines
 msgid "At low tide I can read the names on the hulls."
 msgstr "[Àţ ļôŵ ţîðé Î çàñ ŕéàð ţĥé ñàméš ôñ ţĥé ĥûļļš. ~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_g_robot_part].text
+msgid "Fit a part to one of your robots"
+msgstr "[Fîţ à þàŕţ ţô ôñé ôƒ ýôûŕ ŕôbôţš ~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_g_robot_part].short
+msgid "Fit a part in the Locker"
+msgstr "[Fîţ à þàŕţ îñ ţĥé Ļôçķéŕ ~~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_g_robot_part].desc data/planets/tidewell/route.json:goals[tw_g_robot_part].why
+msgid "Choose Robots in the Locker. Try the Bobble Plant on a Dredger."
+msgstr "[Çĥôôšé Ŕôbôţš îñ ţĥé Ļôçķéŕ. Ţŕý ţĥé Bôbbļé Þļàñţ ôñ à Ðŕéðĝéŕ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:goals[tw_g_robot_part].lines
+msgid "I'd tie that on. It's windy out there."
+msgstr "[Î'ð ţîé ţĥàţ ôñ. Îţ'š ŵîñðý ôûţ ţĥéŕé. ~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:goals[tw_sea100].text
 msgid "Clean 100% of Tidewell"
