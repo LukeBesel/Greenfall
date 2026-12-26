@@ -663,7 +663,7 @@ msgstr ""
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr ""
 
-#: fauna/fauna.gd:3500 planet/planets/tidewell/sea_life.gd:1072 ui/subtitles.gd:910
+#: fauna/fauna.gd:3500 planet/planets/tidewell/sea_life.gd:1072 ui/subtitles.gd:920
 msgid "New sighting: %s. It's in the Codex now."
 msgstr ""
 
@@ -2650,12 +2650,12 @@ msgstr ""
 msgid "tie %d to %d · %d/10"
 msgstr ""
 
-#: planet/planets/ochre/favours/favours.gd:172 planet/planets/rime/jobs/pulse_walk.gd:291 planet/planets/verdance/favours/favours.gd:281
+#: planet/planets/ochre/favours/favours.gd:172 planet/planets/rime/jobs/pulse_walk.gd:293 planet/planets/verdance/favours/favours.gd:282
 #: story/crew_finds.gd:332
 msgid "%d m %s"
 msgstr ""
 
-#: planet/planets/ochre/favours/favours.gd:254 planet/planets/rime/fun/favours.gd:277 planet/planets/verdance/favours/favours.gd:272
+#: planet/planets/ochre/favours/favours.gd:254 planet/planets/rime/fun/favours.gd:277 planet/planets/verdance/favours/favours.gd:273
 msgid "read the thank-you note"
 msgstr ""
 
@@ -7608,11 +7608,11 @@ msgstr ""
 msgid "Right, right, right, and so on."
 msgstr ""
 
-#: planet/planets/verdance/favours/favours.gd:131
+#: planet/planets/verdance/favours/favours.gd:132
 msgid "A note by the orange flag"
 msgstr ""
 
-#: planet/planets/verdance/favours/favours.gd:272
+#: planet/planets/verdance/favours/favours.gd:273
 msgid "read the repair note"
 msgstr ""
 
@@ -10400,11 +10400,11 @@ msgstr ""
 msgid "The tower needs %s."
 msgstr ""
 
-#: story/signal_tower.gd:143
+#: story/signal_tower.gd:145
 msgid "Signal %d%%. WREN can reach you."
 msgstr ""
 
-#: story/signal_tower.gd:143
+#: story/signal_tower.gd:145
 msgid "Signal %d%%. WREN is clearer now."
 msgstr ""
 
@@ -10746,7 +10746,7 @@ msgstr ""
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
 msgstr ""
 
-#: systems/achievements.gd:384 ui/subtitles.gd:908
+#: systems/achievements.gd:384 ui/subtitles.gd:918
 msgid "Achievement: %s. %s"
 msgstr ""
 

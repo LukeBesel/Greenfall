@@ -664,7 +664,7 @@ msgstr "鸟儿们觉得你还不错。面包屑袋已加入你的收藏。"
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "这只猫认定你归她了。来认识一下%s吧。她现在住在这座基地。"
 
-#: fauna/fauna.gd:3500 planet/planets/tidewell/sea_life.gd:1072 ui/subtitles.gd:910
+#: fauna/fauna.gd:3500 planet/planets/tidewell/sea_life.gd:1072 ui/subtitles.gd:920
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新发现：%s。已收入图鉴。"
 
@@ -2703,12 +2703,12 @@ msgstr "%d 和 %d 已经连好"
 msgid "tie %d to %d · %d/10"
 msgstr "连接 %d 和 %d·%d/10"
 
-#: planet/planets/ochre/favours/favours.gd:172 planet/planets/rime/jobs/pulse_walk.gd:291 planet/planets/verdance/favours/favours.gd:281
+#: planet/planets/ochre/favours/favours.gd:172 planet/planets/rime/jobs/pulse_walk.gd:293 planet/planets/verdance/favours/favours.gd:282
 #: story/crew_finds.gd:332
 msgid "%d m %s"
 msgstr "%d 米，%s"
 
-#: planet/planets/ochre/favours/favours.gd:254 planet/planets/rime/fun/favours.gd:277 planet/planets/verdance/favours/favours.gd:272
+#: planet/planets/ochre/favours/favours.gd:254 planet/planets/rime/fun/favours.gd:277 planet/planets/verdance/favours/favours.gd:273
 msgid "read the thank-you note"
 msgstr "读感谢信"
 
@@ -8140,11 +8140,11 @@ msgstr "%s   敲敲木板"
 msgid "Right, right, right, and so on."
 msgstr "右，右，右，后面都一样。"
 
-#: planet/planets/verdance/favours/favours.gd:131
+#: planet/planets/verdance/favours/favours.gd:132
 msgid "A note by the orange flag"
 msgstr "橙色小旗旁有张字条"
 
-#: planet/planets/verdance/favours/favours.gd:272
+#: planet/planets/verdance/favours/favours.gd:273
 msgid "read the repair note"
 msgstr "阅读维修字条"
 
@@ -10936,11 +10936,11 @@ msgstr "%s   增强信号塔  ·  %s"
 msgid "The tower needs %s."
 msgstr "信号塔需要 %s。"
 
-#: story/signal_tower.gd:143
+#: story/signal_tower.gd:145
 msgid "Signal %d%%. WREN can reach you."
 msgstr "信号 %d%%。WREN 能联系到你了。"
 
-#: story/signal_tower.gd:143
+#: story/signal_tower.gd:145
 msgid "Signal %d%%. WREN is clearer now."
 msgstr "信号 %d%%。WREN 的声音更清楚了。"
 
@@ -11282,7 +11282,7 @@ msgstr "今晚我想数一数有多少盏灯，Lumi。数着数着就乱了。"
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
 msgstr "已解锁 %d 个成就。在图鉴（{open_juno}）里查看。"
 
-#: systems/achievements.gd:384 ui/subtitles.gd:908
+#: systems/achievements.gd:384 ui/subtitles.gd:918
 msgid "Achievement: %s. %s"
 msgstr "成就：%s。%s"
 

@@ -661,7 +661,7 @@ msgstr "[Ţĥé bîŕðš ĥàvé ðéçîðéð ýôû'ŕé àļļ ŕîĝĥţ. 
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "[Ţĥé çàţ ĥàš ðéçîðéð ýôû'ŕé ĥéŕš. Mééţ %s. Šĥé ļîvéš àţ ţĥîš bàšé ñôŵ. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: fauna/fauna.gd:3500 planet/planets/tidewell/sea_life.gd:1072 ui/subtitles.gd:910
+#: fauna/fauna.gd:3500 planet/planets/tidewell/sea_life.gd:1072 ui/subtitles.gd:920
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "[Ñéŵ šîĝĥţîñĝ: %s. Îţ'š îñ ţĥé Çôðéx ñôŵ. ~~~~~~~~~~~]"
 
@@ -2700,12 +2700,12 @@ msgstr "[àļŕéàðý ţîéð · %d àñð %d ~~~~~]"
 msgid "tie %d to %d · %d/10"
 msgstr "[ţîé %d ţô %d · %d/10 ~~~~]"
 
-#: planet/planets/ochre/favours/favours.gd:172 planet/planets/rime/jobs/pulse_walk.gd:291 planet/planets/verdance/favours/favours.gd:281
+#: planet/planets/ochre/favours/favours.gd:172 planet/planets/rime/jobs/pulse_walk.gd:293 planet/planets/verdance/favours/favours.gd:282
 #: story/crew_finds.gd:332
 msgid "%d m %s"
 msgstr "[%d m %s ~]"
 
-#: planet/planets/ochre/favours/favours.gd:254 planet/planets/rime/fun/favours.gd:277 planet/planets/verdance/favours/favours.gd:272
+#: planet/planets/ochre/favours/favours.gd:254 planet/planets/rime/fun/favours.gd:277 planet/planets/verdance/favours/favours.gd:273
 msgid "read the thank-you note"
 msgstr "[ŕéàð ţĥé ţĥàñķ-ýôû ñôţé ~~~~~]"
 
@@ -8137,11 +8137,11 @@ msgstr "[%s   ķñôçķ ôñ ţĥé bôàŕðš ~~~~~]"
 msgid "Right, right, right, and so on."
 msgstr "[Ŕîĝĥţ, ŕîĝĥţ, ŕîĝĥţ, àñð šô ôñ. ~~~~~~~~]"
 
-#: planet/planets/verdance/favours/favours.gd:131
+#: planet/planets/verdance/favours/favours.gd:132
 msgid "A note by the orange flag"
 msgstr "[À ñôţé bý ţĥé ôŕàñĝé ƒļàĝ ~~~~~~]"
 
-#: planet/planets/verdance/favours/favours.gd:272
+#: planet/planets/verdance/favours/favours.gd:273
 msgid "read the repair note"
 msgstr "[ŕéàð ţĥé ŕéþàîŕ ñôţé ~~~~]"
 
@@ -10942,11 +10942,11 @@ msgstr "[%s   bôôšţ ţĥé šîĝñàļ ţôŵéŕ  ·  %s ~~~~~~~~~]"
 msgid "The tower needs %s."
 msgstr "[Ţĥé ţôŵéŕ ñééðš %s. ~~~~]"
 
-#: story/signal_tower.gd:143
+#: story/signal_tower.gd:145
 msgid "Signal %d%%. WREN can reach you."
 msgstr "[Šîĝñàļ %d%%. ŴŔÉÑ çàñ ŕéàçĥ ýôû. ~~~~~~~~]"
 
-#: story/signal_tower.gd:143
+#: story/signal_tower.gd:145
 msgid "Signal %d%%. WREN is clearer now."
 msgstr "[Šîĝñàļ %d%%. ŴŔÉÑ îš çļéàŕéŕ ñôŵ. ~~~~~~~~~]"
 
@@ -11288,7 +11288,7 @@ msgstr "[Ţôñîĝĥţ Î ţŕîéð ţô çôûñţ ţĥém, Ļûmî. Î ļô�
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
 msgstr "[%d àçĥîévéméñţš ûñļôçķéð. Šéé ţĥém îñ ţĥé Çôðéx ({open_juno}). ~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/achievements.gd:384 ui/subtitles.gd:908
+#: systems/achievements.gd:384 ui/subtitles.gd:918
 msgid "Achievement: %s. %s"
 msgstr "[Àçĥîévéméñţ: %s. %s ~~~~]"
 

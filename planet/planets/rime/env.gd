@@ -111,13 +111,19 @@ static func dev_hub(planet: PlanetData) -> int:
 	return 0
 
 
-## Rime's junk set (rime_biome.json) as Economy.biome_sets["rime"].
+## Keep the flat district's scan list intact even after a visit to the globe.
 static func register_biome() -> Dictionary:
-	if not Economy.biome_sets.has(ID) and FileAccess.file_exists(BIOME_PATH):
-		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(BIOME_PATH))
-		if d is Dictionary:
-			Economy.biome_sets[ID] = d
-	return Economy.biome_sets.get(ID, {})
+	var source := Economy.read_json(BIOME_PATH)
+	if not Economy.biome_sets.has(ID) and not source.is_empty():
+		Economy.biome_sets[ID] = source
+	return source
+
+
+static func globe_junk() -> void:
+	var source := register_biome()
+	if not source.is_empty():
+		Economy.biome_sets[ID] = preload("res://assets/junk/field/field_kit.gd").for_globe(
+				source, "res://assets/junk/field/rime.glb")
 
 
 ## Before HexField.generate: mining junk and wrecks frozen into the ice.

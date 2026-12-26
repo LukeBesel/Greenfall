@@ -664,7 +664,7 @@ msgstr "Die Vögel finden dich jetzt ganz in Ordnung. Krümeltüte zu deiner Sam
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "Die Katze hat beschlossen, dass du zu ihr gehörst. Darf ich vorstellen: %s. Sie wohnt jetzt an dieser Basis."
 
-#: fauna/fauna.gd:3500 planet/planets/tidewell/sea_life.gd:1072 ui/subtitles.gd:910
+#: fauna/fauna.gd:3500 planet/planets/tidewell/sea_life.gd:1072 ui/subtitles.gd:920
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Neue Sichtung: %s. Steht jetzt im Kodex."
 
@@ -2703,12 +2703,12 @@ msgstr "schon verbunden · %d und %d"
 msgid "tie %d to %d · %d/10"
 msgstr "%d mit %d verbinden · %d/10"
 
-#: planet/planets/ochre/favours/favours.gd:172 planet/planets/rime/jobs/pulse_walk.gd:291 planet/planets/verdance/favours/favours.gd:281
+#: planet/planets/ochre/favours/favours.gd:172 planet/planets/rime/jobs/pulse_walk.gd:293 planet/planets/verdance/favours/favours.gd:282
 #: story/crew_finds.gd:332
 msgid "%d m %s"
 msgstr "%d m %s"
 
-#: planet/planets/ochre/favours/favours.gd:254 planet/planets/rime/fun/favours.gd:277 planet/planets/verdance/favours/favours.gd:272
+#: planet/planets/ochre/favours/favours.gd:254 planet/planets/rime/fun/favours.gd:277 planet/planets/verdance/favours/favours.gd:273
 msgid "read the thank-you note"
 msgstr "Dankesbrief lesen"
 
@@ -8140,11 +8140,11 @@ msgstr "%s   an die Bretter klopfen"
 msgid "Right, right, right, and so on."
 msgstr "Rechts, rechts, rechts und so weiter."
 
-#: planet/planets/verdance/favours/favours.gd:131
+#: planet/planets/verdance/favours/favours.gd:132
 msgid "A note by the orange flag"
 msgstr "Ein Zettel bei der orangefarbenen Fahne"
 
-#: planet/planets/verdance/favours/favours.gd:272
+#: planet/planets/verdance/favours/favours.gd:273
 msgid "read the repair note"
 msgstr "Reparaturnotiz lesen"
 
@@ -10945,11 +10945,11 @@ msgstr "%s   Funkturm verstärken  ·  %s"
 msgid "The tower needs %s."
 msgstr "Der Turm braucht %s."
 
-#: story/signal_tower.gd:143
+#: story/signal_tower.gd:145
 msgid "Signal %d%%. WREN can reach you."
 msgstr "Signal %d %%. WREN erreicht dich."
 
-#: story/signal_tower.gd:143
+#: story/signal_tower.gd:145
 msgid "Signal %d%%. WREN is clearer now."
 msgstr "Signal %d %%. Du hörst WREN jetzt klarer."
 
@@ -11291,7 +11291,7 @@ msgstr "Heute Nacht wollte ich sie zählen, Lumi. Irgendwann kam ich nicht mehr 
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
 msgstr "%d Erfolge freigeschaltet. Sieh sie dir im Kodex an ({open_juno})."
 
-#: systems/achievements.gd:384 ui/subtitles.gd:908
+#: systems/achievements.gd:384 ui/subtitles.gd:918
 msgid "Achievement: %s. %s"
 msgstr "Erfolg: %s. %s"
 
