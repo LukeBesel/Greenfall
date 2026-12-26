@@ -195,11 +195,56 @@ function pitHelmet(m) {
   }
 }
 
+function brokenAxle(m) {
+  // A half shaft from a quarry hauler. It rests on the sheared coupling
+  // and the outside of the brake drum. A section of brake line hangs loose.
+  m.at([0,0,0],[0,0,m.choose(10.94,11.12,11.39,11.11)],()=>{
+    if(m.far){
+      m.turn([0,0,0],[[-458,72],[-370,72],[-362,51],[115,58],[116,183],[249,183]],6,
+        [iron,steel,paint,track,rust],axle,steel);
+      m.box([95,133,4],[139,107,150],faded);
+      return;
+    }
+    const hubN=m.choose(6,8,10,12);
+    m.turn([0,0,0],m.mid?[[-458,69],[-414,75],[-382,72],[-364,51],[-49,49],[12,77],[123,82]]:
+      [[-458,73],[-374,73],[-366,50],[125,57]],m.mid?7:6,
+      m.mid?[steel,iron,rust,paint,teal,iron]:[iron,rust,paint],axle);
+    const drum=m.mid?[[99,125],[118,185],[168,185],[175,180],[184,185],[235,181],[244,158],[231,140]]:
+      [[107,184],[217,185],[243,156]];
+    m.turn([0,0,0],drum,hubN,m.mid?[iron,steel,track,iron,steel,rust,tin]:[steel,rust],axle,iron);
+    m.turn([0,0,0],m.mid?[[224,101],[259,97],[264,63],[301,59]]:[[222,78],[289,65]],
+      hubN,m.mid?[rust,paint,iron]:rust,axle,teal);
+    m.box([91,148,4],[131,98,148],faded,m.mid?19:0);
+    if(m.low) {
+      m.box([-163,-16,0],[96,135,91],iron);
+      return;
+    }
+    m.box([29,151,0],[39,59,183],iron);
+    m.box([-157,0,0],[80,139,142],teal,16,[6,0,0]);
+    m.stamp([-157,-6,73],46,42,ink.tag,white,[6,0,0]);
+    m.stamp([91,199,2],97,65,ink.caution,yellow,top);
+    m.stamp([302,0,0],66,66,ink.bolt,worn,[0,90,0]);
+    for(const [i,[y,z]] of ring(6,(a,b)=>[122*a,122*b]).entries()){
+      if(i===4) continue;
+      m.drum([m.near?248:239,y,z],m.near?17:16,m.near?43:24,6,i===3?rust:tin,axle);
+    }
+    if(!m.near) return;
+    for(const side of pair) {
+      m.drum([-157,31,side*63],14,34,6,tin,front);
+      m.drum([27,149,side*87],14,24,5,steel,front);
+    }
+    m.tube([[54,144,-83],[4,147,-88],[-127,104,-89],[-181,56,-72],
+      [-259,41,-63],[-287,12,-5]],10,4,tire);
+    m.drum([-413,0,0],79,17,8,rust,axle);
+  });
+}
+
 const parts={
   ochre_ore_skip: oreSkip,
   ochre_haul_reel: haulReel,
   ochre_tricone: tricone,
-  ochre_pit_helmet: pitHelmet
+  ochre_pit_helmet: pitHelmet,
+  ochre_broken_axle: brokenAxle
 };
 
 const pack = models(parts);
