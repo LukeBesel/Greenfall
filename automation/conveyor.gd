@@ -7,6 +7,8 @@ extends Node3D
 const PAD_HALF: float = 0.9
 const BELT_W: float = 0.78
 const FEED_INTERVAL: float = 0.35
+const LIFT_S := 0.25
+const TURN_S := 0.3
 
 ## One belt route: a polyline of belt-surface points and the bales riding it.
 class Line:
@@ -60,6 +62,13 @@ var _lamp: StandardMaterial3D
 var _frame_mat: ShaderMaterial
 var _steel: StandardMaterial3D
 var _t: float = 0.0
+var _draw_due := false
+var _busy := false
+var _looked := false
+var _near_pad: Array[JunkCube] = []
+var _turn_motion: Tween
+var _turn_left := 0.0
+var _turn_delta := 0.0
 
 
 func _ready() -> void:
@@ -213,26 +222,52 @@ func _roller(parent: Node3D, pos: Vector3, r: float, w: float) -> void:
 
 # --- Running ------------------------------------------------------------------------
 
+## A frame can contain several ticks. Each tick still owns the distances, gaps, claims,
+## queue capacity and handoffs. The only pose a machine needs is the one at its intake.
 func _physics_process(delta: float) -> void:
 	if stations and stations.processing_held():
 		return
 	_t += delta
 	var v: float = speed()
 	distance += v * delta
+	_draw_due = true
+	_busy = _pending != null
+	for dest: String in lines:
+		var line: Line = lines[dest]
+		_busy = _busy or not line.items.is_empty()
+		_advance(line, v, delta)
+	_feed_t -= delta
+	if _turn_motion == null and _feed_t <= 0.0:
+		_try_feed()
+	if _turn_motion:
+		_turn_left -= delta
+		_turn_delta += delta
+		if _turn_left <= 0.0:
+			_finish_turn()
+
+
+func _process(_delta: float) -> void:
+	_looked = false
+	_near_pad.clear()
+	if not _draw_due or (stations and stations.processing_held()):
+		return
+	_draw_due = false
 	for m: ShaderMaterial in _belt_mats:
 		m.set_shader_parameter("scroll", distance)
 	for r: Node3D in _rollers:
 		r.rotation.z = -distance / float(r.get_meta("r", 0.05))
-	var busy: bool = _pending != null
+	if _lamp:
+		_lamp.emission_energy_multiplier = lamp_energy(_t, Settings.calm_light()) if _busy else 0.6
+	_draw_turn()
+	_draw_loads()
+
+
+func _draw_loads() -> void:
 	for dest: String in lines:
 		var line: Line = lines[dest]
-		busy = busy or not line.items.is_empty()
-		_advance(line, v, delta)
-	if _lamp:
-		_lamp.emission_energy_multiplier = lamp_energy(_t, Settings.calm_light()) if busy else 0.6
-	_feed_t -= delta
-	if _pending == null and _feed_t <= 0.0:
-		_try_feed()
+		for it: Dictionary in line.items:
+			if is_instance_valid(it["cube"]) and float(it["s"]) > 0.0:
+				_place_on_line(line, it["cube"], float(it["s"]))
 
 
 static func lamp_energy(t: float, calm: bool) -> float:
@@ -244,18 +279,16 @@ func _advance(line: Line, v: float, delta: float) -> void:
 	var i: int = 0
 	while i < line.items.size():
 		var it: Dictionary = line.items[i]
-		var c: JunkCube = it["cube"]
-		if not is_instance_valid(c):
+		if not is_instance_valid(it["cube"]) or (it["cube"] as JunkCube).is_queued_for_deletion():
 			line.items.remove_at(i)
 			continue
+		var c: JunkCube = it["cube"]
 		var limit: float = line.total
 		if i > 0:
 			limit = float(line.items[i - 1]["s"]) - gap - c.size * 0.5
 		var s: float = minf(float(it["s"]) + v * delta, maxf(limit, float(it["s"])))
 		it["s"] = s
-		_place_on_line(line, c, s)
-		if i == 0 and s >= line.total - 0.001 and _deliver(line, c):
-			line.items.remove_at(0)
+		if i == 0 and s >= line.total - 0.001 and _deliver(line, c, s):
 			continue
 		i += 1
 
@@ -267,10 +300,13 @@ func _place_on_line(line: Line, c: JunkCube, s: float) -> void:
 	c.global_basis = (global_basis if is_inside_tree() else Basis()) * Basis.looking_at(Vector3(dir.x, 0, dir.z).normalized() if absf(dir.y) < 0.99 else Vector3.FORWARD, Vector3.UP)
 
 
-func _deliver(line: Line, c: JunkCube) -> bool:
+func _deliver(line: Line, c: JunkCube, s: float) -> bool:
+	if line.to == "recycler" and (stations == null or stations.recycler == null or not stations.recycler.can_feed()):
+		return false
+	# Finish at the true exit even if the last frame showed this bale well up the belt.
+	line.items.remove_at(0)
+	_place_on_line(line, c, s)
 	if line.to == "recycler":
-		if stations == null or stations.recycler == null or not stations.recycler.can_feed():
-			return false
 		stations.recycler.feed(c)
 		return true
 	var dir: Vector3 = line.dir_at(line.total)
@@ -280,7 +316,38 @@ func _deliver(line: Line, c: JunkCube) -> bool:
 	return true
 
 
+## Search the world once per frame when the feeder is ready. Keep an extra
+## 8 m on each side (120 m/s at 15 fps) and recheck nearby moving bales on each tick.
+func _look_around() -> void:
+	_looked = true
+	var here := global_transform.affine_inverse()
+	var pad := hopper_pos()
+	for n: Node in get_tree().get_nodes_in_group("junk_cube"):
+		var c := n as JunkCube
+		if not c:
+			continue
+		var d := here * c.global_position - pad
+		if absf(d.x) <= PAD_HALF + 8.0 and absf(d.z) <= PAD_HALF + 8.0:
+			_near_pad.append(c)
+
+
+## A Haul Bug can create a new delivery between ticks of this very frame.
+func _enter_tree() -> void:
+	get_tree().node_added.connect(_new_bale)
+
+
+func _exit_tree() -> void:
+	get_tree().node_added.disconnect(_new_bale)
+
+
+func _new_bale(n: Node) -> void:
+	if _looked and n is JunkCube:
+		_near_pad.append(n as JunkCube)
+
+
 func _try_feed() -> void:
+	if _turn_motion:
+		return
 	var cube: JunkCube = null
 	var from_patch: bool = false
 	# Patch standing on the pad: his carried bales hop onto the turntable one by one.
@@ -289,9 +356,15 @@ func _try_feed() -> void:
 		cube = p.pop_carried_cube()
 		from_patch = cube != null
 	if cube == null:
-		for n: Node in get_tree().get_nodes_in_group("junk_cube"):
-			var c: JunkCube = n
-			if c.carried or c.claimed or not pad_contains(c.global_position):
+		if not _looked:
+			_look_around()
+		for candidate: Variant in _near_pad:
+			if not is_instance_valid(candidate):
+				continue
+			var c: JunkCube = candidate
+			if c.carried or c.claimed or c.is_queued_for_deletion() or not c.is_inside_tree():
+				continue
+			if not c.is_in_group("junk_cube") or not pad_contains(c.global_position):
 				continue
 			cube = c
 			break
@@ -326,12 +399,17 @@ func _turn_and_push(cube: JunkCube, line: Line) -> void:
 	var dir: Vector3 = line.dir_at(0.0)
 	var yaw: float = atan2(-dir.x, -dir.z)
 	var entry: Vector3 = line.pts[0] + Vector3(0, cube.size * 0.5 + 0.02, 0)
+	var push_s := 0.75 / maxf(speed(), 0.2)
+	_turn_left = LIFT_S + TURN_S + push_s
+	_turn_delta = 0.0
 	var tw := create_tween()
+	tw.pause()  # only elapsed play time drives this animation, even during a load or a launch
+	_turn_motion = tw
 	tw.tween_method(func(t: float) -> void:
 		if is_instance_valid(cube):
 			var top: Vector3 = (start + center) * 0.5 + Vector3(0, 0.25, 0)
 			cube.global_position = _g(start.lerp(top, t).lerp(top.lerp(center, t), t))
-		, 0.0, 1.0, 0.25)
+		, 0.0, 1.0, LIFT_S)
 	tw.tween_callback(func() -> void:
 		Audio.play_machine("clunk", self, 1.1, -9.0)
 		Audio.play_machine("servo", self, 0.9, -12.0))
@@ -341,19 +419,34 @@ func _turn_and_push(cube: JunkCube, line: Line) -> void:
 		_turntable.rotation.y = a
 		if is_instance_valid(cube):
 			cube.global_basis = (global_basis if is_inside_tree() else Basis()) * Basis(Vector3.UP, a)
-		, yaw0, target, 0.3).set_trans(Tween.TRANS_SINE)
+		, yaw0, target, TURN_S).set_trans(Tween.TRANS_SINE)
 	tw.tween_method(func(t: float) -> void:
 		for r: Node3D in _turn_rollers:
 			r.rotation.x = -t * 8.0
 		if is_instance_valid(cube):
 			cube.global_position = _g(center.lerp(entry, t))
-		, 0.0, 1.0, 0.75 / maxf(speed(), 0.2))
-	tw.tween_callback(func() -> void:
-		_pending = null
-		_pending_dest = ""
-		_feed_t = FEED_INTERVAL
-		if is_instance_valid(cube):
-			line.items.append({"cube": cube, "s": 0.0}))
+		, 0.0, 1.0, push_s)
+
+
+func _draw_turn() -> void:
+	if _turn_motion and _turn_motion.is_valid() and _turn_delta > 0.0:
+		_turn_motion.custom_step(_turn_delta)
+		_turn_delta = 0.0
+
+
+## The turn ends on a tick even if no frame is drawn then. Keep the original last push
+## pose at s = 0, and let the next tick start moving this load along the belt.
+func _finish_turn() -> void:
+	_draw_turn()
+	if _turn_motion.is_valid():
+		_turn_motion.kill()
+	_turn_motion = null
+	if is_instance_valid(_pending) and not _pending.is_queued_for_deletion():
+		var line: Line = lines[_pending_dest]
+		line.items.append({"cube": _pending, "s": 0.0})
+	_pending = null
+	_pending_dest = ""
+	_feed_t = FEED_INTERVAL
 
 
 ## Dev/screenshot helper: spreads bales along the belts (the last one waits on the pad).
@@ -378,6 +471,8 @@ func demo_load(cubes: Array[JunkCube]) -> void:
 
 
 func held_dicts() -> Array:
+	if _draw_due:
+		_draw_loads()  # a save or yard move between ticks must see the current pose as well as belt_m
 	var out: Array = []
 	for dest: String in lines:
 		for it: Dictionary in (lines[dest] as Line).items:
