@@ -2,8 +2,12 @@ extends RefCounted
 ## One small optional line on the goal card during long cleaning goals. On Verdance,
 ## a yard game or a race Lumi has not won yet. The goal, its beam and its progress stay as they are.
 ## Later worlds use only live, ready activities. Shown by ui/objective_card.gd. The line
-## moves on to the next one every TURN_S.
+## moves on to the next one every TURN_S. A distant favour can fill a
+## quiet card briefly once every ten minutes after the story.
 
+const OchreRules := preload("res://planet/planets/ochre/favours/favour_rules.gd")
+const FAR_GAP_MS := 600_000
+const FAR_SHOW_MS := 20_000
 const GOALS: Array[String] = ["pct_17", "pct_21", "pct_25"]
 const TURN_S: float = 240.0
 const LOOK_MS: int = 2000
@@ -14,6 +18,11 @@ var _locale: String = ""
 var _sample_ms: int = -1
 var _focus: int = -1
 var _front_ms: int = 0
+var _far_site := -1
+var _far_planet := ""
+var _far_at := -FAR_GAP_MS
+var _far_poll := -LOOK_MS
+var _verdance_jobs: Dictionary = {}
 
 
 ## The play clock stops for pause and loading. Drop any gap across a focus
@@ -31,23 +40,38 @@ func _now_ms() -> int:
 
 ## The line for this step, "" when there is none.
 func line(def: Dictionary, world: Node) -> String:
+	# Any interruption retires this suggestion without refunding the cooldown.
+	var previous := _far_site
+	_far_site = -1
 	if InputGuard.away or not is_instance_valid(world):
 		_sample_ms = -1
 		return ""
 	var now := _now_ms()
 	var planet := PlanetCfg.current_or()
+	var turn := int(now / (TURN_S * 1000.0))
 	if planet in ["ochre", "tidewell", "rime", "anvil"]:
 		_at = -LOOK_MS
-		return _later(def, world, planet, int(now / (TURN_S * 1000.0)))
-	if str(def.get("id", "")) not in GOALS or Races.on_screen(world):
+	elif str(def.get("id", "")) not in GOALS or Races.on_screen(world):
 		_at = -LOOK_MS
 		return ""
-	var locale: String = TranslationServer.get_locale()
-	if now - _at >= LOOK_MS or locale != _locale:
-		_at = now
-		_locale = locale
-		_text = words(pick(open_now(world), int(now / (TURN_S * 1000.0))))
-	return _text
+	else:
+		var locale: String = TranslationServer.get_locale()
+		if now - _at >= LOOK_MS or locale != _locale:
+			_at = now
+			_locale = locale
+			_text = words(pick(open_now(world), turn))
+		if _text != "" or planet != "verdance":
+			return _text
+	var fallback := Callable()
+	var age := now - _far_at
+	if not def.has("_home_route"):
+		if age >= FAR_GAP_MS and now - _far_poll >= LOOK_MS:
+			fallback = _far.bind(-1)
+		elif previous >= 0 and planet == _far_planet and age < FAR_SHOW_MS:
+			fallback = _far.bind(previous)
+	if planet == "verdance" and not fallback.is_valid():
+		return ""
+	return _later(def, world, planet, turn, fallback)
 
 
 ## What is there to play and not won: [{"name", "site", "left": hexes of its ground still under trash}].
@@ -91,7 +115,7 @@ static func words(d: Dictionary) -> String:
 ## The same line for later worlds. HubFrame follows the nearest live base. Only race
 ## starts can also stand outside it. Recheck live props on the card's poll so a pickup,
 ## a landing or a finished job cannot leave the old suggestion on screen.
-static func _later(def: Dictionary, world: Node, planet: String, turn: int) -> String:
+static func _later(def: Dictionary, world: Node, planet: String, turn: int, fallback: Callable = Callable()) -> String:
 	if def.get("type") != "planet_pct" or def.has("_survey_stop") or def.has("_survey_point") \
 			or def.has("_launch_work") or def.has("_visit") or def.has("_yard_clean") or def.has("trail"):
 		return ""
@@ -142,12 +166,92 @@ static func _later(def: Dictionary, world: Node, planet: String, turn: int) -> S
 				_finds(finds, titles)
 		_loose_discs(world, planet, here, titles)
 	var place := _races(world, planet, here, aboard, titles)
-	if titles.is_empty():
+	if titles.is_empty() and fallback.is_valid() and here >= 0 and not aboard:
+		return fallback.call(world, planet, here, favours)
+	if titles.is_empty() or planet == "verdance":  # Verdance keeps its own games and races above.
 		return ""
 	var town := HubPlan.hub_name(planet, place)
 	if town == "":
 		return ""
 	return TranslationServer.translate("Optional: %s at %s") % [titles[turn % titles.size()], town]
+
+
+## Distant prefabs unload between flights. Check the actual site plan and
+## the world's job records. Never call a helper that creates a new save row.
+func _far(world: Node, planet: String, here: int, activity: Node, previous: int) -> String:
+	var story := world.get("objectives") as Objectives
+	if story == null or story.chain.is_empty() or story.step < story.chain.size():
+		return ""  # Story steps can also be percentage cards. done() includes the later goals.
+	var sites := OrbitSites.of(world)
+	if sites == null or not is_instance_valid(sites.sm) or sites.sm.planet_id != planet:
+		return ""
+	if not world.is_inside_tree() or world.get_tree().get_first_node_in_group(&"town_favour_busy") != null:
+		return ""
+	if (sites.purpose != null and sites.purpose.title_node() != null) or (sites.sled != null and sites.sled.mounted):
+		return ""
+	match planet:
+		"tidewell":
+			if activity == null or GameState.flags.get("tw_harbour_answered") != true:
+				return ""
+		"rime":
+			if activity == null or not activity.call("_available"):
+				return ""
+		"anvil":
+			var fun := AnvilFun.of(world)
+			var part := fun.parts.get("favours") as FunPart if fun else null
+			if part == null or not part.call("after_story"):
+				return ""
+	if previous < 0:
+		_far_poll = _front_ms
+	for hub: Dictionary in HubPlan.entries(planet):
+		var site := int(hub["site"])
+		if site < 0 or site == here or site >= sites.sm.sites.size() or (previous >= 0 and site != previous):
+			continue
+		if not HubPlan.woken(site) or not _waiting(planet, hub, activity):
+			continue
+		var town := HubPlan.hub_name(planet, site)
+		if town.is_empty():
+			continue
+		_far_site = site
+		_far_planet = planet
+		if previous < 0:
+			_far_at = _front_ms
+		return TranslationServer.translate("Optional: %s at %s") % [TranslationServer.translate("A favour for the crew"), town]
+	return ""
+
+
+func _waiting(planet: String, hub: Dictionary, activity: Node) -> bool:
+	var site := int(hub["site"])
+	match planet:
+		"verdance":
+			if _verdance_jobs.is_empty():
+				_verdance_jobs = Economy.read_json(FavourIndex.VERDANCE.DATA).get("favours", {})
+			var job: Dictionary = _verdance_jobs.get(hub["id"], {})
+			if job.is_empty():
+				return false
+			var saved := FavourIndex.VERDANCE.record(GameState.flags, job)
+			return not FavourIndex.VERDANCE.choices(job, saved).is_empty()
+		"ochre":
+			if site not in OchreRules.JOBS:
+				return false
+			var row: Array = OchreRules.read(site, GameState.flags.get("ochre_favour_%d" % site))
+			return not OchreRules.done(site, row)
+		"tidewell":
+			var key: String = activity.call("at_site", site)
+			var sea: Dictionary = FavourIndex._book(GameState.flags.get("tw_fun"))
+			var notes: Dictionary = FavourIndex._book(sea.get("favours"))
+			# Give the island that already called priority over undiscovered notes.
+			if key == "" or notes.get("open", "") not in ["", key]:
+				return false
+			return not FavourIndex._done(FavourIndex._book(notes.get("favs")), key)
+		"rime":
+			var note: String = activity.call("_at", site)
+			var state: Dictionary = activity.get("state")
+			return note != "" and not FavourIndex._done(state, note)
+		"anvil":
+			var works: Dictionary = FavourIndex._book(GameState.flags.get(AnvilFun.FLAG))
+			return site in FavourIndex.ANVIL.SITES and not FavourIndex._done(FavourIndex._book(works.get("favours")), str(site))
+	return false
 
 
 static func _up(prop: Variant) -> bool:

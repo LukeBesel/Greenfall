@@ -448,3 +448,156 @@ func test_verdance_polls_in_play_seconds_and_drops_a_hidden_gap_between_polls() 
 	_line()
 	InputGuard.focus_epoch = epoch
 	assert_eq(_aside._at, Asides.LOOK_MS, "the card wasn't polled while away")
+
+
+## A remote town stays in the site plan even while its prefab is unloaded.
+func _plan(planet: String) -> void:
+	var sm: SiteManager = autofree(SiteManager.new())
+	sm.planet_id = planet
+	for i: int in HubPlan.entries(planet).size():
+		sm.sites.append({"cell": i})
+	_world.orbit.sites.sm = sm
+	_purpose.sm = sm
+
+
+func _expected(planet: String, site: int) -> String:
+	return tr("Optional: %s at %s") % [tr("A favour for the crew"), HubPlan.hub_name(planet, site)]
+
+
+func test_distant_favour_waits_for_the_story_and_local_card_and_rechecks_completion() -> void:
+	_visit("ochre", 1)
+	_plan("ochre")
+	HubPlan.state(2)["woken"] = true
+	HubPlan.state(3)["woken"] = true
+	GameState.flags["ochre_favour_2"] = [0, 0, 0, 0]
+	_world.objectives.step = 0
+	assert_eq(_line(), "", "a percentage story step is still story")
+	_world.objectives.step = 1
+	_goal["_home_route"] = true
+	assert_eq(_line(), "", "a route takes priority too")
+	_goal.erase("_home_route")
+	var host := Host.new()
+	host.name = "PlanetHub"
+	_frame.add_child(host)
+	host.title = tr("A favour for the crew")
+	assert_eq(_line(), _expected("ochre", 1), "this yard first")
+	host.title = ""
+	host.add_to_group(&"town_favour_busy")
+	assert_eq(_line(), "", "already working")
+	host.remove_from_group(&"town_favour_busy")
+	var before := GameState.flags.duplicate(true)
+	assert_eq(_line(), _expected("ochre", 3), "the mugs at site 2 are finished")
+	assert_eq_deep(GameState.flags, before)  # looking must not start the other job
+	GameState.flags["ochre_favour_3"] = [3, 3, 3, 3]
+	HubPlan.state(4)["woken"] = true
+	assert_eq(_line(), "", "drop the old note without immediately naming another")
+
+
+func test_distant_favour_has_one_short_turn_per_ten_foreground_minutes() -> void:
+	_visit("ochre", 0)
+	_plan("ochre")
+	HubPlan.state(2)["woken"] = true
+	assert_eq(_line(), _expected("ochre", 2))
+	GameState.stats["time_played"] = 19.999
+	assert_eq(_line(), _expected("ochre", 2))
+	GameState.stats["time_played"] = 20.0
+	assert_eq(_line(), "")
+	InputGuard.away = true
+	GameState.stats["time_played"] = 80.0
+	assert_eq(_line(), "")
+	InputGuard.away = false
+	assert_eq(_line(), "")
+	GameState.stats["time_played"] = 659.999
+	assert_eq(_line(), "", "one millisecond too soon")
+	GameState.stats["time_played"] = 660.0
+	assert_eq(_line(), _expected("ochre", 2))
+	_frame.hub = 2
+	assert_eq(_line(), "", "that base is here now")
+	_frame.hub = 0
+	assert_eq(_line(), "", "interrupting a hint doesn't reset the cooldown")
+
+
+func test_a_favour_needs_a_real_woken_yard_on_this_planet() -> void:
+	_visit("ochre", 0)
+	_plan("ochre")
+	assert_eq(_line(), "", "all other bases asleep")
+	HubPlan.state(7)["woken"] = true
+	_purpose.sm.sites.pop_back()
+	GameState.stats["time_played"] = 2.0
+	assert_eq(_line(), "", "a stale wake without that site in the plan")
+	_purpose.sm.sites.append({"cell": 7})
+	GameState.stats["time_played"] = 4.0
+	assert_eq(_line(), _expected("ochre", 7))
+
+
+func test_a_distant_tidewell_note_follows_the_call_and_does_not_start_a_new_one() -> void:
+	_visit("tidewell", 0)
+	_plan("tidewell")
+	var fun := Sea.new()
+	fun.world = _world
+	fun.lumi = _world.patch
+	fun.purpose = _purpose
+	fun._site = 0
+	_world.add_child(fun)
+	var part := TideFavours.new()
+	part.name = "Favours"
+	part.id = "favours"
+	part.fun = fun
+	fun.add_child(part)
+	HubPlan.state(1)["woken"] = true
+	HubPlan.state(6)["woken"] = true
+	assert_eq(_line(), "", "no calls before the harbour answers")
+	GameState.flags["tw_harbour_answered"] = true
+	part._open("bottles")
+	var before := GameState.flags.duplicate(true)
+	assert_eq(_line(), _expected("tidewell", 6), "bottles before the nearer unasked sign")
+	assert_eq_deep(GameState.flags, before)
+	part.state_of("bottles")["done"] = true
+	assert_eq(_line(), "")
+
+
+func test_distant_rime_note_uses_the_live_table() -> void:
+	_visit("rime", 0)
+	_plan("rime")
+	HubPlan.state(3)["woken"] = true
+	var part := RimeFavours.new()
+	part.setup("favours", {}, null)
+	_prop(_world, "RimeFun").add_child(part)
+	part.set_process(false)
+	part.open_in(_world)
+	assert_eq(_line(), _expected("rime", 3))
+	part.state["lamps"] = {"done": true}
+	assert_eq(_line(), "")
+
+
+func test_distant_anvil_bench_waits_for_the_light() -> void:
+	_visit("anvil", 0)
+	_plan("anvil")
+	HubPlan.state(4)["woken"] = true
+	var fun := Works.new()
+	fun.name = "AnvilFun"
+	fun.world = _world
+	fun.site = 0
+	fun.purpose = _purpose
+	_world.add_child(fun)
+	var part := AnvilFavours.new()
+	part.fun = fun
+	part.world = _world
+	fun.parts["favours"] = part
+	fun.add_child(part)
+	assert_eq(_line(), "")
+	GameState.stats["anvil_light_lit"] = 1
+	assert_eq(_line(), _expected("anvil", 4))
+	AnvilFavours.record(4)["done"] = true
+	assert_eq(_line(), "")
+
+
+func test_verdance_has_a_distant_favour_after_the_games() -> void:
+	PlanetCfg.current = "verdance"
+	_frame.hub = 0
+	_plan("verdance")
+	_goal = {"id": "pct_17", "type": "planet_pct"}
+	HubPlan.state(2)["woken"] = true
+	assert_eq(_line(), _expected("verdance", 2))
+	GameState.flags["verdance_favours"] = {"vf_piano": {"done": true}}
+	assert_eq(_line(), "")
