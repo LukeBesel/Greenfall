@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 09:11 UTC
+26 December 2026 · 09:15 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -66,7 +66,7 @@
 | G25 · bugs-anvil | `team/astra-bugs-anvil` · [e2545b690](https://github.com/LukeBesel/Greenfall/commit/e2545b690929713b07ee4a05ea3c7f2f98f1a7c0) | CODE READY | [#516](https://github.com/LukeBesel/Greenfall/pull/516) | Recovered both commits. Two readers checked the 5 files, signatures, 7 new GUT cases, 1,278 train + 1,023 siding models and a second 10,521-case placement sweep. Seeded code untouched. | No runner. Engine Nine, rail, Home Light and story GUT, real pad, camera, High/Low, quit/load and return by rocket pending. | None |
 
 Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts always travel with Lumi. A first landing with `CampaignParts.OWN` now keeps a separate wallet. Check the departure card against both wallet modes and legacy saves.
-| G53 · small-costs | `team/astra-small-costs` | claimed | — | Crew arrays and stat lookups checked, refreshing base to 31e8c85eb. | Regression tests, cost table, timing. | None |
+| G53 · small-costs | `team/astra-small-costs` · [7aaf99fef](https://github.com/LukeBesel/Greenfall/commit/7aaf99fef88322c5bea32af6e0cb3a8536fd555e) | CODE READY | [#518](https://github.com/LukeBesel/Greenfall/pull/518) | Two readers, 4 regressions, UID and APIs. Matched old/new JS results for 153,600 stats, 52,224 redraw ticks and 183,345 pops. No timing claim. | No runner. Import and GUT crew, frame profiling at full yard and busy landing, High/Low, quit/load and travel pending. | None |
 | G54 · only-by-colour | `team/astra-only-by-colour` | claimed | — | None, starting at `304086876` | A list; each repair with a test | None |
 | G56 · docs-true | `team/astra-docs-true` | claimed | — | None, starting at `304086876` | Each correction checked against the code; a one-page start for a newcomer | None |
 | G57 · dead-code | `team/astra-dead-code` | claimed | — | None, starting at `304086876` | For each: how you made sure | None |
