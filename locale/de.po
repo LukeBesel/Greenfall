@@ -37340,6 +37340,22 @@ msgstr "Werkbank, Tab „Upgrades“. Der Funkkamm ist kaum zu hören. Ein höhe
 msgid "Relay Ridge is still sending, Lumi. Nobody has answered it for three hundred years."
 msgstr "Der Funkkamm sendet immer noch, Lumi. Seit dreihundert Jahren hat ihm niemand geantwortet."
 
+#: data/planets/rime/route.json:objectives[rime_pct9].text
+msgid "Clean 9% of Rime"
+msgstr "Säubere 9 % von Rime"
+
+#: data/planets/rime/route.json:objectives[rime_pct9].short
+msgid "Rime to 9%"
+msgstr "Rime auf 9 %"
+
+#: data/planets/rime/route.json:objectives[rime_pct9].desc
+msgid "Clear the marked hexes. Every one warms the domes a little."
+msgstr "Räume die markierten Hexfelder frei. Jedes wärmt die Kuppeln ein wenig."
+
+#: data/planets/rime/route.json:objectives[rime_pct9].lines
+msgid "All the bases are awake, Lumi. Now the snow between them. The crew left something under it, I think."
+msgstr "Alle Basen sind wach, Lumi. Jetzt der Schnee dazwischen. Darunter hat die Besatzung etwas zurückgelassen, glaube ich."
+
 #: data/planets/rime/route.json:objectives[rime_wish_drawings].text
 msgid "Look at the old crew's drawings"
 msgstr "Sieh dir die Zeichnungen der alten Crew an"

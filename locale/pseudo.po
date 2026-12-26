@@ -37337,6 +37337,22 @@ msgstr "[Ŵôŕķbéñçĥ, Ûþĝŕàðéš ţàb. Ŕéļàý Ŕîðĝé îš �
 msgid "Relay Ridge is still sending, Lumi. Nobody has answered it for three hundred years."
 msgstr "[Ŕéļàý Ŕîðĝé îš šţîļļ šéñðîñĝ, Ļûmî. Ñôbôðý ĥàš àñšŵéŕéð îţ ƒôŕ ţĥŕéé ĥûñðŕéð ýéàŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/rime/route.json:objectives[rime_pct9].text
+msgid "Clean 9% of Rime"
+msgstr "[Çļéàñ 9% oƒ Ŕîmé ~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_pct9].short
+msgid "Rime to 9%"
+msgstr "[Ŕîmé ţô 9% ~]"
+
+#: data/planets/rime/route.json:objectives[rime_pct9].desc
+msgid "Clear the marked hexes. Every one warms the domes a little."
+msgstr "[Çļéàŕ ţĥé màŕķéð ĥéxéš. Évéŕý ôñé ŵàŕmš ţĥé ðôméš à ļîţţļé. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_pct9].lines
+msgid "All the bases are awake, Lumi. Now the snow between them. The crew left something under it, I think."
+msgstr "[Àļļ ţĥé bàšéš àŕé àŵàķé, Ļûmî. Ñôŵ ţĥé šñôŵ béţŵééñ ţĥém. Ţĥé çŕéŵ ļéƒţ šôméţĥîñĝ ûñðéŕ îţ, Î ţĥîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/rime/route.json:objectives[rime_wish_drawings].text
 msgid "Look at the old crew's drawings"
 msgstr "[Ļôôķ àţ ţĥé ôļð çŕéŵ'š ðŕàŵîñĝš ~~~~~~~~]"

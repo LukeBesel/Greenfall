@@ -48,10 +48,10 @@ func after_each() -> void:
 	GameState.stats = _was[2]
 
 
-func test_the_steps_come_after_the_last_base_and_before_the_way_out() -> void:
+func test_the_steps_come_after_the_first_stretch_of_cleaning_and_before_the_way_out() -> void:
 	var ids: Array = (PlanetFiles.read("rime", "route.json")["objectives"] as Array).map(func(d: Dictionary) -> String: return str(d.get("id", d.get("hubs", ""))))
 	var at: int = ids.find("rest")
-	assert_eq(ids.slice(at), ["rest", "rime_wish_drawings", "rime_wish_run", "rime_wish_ride", "rime_exit"])
+	assert_eq(ids.slice(at), ["rest", "rime_pct9", "rime_wish_drawings", "rime_wish_run", "rime_wish_ride", "rime_exit"])
 	assert_true(Tales.CHAPTERS.has("wish"), "the card's marker knows the chapter")
 
 

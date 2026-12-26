@@ -251,12 +251,12 @@ void fragment() {
 		float bed = by * 0.6 + n3 * 1.5 + n2 * 1.6 + (lb - 0.45) * 1.7;
 		float t1 = vnoise(vec2(bed, n1 * 4.0 + 3.7));
 		float t2 = vnoise(vec2(bed * 2.7 + 9.0, n1 * 3.0));
-		vec3 sl = mix(vec3(0.026, 0.029, 0.04), vec3(0.2, 0.2, 0.21), smoothstep(0.42, 0.58, t1));
+		vec3 sl = mix(vec3(0.045, 0.05, 0.064), vec3(0.23, 0.23, 0.24), smoothstep(0.42, 0.58, t1));
 		sl = mix(sl, vec3(0.12, 0.052, 0.034), smoothstep(0.62, 0.7, t2) * 0.7);
 		sl = mix(sl, vec3(0.21, 0.15, 0.09), smoothstep(0.24, 0.14, t2) * smoothstep(0.35, 0.6, t1) * 0.7);
 		// Ash and grit settle where it is level.
 		float lies = smoothstep(0.75, 0.93, n.y + (n3 - 0.5) * 0.25 + (grit.w - 0.3) * 0.2);
-		sl = mix(sl * (0.2 + 1.9 * lb), mix(vec3(0.05, 0.05, 0.056), vec3(0.32, 0.31, 0.31), smoothstep(0.4, 0.58, n2 * 0.4 + n3 * 0.6)) * (0.3 + 2.0 * grit.w), lies);
+		sl = mix(sl * (0.2 + 1.9 * lb), mix(vec3(0.075, 0.075, 0.084), vec3(0.36, 0.35, 0.35), smoothstep(0.4, 0.58, n2 * 0.4 + n3 * 0.6)) * (0.3 + 2.0 * grit.w), lies);
 		float glass = smoothstep(0.5, 0.36, t1) * (1.0 - lies);
 		alb = mix(alb, sl, min(slag * 1.3, 1.0) * (1.0 - 0.3 * smoothstep(0.6, 0.9, n2) * (1.0 - slope)));
 		rough = mix(rough, mix(0.9, 0.42, glass), slag);
@@ -321,7 +321,7 @@ void fragment() {
 	vec3 wn = normalize(n + (mix(sand + grit.xyz * 0.9, face.xyz, stone) + lean) * nk);
 	// The hollows of the relief hold the shade the sun does not draw: much of a pit lies out of it.
 	vec3 dent = (wn - n * dot(wn, n)) * (1.0 - 0.6 * restore);
-	alb *= clamp(1.0 + dent.y * 0.7 - length(dent) * 0.55, 0.45, 1.25);
+	alb *= clamp(1.0 + dent.y * 0.7 - length(dent) * 0.45, 0.5, 1.3);
 	ALBEDO = OUTPUT_IS_SRGB ? alb : pow(max(alb, vec3(0.0)), vec3(2.2));
 	// Back from the site's frame to the world (site_inv has no scale), then to view space.
 	NORMAL = normalize((VIEW_MATRIX * vec4(transpose(mat3(site_inv)) * wn, 0.0)).xyz);
