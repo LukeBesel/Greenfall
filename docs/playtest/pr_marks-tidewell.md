@@ -1,8 +1,8 @@
 Requested by Lucas
 
-Not ready yet: the first test run on the real planet has no result, the translations are being written.
+**Built on `team/playtest-clean-marks`** (the shared part, `systems/marks/`), which is in `team/update-one` by now. The newest `team/update-one` is merged in here.
 
-**Needs `team/playtest-clean-marks` first** (the shared part, `systems/marks/`). That branch is merged in here, together with the newest `team/update-one`. One conflict came up, in `scenes/slice_orbit.gd` right after `OrbitSites.attach(self)`: both lines stay, `CleanMarks.attach(w)` and then `PlanetHooks.forget()`. The same conflict will come when the shared part is merged.
+Not run yet: the tests have been asked for and have no result.
 
 ## What is new
 
@@ -34,14 +34,15 @@ No new characters, no prices, no rewards, no timer. Nothing is on the ground bef
 
 - `data/planets/tidewell/marks.json`: the list with its lines and invitations.
 - `planet/planets/tidewell/marks/`: a script for each mark; `boot_mark.gd` (places on the decks, small moves) and `boot_props.gd` (the boots, built in code from kit parts, no outside files).
+- `data/planets/tidewell/preload.json`: the seventeen scripts are read one by one while the loading picture moves.
 - `tests/test_tidewell_marks.gd`: builds the real planet, checks that each mark is planned before the trash, stands on something solid with nothing in its way, plays to its end, answers E, and stands again after save, quit and Continue.
-- `tools/words/new/playtest-marks-tidewell.json`: six languages.
+- `tools/words/new/playtest-marks-tidewell.json`: all 59 texts in six languages.
 
 The marks stand on decks and rafts, because sandbanks have nothing solid under them. Far Rig has no deck that carries Lumi, so its mark brings a small raft of its own.
 
 ## Tests
 
-`test_tidewell_marks`, `test_clean_marks`, `test_clean_marks_saves`: asked for, no result yet.
+`test_tidewell_marks`, `test_clean_marks`, `test_clean_marks_saves`: asked for, no result yet. `test_planet_files` checks the list of scripts to read ahead; it has not been asked for with this branch.
 
 ## UNTESTED
 
