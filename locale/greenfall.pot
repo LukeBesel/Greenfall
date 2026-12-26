@@ -638,31 +638,31 @@ msgstr ""
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr ""
 
-#: fauna/fauna.gd:2857
+#: fauna/fauna.gd:2885
 msgid "E   pet %s"
 msgstr ""
 
-#: fauna/fauna.gd:2858
+#: fauna/fauna.gd:2886
 msgid "E   pet the cat"
 msgstr ""
 
-#: fauna/fauna.gd:2916
+#: fauna/fauna.gd:2944
 msgid "E   scatter crumbs for the birds"
 msgstr ""
 
-#: fauna/fauna.gd:2964
+#: fauna/fauna.gd:2992
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr ""
 
-#: fauna/fauna.gd:3035
+#: fauna/fauna.gd:3063
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr ""
 
-#: fauna/fauna.gd:3472 planet/planets/tidewell/sea_life.gd:1072 ui/subtitles.gd:910
+#: fauna/fauna.gd:3500 planet/planets/tidewell/sea_life.gd:1072 ui/subtitles.gd:910
 msgid "New sighting: %s. It's in the Codex now."
 msgstr ""
 
-#: fauna/fauna.gd:3563 planet/planets/tidewell/sea_life.gd:1109
+#: fauna/fauna.gd:3591 planet/planets/tidewell/sea_life.gd:1109
 msgid "Photo taken: %s. It's in your Collection."
 msgstr ""
 
@@ -2645,7 +2645,7 @@ msgstr ""
 msgid "tie %d to %d · %d/10"
 msgstr ""
 
-#: planet/planets/ochre/favours/favours.gd:172 planet/planets/verdance/favours/favours.gd:281 story/crew_finds.gd:323
+#: planet/planets/ochre/favours/favours.gd:172 planet/planets/verdance/favours/favours.gd:281 story/crew_finds.gd:332
 msgid "%d m %s"
 msgstr ""
 
@@ -8668,103 +8668,103 @@ msgstr ""
 msgid "CROSSWORD"
 msgstr ""
 
-#: story/eggs.gd:569
+#: story/eggs.gd:581
 msgid "Something metal lay under the trash."
 msgstr ""
 
-#: story/eggs.gd:814 story/eggs.gd:876
+#: story/eggs.gd:826 story/eggs.gd:888
 msgid "Gnome %d / %d"
 msgstr ""
 
-#: story/eggs.gd:822
+#: story/eggs.gd:834
 msgid "The last poster points somewhere close. Something orange is curled up nearby."
 msgstr ""
 
-#: story/eggs.gd:877
+#: story/eggs.gd:889
 msgid "%s   ·   added to Lumi's collection"
 msgstr ""
 
-#: story/eggs.gd:893
+#: story/eggs.gd:905
 msgid "The radio only hisses. Nobody up there is awake yet. Come back after dark."
 msgstr ""
 
-#: story/eggs.gd:894
+#: story/eggs.gd:906
 msgid "Through the telescope: just a bright, dusty sky. Come back after dark."
 msgstr ""
 
-#: story/eggs.gd:904
+#: story/eggs.gd:916
 msgid "A   P O S T E R   ·   %d  O F  %d"
 msgstr ""
 
-#: story/eggs.gd:911
+#: story/eggs.gd:923
 msgid "T I M E   C A P S U L E   ·   L E T T E R"
 msgstr ""
 
-#: story/eggs.gd:911
+#: story/eggs.gd:923
 msgid "A   C L I P B O A R D   ·   N O T E S"
 msgstr ""
 
-#: story/eggs.gd:923
+#: story/eggs.gd:935
 msgid "SOLD OUT"
 msgstr ""
 
-#: story/eggs.gd:965
+#: story/eggs.gd:977
 msgid "QUACK!"
 msgstr ""
 
-#: story/eggs.gd:988
+#: story/eggs.gd:1000
 msgid "NEW CHALLENGER!"
 msgstr ""
 
-#: story/eggs.gd:991
+#: story/eggs.gd:1003
 msgid "GAME OVER  ·  SCORE 12"
 msgstr ""
 
-#: story/eggs.gd:1019
+#: story/eggs.gd:1031
 msgid "hi, Gus"
 msgstr ""
 
-#: story/eggs.gd:1064
+#: story/eggs.gd:1076
 msgid "CONFETTI"
 msgstr ""
 
-#: story/eggs.gd:1064
+#: story/eggs.gd:1076
 msgid "LIGHT JAZZ"
 msgstr ""
 
-#: story/eggs.gd:1064
+#: story/eggs.gd:1076
 msgid "99% DUCKS"
 msgstr ""
 
-#: story/eggs.gd:1064
+#: story/eggs.gd:1076
 msgid "SUNNY (INDOORS)"
 msgstr ""
 
-#: story/eggs.gd:1064
+#: story/eggs.gd:1076
 msgid "FOG OF NOODLES"
 msgstr ""
 
-#: story/eggs.gd:1065
+#: story/eggs.gd:1077
 msgid "FORECAST: %s"
 msgstr ""
 
-#: story/eggs.gd:1070
+#: story/eggs.gd:1082
 msgid "1ST PLACE"
 msgstr ""
 
-#: story/eggs.gd:1128
+#: story/eggs.gd:1140
 msgid "The duck squeaks a secret: \"%s\" unlocks the %s design."
 msgstr ""
 
-#: story/eggs.gd:1129
+#: story/eggs.gd:1141
 msgid "The duck has taught you everything it knows."
 msgstr ""
 
-#: story/eggs.gd:1392
+#: story/eggs.gd:1408
 msgid "Curiosity found: %s  (%d / %d)   %s"
 msgstr ""
 
-#: story/eggs.gd:1404
+#: story/eggs.gd:1420
 msgid "Every curiosity on the list is found."
 msgstr ""
 

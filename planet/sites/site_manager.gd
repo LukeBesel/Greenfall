@@ -70,7 +70,7 @@ var _growth_band := PackedInt32Array()
 const GROW_BATCH := 64
 var _grow_acc: float = 0.0
 var _poll: float = 0.0
-var _building: bool = false
+var _building: BuildBudget
 var _seed: int = 4471
 
 
@@ -138,7 +138,7 @@ func build_hub(i: int, sync: bool = false, covered: bool = false) -> SitePrefab:
 		# A fully covered transfer can spend a larger slice on the new
 		# town, while still yielding to animate the destination caption.
 		play = BuildBudget.begin_play(get_tree(), 24000 if covered else PLAY_SLICE_US)
-		_building = true
+		_building = play
 	if i > 0 and DevHooks.has("quit-mid-build") and is_inside_tree():  # [v6qa] dev: quit N frames into a hub town's build (the exit-134 repro)
 		var qt: SceneTree = get_tree()
 		var nq: int = int(DevHooks.get_f("quit-mid-build", 60.0))
@@ -167,21 +167,31 @@ func build_hub(i: int, sync: bool = false, covered: bool = false) -> SitePrefab:
 	prefabs[i] = p
 	if sync:
 		BuildBudget.current = budget
-	if play:
-		var close := func() -> void:
-			if BuildBudget.current == play:
-				BuildBudget.end()
-			_building = false
-		if p.is_built:
-			close.call()
-		else:
-			p.rebuilt.connect(close, CONNECT_ONE_SHOT)
-			p.tree_exiting.connect(close, CONNECT_ONE_SHOT)
-	if p.is_built:
-		_on_built(i, p)
-	else:
-		p.rebuilt.connect(func() -> void: _on_built(i, p), CONNECT_ONE_SHOT)
+	_watch_build(i, p, play)
 	return p
+
+
+## Only the first event ends a visit's build. The same prefab can then
+## rebuild for a new level and leave while another town is going up.
+func _watch_build(i: int, p: SitePrefab, play: BuildBudget) -> void:
+	if p.is_built:
+		_finish_build(i, p, play, true)
+		return
+	p.rebuilt.connect(_finish_build.bind(i, p, play, true), CONNECT_ONE_SHOT)
+	p.tree_exiting.connect(_finish_build.bind(i, p, play, false), CONNECT_ONE_SHOT)
+
+
+func _finish_build(i: int, p: SitePrefab, play: BuildBudget, completed: bool) -> void:
+	var other := p.tree_exiting if completed else p.rebuilt
+	var pending := _finish_build.bind(i, p, play, not completed)
+	if other.is_connected(pending):
+		other.disconnect(pending)
+	if play != null and _building == play:
+		_building = null
+		if BuildBudget.current == play:
+			BuildBudget.end()
+	if completed and prefab(i) == p and not p.is_queued_for_deletion():
+		_on_built(i, p)
 
 
 ## [v3city] func(x, z) -> bool: whether a site-local point of hub i lies on a water cell.
@@ -488,7 +498,7 @@ func _stream() -> void:
 		if d < best_d:
 			best_d = d
 			best = i
-		if d < BUILD_R and prefabs[i] == null and not _building:
+		if d < BUILD_R and prefabs[i] == null and _building == null:
 			build_hub(i)
 		elif i == 0 and prefabs[0] != null:  # [v10base] home is kept (free_hub): hidden while Lumi is far away
 			var near_home: bool = d <= FREE_R

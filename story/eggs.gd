@@ -70,9 +70,7 @@ func setup() -> void:
 	_build_stars()
 	_migrate_collected()  # [eggs2]
 	Museum.attach.call_deferred(world)  # [eggs2] the late Museum build (Cradle Returns, after the Cradle answers)
-	EventBus.junk_scooped.connect(_on_scooped)
-	EventBus.hex_cleaned.connect(func(_h: int, _p: Vector3, _b: BigNum) -> void: _refresh_visibility())
-	_refresh_visibility()
+	_watch_field()
 	if DevHooks.has("spawn-egg"):
 		_dev_spawn.call_deferred(DevHooks.get_s("spawn-egg", "duck"))
 
@@ -153,9 +151,7 @@ func _setup_globe(data: Dictionary) -> void:
 	if "stars" in ids:
 		_build_stars()
 	_migrate_collected()
-	EventBus.junk_scooped.connect(_on_scooped)
-	EventBus.hex_cleaned.connect(func(_h: int, _p: Vector3, _b: BigNum) -> void: _refresh_visibility())
-	_refresh_visibility()
+	_watch_field()
 
 
 ## The hub frame shares the town's coordinates. Move only a machine on
@@ -553,6 +549,22 @@ static func _show_found_state(node: Node3D, kind: String) -> void:
 			var b: Node3D = node.get_node_or_null("Bolt")
 			if b:
 				b.visible = true
+
+
+## The old hub leaves the tree before its replacement is built, but the
+## queued node still exists when a robot can finish a hex in this frame.
+func _watch_field() -> void:
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
+	if not EventBus.junk_scooped.is_connected(_on_scooped):
+		EventBus.junk_scooped.connect(_on_scooped)
+	if not EventBus.hex_cleaned.is_connected(_on_cleaned):
+		EventBus.hex_cleaned.connect(_on_cleaned)
+	_refresh_visibility()
+
+
+func _on_cleaned(_cell: int, _point: Vector3, _bonus: BigNum) -> void:
+	_refresh_visibility()
 
 
 func _refresh_visibility() -> void:
@@ -1188,6 +1200,10 @@ func _finish_placement() -> void:
 
 
 func _exit_tree() -> void:
+	if EventBus.junk_scooped.is_connected(_on_scooped):
+		EventBus.junk_scooped.disconnect(_on_scooped)
+	if EventBus.hex_cleaned.is_connected(_on_cleaned):
+		EventBus.hex_cleaned.disconnect(_on_cleaned)
 	# Leaving during a spawn must not keep the next loader waiting at idle().
 	_finish_placement()
 	Audio.unhush_music("jukebox")  # [eggs2] never leave the score hushed after a district change
