@@ -638,7 +638,7 @@ func _update_camera(delta: float) -> void:
 				* clampf((spd - FOLLOW_MIN_SPEED) / 1.5, 0.0, 1.0)
 	rate_to *= smoothstep(0.0, 1.0, _follow_w)
 	_auto_rate = lerpf(_auto_rate, rate_to, SphereMath.damp(3.0, delta)) if delta > 0.0 else 0.0
-	if absf(_auto_rate) < 1e-5 or follow_k <= 0.0:
+	if still or absf(_auto_rate) < 1e-5 or follow_k <= 0.0:
 		_auto_rate = 0.0
 	_turn_view(_auto_rate * delta)
 	if stick == null:
@@ -868,7 +868,7 @@ func _update_camera(delta: float) -> void:
 	camera.global_transform = Transform3D(Basis.looking_at(fwd_v, up_ref), pos)
 	_lens_pose(u)  # [orbE]
 	# [v6feel] Shake.
-	_trauma = maxf(0.0, _trauma - delta * 1.6)
+	_trauma = 0.0 if still else maxf(0.0, _trauma - delta * 1.6)
 	_noise_t += delta * 40.0
 	var sh: float = _trauma * _trauma * float(_setting("shake_intensity", 1.0))
 	camera.h_offset = sin(_noise_t * 1.3) * 0.25 * sh
