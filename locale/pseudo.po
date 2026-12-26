@@ -2700,7 +2700,8 @@ msgstr "[àļŕéàðý ţîéð · %d àñð %d ~~~~~]"
 msgid "tie %d to %d · %d/10"
 msgstr "[ţîé %d ţô %d · %d/10 ~~~~]"
 
-#: planet/planets/ochre/favours/favours.gd:172 planet/planets/verdance/favours/favours.gd:281 story/crew_finds.gd:332
+#: planet/planets/ochre/favours/favours.gd:172 planet/planets/rime/jobs/pulse_walk.gd:291 planet/planets/verdance/favours/favours.gd:281
+#: story/crew_finds.gd:332
 msgid "%d m %s"
 msgstr "[%d m %s ~]"
 
@@ -42125,6 +42126,94 @@ msgstr "[Ţĥé Ķéţţļé Çûþ îţšéļƒ! Ţŵô ñàméš àŕé ôñ �
 #: data/planets/rime/marks.json:marks[kettle_cup].call
 msgid "Something shines in the snow at Drill Camp."
 msgstr "[Šôméţĥîñĝ šĥîñéš îñ ţĥé šñôŵ àţ Ðŕîļļ Çàmþ. ~~~~~~~~~~~~]"
+
+#: data/planets/rime/pulse_walk.json:prompt
+msgid "start the breakfast round"
+msgstr "[šţàŕţ ţĥé bŕéàķƒàšţ ŕôûñð ~~~~~~]"
+
+#: data/planets/rime/pulse_walk.json:hint
+msgid "The fitters used to make a breakfast round."
+msgstr "[Ţĥé ƒîţţéŕš ûšéð ţô màķé à bŕéàķƒàšţ ŕôûñð. ~~~~~~~~~~~~]"
+
+#: data/planets/rime/pulse_walk.json:text
+msgid "Toast by six, the fitters said. Follow the heat."
+msgstr "[Ţôàšţ bý šîx, ţĥé ƒîţţéŕš šàîð. Fôļļôŵ ţĥé ĥéàţ. ~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/pulse_walk.json:checks[0].label
+msgid "Heat lamp"
+msgstr "[Ĥéàţ ļàmþ ~]"
+
+#: data/planets/rime/pulse_walk.json:checks[0].text
+msgid "One cold drop. Warm metal underneath."
+msgstr "[Ôñé çôļð ðŕôþ. Ŵàŕm méţàļ ûñðéŕñéàţĥ. ~~~~~~~~~~]"
+
+#: data/planets/rime/pulse_walk.json:checks[1].label
+msgid "Flange"
+msgstr "[Fļàñĝé ~]"
+
+#: data/planets/rime/pulse_walk.json:checks[1].text
+msgid "Six bolt heads. Six little circles clear of frost."
+msgstr "[Šîx bôļţ ĥéàðš. Šîx ļîţţļé çîŕçļéš çļéàŕ ôƒ ƒŕôšţ. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/pulse_walk.json:checks[2].label
+msgid "Collar"
+msgstr "[Çôļļàŕ ~]"
+
+#: data/planets/rime/pulse_walk.json:checks[2].text
+msgid "Both halves are warm now."
+msgstr "[Bôţĥ ĥàļvéš àŕé ŵàŕm ñôŵ. ~~~~~~]"
+
+#: data/planets/rime/pulse_walk.json:checks[3].label
+msgid "Gate wheel"
+msgstr "[Ĝàţé ŵĥééļ ~]"
+
+#: data/planets/rime/pulse_walk.json:checks[3].text
+msgid "Cold on the other side. The gate holds."
+msgstr "[Çôļð ôñ ţĥé ôţĥéŕ šîðé. Ţĥé ĝàţé ĥôļðš. ~~~~~~~~~~~]"
+
+#: data/planets/rime/pulse_walk.json:checks[4].label
+msgid "First jack"
+msgstr "[Fîŕšţ ĵàçķ ~]"
+
+#: data/planets/rime/pulse_walk.json:checks[4].text
+msgid "Warm all the way across."
+msgstr "[Ŵàŕm àļļ ţĥé ŵàý àçŕôšš. ~~~~~]"
+
+#: data/planets/rime/pulse_walk.json:coil.label
+msgid "Heating coil"
+msgstr "[Ĥéàţîñĝ çôîļ ~]"
+
+#: data/planets/rime/pulse_walk.json:coil.text
+msgid "The heat made it. Back to the toast rack."
+msgstr "[Ţĥé ĥéàţ màðé îţ. Bàçķ ţô ţĥé ţôàšţ ŕàçķ. ~~~~~~~~~~~]"
+
+#: data/planets/rime/pulse_walk.json:stand.label
+msgid "First lever"
+msgstr "[Fîŕšţ ļévéŕ ~]"
+
+#: data/planets/rime/pulse_walk.json:stand.text
+msgid "The heat made it. Back to the first lever."
+msgstr "[Ţĥé ĥéàţ màðé îţ. Bàçķ ţô ţĥé ƒîŕšţ ļévéŕ. ~~~~~~~~~~~~]"
+
+#: data/planets/rime/pulse_walk.json:finish.prompt
+msgid "finish the breakfast round"
+msgstr "[ƒîñîšĥ ţĥé bŕéàķƒàšţ ŕôûñð ~~~~~~]"
+
+#: data/planets/rime/pulse_walk.json:finish.text
+msgid "Six on the dot. Hot enough for toast."
+msgstr "[Šîx ôñ ţĥé ðôţ. Ĥôţ éñôûĝĥ ƒôŕ ţôàšţ. ~~~~~~~~~~]"
+
+#: data/planets/rime/pulse_walk.json:check.prompt
+msgid "feel for warmth   %d / 5"
+msgstr "[ƒééļ ƒôŕ ŵàŕmţĥ   %d / 5 ~~~~~]"
+
+#: data/planets/rime/pulse_walk.json:check.hint
+msgid "Heat in the pipe   %d m to go"
+msgstr "[Ĥéàţ îñ ţĥé þîþé   %d m ţô ĝô ~~~~~~~]"
+
+#: data/planets/rime/pulse_walk.json:note.prompt
+msgid "read the pipe fitter's note"
+msgstr "[ŕéàð ţĥé þîþé ƒîţţéŕ'š ñôţé ~~~~~~]"
 
 #: data/planets/rime/road_folk.json:folk.ball.prompt
 msgid "E   Take the beach ball along"

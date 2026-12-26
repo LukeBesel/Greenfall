@@ -1,0 +1,178 @@
+{
+  "start the breakfast round": {
+    "de": "Frühstücksrunde beginnen",
+    "es": "empezar la ronda del desayuno",
+    "fr": "commencer la ronde du petit déjeuner",
+    "ja": "朝食の見回りを始める",
+    "pt_BR": "começar a ronda do café da manhã",
+    "zh_CN": "开始早餐巡查"
+  },
+  "The fitters used to make a breakfast round.": {
+    "de": "Die Schlosser drehten hier ihre Frühstücksrunde.",
+    "es": "Los tuberos hacían una ronda antes de desayunar.",
+    "fr": "Les tuyauteurs faisaient une ronde avant le petit déjeuner.",
+    "ja": "配管工たちは朝食前に見回りをしていた。",
+    "pt_BR": "Os encanadores faziam uma ronda antes do café.",
+    "zh_CN": "管道工们以前总在早饭前巡查一圈。"
+  },
+  "Toast by six, the fitters said. Follow the heat.": {
+    "de": "Toast um sechs, sagten sie. Folge der Wärme.",
+    "es": "Tostadas a las seis, decían. Sigue el calor.",
+    "fr": "Du pain grillé à six heures, disaient-ils. Suis la chaleur.",
+    "ja": "「6時にはトーストだ」って。熱を追いかけよう。",
+    "pt_BR": "Torrada às seis, diziam eles. Siga o calor.",
+    "zh_CN": "他们说，六点就有吐司吃。跟着热气走。"
+  },
+  "Heat lamp": {
+    "de": "Wärmelampe",
+    "es": "Lámpara de calor",
+    "fr": "Lampe chauffante",
+    "ja": "ヒートランプ",
+    "pt_BR": "Lâmpada de calor",
+    "zh_CN": "加热灯"
+  },
+  "One cold drop. Warm metal underneath.": {
+    "de": "Ein kalter Tropfen. Darunter warmes Metall.",
+    "es": "Una gota fría. Debajo, metal caliente.",
+    "fr": "Une goutte froide. Dessous, le métal est chaud.",
+    "ja": "冷たいしずく。その下の金属は暖かい。",
+    "pt_BR": "Uma gota fria. Por baixo, o metal está quente.",
+    "zh_CN": "一滴冷水。下面的金属是暖的。"
+  },
+  "Flange": {
+    "de": "Flansch",
+    "es": "Brida",
+    "fr": "Bride",
+    "ja": "フランジ",
+    "pt_BR": "Flange",
+    "zh_CN": "法兰"
+  },
+  "Six bolt heads. Six little circles clear of frost.": {
+    "de": "Sechs Schraubenköpfe. Sechs kleine Kreise ohne Reif.",
+    "es": "Seis tornillos. Seis círculos sin escarcha.",
+    "fr": "Six têtes de boulon. Six petits ronds sans givre.",
+    "ja": "ボルトは6本。霜がとけた小さな丸も6つ。",
+    "pt_BR": "Seis parafusos. Seis círculos sem gelo.",
+    "zh_CN": "六颗螺栓，六个没有霜的小圆圈。"
+  },
+  "Collar": {
+    "de": "Manschette",
+    "es": "Abrazadera",
+    "fr": "Collier",
+    "ja": "留め輪",
+    "pt_BR": "Anel",
+    "zh_CN": "管箍"
+  },
+  "Both halves are warm now.": {
+    "de": "Jetzt sind beide Hälften warm.",
+    "es": "Ya están calientes las dos mitades.",
+    "fr": "Les deux moitiés sont chaudes.",
+    "ja": "どちらの半分も暖かい。",
+    "pt_BR": "As duas metades já estão quentes.",
+    "zh_CN": "两半都暖起来了。"
+  },
+  "Gate wheel": {
+    "de": "Rad am Schieber",
+    "es": "Rueda de la compuerta",
+    "fr": "Roue de la vanne",
+    "ja": "ゲートのハンドル",
+    "pt_BR": "Roda da comporta",
+    "zh_CN": "闸门转轮"
+  },
+  "Cold on the other side. The gate holds.": {
+    "de": "Drüben ist es kalt. Der Schieber hält dicht.",
+    "es": "Al otro lado hace frío. La compuerta cierra bien.",
+    "fr": "De l’autre côté, c’est froid. La vanne tient bon.",
+    "ja": "向こうは冷たい。ゲートはしっかり閉じている。",
+    "pt_BR": "Do outro lado está frio. A comporta está bem fechada.",
+    "zh_CN": "另一边还是冷的。闸门关紧了。"
+  },
+  "First jack": {
+    "de": "Erste Hebewinde",
+    "es": "Primer gato",
+    "fr": "Premier vérin",
+    "ja": "最初のジャッキ",
+    "pt_BR": "Primeiro macaco",
+    "zh_CN": "第一个千斤顶"
+  },
+  "Warm all the way across.": {
+    "de": "Die ganze Strecke ist warm.",
+    "es": "Caliente de punta a punta.",
+    "fr": "C’est chaud d’un bout à l’autre.",
+    "ja": "端から端まで暖かい。",
+    "pt_BR": "Quente de ponta a ponta.",
+    "zh_CN": "从这头到那头都是暖的。"
+  },
+  "Heating coil": {
+    "de": "Heizschlange",
+    "es": "Serpentín",
+    "fr": "Serpentin",
+    "ja": "加熱コイル",
+    "pt_BR": "Serpentina",
+    "zh_CN": "加热盘管"
+  },
+  "The heat made it. Back to the toast rack.": {
+    "de": "Die Wärme ist da. Zurück zum Toasthalter.",
+    "es": "Llegó el calor. Vuelve al tostador.",
+    "fr": "La chaleur est arrivée. Retour au grille-pain.",
+    "ja": "熱が届いた。トースト立てへ戻ろう。",
+    "pt_BR": "O calor chegou. Volte ao porta-torradas.",
+    "zh_CN": "热气到了。回吐司架那儿去。"
+  },
+  "First lever": {
+    "de": "Erster Hebel",
+    "es": "Primera palanca",
+    "fr": "Premier levier",
+    "ja": "最初のレバー",
+    "pt_BR": "Primeira alavanca",
+    "zh_CN": "第一根拉杆"
+  },
+  "The heat made it. Back to the first lever.": {
+    "de": "Die Wärme ist da. Zurück zum ersten Hebel.",
+    "es": "Llegó el calor. Vuelve a la primera palanca.",
+    "fr": "La chaleur est arrivée. Retour au premier levier.",
+    "ja": "熱が届いた。最初のレバーへ戻ろう。",
+    "pt_BR": "O calor chegou. Volte à primeira alavanca.",
+    "zh_CN": "热气到了。回第一根拉杆那儿去。"
+  },
+  "finish the breakfast round": {
+    "de": "Frühstücksrunde beenden",
+    "es": "terminar la ronda del desayuno",
+    "fr": "finir la ronde du petit déjeuner",
+    "ja": "朝食の見回りを終える",
+    "pt_BR": "terminar a ronda do café da manhã",
+    "zh_CN": "结束早餐巡查"
+  },
+  "Six on the dot. Hot enough for toast.": {
+    "de": "Punkt sechs. Heiß genug für Toast.",
+    "es": "Las seis en punto. Ya se puede tostar el pan.",
+    "fr": "Six heures pile. De quoi faire griller le pain.",
+    "ja": "6時ぴったり。これならパンが焼ける。",
+    "pt_BR": "Seis em ponto. Já dá para fazer torrada.",
+    "zh_CN": "六点整。够热了，能烤吐司了。"
+  },
+  "feel for warmth   %d / 5": {
+    "de": "Wärme prüfen   %d / 5",
+    "es": "comprobar el calor   %d / 5",
+    "fr": "sentir la chaleur   %d / 5",
+    "ja": "熱を確かめる   %d / 5",
+    "pt_BR": "sentir o calor   %d / 5",
+    "zh_CN": "摸摸热不热   %d / 5"
+  },
+  "read the pipe fitter's note": {
+    "de": "Notiz des Rohrschlossers lesen",
+    "es": "leer la nota del tubero",
+    "fr": "lire le mot du tuyauteur",
+    "ja": "配管工のメモを読む",
+    "pt_BR": "ler o bilhete do encanador",
+    "zh_CN": "读管道工的便条"
+  },
+  "Heat in the pipe   %d m to go": {
+    "de": "Wärme im Rohr   noch %d m",
+    "es": "Calor en la tubería   faltan %d m",
+    "fr": "Chaleur dans le tuyau   encore %d m",
+    "ja": "管の熱が届くまで あと%d m",
+    "pt_BR": "Calor no cano   faltam %d m",
+    "zh_CN": "管道里的热流还差 %d 米"
+  }
+}

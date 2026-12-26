@@ -2703,7 +2703,8 @@ msgstr "schon verbunden · %d und %d"
 msgid "tie %d to %d · %d/10"
 msgstr "%d mit %d verbinden · %d/10"
 
-#: planet/planets/ochre/favours/favours.gd:172 planet/planets/verdance/favours/favours.gd:281 story/crew_finds.gd:332
+#: planet/planets/ochre/favours/favours.gd:172 planet/planets/rime/jobs/pulse_walk.gd:291 planet/planets/verdance/favours/favours.gd:281
+#: story/crew_finds.gd:332
 msgid "%d m %s"
 msgstr "%d m %s"
 
@@ -42128,6 +42129,94 @@ msgstr "Der Kesselpokal höchstpersönlich! Zwei Namen stehen schon darauf, und 
 #: data/planets/rime/marks.json:marks[kettle_cup].call
 msgid "Something shines in the snow at Drill Camp."
 msgstr "Beim Bohrlager glänzt etwas im Schnee."
+
+#: data/planets/rime/pulse_walk.json:prompt
+msgid "start the breakfast round"
+msgstr "Frühstücksrunde beginnen"
+
+#: data/planets/rime/pulse_walk.json:hint
+msgid "The fitters used to make a breakfast round."
+msgstr "Die Schlosser drehten hier ihre Frühstücksrunde."
+
+#: data/planets/rime/pulse_walk.json:text
+msgid "Toast by six, the fitters said. Follow the heat."
+msgstr "Toast um sechs, sagten sie. Folge der Wärme."
+
+#: data/planets/rime/pulse_walk.json:checks[0].label
+msgid "Heat lamp"
+msgstr "Wärmelampe"
+
+#: data/planets/rime/pulse_walk.json:checks[0].text
+msgid "One cold drop. Warm metal underneath."
+msgstr "Ein kalter Tropfen. Darunter warmes Metall."
+
+#: data/planets/rime/pulse_walk.json:checks[1].label
+msgid "Flange"
+msgstr "Flansch"
+
+#: data/planets/rime/pulse_walk.json:checks[1].text
+msgid "Six bolt heads. Six little circles clear of frost."
+msgstr "Sechs Schraubenköpfe. Sechs kleine Kreise ohne Reif."
+
+#: data/planets/rime/pulse_walk.json:checks[2].label
+msgid "Collar"
+msgstr "Manschette"
+
+#: data/planets/rime/pulse_walk.json:checks[2].text
+msgid "Both halves are warm now."
+msgstr "Jetzt sind beide Hälften warm."
+
+#: data/planets/rime/pulse_walk.json:checks[3].label
+msgid "Gate wheel"
+msgstr "Rad am Schieber"
+
+#: data/planets/rime/pulse_walk.json:checks[3].text
+msgid "Cold on the other side. The gate holds."
+msgstr "Drüben ist es kalt. Der Schieber hält dicht."
+
+#: data/planets/rime/pulse_walk.json:checks[4].label
+msgid "First jack"
+msgstr "Erste Hebewinde"
+
+#: data/planets/rime/pulse_walk.json:checks[4].text
+msgid "Warm all the way across."
+msgstr "Die ganze Strecke ist warm."
+
+#: data/planets/rime/pulse_walk.json:coil.label
+msgid "Heating coil"
+msgstr "Heizschlange"
+
+#: data/planets/rime/pulse_walk.json:coil.text
+msgid "The heat made it. Back to the toast rack."
+msgstr "Die Wärme ist da. Zurück zum Toasthalter."
+
+#: data/planets/rime/pulse_walk.json:stand.label
+msgid "First lever"
+msgstr "Erster Hebel"
+
+#: data/planets/rime/pulse_walk.json:stand.text
+msgid "The heat made it. Back to the first lever."
+msgstr "Die Wärme ist da. Zurück zum ersten Hebel."
+
+#: data/planets/rime/pulse_walk.json:finish.prompt
+msgid "finish the breakfast round"
+msgstr "Frühstücksrunde beenden"
+
+#: data/planets/rime/pulse_walk.json:finish.text
+msgid "Six on the dot. Hot enough for toast."
+msgstr "Punkt sechs. Heiß genug für Toast."
+
+#: data/planets/rime/pulse_walk.json:check.prompt
+msgid "feel for warmth   %d / 5"
+msgstr "Wärme prüfen   %d / 5"
+
+#: data/planets/rime/pulse_walk.json:check.hint
+msgid "Heat in the pipe   %d m to go"
+msgstr "Wärme im Rohr   noch %d m"
+
+#: data/planets/rime/pulse_walk.json:note.prompt
+msgid "read the pipe fitter's note"
+msgstr "Notiz des Rohrschlossers lesen"
 
 #: data/planets/rime/road_folk.json:folk.ball.prompt
 msgid "E   Take the beach ball along"

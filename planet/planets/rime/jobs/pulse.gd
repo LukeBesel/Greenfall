@@ -294,6 +294,12 @@ func lay_out() -> void:
 	else:
 		_set_thaw(float(state().get("thaw", -10.0)))
 	_show_fault()
+	if not on_stage() and world.get("interactables") is Interactables:
+		var walk := preload("res://planet/planets/rime/jobs/pulse_walk.gd").new()
+		walk.name = "PulseWalk"
+		add_child(walk)
+		var stops := [_levers[0], _stand_lamp, _joint, _on.get_parent(), _gate_stand, _jack[0]]
+		walk.setup(self, stops, _bad, _end, _spot(_end), _mat)
 
 
 ## A template point in the new run's space, h over the snow.
