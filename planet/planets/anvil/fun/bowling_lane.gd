@@ -297,8 +297,9 @@ func balls_left() -> int:
 	return throws_of() - int(keep["throws"])
 
 
+## Not with a bale in his arms: he would put the ball back at once.
 func can_take() -> bool:
-	return phase == Phase.READY and balls_left() > 0
+	return phase == Phase.READY and balls_left() > 0 and (lumi == null or lumi.carried.is_empty())
 
 
 func take() -> void:

@@ -1,5 +1,5 @@
 {
-  "_doc": "Lumi's own foundry games (planet/planets/anvil/fun/bowling.gd): bale bowling at Switchback Yard (site 10) and slag curling at Blackglass Cut (site 16). A round is three throws; the best is kept. lanes.<site>: size and physics of the lane in metres, metres per second and m/s2 (x across, y along it from the launching rail); pull: standing this near / far behind the rail gives slow / fast; turn: walking walk_deg round the rail turns it aim_deg. old: the old shifts' scores, beaten with `need` points; parts are paid once each. Nothing else pays.",
+  "_doc": "Lumi's own foundry games (planet/planets/anvil/fun/bowling.gd): drum bowling at Switchback Yard (site 10) and slag curling at Blackglass Cut (site 16). A round is three throws; the best is kept. lanes.<site>: size and physics of the lane in metres, metres per second and m/s2 (x across, y along it from the launching rail); pull: standing this near / far behind the rail gives slow / fast; turn: walking walk_deg round the rail turns it aim_deg. old: the old shifts' scores, beaten with `need` points; parts are paid once each. Nothing else pays.",
   "open_clean": 0.3,
   "lanes": {
     "10": {
@@ -25,8 +25,8 @@
       "set": {"prompt": "set the ball on the rail"},
       "go": {"prompt": "let it roll"},
       "told": {
-        "past": {"line": "Lumi, a lamp has come on out past the %s. There is a long wooden lane under it."},
-        "across": {"line": "Lumi, a lamp has come on across the yard from the %s. There is a long wooden lane under it."}
+        "past": {"line": "Lumi, a lamp has come on out past the signal box. There is a long wooden lane under it."},
+        "across": {"line": "Lumi, a lamp has come on across the yard from the signal box. There is a long wooden lane under it."}
       },
       "found": [{"juno": "Ten empty drums in a triangle. Somebody planned that."}, {"lumi": "And a rack of round slag. And a scoreboard. This was not for work."}],
       "miss": [
@@ -70,8 +70,8 @@
       "set": {"prompt": "set the puck on the rail"},
       "go": {"prompt": "let it slide"},
       "told": {
-        "past": {"line": "Lumi, a lamp has come on out past the %s. There is a long strip of black glass under it."},
-        "across": {"line": "Lumi, a lamp has come on across the yard from the %s. There is a long strip of black glass under it."}
+        "past": {"line": "Lumi, a lamp has come on out past the glass face. There is a long strip of black glass under it."},
+        "across": {"line": "Lumi, a lamp has come on across the yard from the glass face. There is a long strip of black glass under it."}
       },
       "found": [{"juno": "Rings, painted on the glass. A target?"}, {"lumi": "The glass is swept. Nobody sweeps glass for work."}],
       "miss": [

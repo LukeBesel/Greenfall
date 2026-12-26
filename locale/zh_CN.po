@@ -2061,7 +2061,7 @@ msgstr ""
 "\n"
 "第 1,307 夜。列车编到一半。奉命留在桌前计数。我仍把机车开出去再开回来，好让车轮一直是圆的。留给找到这本子的人：土、水、树苗、玻璃。谢谢。"
 
-#: planet/planets/anvil/fun/bowling_lane.gd:772 ui/bench_lists.gd:19 ui/juno_hub.gd:534
+#: planet/planets/anvil/fun/bowling_lane.gd:773 ui/bench_lists.gd:19 ui/juno_hub.gd:534
 #: ui/key_hints.gd:128 ui/photo_mode.gd:370 ui/photo_mode.gd:416
 #: ui/settings_panel.gd:1356 ui/upgrades_panel.gd:32
 msgid "Lumi"
@@ -41469,171 +41469,171 @@ msgstr "那是本班之星。去吧，有奖章呢。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.sign.name
 msgid "NIGHT SHIFT LANE"
-msgstr ""
+msgstr "夜班球道"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.first_strike.line
 msgid "All ten in one roll. The arm found %s Parts behind the last drum."
-msgstr ""
+msgstr "一球全倒。机械臂在最后一个油桶后面找到了 %s 个零件。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.old[blue].name data/planets/anvil/fun/bowling.json:lanes.16.old[blue].name
 msgid "Blue shift"
-msgstr ""
+msgstr "蓝班"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.old[blue].line data/planets/anvil/fun/bowling.json:lanes.16.old[blue].line
 msgid "Blue shift's score is beaten. Taped to the back of the board: %s Parts."
-msgstr ""
+msgstr "打破了蓝班的纪录。记分牌背面用胶带贴着 %s 个零件。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.old[red].name data/planets/anvil/fun/bowling.json:lanes.16.old[red].name
 msgid "Red shift"
-msgstr ""
+msgstr "红班"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.old[red].line data/planets/anvil/fun/bowling.json:lanes.16.old[red].line
 msgid "Red shift's score is beaten. They left %s Parts for whoever managed it."
-msgstr ""
+msgstr "打破了红班的纪录。他们给做到的人留了 %s 个零件。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.old[both].name data/planets/anvil/fun/bowling.json:lanes.16.old[both].name
 msgid "Both shifts"
-msgstr ""
+msgstr "两班一起"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.old[both].line
 msgid "Thirty. Nobody can do better than that. There were %s Parts under the chalk box."
-msgstr ""
+msgstr "三十分。没有人能比这更高了。粉笔盒下面有 %s 个零件。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.take.prompt
 msgid "take a slag ball"
-msgstr ""
+msgstr "拿一个矿渣球"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.set.prompt
 msgid "set the ball on the rail"
-msgstr ""
+msgstr "把球放上导轨"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.go.prompt
 msgid "let it roll"
-msgstr ""
+msgstr "让它滚出去"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.told.past.line
-msgid "Lumi, a lamp has come on out past the %s. There is a long wooden lane under it."
-msgstr ""
+msgid "Lumi, a lamp has come on out past the signal box. There is a long wooden lane under it."
+msgstr "Lumi，信号楼那边亮起了一盏灯。灯下有一条长长的木球道。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.told.across.line
-msgid "Lumi, a lamp has come on across the yard from the %s. There is a long wooden lane under it."
-msgstr ""
+msgid "Lumi, a lamp has come on across the yard from the signal box. There is a long wooden lane under it."
+msgstr "Lumi，信号楼对面，场院的另一边亮起了一盏灯。灯下有一条长长的木球道。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.found
 msgid "Ten empty drums in a triangle. Somebody planned that."
-msgstr ""
+msgstr "十个空油桶摆成三角形。这是有人特意摆的。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.found
 msgid "And a rack of round slag. And a scoreboard. This was not for work."
-msgstr ""
+msgstr "还有一架圆圆的矿渣。还有记分牌。这不是干活用的。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.miss[0][0].lumi
 msgid "The drums did not notice."
-msgstr ""
+msgstr "油桶们没注意到。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.miss[1][0].lumi
 msgid "The gutter is ten out of ten."
-msgstr ""
+msgstr "边沟得十分，满分。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.miss[1][1].juno
 msgid "Nicely rolled, though."
-msgstr ""
+msgstr "不过滚得很漂亮。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.miss[2][0].juno
 msgid "That one was for the wind, I think."
-msgstr ""
+msgstr "我想，那一球是送给风的。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.miss[3][0].lumi
 msgid "Straight was more to the left. Or right."
-msgstr ""
+msgstr "正前方要再往左一点。或者往右。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.all[0][0].lumi
 msgid "Loud. Good."
-msgstr ""
+msgstr "很响。很好。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.all[1][0].juno
 msgid "All of them, Lumi."
-msgstr ""
+msgstr "全倒了，Lumi。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.all[2][0].lumi
 msgid "Ten drums, one ball. That is efficient."
-msgstr ""
+msgstr "十个油桶，一个球。效率很高。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.one[0][0].lumi
 msgid "One left. It is looking at me."
-msgstr ""
+msgstr "还剩一个。它在看着我。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.one[1][0].juno
 msgid "That last one has made up its mind."
-msgstr ""
+msgstr "最后那个是铁了心了。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.touched[0][0].lumi data/planets/anvil/fun/bowling.json:lanes.16.touched[0][0].lumi
 msgid "I was standing in it. That one does not count."
-msgstr ""
+msgstr "我站在里面。这次不算。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.best[0][0].juno data/planets/anvil/fun/bowling.json:lanes.16.best[0][0].juno
 msgid "That is your best yet. It is on the board."
-msgstr ""
+msgstr "这是你到现在最好的成绩。记在牌子上了。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.sign.name
 msgid "THE LONG SLIDE"
-msgstr ""
+msgstr "长滑道"
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.first_strike.line
 msgid "Right in the middle. The arm set down %s Parts next to it."
-msgstr ""
+msgstr "正中间。机械臂在旁边放下了 %s 个零件。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.old[both].line
 msgid "Fifteen. All three in the middle. There were %s Parts under the chalk box."
-msgstr ""
+msgstr "十五分。三个都在正中间。粉笔盒下面有 %s 个零件。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.take.prompt
 msgid "take a slag puck"
-msgstr ""
+msgstr "拿一个矿渣圆饼"
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.set.prompt
 msgid "set the puck on the rail"
-msgstr ""
+msgstr "把圆饼放上导轨"
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.go.prompt
 msgid "let it slide"
-msgstr ""
+msgstr "让它滑出去"
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.told.past.line
-msgid "Lumi, a lamp has come on out past the %s. There is a long strip of black glass under it."
-msgstr ""
+msgid "Lumi, a lamp has come on out past the glass face. There is a long strip of black glass under it."
+msgstr "Lumi，玻璃壁那边亮起了一盏灯。灯下有一长条黑玻璃。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.told.across.line
-msgid "Lumi, a lamp has come on across the yard from the %s. There is a long strip of black glass under it."
-msgstr ""
+msgid "Lumi, a lamp has come on across the yard from the glass face. There is a long strip of black glass under it."
+msgstr "Lumi，玻璃壁对面，场院的另一边亮起了一盏灯。灯下有一长条黑玻璃。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.found
 msgid "Rings, painted on the glass. A target?"
-msgstr ""
+msgstr "玻璃上画着圆环。是靶子吗？"
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.found
 msgid "The glass is swept. Nobody sweeps glass for work."
-msgstr ""
+msgstr "玻璃扫得干干净净。没有人会为了干活去扫玻璃。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.miss[0][0].lumi
 msgid "It is still going, in spirit."
-msgstr ""
+msgstr "在精神上，它还在滑。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.miss[1][0].juno
 msgid "Very smooth. Very much elsewhere."
-msgstr ""
+msgstr "非常顺滑。也非常偏。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.miss[2][0].lumi
 msgid "The rings did not move. I checked."
-msgstr ""
+msgstr "圆环没有动。我检查过了。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.all[0][0].lumi
 msgid "Middle."
-msgstr ""
+msgstr "正中。"
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.all[1][0].juno
 msgid "It stopped as if it lived there."
-msgstr ""
+msgstr "它停在那儿，就像住在那里一样。"
 
 #: data/planets/anvil/fun/clock.json:signs.gate.name
 msgid "CINDER GATE"

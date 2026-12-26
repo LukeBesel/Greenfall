@@ -2061,7 +2061,7 @@ msgstr ""
 "\n"
 "Noche 1307. Tren a medio formar. Me ordenan quedarme en la mesa y contar. Aún saco la locomotora y la traigo de vuelta, para que las ruedas sigan redondas. Para quien encuentre esto: tierra, agua, plantones, vidrio. Gracias."
 
-#: planet/planets/anvil/fun/bowling_lane.gd:772 ui/bench_lists.gd:19 ui/juno_hub.gd:534
+#: planet/planets/anvil/fun/bowling_lane.gd:773 ui/bench_lists.gd:19 ui/juno_hub.gd:534
 #: ui/key_hints.gd:128 ui/photo_mode.gd:370 ui/photo_mode.gd:416
 #: ui/settings_panel.gd:1356 ui/upgrades_panel.gd:32
 msgid "Lumi"
@@ -41503,171 +41503,171 @@ msgstr "Es el robot del turno. Venga, hay una medalla."
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.sign.name
 msgid "NIGHT SHIFT LANE"
-msgstr ""
+msgstr "PISTA DEL TURNO DE NOCHE"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.first_strike.line
 msgid "All ten in one roll. The arm found %s Parts behind the last drum."
-msgstr ""
+msgstr "Los diez de una tirada. El brazo encontró %s Piezas detrás del último bidón."
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.old[blue].name data/planets/anvil/fun/bowling.json:lanes.16.old[blue].name
 msgid "Blue shift"
-msgstr ""
+msgstr "Turno Azul"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.old[blue].line data/planets/anvil/fun/bowling.json:lanes.16.old[blue].line
 msgid "Blue shift's score is beaten. Taped to the back of the board: %s Parts."
-msgstr ""
+msgstr "Superada la marca del Turno Azul. Pegadas detrás del marcador: %s Piezas."
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.old[red].name data/planets/anvil/fun/bowling.json:lanes.16.old[red].name
 msgid "Red shift"
-msgstr ""
+msgstr "Turno Rojo"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.old[red].line data/planets/anvil/fun/bowling.json:lanes.16.old[red].line
 msgid "Red shift's score is beaten. They left %s Parts for whoever managed it."
-msgstr ""
+msgstr "Superada la marca del Turno Rojo. Dejaron %s Piezas para quien lo lograra."
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.old[both].name data/planets/anvil/fun/bowling.json:lanes.16.old[both].name
 msgid "Both shifts"
-msgstr ""
+msgstr "Ambos turnos"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.old[both].line
 msgid "Thirty. Nobody can do better than that. There were %s Parts under the chalk box."
-msgstr ""
+msgstr "Treinta. Nadie puede hacerlo mejor. Había %s Piezas bajo la caja de tizas."
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.take.prompt
 msgid "take a slag ball"
-msgstr ""
+msgstr "tomar una bola de escoria"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.set.prompt
 msgid "set the ball on the rail"
-msgstr ""
+msgstr "poner la bola en el raíl"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.go.prompt
 msgid "let it roll"
-msgstr ""
+msgstr "dejarla rodar"
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.told.past.line
-msgid "Lumi, a lamp has come on out past the %s. There is a long wooden lane under it."
-msgstr ""
+msgid "Lumi, a lamp has come on out past the signal box. There is a long wooden lane under it."
+msgstr "Lumi, se ha encendido una lámpara más allá de la caseta de señales. Debajo hay una larga pista de madera."
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.told.across.line
-msgid "Lumi, a lamp has come on across the yard from the %s. There is a long wooden lane under it."
-msgstr ""
+msgid "Lumi, a lamp has come on across the yard from the signal box. There is a long wooden lane under it."
+msgstr "Lumi, se ha encendido una lámpara al otro lado del patio, frente a la caseta de señales. Debajo hay una larga pista de madera."
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.found
 msgid "Ten empty drums in a triangle. Somebody planned that."
-msgstr ""
+msgstr "Diez bidones vacíos en triángulo. Alguien lo planeó."
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.found
 msgid "And a rack of round slag. And a scoreboard. This was not for work."
-msgstr ""
+msgstr "Y un estante de escoria redonda. Y un marcador. Esto no era para trabajar."
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.miss[0][0].lumi
 msgid "The drums did not notice."
-msgstr ""
+msgstr "Los bidones ni se enteraron."
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.miss[1][0].lumi
 msgid "The gutter is ten out of ten."
-msgstr ""
+msgstr "El canalón, un diez sobre diez."
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.miss[1][1].juno
 msgid "Nicely rolled, though."
-msgstr ""
+msgstr "Pero bien rodada."
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.miss[2][0].juno
 msgid "That one was for the wind, I think."
-msgstr ""
+msgstr "Creo que esa era para el viento."
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.miss[3][0].lumi
 msgid "Straight was more to the left. Or right."
-msgstr ""
+msgstr "Recto era más a la izquierda. O a la derecha."
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.all[0][0].lumi
 msgid "Loud. Good."
-msgstr ""
+msgstr "Ruidoso. Bien."
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.all[1][0].juno
 msgid "All of them, Lumi."
-msgstr ""
+msgstr "Todos, Lumi."
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.all[2][0].lumi
 msgid "Ten drums, one ball. That is efficient."
-msgstr ""
+msgstr "Diez bidones, una bola. Eso es eficiente."
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.one[0][0].lumi
 msgid "One left. It is looking at me."
-msgstr ""
+msgstr "Queda uno. Me está mirando."
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.one[1][0].juno
 msgid "That last one has made up its mind."
-msgstr ""
+msgstr "Ese último ya lo tiene decidido."
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.touched[0][0].lumi data/planets/anvil/fun/bowling.json:lanes.16.touched[0][0].lumi
 msgid "I was standing in it. That one does not count."
-msgstr ""
+msgstr "Yo estaba en medio. Esa no cuenta."
 
 #: data/planets/anvil/fun/bowling.json:lanes.10.best[0][0].juno data/planets/anvil/fun/bowling.json:lanes.16.best[0][0].juno
 msgid "That is your best yet. It is on the board."
-msgstr ""
+msgstr "Es tu mejor marca hasta ahora. Está en el marcador."
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.sign.name
 msgid "THE LONG SLIDE"
-msgstr ""
+msgstr "EL GRAN DESLIZAMIENTO"
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.first_strike.line
 msgid "Right in the middle. The arm set down %s Parts next to it."
-msgstr ""
+msgstr "Justo en el centro. El brazo dejó %s Piezas al lado."
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.old[both].line
 msgid "Fifteen. All three in the middle. There were %s Parts under the chalk box."
-msgstr ""
+msgstr "Quince. Los tres en el centro. Había %s Piezas bajo la caja de tizas."
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.take.prompt
 msgid "take a slag puck"
-msgstr ""
+msgstr "tomar un disco de escoria"
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.set.prompt
 msgid "set the puck on the rail"
-msgstr ""
+msgstr "poner el disco en el raíl"
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.go.prompt
 msgid "let it slide"
-msgstr ""
+msgstr "dejarlo deslizarse"
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.told.past.line
-msgid "Lumi, a lamp has come on out past the %s. There is a long strip of black glass under it."
-msgstr ""
+msgid "Lumi, a lamp has come on out past the glass face. There is a long strip of black glass under it."
+msgstr "Lumi, se ha encendido una lámpara más allá de la pared de vidrio. Debajo hay una larga franja de vidrio negro."
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.told.across.line
-msgid "Lumi, a lamp has come on across the yard from the %s. There is a long strip of black glass under it."
-msgstr ""
+msgid "Lumi, a lamp has come on across the yard from the glass face. There is a long strip of black glass under it."
+msgstr "Lumi, se ha encendido una lámpara al otro lado del patio, frente a la pared de vidrio. Debajo hay una larga franja de vidrio negro."
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.found
 msgid "Rings, painted on the glass. A target?"
-msgstr ""
+msgstr "Anillos pintados en el vidrio. ¿Una diana?"
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.found
 msgid "The glass is swept. Nobody sweeps glass for work."
-msgstr ""
+msgstr "El vidrio está barrido. Nadie barre vidrio por trabajo."
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.miss[0][0].lumi
 msgid "It is still going, in spirit."
-msgstr ""
+msgstr "En espíritu, todavía sigue."
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.miss[1][0].juno
 msgid "Very smooth. Very much elsewhere."
-msgstr ""
+msgstr "Muy suave. Y muy en otra parte."
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.miss[2][0].lumi
 msgid "The rings did not move. I checked."
-msgstr ""
+msgstr "Los anillos no se movieron. Lo comprobé."
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.all[0][0].lumi
 msgid "Middle."
-msgstr ""
+msgstr "Centro."
 
 #: data/planets/anvil/fun/bowling.json:lanes.16.all[1][0].juno
 msgid "It stopped as if it lived there."
-msgstr ""
+msgstr "Se paró como si viviera ahí."
 
 #: data/planets/anvil/fun/clock.json:signs.gate.name
 msgid "CINDER GATE"
