@@ -279,12 +279,23 @@ static func local_gain(paid: float) -> float:
 	return have_units(paid)
 
 
+## Above the exact wallet range, leave room for both sides of a comparison
+## and the multiplication that converts a displayed tick back to units.
+const DISPLAY_EPS := BigNum.COMPARE_EPS * 0.25
+
+
 ## Group whole units for a purchase decision. The corner and list badges
 ## keep their compact format. Avoid int conversion on astronomical totals.
 static func exact_text(v: float) -> String:
 	var units := have_units(v)
 	if units >= 1.0e15:
-		return Settings.fmt(BigNum.from_float(units))
+		# Keep the wallet's precision when grouping all digits would be unwieldy.
+		var number := BigNum.from_float(units)
+		var tidy := roundf(number.mantissa * 1.0e14) / 1.0e14
+		var places := 14 if absf(tidy - number.mantissa) <= number.mantissa * DISPLAY_EPS else 15
+		if Settings.number_format != BigNum.Format.SCIENTIFIC:
+			places -= number.exponent % 3
+		return number.format(Settings.number_format, places)
 	var digits := str(int(units))
 	for i: int in range(digits.length() - 3, 0, -3):
 		digits = digits.insert(i, "\u00a0")  # Nonbreaking space in the workbench fonts.
@@ -293,7 +304,7 @@ static func exact_text(v: float) -> String:
 
 ## The amount as the player sees it: floored to whole units, then the number format.
 static func have_text(v: float) -> String:
-	return Settings.fmt(BigNum.from_float(have_units(v)))
+	return Settings.fmt(BigNum.from_float(display_balance(v)))
 
 
 ## How much of `id` to show right now. Cubes and Parts follow the HUD counter while it is on screen
@@ -342,19 +353,20 @@ static func need_text(price: Dictionary, exact: bool = false) -> String:
 		var need: float = float(cost.get(cid, 0.0))
 		var left := missing(cid, need)
 		if left > 0.0:
-			return TranslationServer.translate("You still need %s.") % L10nFmt.amount(cid, left, false, "", exact)
+			var amount := L10nFmt.amount(cid, left, false, "", true) if exact else amount_text(cid, left)
+			return TranslationServer.translate("You still need %s.") % amount
 	return ""
 
 
 static func missing_text(id: String, need: float) -> String:
-	return Settings.fmt(BigNum.from_float(missing(id, need)))
+	return Settings.fmt(BigNum.from_float(display_price(missing(id, need))))
 
 
 ## "23 cubes": what the player has, with its unit.
 ## A paused shop can spend the full payment before its last cube lands.
 static func have_amount_text(id: String, spendable: bool = false) -> String:
 	var balance := GameState.get_currency(id).to_float() if spendable else shown(id)
-	return L10nFmt.amount(id, have_units(balance))
+	return L10nFmt.amount(id, display_balance(balance))
 
 
 ## "1.2K cubes" / "40 parts" / "3 seeds" (whole units, rounded up so a cost is never under-read).
@@ -362,19 +374,36 @@ static func amount_text(id: String, v: float) -> String:
 	return L10nFmt.amount(id, display_price(v))
 
 
-## [O109] A price in the player's number format, rounded UP at the digits that format shows
-## (two decimals of K/M/B, or of the mantissa): 1 234 567 reads "1.24M", never "1.23M".
-## Whole prices under 1000 are unchanged.
-static func display_price(v: float) -> float:
-	var units := price_units(v)
-	if units < 1000.0 or units >= 1.0e15:
+## The same two decimal places as BigNum.format. A wallet can only lose
+## digits and a cost can only gain them. Use the actual tick, not an
+## approximate comparison of scaled values (one unit at 600T still counts).
+static func _compact(units: float, up: bool) -> float:
+	if units < 1000.0 or not is_finite(units):
 		return units
 	var e: int = BigNum.from_float(units).exponent
-	var keep: int = e - 2  # SCIENTIFIC: d.dd x 10^e
-	if Settings.number_format == BigNum.Format.SHORT or Settings.number_format == BigNum.Format.ENGINEERING:
-		keep = int(floor(e / 3.0)) * 3 - 2  # 12.34K, 123.45K
-	var step := pow(10.0, keep)
-	return units if step <= 1.0 else ceilf(snap_amount(units / step)) * step
+	var scale: int = e if Settings.number_format == BigNum.Format.SCIENTIFIC else int(floor(e / 3.0)) * 3
+	var step := pow(10.0, scale - 2)
+	var tick := roundf(units / step)
+	var candidate := tick * step
+	# Above the whole-unit wallet, powers of ten can themselves be imprecise.
+	# Allow less than half a comparison's tolerance on either side of a tick.
+	if units >= 1.0e15 and absf(candidate - units) <= units * DISPLAY_EPS:
+		return units
+	if up and candidate < units:
+		return (tick + 1.0) * step
+	if not up and candidate > units:
+		return (tick - 1.0) * step
+	return candidate
+
+
+## Compact balances and payouts never advertise an unearned unit.
+static func display_balance(v: float) -> float:
+	return _compact(have_units(v), false)
+
+
+## Compact prices and shortfalls never promise a discount.
+static func display_price(v: float) -> float:
+	return _compact(price_units(v), true)
 
 
 ## Save migration: folds a serialized currencies dict ({id: [mantissa, exp]}) into the three.

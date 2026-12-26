@@ -615,7 +615,7 @@ msgstr "E   望远镜：眺望整个星系"
 msgid "Requires base level %d."
 msgstr "需要基地等级 %d。"
 
-#: core/currencies.gd:345 robots/fabricator/bot_fabricator.gd:1163
+#: core/currencies.gd:357 robots/fabricator/bot_fabricator.gd:1163
 msgid "You still need %s."
 msgstr "还需要 %s。"
 

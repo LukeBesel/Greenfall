@@ -1276,10 +1276,8 @@ static func _time(s: float) -> String:
 
 
 static func _short(v: float) -> String:
-	if v >= 1.0e6:
-		return "%.1fM" % (v / 1.0e6)
-	if v >= 10000.0:
-		return "%.1fK" % (v / 1000.0)
+	if v >= 1000.0:
+		return Currencies.have_text(v)
 	if is_equal_approx(v, round(v)) or v >= 100.0:
 		return _group(int(round(v)))
 	return "%.1f" % v

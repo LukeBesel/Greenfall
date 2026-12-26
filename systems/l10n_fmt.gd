@@ -43,7 +43,7 @@ static func amount(currency: String, value: float, plus: bool = false, planet: S
 	if c != currency:
 		value *= Currencies.rate(currency)
 	if Currencies.is_currency(c):
-		value = Currencies.have_units(value)
+		value = Currencies.display_balance(value) if plus and not exact else Currencies.have_units(value)
 	var txt: String = Currencies.exact_text(value) if exact else Settings.fmt(BigNum.from_float(value))
 	var n: int = int(clampf(round(value), 0.0, 1.0e9))
 	var out: String

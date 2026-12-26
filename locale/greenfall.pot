@@ -614,7 +614,7 @@ msgstr ""
 msgid "Requires base level %d."
 msgstr ""
 
-#: core/currencies.gd:345 robots/fabricator/bot_fabricator.gd:1163
+#: core/currencies.gd:357 robots/fabricator/bot_fabricator.gd:1163
 msgid "You still need %s."
 msgstr ""
 

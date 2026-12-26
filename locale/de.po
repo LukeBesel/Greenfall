@@ -615,7 +615,7 @@ msgstr "E   Teleskop: das System überblicken"
 msgid "Requires base level %d."
 msgstr "Benötigt Basisstufe %d."
 
-#: core/currencies.gd:345 robots/fabricator/bot_fabricator.gd:1163
+#: core/currencies.gd:357 robots/fabricator/bot_fabricator.gd:1163
 msgid "You still need %s."
 msgstr "Du brauchst noch %s."
 
