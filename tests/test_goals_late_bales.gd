@@ -69,9 +69,18 @@ func _anvil(earned: float, clean: float, stats: Dictionary = {}) -> String:
 
 
 func test_after_anvils_story_the_card_goes_on_to_the_share_of_the_planet() -> void:
-	assert_eq(_anvil(1.8e15, 0.4), "anvil_g_pct25", "reached or not, a share always comes up")
-	assert_eq(_anvil(1.8e15, 0.4, {"anvil_g_pct25": 1, "anvil_g_pct35": 1}), "anvil_g_pct50")
+	var hands: Dictionary = {"anvil_g_cool": 1, "anvil_g_bots500": 1, "anvil_g_hex200": 1, "anvil_g_earn1m": 1, "anvil_g_crew20": 1, "anvil_g_hex300": 1}
+	assert_eq(_anvil(1.8e15, 0.4, hands), "anvil_g_pct25", "reached or not, a share always comes up")
+	hands.merge({"anvil_g_pct25": 1, "anvil_g_pct35": 1})
+	assert_eq(_anvil(1.8e15, 0.4, hands), "anvil_g_pct50")
 	assert_eq(_anvil(3000.0, 0.01), "anvil_g_scoop", "a new Anvil has its small goals")
+
+
+## Things to do with his own hands stand between the stretches of cleaning, however rich he is by then.
+func test_after_anvils_story_there_is_more_to_do_than_cleaning() -> void:
+	assert_eq(_anvil(1.8e15, 0.4), "anvil_g_cool")
+	assert_eq(_anvil(1.8e15, 0.4, {"anvil_g_cool": 1, "anvil_g_pct25": 1}), "anvil_g_bots500")
+	assert_eq(_anvil(1.8e15, 0.4, {"anvil_g_cool": 1, "anvil_g_pct25": 1, "anvil_g_bots500": 1, "anvil_g_hex200": 1, "anvil_g_earn1m": 1, "anvil_g_pct35": 1}), "anvil_g_crew20")
 
 
 func test_a_small_goal_that_is_reached_is_still_paid() -> void:
