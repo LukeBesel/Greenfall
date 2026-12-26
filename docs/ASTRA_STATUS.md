@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 15:50 UTC
+26 December 2026 · 15:51 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -187,7 +187,7 @@ G181 covers both Parts balances on the survey and the flight card in #619. X07 i
 | G173 · tidewell-two-calls | `team/astra-tidewell-two-calls` · [f331d29b5](https://github.com/LukeBesel/Greenfall/commit/f331d29b5d0e2f0c7091debf2fb3a3903ccdcf42) | CODE READY | [#635](https://github.com/LukeBesel/Greenfall/pull/635) | Two readers. Checked 65 calls, 72 modeled timings, minimum gap 120.0667 s. Six GUT tests written including JSON remount and flight state. | Import, new tests and radio, works and favour suites. Live loading, return flights, listening and High/Low screens. No runner. | None |
 | G197 · rime-small-jobs | `team/astra-rime-small-jobs` | DONE | — | Superseded by G203 per 15:31 orders. All seven requested sites already have jobs, confirmed in #629. | No changes on this branch. | Pipe Bend on the follow-up branch. |
 | G161 · papers-read | `team/astra-papers-read` | claimed | — | None, starting at `34a280147` | Same ids, same length or shorter | None |
-| G201 · rime-leads-early | `team/astra-rime-leads-early` | claimed | — | None, starting at `34a280147` | Test: already kept, not yet uncovered, chapter running, after a load; the flight is offered at the same moment as before | None |
+| G201 · rime-leads-early | `team/astra-rime-leads-early` · [a760f6878](https://github.com/LukeBesel/Greenfall/commit/a760f6878ce0501b2c8737a6d68550d9d85b02ef) | CODE READY | [#637](https://github.com/LukeBesel/Greenfall/pull/637) | Two readers. Matched all five finds, all 18 card windows in the 86-entry route, zero overlap with 40 trail steps, 66 translated catalogue strings. GUT checks added. | Import, GUT, visible card on High and Low, new save, load and flight back still need Godot. | G202 follows this reader. No step or departure condition added. |
 | G204 · anvil-between-bases | `team/astra-anvil-between-bases` · [5d9835555](https://github.com/LukeBesel/Greenfall/commit/5d98355550bfa98b67a5982885e224978512c1c5) | CODE READY | [#636](https://github.com/LukeBesel/Greenfall/pull/636) | Two readers checked 20 sites, 11 markers, six straight departures, 41 late spots, 14 carries and five outposts. Traced autoplay landing and timeout markers. | No runner. Confirm the actual trip IDs, any forced wake, manual reach and return sequence. No new timings. | Check the raw 229–276 minute interval before changing prices or adding work there. |
 | G205 · ochre-tidewell-between | `team/astra-ochre-tidewell-between` | claimed | — | None, starting at `7fd81460c` | By base, with what the card misses | None |
 | G206 · first-buy-planets | `team/astra-first-buy-planets` | claimed | — | None, starting at `34a280147` | Test per planet: with Baler, without, tower standing, every line once | None |
