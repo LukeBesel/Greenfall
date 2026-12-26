@@ -67,6 +67,8 @@ static func raft(b: KitMesh.Builder, kind: String, order: int, state: String) ->
 			_pims_hill(m)
 		[9, "radio_mast"]:
 			_kelp_shallows(m)
+		[10, "lighthouse"]:
+			_tern_rocks(m)
 
 
 ## Native ships and rigs already have all four phase builders. Call at
@@ -355,3 +357,30 @@ static func _kelp_shallows(m: Mount) -> void:
 	m.pipe(m.ruin, "rope", Vector3(-4.55, 12.787, 0), Vector3(-4.841, 11.062, 0.13), 0.042, 5)
 	m.pipe(m.awake, "lamp_warm", Vector3(-6.39, 13.385, 0.24), Vector3(-6.39, 13.385, 0.36), 0.121)
 	m.pipe(m.future, "cream", Vector3(-4.26, 13.364, 0), Vector3(-1.371, 13.364, 0), 0.193)
+
+
+## Tern Light. Two swept dayboards guide the boats under Tern Light. The port board has lost its outer slat.
+static func _tern_rocks(m: Mount) -> void:
+	m.box(m.fixed, "navy", Vector3(0, 11.673, 0.41), Vector3(1.788, 0.39, 0.492))
+	m.box(m.fixed, "steel", Vector3(0, 12.996, 0.44), Vector3(1.241, 0.282, 0.417))
+	m.pipe(m.fixed, "steel", Vector3(-0.26, 13, 0.53), Vector3(-3.83, 13.441, 0.76), 0.092, 6)
+	m.pipe(m.fixed, "navy", Vector3(-0.27, 11.621, 0.532), Vector3(-3.858, 13.435, 0.76), 0.143, 6)
+	m.pipe(m.fixed, "steel", Vector3(-1.378, 12.173, 0.68), Vector3(-1.378, 13.133, 0.68), 0.084)
+	m.box(m.fixed, "#b03c29", Vector3(-1.64, 12.614, 0.789), Vector3(1.809, 0.527, 0.131), Vector3(0, 0, -19))
+	m.box(m.fixed, "cream", Vector3(-1.855, 12.695, 0.859), Vector3(0.259, 0.55, 0.064), Vector3(0, 0, -19))
+	m.box(m.awake, "cream", Vector3(-3.144, 13.133, 0.842), Vector3(1.325, 0.386, 0.144), Vector3(0, 0, -19))
+	m.box(m.fixed, "#aa3022", Vector3(-3.727, 13.366, 0.767), Vector3(0.249, 0.542, 0.223), Vector3(0, 0, -19))
+	m.pipe(m.fixed, "navy", Vector3(-0.827, 11.803, 0.554), Vector3(-0.827, 11.803, 0.83), 0.203, 10)
+	m.pipe(m.awake, "lamp_warm", Vector3(-0.827, 11.803, 0.799), Vector3(-0.827, 11.803, 0.891), 0.117, 10)
+	m.pipe(m.future, "cream", Vector3(-0.49, 13.124, 0.53), Vector3(-3.769, 13.535, 0.776), 0.07, 6)
+	m.pipe(m.fixed, "steel", Vector3(0.26, 13, 0.53), Vector3(3.83, 13.441, 0.76), 0.092, 6)
+	m.pipe(m.fixed, "navy", Vector3(0.27, 11.621, 0.532), Vector3(3.858, 13.435, 0.76), 0.143, 6)
+	m.pipe(m.fixed, "steel", Vector3(1.378, 12.173, 0.68), Vector3(1.378, 13.133, 0.68), 0.084)
+	m.box(m.fixed, "#b03c29", Vector3(1.64, 12.614, 0.789), Vector3(1.809, 0.527, 0.131), Vector3(0, 0, 19))
+	m.box(m.fixed, "cream", Vector3(1.855, 12.695, 0.859), Vector3(0.259, 0.55, 0.064), Vector3(0, 0, 19))
+	m.box(m.fixed, "cream", Vector3(3.144, 13.133, 0.842), Vector3(1.325, 0.386, 0.144), Vector3(0, 0, 19))
+	m.box(m.fixed, "#aa3022", Vector3(3.727, 13.366, 0.767), Vector3(0.249, 0.542, 0.223), Vector3(0, 0, 19))
+	m.pipe(m.fixed, "navy", Vector3(0.827, 11.803, 0.554), Vector3(0.827, 11.803, 0.83), 0.203, 10)
+	m.pipe(m.awake, "lamp_warm", Vector3(0.827, 11.803, 0.799), Vector3(0.827, 11.803, 0.891), 0.117, 10)
+	m.pipe(m.future, "cream", Vector3(0.49, 13.124, 0.53), Vector3(3.769, 13.535, 0.776), 0.07, 6)
+	m.box(m.ruin, "#804229", Vector3(-2.634, 12.624, 0.86), Vector3(0.243, 0.95, 0.17), Vector3(0, 0, -18))
