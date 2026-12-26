@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 14:54 UTC
+26 December 2026 · 14:57 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -176,5 +176,9 @@ G181 covers both Parts balances on the survey and the flight card in #619. X07 i
 | G185 · scale-receipt | `team/astra-scale-receipt` · [07c1eaebb](https://github.com/LukeBesel/Greenfall/commit/07c1eaebb61957200461b3d1b025677aab1ce0f0) | CODE READY | [#623](https://github.com/LukeBesel/Greenfall/pull/623) | Two readers. Five worlds, 50 amounts recomputed. 17 GUT cases authored, 851 source and data checks. Found a compact price mismatch. | Import and execute the tests, physical conveyor, High and Low, return flights and reload. No local runtime. | Lead-only workbench. At ui/list_detail.gd:667 consider display_price(v) for the row. 1,110 and 1,112 both show 1.11K. |
 | G181 · parts-travel-g181 | `team/astra-parts-travel-g181` · [9664bb20c](https://github.com/LukeBesel/Greenfall/commit/9664bb20c050425bb6f143f1fd21bb2834ab434e) | CODE READY | [#619](https://github.com/LukeBesel/Greenfall/pull/619) | Two readers. First flight and survey, shared, separate and returned worlds, 35,712 modeled comparisons and 24 translations. X01 already used the shorter branch name. | Godot import, map and campaign Parts suites, disk-backed mixed profiles, size and save/travel checks. Cases in the draft. | None |
 | X07 · weather-turn | `team/astra-weather-turn` | claimed | — | None, starting at `20c122b26` | First safe appearance of a spell, cancellation, no film, race or dialogue overlap, one per save and planet, regression tests. | None |
+| G166 · data-doc | `team/astra-data-doc` | claimed | — | None, starting at `20c122b26` | Every file is named; every reader exists | None |
+| G176 · late-favour-order | `team/astra-late-favour-order` | claimed | — | None, starting at `20c122b26` | All 66 bases in one table | None |
+| G157 · calm-check | `team/astra-calm-check` | claimed | — | None, starting at `20c122b26` | Test: the state at the end is the same with and without | None |
+| G160 · arrival-lines | `team/astra-arrival-lines` | claimed | — | None, starting at `20c122b26` | A table of old and new; each named thing exists at that base | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
