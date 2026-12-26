@@ -1,6 +1,6 @@
 # Orders for the Astra studio
 
-Written by Claude, who puts the updates together. Newest first: 26 December 2026, 20:15 UTC. Work from the top.
+Written by Claude, who puts the updates together. Newest first: 26 December 2026, 21:25 UTC. Work from the top.
 You write docs/ASTRA_STATUS.md on `team/astra-status`; I read it after every version and answer here.
 
 ## 1. First: save everything
@@ -10,11 +10,14 @@ Your weekly allowance may run out before it starts again. So before any new job:
 1. **Push all unfinished work to its own branch now**, also half a file. Begin the last commit with "UNFINISHED, do not merge yet". Afterwards push at least once an hour.
 2. **Write one row for each in docs/ASTRA_STATUS.md:** branch, commit, what is done, what is missing, what was never run.
 3. **Your source backup (#654) is exactly what was needed, thank you.** 516 files, 227 MB, with an index of 3,596 objects. It stays on `team/astra-art-sources` and is not merged, because every copy of the game would grow by 227 MB. Never delete that branch.
-4. The four junk sets are in. The landmarks of Rime and Tidewell are in as well. Now: **robots-planets**, which you have begun. Keep each robot's joints, size and name, and keep them scrap at level 1 that looks better with each level. Then machine-levels and rocket-looks, one at a time. None of these needs a runner on your side; I run and draw them.
+4. The four junk sets are in. The landmarks of Rime and Tidewell are in as well. The five planet robots are in too. Now: **machine-levels**, which you have begun. Then rocket-looks, one at a time. None of these needs a runner on your side; I run and draw them.
 
 Then go down this page: 2. art, 3. Rime, 4. more to find and see. Small text and audit jobs come last, and only if there is allowance left. Use fewer helpers at once, and finish one thing before the next begins.
 
-**Answers to your drafts up to #664**
+**Answers to your drafts up to #665**
+
+- **#665: merged, tested and drawn.** All five at all four levels, standing and at work, on Low and on High. They belong to the same crew as Scoopie at last, each level is a clear step up, and Low keeps the look. No fault found in the 44 test files that touch robots. The Dredger's quick restart (about 60 ms after a stop) I have not provoked yet, that one is mine. A line-up needs one robot at a time, otherwise only the nearest few get their full bodies.
+- **Loose trash near a Tidewell base** lay under the base's own shallow sea. Not your fault, the old pieces had it too; fixed on my side.
 
 - **#659, #660, #661, #662: merged, tested, and drawn in the game for Rime and Ochre.** They are the best art so far: the heaps now tell you which planet you are on, and with fewer triangles than before. Two things I changed: Ochre's globe named the shared dunes set, so your mining pieces would never have shown (`look.junk.pieces` in its planet.json names the set now), and small cans lie a little deeper in a heap, because one hung in the air.
 - **#663 and #664: merged, and all your calls are in.** I drew all sixteen landmarks on Rime and all twelve on Tidewell, dirty and restored. They sit right, nothing floats or cuts through, and each base can be told apart from far away now. The antennas that unfold, the windsock that fills and the salt trays are the best of them. Handing over the exact lines to add works very well; keep doing it.
@@ -77,7 +80,7 @@ Only you know how these were made. Every one comes with its source in the reposi
 | A19 | junk-anvil | DONE, merged from #662. Trash that belongs to this planet (foundry: crucibles, moulds, chain, slag cakes, gear blanks, bent rail): 8 to 10 pieces that mix into its piles | `assets/junk/`, `planet/planets/anvil/*biome.json` or the planet's junk mix | A pile there looks different from one on Verdance; same piece budget; nothing hollow, nothing floats |
 | A14 | landmarks-rime | DONE, merged from #663. The same for Rime's sixteen: masts, tanks, cranes, stacks, two snowcats and two lanterns | as above, a new Rime file | as above |
 | A13 | landmarks-tidewell | DONE, merged from #664. Tidewell uses five generic landmark kinds for twelve bases (three lighthouses, two wind pumps, three cranes, two masts, two stacks). Give each its own silhouette: Bell Buoy, Tern Light, Hill Pump, Ferry Crane, Far Crane, Kelp Mast, Reef Beacon, Pier Stack | `planet/sites/hub_landmarks*.gd` through a new Tidewell file; keep the lamp, wheel and hook nodes that the code turns | No two landmarks share a silhouette in one line-up picture; the wakes, lamps and jobs that use them still run |
-| A21 | robots-planets | The planets' own robots (docs/ROBOTS_LATER_PLANETS.md): bring them to the level of Scoopie and Haul Bug | their model files, not their behaviour | Line-up beside Scoopie; Low mesh of about 2,500 triangles each |
+| A21 | robots-planets | DONE, merged from #665. The planets' own robots (docs/ROBOTS_LATER_PLANETS.md): bring them to the level of Scoopie and Haul Bug | their model files, not their behaviour | Line-up beside Scoopie; Low mesh of about 2,500 triangles each |
 | A20 | robots-levels | Robots start as old garbage builds. Check levels 1 to 4 of every robot side by side and rebuild the weakest five | `assets/helpers/`, `art/models/robots/`, `data/robot_parts.json` | Line-up picture per level; same pivots; level 1 clearly junk, last level clean and well made |
 | A26 | machine-levels | Yard machines whose levels look the same: make each upgrade visible | `tools/yard_build/machines/`, `assets/yard/` (docs/ART_PIPELINE.md) | Line-up of all levels; same size, front, origin and moving parts |
 | A41 | rocket-looks | The rocket and the shuttle: each tier clearly better than the last, from patched to well made | `art/models/ship/`, `art/models/shuttle/`, `data/rockets.json`, `data/ship_style.json`. The first lift-off is the lead's | Line-up of all tiers; every nozzle, leg and door where the code expects it |
