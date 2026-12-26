@@ -357,6 +357,9 @@ func _itself(on: bool) -> void:
 		return
 	if bot.has_node("Badge"):
 		(bot.get_node("Badge") as Node3D).visible = on
+	var life: Node = bot.get_node_or_null("Life")  # it would nod off, or ask Lumi for something else
+	if life != null:
+		life.set_process(on)
 	var own: BotCharacter = bot.get_node_or_null("Character") as BotCharacter
 	if own != null:
 		own.set_process(on)
@@ -854,7 +857,7 @@ func demo(p: Node) -> void:
 	p.say("it lies on the shore, within reach", rests.has(second) and TargetReach.for_world(fun.world, true).reach(shore) == "")
 	if p.pictures():
 		await p.pic("ashore", shore + shore.normalized() * 0.4, shore + (fun.pad(0) - shore).normalized() * 3.4 + shore.normalized() * 1.7)
-	if DevHooks.has("tw-fun-save"):
+	if p.saving():
 		p.save_and_quit()
 		return
 	await _demo_rest(p, second)

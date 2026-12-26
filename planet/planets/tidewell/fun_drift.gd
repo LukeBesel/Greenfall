@@ -236,7 +236,7 @@ func demo(p: Node) -> void:
 	mine()["next"] = 0.0
 	p.say("one comes when it is due", await p.until(func() -> bool: return now != null and not (mine().get("seen", []) as Array).is_empty(), 60.0))
 	p.say("booked %s, next in %.0f s" % [mine().get("seen"), float(mine()["next"]) - float(mine()["t"])], float(mine()["next"]) - float(mine()["t"]) >= 470.0)
-	if DevHooks.has("tw-fun-save"):
+	if p.saving():
 		p.save_and_quit()
 		return
 	p.say("the props can be looked at alone", Props.board().all(func(e: Array) -> bool: return e[0] is Node3D))
