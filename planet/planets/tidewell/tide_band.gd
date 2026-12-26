@@ -47,6 +47,7 @@ class Stage:
 
 
 var field_out: Node3D  # the pieces between the bases (outskirts_field.gd)
+var mail: Node3D  # the mail round, whose boat he may be aboard (mail_run.gd)
 var cfg: Dictionary = {}
 var player: Node3D
 var _purpose_: HubPurpose
@@ -475,8 +476,8 @@ func _set_up() -> void:
 	_chair.rotation.y = PI if _is_turned() else 0.0
 	_stage.add_child(_chair)
 	var use: Interactables = _use()
-	use.mark_build(use.register(_stand, STAND_M, _stand_prompt, _use_stand, _stage_clean), true, INF, func() -> bool: return not carried().is_empty())
-	use.register(_chair, CHAIR_M, _chair_prompt, _use_chair, func() -> bool: return _stage_clean() and not _turning)
+	use.mark_build(use.register(_stand, STAND_M, _stand_prompt, _use_stand, func() -> bool: return _stage_clean() and _on_foot()), true, INF, func() -> bool: return not carried().is_empty())
+	use.register(_chair, CHAIR_M, _chair_prompt, _use_chair, func() -> bool: return _stage_clean() and _on_foot() and not _turning)
 	var got: Array[int] = listed("got")
 	var spots: Array = peek()["spots"]
 	for k: int in spots.size():
@@ -601,6 +602,8 @@ func _sway(delta: float) -> void:
 		return
 	var still: bool = Settings.reduced_motion
 	for k: int in _seats.size():
+		if _bounce[k] <= 0.0:
+			continue  # it hangs still
 		_bounce[k] = move_toward(_bounce[k], 0.0, delta * 5.0)
 		var home: Transform3D = Props.hang(k)
 		var b: float = 0.0 if still else _bounce[k]
@@ -620,16 +623,37 @@ func _look_about() -> void:
 		state()["seen"] = true
 		EventBus.toast.emit(Words.seen(not _stage_clean()), "story")
 	if bool(player.call("is_playing")):
-		if away > float(cfg["leave_m"]):
+		if away > float(cfg["leave_m"]) or _is_held():
 			player.call("stop")
 			_rest = minf(float(cfg["rest_s"]), 10.0)
 	elif whole() and _rest <= 0.0 and away < float(cfg["hear_m"]) and _may_start():
-		_play(int(cfg["passes"]))
+		if bool(peek().get("paid", false)):
+			_play(int(cfg["passes"]))
+		else:
+			_finish()  # laid out again where there was room for fewer: the last one hung there already
 
 
-## The band does not start on its own over a voice or a song on Juno's radio.
+## A film, a race or the loading screen: the band is quiet and no page opens.
+func _is_held() -> bool:
+	return Loader.active or StoryScene.busy(get_parent()) or Races.running(get_parent())
+
+
+## The map, the rocket's list, a menu or a letter is open.
+func _is_covered() -> bool:
+	var world: Node = get_parent()
+	return world.has_method("any_screen_open") and bool(world.call("any_screen_open"))
+
+
+## The band does not start on its own over any of those, a voice or a song on Juno's radio.
 func _may_start() -> bool:
-	return not Audio.voice_busy() and Tunes.now_playing() == ""
+	return not _is_held() and not _is_covered() and not Audio.voice_busy() and Tunes.now_playing() == ""
+
+
+## Aboard the mail boat E is for the boat. Every race on Tidewell is sailed, so this keeps the band out
+## of them too.
+func _on_foot() -> bool:
+	var boat: Node3D = mail.get("boat") as Node3D if is_instance_valid(mail) else null
+	return boat == null or not bool(boat.get("aboard"))
 
 
 func _play(passes: int = 1) -> void:
@@ -647,7 +671,7 @@ func _is_turned() -> bool:
 # --- E ------------------------------------------------------------------------------------------------------
 
 func can_take(k: int) -> bool:
-	return _up and _finds.has(k) and not k in listed("got") and _field().is_clean(_hex_of(peek()["spots"][k]))
+	return _up and _on_foot() and _finds.has(k) and not k in listed("got") and _field().is_clean(_hex_of(peek()["spots"][k]))
 
 
 func take(k: int) -> void:
@@ -764,6 +788,9 @@ func _chair_turned() -> void:
 	if _chair == null or _chair != chair:
 		return
 	_turning = false
+	if _is_held():  # a race or a flight began: the letter waits for the next E
+		_seat_gull()
+		return
 	_read(Words.chair_after())
 	_land_gull()
 
