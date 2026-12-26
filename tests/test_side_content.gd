@@ -140,7 +140,7 @@ func test_rats_come_out_at_night_in_a_clean_town() -> void:
 func test_anvil_has_its_own_animals() -> void:
 	var tags: Array = FaunaRules.planet_regions("anvil", 0)
 	var ids: Array = FaunaRules.defs().filter(func(d: Dictionary) -> bool: return FaunaRules.in_region(d, tags)).map(func(d: Dictionary) -> String: return str(d["id"]))
-	assert_eq(ids, ["pigeon", "lizard"])
+	assert_eq(ids, ["pigeon", "lizard", "jackdaw", "lantern_moth", "works_bat", "slag_toad", "anvil_hare", "kestrel", "anvil_goat"])
 
 
 func test_the_ark_bridge_offers_no_new_world_yet() -> void:

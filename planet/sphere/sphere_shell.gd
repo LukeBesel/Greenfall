@@ -15,6 +15,8 @@ extends RefCounted
 ## across hexes: coastlines and the clean/polluted shift no longer step at the big-hex rims.
 
 const TEX_W: int = 512
+const UNDER_M: float = 1.5  # at the least so far below the ground where it changes fast (_sink)
+const RIVER: float = 0.999  # a big hex with less water than this holds a river or a shore
 const GREEN_W: Array[float] = [0.0, 0.0, 0.45, 0.75, 1.0, 0.0]
 
 var level: int = 5
@@ -86,8 +88,8 @@ func finish() -> void:
 	cells.green_changed.connect(_on_cell_changed)  # [v6life]
 
 
-## Fine cell -> nearest coarse centre. Icosphere subdivision keeps vertex ids, so fine cell i
-## for i < coarse count IS coarse cell i; the rest walk from a neighbour's owner.
+## Fine cell -> nearest coarse centre. Where the fine grid was made by halving the coarse one again and
+## again (Verdance), fine cell i for i < coarse count IS coarse cell i; the rest walk from a neighbour's owner.
 func _map_cells() -> void:
 	var nf: int = fine.cell_count()
 	var nc: int = coarse.cell_count()
@@ -108,7 +110,7 @@ func _map_cells() -> void:
 
 ## The map follows both grids' cell ids: bump with SphereGrid.CACHE_VERSION / FREQ_CACHE_VERSION.
 ## Older files (5 entries, no version) are rebuilt once.
-const MAP_VERSION: int = SphereGrid.CACHE_VERSION * 100 + SphereGrid.FREQ_CACHE_VERSION
+const MAP_VERSION: int = (SphereGrid.CACHE_VERSION * 100 + SphereGrid.FREQ_CACHE_VERSION) * 10 + 1  # the last digit: this map's own changes
 
 
 func _load_map(path: String, nf: int, nc: int) -> bool:
@@ -133,7 +135,7 @@ func _map_cells_walk(nf: int, nc: int) -> void:
 	var hint: int = 0
 	for i: int in nf:
 		var o: int
-		if i < nc:
+		if i < nc and fine.centers[i].dot(coarse.centers[i]) > 1.0 - 1e-6:
 			o = i
 		else:
 			o = coarse.walk(fine.centers[i], hint)
@@ -289,6 +291,7 @@ func build_arrays() -> Array:
 			nrm_c[c] += fn
 			nrm_t[t1] += fn
 			nrm_t[t2] += fn
+	_sink(hc, ht)
 	var v := PackedVector3Array()
 	var nr := PackedVector3Array()
 	var uv := PackedVector2Array()
@@ -329,6 +332,56 @@ func build_arrays() -> Array:
 	stats["mesh_ms"] = Time.get_ticks_msec() - t0
 	stats["tris"] = idx.size() / 3
 	return arr
+
+
+## Where the ground changes within a few fine hexes the big ones step over it, and the shell could stand higher
+## than the ground and lie on the water as a pale sheet: round a base, whose flat ground meets the hills there,
+## and at rivers in narrow valleys. There it is let down until it is UNDER_M below the ground (hc, ht: heights
+## of the centres and the corners, before `drop`).
+func _sink(hc: PackedFloat32Array, ht: PackedFloat32Array) -> void:
+	var t0: int = Time.get_ticks_msec()
+	var out: float = acos(clampf(coarse.centers[0].dot(coarse.centers[coarse.nbr[0]]), -1.0, 1.0)) * terrain.R * 1.3  # one big hex
+	for s: Dictionary in terrain.sites:
+		for i: int in fine.cells_within(s["dir"], float(s["flat"]) + float(s["blend"]) + out):
+			_sink_at(i, hc, ht)
+	var st: PackedByteArray = cells.state
+	for c: int in _water.size():
+		if _water[c] > 0.0 and _water[c] < RIVER:
+			for k: int in range(_start[c], _start[c + 1]):
+				if st[_members[k]] == 5:
+					_sink_at(_members[k], hc, ht)
+	stats["sink_ms"] = Time.get_ticks_msec() - t0
+
+
+func _sink_at(i: int, hc: PackedFloat32Array, ht: PackedFloat32Array) -> void:
+	var d: Vector3 = fine.centers[i]
+	var fan: PackedInt32Array = _fan_at(d, _owner[i])
+	if fan.is_empty():
+		return
+	var a: Vector3 = coarse.centers[fan[0]] * (terrain.R + hc[fan[0]])
+	var b: Vector3 = coarse.tri_center[fan[1]] * (terrain.R + ht[fan[1]])
+	var c: Vector3 = coarse.tri_center[fan[2]] * (terrain.R + ht[fan[2]])
+	var n: Vector3 = (b - a).cross(c - a)
+	var bed: float = terrain.height(d) - (terrain.water_drop if cells.state[i] == 5 else 0.0)
+	var over: float = a.dot(n) / d.dot(n) - terrain.R - drop + UNDER_M - bed
+	if over > 0.0:
+		hc[fan[0]] -= over
+		ht[fan[1]] -= over
+		ht[fan[2]] -= over
+
+
+## The triangle of big hex c that lies over direction d: [c, corner, corner], empty when none does.
+func _fan_at(d: Vector3, c: int) -> PackedInt32Array:
+	var k: int = coarse.nbr_count[c]
+	var a: Vector3 = coarse.centers[c]
+	for j: int in k:
+		var t1: int = coarse.cell_tri[c * SphereGrid.MAX_N + j]
+		var t2: int = coarse.cell_tri[c * SphereGrid.MAX_N + (j + 1) % k]
+		var side_1: float = d.dot(a.cross(coarse.tri_center[t1]))
+		var side_2: float = d.dot(coarse.tri_center[t2].cross(a))
+		if side_1 >= -1e-7 and side_2 >= -1e-7 and d.dot(coarse.tri_center[t1] + coarse.tri_center[t2]) > 0.0:
+			return PackedInt32Array([c, t1, t2])
+	return PackedInt32Array()
 
 
 func make_material(ground: ShaderMaterial) -> ShaderMaterial:

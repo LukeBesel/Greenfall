@@ -244,6 +244,25 @@ func test_a_wrong_flag_costs_nothing_and_the_right_one_leads_on() -> void:
 	assert_not_null(tracks._shelter)
 
 
+## In the film the blocks are taken out of its door. Her note can be read again from then on, not only after a load.
+func test_the_opened_shelter_has_its_door_and_her_note() -> void:
+	_open()
+	_to_field(Plan.fields().size())
+	var y: Dictionary = tracks._yards[Tracks.END]
+	var door: Vector3 = y["field"].from_plan(Plan.v2(y["plan"]["at"]) + Vector2(0.0, 3.2))
+	var block := func() -> int:
+		return (y["field"] as Node).find_children("*", "CollisionShape3D", true, false).filter(func(s: CollisionShape3D) -> bool:
+			return s.shape is BoxShape3D and (s.shape as BoxShape3D).size.is_equal_approx(Vector3(1.3, 1.2, 0.3))).size()
+	assert_string_contains(world.interactables.prompt(door), tr("look inside"))
+	assert_eq(block.call(), 1, "closed: something solid in the door")
+	tracks._open_shelter()
+	GameState.stats["rime_tracks_shelter"] = 1
+	await wait_process_frames(2)
+	assert_string_contains(world.interactables.prompt(door), tr("read her note"))
+	assert_eq(block.call(), 0, "open: he can walk in")
+	assert_true(tracks._case.is_visible_in_tree(), "the case stands in it")
+
+
 func test_loose_snow_blows_aside_and_stays_away_after_a_load() -> void:
 	_open()
 	_to_field(1)

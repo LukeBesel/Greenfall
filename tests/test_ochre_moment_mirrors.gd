@@ -129,6 +129,21 @@ func test_the_second_and_third_row_need_every_mirror() -> void:
 				assert_eq(Mirrors.solved(k, o), turn == int(then[i]), "row %d, mirror %d at %d" % [k, i, turn])
 
 
+## The garden's pump lamp and the glass wheel's colours on the sand shone before any beam had come there.
+func test_nothing_shines_before_its_beam_comes() -> void:
+	m.build()
+	assert_false(m._colours.visible, "no light through the coloured glass yet")
+	for key: String in m._lamps:
+		assert_false((m._lamps[key] as OmniLight3D).visible, "lamp %s" % key)
+	m.clear()
+	m.finish_all()
+	m.build()
+	assert_true(m._colours.visible, "all rows are lit")
+	for key: String in m._lamps:
+		assert_true((m._lamps[key] as OmniLight3D).visible, "lamp %s" % key)
+	m.clear()
+
+
 func test_the_tyre_and_the_sand_end_the_beam() -> void:
 	var rays: Array = Mirrors.trace(1, _start(1))["rays"]  # it starts straight at the boiler, the tyre between
 	assert_eq(rays[-1][2], "stop")

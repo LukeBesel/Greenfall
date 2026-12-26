@@ -271,6 +271,8 @@ func _process(delta: float) -> void:
 		return
 	if _quiet_step() and not DevHooks.has("event-every"):  # [v8seed] no event over a teaching step (the first seed)
 		return
+	if Surprises.holds(world):  # one small surprise at a time (systems/marks/surprises.gd)
+		return
 	var st: Dictionary = persist_state()
 	st["next_in"] = float(st.get("next_in", 0.0)) - delta
 	if float(st["next_in"]) <= 0.0:

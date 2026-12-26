@@ -289,6 +289,8 @@ func _do(d: Dictionary, fleet: FakeFleet) -> void:
 				if key == "hexes_cleaned":
 					for c: int in int(target):
 						(GameState.orbit["hexes_paid"] as Dictionary)[str(c)] = true
+		"flag":
+			GameState.flags[key] = true
 		"tower":
 			GameState.flags["signal_tower"] = int(target)
 		"upgrade":
