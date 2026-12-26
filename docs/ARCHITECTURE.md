@@ -29,20 +29,20 @@ Script counts include subfolders.
 | `autoload/` | 9 | most of the singletons (section 2) |
 | `scenes/` | 13 | `boot.gd`, `slice.gd` and `slice_orbit.gd` are the game; the rest are preview and lineup scenes |
 | `core/` | 19 | rules and data with no nodes: `BigNum`, `Currencies`, `Pace`, `PlanetCfg`, `GeoSphere`, `OrbitSave`, `OrbitMigrate`, `SphereWork` |
-| `planet/` | 530 | the world: `planet/sphere/` (grid, terrain, movement), `planet/orbit/` (the globe the game uses), `planet/sites/` (bases and towns), `planet/bellford/` (start city river and bridge), `planet/planets/` (each later planet's look, prefabs, jobs and story chapters); sky, junk looks and batching at the top level |
+| `planet/` | 558 | the world: `planet/sphere/` (grid, terrain, movement), `planet/orbit/` (the globe the game uses), `planet/sites/` (bases and towns), `planet/bellford/` (start city river and bridge), `planet/planets/` (each later planet's look, prefabs, jobs and story chapters); sky, junk looks and batching at the top level |
 | `player/` | 21 | `Patch` (Lumi), `PatchModel`, input sources, `HoverSled`, idle and photo poses, designs |
 | `robots/` | 46 | `robots/sphere/` (the crew that plays), `robots/kinds/` (planet robots), `robots/fabricator/`; robot models and the `Fleet` base class at the top level |
 | `automation/` | 18 | `Hub` (base levels), `Depot`, `Stations`, `JunkCube` (bales), `Outposts`, `Telescope`, ship and landing pad |
 | `plants/` | 17 | `AutoGrow`, `CellVerdure`, `HexLevels`, `Garden`, town greenery |
 | `fauna/` | 27 | animals, their sounds and the rules for who lives where |
 | `story/` | 98 | `Wren`, `Intro`, `Objectives`, `Goals`, `Interactables`, eggs, shards, treasures, endings |
-| `systems/` | 129 | `Research`, `WorldEvents`, `Contracts`, `Homeward` (campaign), `CradleMode` (worlds and profile), loading and quality helpers; `systems/camp/` (start yard), `systems/glim/` (Juno), `systems/extras/` (radio, nursery, album) |
+| `systems/` | 132 | `Research`, `WorldEvents`, `Contracts`, `Homeward` (campaign), `CradleMode` (worlds and profile), loading and quality helpers; `systems/camp/` (start yard), `systems/glim/` (Juno), `systems/extras/` (radio, nursery, album) |
 | `ui/` | 149 | HUD, workbench tabs, map, menus, loading screen, `UITheme` |
 | `audio/` | 24 | music director, synths, ambience, crew sounds |
 | `art/` | 26 | `AssetLib` (model loading), `Mats`, `ProcMesh`, `MeshBatch`, effects, the building kit in `art/kit/`; also models and shaders |
 | `steam/` | 7 | Steam wrapper, cloud sync, demo limits |
-| `tools/` | 286 | autoplay bot, scripted walks, audits, shots ([TOOLS.md](TOOLS.md)) |
-| `tests/` | 767 | GUT unit tests, plus old saves in `tests/fixtures/` |
+| `tools/` | 288 | autoplay bot, scripted walks, audits, shots ([TOOLS.md](TOOLS.md)) |
+| `tests/` | 788 | GUT unit tests, plus old saves in `tests/fixtures/` |
 
 `assets/` holds newer art (see AGENTS.md for who edits it), `data/` the JSON, `locale/` the translations.
 

@@ -573,7 +573,7 @@ Chapter 11 starts at a goal.
 | 10 | `ochre_side_bells` | Hang six glass bells | 6 of its parts done | At Slag Dunes. Scoop coloured sand, blow a bell and hang it. | 70 million Glass, 200 Parts |
 | 11 | `ochre_pct_45` | Clean 45% of Ochre | 45% of base areas clean | The spring has reached the second terrace. Keep the hexes round it clean. | 40 million Glass, 200 Parts |
 | 12 | `ochre_side_photos` | Find where Sam took his pictures | 6 of its parts done | His tin box is at Truck Stop OH-7, next to the diner. | 80 million Glass, 200 Parts |
-| 13 | `ochre_cd_1` | Find a CD on Ochre | 1 CD found | The miners left their music too. CDs hide under trash near the bases. | 40,000 Glass |
+| 13 | `ochre_cd_1` | Find a CD on Ochre | 1 CD found | The miners left their music too. CDs hide under trash near the bases. | 40,000,000 Glass |
 | 14 | `ochre_pct_50` | Clean 50% of Ochre | 50% of base areas clean | Half the pit. WREN has kept a truck log to read you at the halfway mark. | 60 million Glass, 300 Parts |
 | 15 | `ochre_pct_55` | Clean 55% of Ochre | 55% of base areas clean | More green than dust now. The lizards are out on the warm stones. | 50 million Glass, 200 Parts |
 | 16 | `ochre_pct_60` | Clean 60% of Ochre | 60% of base areas clean | The mirrors run clean all day. The rocket's cells are nearly full. | 50 million Glass, 200 Parts |
@@ -591,6 +591,23 @@ the depot before the first flight, the tally at the Fallen Wheel and the goggles
 after each wakes (`data/treasures.json`; `max_m` keeps them near the yard). A find step points at the find,
 or at the rocket while Lumi is at another base. The CD stays a
 goal: hidden CDs only show once Lumi owns Verdance's first one.
+
+Thirteen more things lie at the bases, left by other people (`data/planets/ochre/treasures.json`); no step asks for
+them. Five came first, at sites 3 to 7, then one more to every base, each looked for first in the corner it belongs to:
+
+| Base | Thing | Whose |
+|---|---|---|
+| Old Haul Depot | True Weight | the weighbridge clerk's |
+| The Fallen Wheel | Digger Driver's Cushion | the wheel's driver's |
+| Spring Terraces | Patched Watering Can | the dome's gardener's |
+| Bench Cut | Shell from the Pit Wall | a drill hand's |
+| Mirror Field | Sundial for Two Suns | the mirror fitter's |
+| Truck Stop OH-7 | Lizard's First Dish | a tanker driver's |
+| Slag Dunes | Marbles from the Pour | a ladle hand's |
+| Sun-Glass Flats | Boat for a Glass Sea | a glass cutter's |
+
+`tests/test_ochre_treasures.gd` lays them on the real planet and walks to each. If a side moment, a sign or a camp takes
+new ground near a base, run it.
 
 ### Not in the chain yet (needs shared code)
 

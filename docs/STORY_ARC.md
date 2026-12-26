@@ -139,20 +139,26 @@ began. Free play resumes after the credits. Quitting during the film leaves it t
 
 ## Visions on old TVs, planets 2 to 5
 
-One old TV at each of three bases shows that same place as it once was, for about 20 seconds. Nothing
+Old TVs at some bases (five on a planet, three on Rime) show that same place as it once was, for about 20 seconds. Nothing
 asks for them and nothing waits on them. Verdance's five are in docs/STORY_VERDANCE.md.
 
 | Planet | Base | Vision | What it says |
 |---|---|---|---|
 | Ochre | Spring Terraces | The river: a herd drinks at sunrise | The desert was a savanna |
+| Ochre | Slag Dunes | The first roads: great snails cross the dry river bed, flowers come up on their wet trails | Life went on after the river, and it was not people |
 | Ochre | Bench Cut | First shift: lamps wind down the pit before dawn | The miners were proud, not villains |
+| Ochre | Mirror Field | Tea by sunlight: B shift hands the first sunbeam from mirror to mirror to the tea boiler | They were kind to each other; Sam's sun line, before it fell apart |
 | Ochre | Truck Stop OH-7 | The last convoy leaves, OH-7 keeps its lights on, a small trail leads under the bumper | Who stayed behind (the lizard himself is never shown) |
 | Tidewell | Coral Reach | The reef awake: it lights itself at night | What lives under the plastic |
+| Tidewell | The Ore Barge | The small turtles walk down to the sea; the moon turns the last one round | Whose beach the sandbar was |
+| Tidewell | Bell Moorings | The bell in the fog: a small boat stops, listens, and follows it home with all the others | Why the bell matters |
 | Tidewell | Old Ferry Dock | The evening ferry comes home | People lived gently with the sea |
 | Tidewell | North Quay | The gardeners plant mangroves, their boat waiting | They left something growing for whoever comes |
 | Rime | The Borehole | The warm heart: life in the sea under the ice | What the drill was aimed at |
 | Rime | Lantern Lake | The lake that never froze | The moon was warm underneath |
 | Rime | Thaw Springs | The first snow | It looked like a gift; it was the heat leaving |
 | Anvil | Stillwater Towers | The red meadows | Before the first foundry |
+| Anvil | Twin Flues | The first bridge: small shelled builders close the gap between two towers, grain by grain | We were not the first to build here |
+| Anvil | Cinder Gate | Hands in the sand: the whole town in the mould before the last pour | The people of Anvil are in the hulls of the ships |
 | Anvil | Lantern Court | The night of lanterns | One night the furnaces were banked |
 | Anvil | Tallstack | The last light on | Somebody in the basement was never told |

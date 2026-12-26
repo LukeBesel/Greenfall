@@ -19,7 +19,7 @@ Nobody has timed a first-time player yet: every time below is a test player's, a
 
 ## Rime from its landing, 25 December 2026
 
-A test player from an earned landing with 12,700 Ice. Bases and trips already take turns: the walk after the old tracks after base 4, the light between 7 and 8, the skating lake after 9, the hall after 10. Prices were 6 to 90% of the wallet up to base 10. Only base 11 is small change: 400,000 of 49 million Ice, 1%, because the crew earns through the 25 minutes of the hall. Left as it is: `tests/test_rime_pace.gd` holds all prices to one curve, and a dearer base 11 would need a run of its own first.
+A test player from an earned landing with 12,700 Ice. Bases and trips already take turns: the walk after the old tracks after base 4, the light between 7 and 8, the skating lake after 9, the hall after 10. Prices were 6 to 90% of the wallet up to base 10. Only base 11 is small change: 400,000 of 49 million Ice, 1%, because the crew earns through the 25 minutes of the hall. The price is left as it is. What the Ice is for comes right after: the old crew's Ice Run for 15 million, and a ride down it (`planet/planets/rime/tales/wish.gd`). Before, the last 11 minutes had only "Clean 10%" on the card. Bases 6 to 9 also got an order of their own (`data/planets/rime/planet.json`). `tests/test_rime_pace.gd` holds all prices to one curve, and a dearer base 11 would need a run of its own first.
 
 | Base | Reached at minute | In the wallet | Price |
 |---|---:|---:|---:|
@@ -29,6 +29,8 @@ A test player from an earned landing with 12,700 Ice. Bases and trips already ta
 | 9 | 101 | 143,000 | 120,000 |
 | 10 | 115 | 26,000, enough by minute 117 | 220,000 |
 | 11 | 142 | 49 million | 400,000 |
+
+With the new last chapter a second play from the same landing reached base 11 at minute 159, had it awake at 168 and Anvil open at 183. It bought a Skimmer upgrade for 39 million just before the Ice Run and then saved for it from minute 169 to 180, most of that at the first price of 30 million.
 
 ## Tidewell from base 6 to base 12, 25 December 2026
 

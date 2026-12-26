@@ -43,6 +43,7 @@ var _hop_n: int = 0
 var _in_air: bool = false
 var _flying: bool = false
 var _aside: bool = false  # the moment on screen came by at_once()
+var _by: Node  # the surprise whose own line is on (line_of): it doesn't stop itself
 
 
 static func cfg() -> Dictionary:
@@ -202,7 +203,7 @@ func play_free() -> bool:
 
 ## The same without the chat settings: a small thing may happen in the street (StreetWakes).
 func scene_free() -> bool:
-	return hands_free()
+	return hands_free() and not Surprises.holds(world)
 
 
 ## The same, whether or not the player wants to read small talk (story/odd_finds.gd).
@@ -229,7 +230,7 @@ func hands_free() -> bool:
 	var juno := GlimDirector.of(world)
 	if juno and (juno._moment or (juno.panel and juno.panel.is_open)):
 		return false
-	return not Subtitles.scene_up()
+	return not Subtitles.scene_up() and not Surprises.holds(world, _by if is_instance_valid(_by) else null)
 
 
 func _process(delta: float) -> void:
@@ -345,6 +346,20 @@ func aside(m: Dictionary) -> bool:
 	return true
 
 
+## A line of a surprise's own while it is on (systems/marks/surprises.gd): {id, beats}. No small talk either:
+## nothing is ticked off, the next chat only waits a little. False: not now, or nobody there to say it.
+func line_of(by: Node, m: Dictionary) -> bool:
+	var bar := Subtitles.current
+	if not playing.is_empty() or not is_instance_valid(bar) or bar.needs_bar():
+		return false
+	_by = by
+	if not play_free():
+		_by = null
+		return false
+	play(m.merged({"guest": true}))
+	return not playing.is_empty()
+
+
 func _next_beat() -> void:
 	beat += 1
 	_shown = 0.0
@@ -389,6 +404,7 @@ func _play(delta: float) -> void:
 ## Ends the chat. Cut off before the punchline it may come back later, once.
 func stop() -> void:
 	Subtitles.chat_up = false
+	_by = null
 	if is_instance_valid(bubble):
 		bubble.hide_line()
 	if playing.is_empty():

@@ -23,6 +23,11 @@
 render_mode blend_mix, depth_draw_always, cull_back, diffuse_lambert, specular_disabled;
 
 instance uniform float clarity = 0.0;
+// [soft-edges] The clarity at the 12 vertices round the hex (SphereWater._rim_of): the mean of the
+// water that meets there. COLOR.a says which one a vertex takes.
+instance uniform vec4 rim_a = vec4(0.0);
+instance uniform vec4 rim_b = vec4(0.0);
+instance uniform vec4 rim_c = vec4(0.0);
 instance uniform float sea = 0.0;  // [water] 0 lake .. 1 ocean (SphereWater._sea_of)
 uniform vec3 sky_zen : source_color = vec3(0.18, 0.38, 0.75);
 uniform vec3 sky_hor : source_color = vec3(0.62, 0.66, 0.66);
@@ -58,8 +63,15 @@ const vec3 SCUM = vec3(0.14, 0.15, 0.14);  // a pale, greyed film
 const float SHORE_B_M = 32.0;  // COLOR.b = metres to land / this (SphereWater.SHORE_B_M)
 
 varying vec3 wpos;
+varying vec2 rim;  // x: 0 in the middle of the hex .. 1 on its rim, y: x times the clarity at the rim there
 
 void vertex() {
+	int at = int(round(COLOR.a * 16.0)) - 1;
+	rim = vec2(0.0);
+	if (at >= 0 && at < 12) {
+		vec4 four = at < 4 ? rim_a : (at < 8 ? rim_b : rim_c);
+		rim = vec2(1.0, four[at % 4]);
+	}
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
@@ -98,7 +110,9 @@ vec3 wave_grad(vec3 p, float t, float calm, float fine, float s, float pixel_m, 
 	const float WS[7] = float[](0.05, 0.05, 0.045, 0.04, 0.035, 0.028, 0.02);
 	vec3 g = vec3(0.0);
 	lost = 0.0;
-	float slow = mix(1.0, 0.45, calm);
+	// [soft-edges] One pace for all water. It hung on the clarity, so two hexes never met wave to wave,
+	// and wherever the clarity changes the waves raced (the pace is multiplied by the whole TIME).
+	const float slow = 0.8;  // sphere_ground.gdshader's far water keeps the same
 	for (int i = 0; i < 4; i++) {
 		float ph = dot(p, WD[i]) * WK[i] - t * WSP[i] * slow * WK[i] + float(i) * 1.7;
 		float a = WS[i] * mix(1.0, i < 3 ? 0.86 : 0.55, calm);  // polluted water: the small ripples die
@@ -175,7 +189,8 @@ vec4 bank_mirror(vec3 origin, vec3 dir, mat4 proj, mat4 invproj) {
 #endif
 
 void fragment() {
-	float c = clamp(clarity, 0.0, 1.0);
+	// The hex's own clarity in its middle, easing into its neighbours' toward the rim.
+	float c = clamp(mix(clarity, rim.y / max(rim.x, 0.001), smoothstep(0.3, 1.0, rim.x)), 0.0, 1.0);
 	float s = clamp(sea, 0.0, 1.0);
 	float shore = COLOR.r;
 	float deep = COLOR.g;

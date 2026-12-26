@@ -1,0 +1,290 @@
+{
+ "A ticket puncher, Old Ferry Dock": {
+  "de": "Ein Schaffner, Alter Fähranleger",
+  "es": "Un revisor, Viejo Embarcadero",
+  "fr": "Un contrôleur, Ancien Embarcadère",
+  "ja": "古い渡し場の切符係",
+  "pt_BR": "Um bilheteiro, Antigo Cais da Balsa",
+  "zh_CN": "检票员，旧渡口"
+ },
+ "A kelp cutter, Kelp Shallows": {
+  "de": "Ein Tangschneider, Tanguntiefe",
+  "es": "Un cortador de algas, Bajíos de Algas",
+  "fr": "Un coupeur d'algues, Hauts-fonds aux Algues",
+  "ja": "海藻の浅瀬の海藻刈り",
+  "pt_BR": "Um cortador de algas, Águas Rasas das Algas",
+  "zh_CN": "割海带的人，海带浅滩"
+ },
+ "Line one, the Sunk Pier cannery": {
+  "de": "Band eins, Fabrik am Versunkenen Steg",
+  "es": "Línea uno, conservera del Muelle Hundido",
+  "fr": "Ligne un, conserverie de la Jetée Engloutie",
+  "ja": "沈んだ桟橋の缶詰工場、1番ライン",
+  "pt_BR": "Linha um, fábrica de conservas do Píer Submerso",
+  "zh_CN": "一号线，沉没的栈桥罐头厂"
+ },
+ "The cook, Far Rig": {
+  "de": "Der Koch, Ferne Plattform",
+  "es": "El cocinero, Plataforma Lejana",
+  "fr": "Le cuisinier, Plateforme du Large",
+  "ja": "沖のリグのコック",
+  "pt_BR": "O cozinheiro, Plataforma Distante",
+  "zh_CN": "厨师，远海平台"
+ },
+ "Reef Slate": {
+  "de": "Rifftafel",
+  "es": "Pizarra del arrecife",
+  "fr": "Ardoise du récif",
+  "ja": "サンゴの記録板",
+  "pt_BR": "Prancheta do recife",
+  "zh_CN": "珊瑚记录板"
+ },
+ "Spring count: white, white, white, one pink. I went back down to make sure. Still pink.": {
+  "de": "Frühjahrszählung: weiß, weiß, weiß, eine rosa. Ich bin noch mal runter, um sicherzugehen. Immer noch rosa.",
+  "es": "Recuento de primavera: blanco, blanco, blanco, uno rosa. Volví a bajar para asegurarme. Sigue rosa.",
+  "fr": "Comptage de printemps : blanc, blanc, blanc, un rose. J'ai replongé pour en avoir le cœur net. Toujours rose.",
+  "ja": "春の記録。白、白、白、ピンクがひとつ。念のため、もう一度もぐった。やっぱりピンク。",
+  "pt_BR": "Contagem da primavera: branco, branco, branco, um rosa. Desci de novo para ter certeza. Continua rosa.",
+  "zh_CN": "春天的记录：白、白、白，一株粉的。我又潜下去确认了一次。还是粉的。"
+ },
+ "Under the trash by the water at Coral Reach.": {
+  "de": "Unter dem Müll direkt am Wasser, an der Korallenbucht.",
+  "es": "Bajo la basura, junto al agua, en el Canal de Coral.",
+  "fr": "Sous les déchets, au bord de l'eau, à la Passe du Corail.",
+  "ja": "サンゴの瀬の水ぎわ、ゴミの下。",
+  "pt_BR": "Debaixo do lixo, perto da água, no Canal dos Corais.",
+  "zh_CN": "在珊瑚水道的水边，垃圾下面。"
+ },
+ "One pink coral, counted twice. I would have gone back to look, too.": {
+  "de": "Eine rosa Koralle, zweimal gezählt. Ich wäre auch noch mal nachsehen gegangen.",
+  "es": "Un coral rosa, contado dos veces. Yo también habría vuelto a mirar.",
+  "fr": "Un corail rose, compté deux fois. Moi aussi, je serais retourné voir.",
+  "ja": "ピンクのサンゴがひとつ、数えたのは2回。ぼくでも、もう一度見に行くな。",
+  "pt_BR": "Um coral rosa, contado duas vezes. Eu também teria voltado para olhar.",
+  "zh_CN": "一株粉珊瑚，数了两遍。换成我，也会再去看一眼。"
+ },
+ "Knot Board": {
+  "de": "Knotenbrett",
+  "es": "Tablero de nudos",
+  "fr": "Tableau de nœuds",
+  "ja": "結び目の板",
+  "pt_BR": "Quadro de nós",
+  "zh_CN": "绳结板"
+ },
+ "Bowline, reef knot, cleat hitch. The last one is my own. Nobody can undo it, and that includes me.": {
+  "de": "Palstek, Kreuzknoten, Kopfschlag. Der letzte ist von mir. Den bekommt niemand auf, ich auch nicht.",
+  "es": "As de guía, nudo llano, vuelta de cornamusa. El último es mío. Nadie sabe deshacerlo, y yo tampoco.",
+  "fr": "Nœud de chaise, nœud plat, nœud de taquet. Le dernier est de moi. Personne n'arrive à le défaire, et moi non plus.",
+  "ja": "もやい結び、本結び、クリート結び。最後のは自分で作った。だれにもほどけない。わたしにも。",
+  "pt_BR": "Lais de guia, nó direito, volta de cunho. O último é meu. Ninguém consegue desfazer, nem eu.",
+  "zh_CN": "单套结、平结、羊角结。最后一个是我自己编的。谁也解不开，我也不行。"
+ },
+ "Under the trash by the water at Bell Moorings.": {
+  "de": "Unter dem Müll direkt am Wasser, an der Glockenreede.",
+  "es": "Bajo la basura, junto al agua, en los Amarres de la Campana.",
+  "fr": "Sous les déchets, au bord de l'eau, aux Mouillages de la Cloche.",
+  "ja": "鐘の係留地の水ぎわ、ゴミの下。",
+  "pt_BR": "Debaixo do lixo, perto da água, no Ancoradouro do Sino.",
+  "zh_CN": "在钟声锚地的水边，垃圾下面。"
+ },
+ "I can't undo the last one either, Lumi. It is a very good knot.": {
+  "de": "Den letzten bekomme ich auch nicht auf, Lumi. Ein sehr guter Knoten.",
+  "es": "Yo tampoco puedo deshacer el último, Lumi. Es un nudo muy bueno.",
+  "fr": "Moi non plus, je n'arrive pas à défaire le dernier, Lumi. C'est un très bon nœud.",
+  "ja": "最後のはぼくにもほどけないよ、Lumi。とてもいい結び目だね。",
+  "pt_BR": "Eu também não consigo desfazer o último, Lumi. É um nó muito bom.",
+  "zh_CN": "最后那个我也解不开，Lumi。这个结打得真好。"
+ },
+ "Cardboard Spyglass": {
+  "de": "Fernrohr aus Pappe",
+  "es": "Catalejo de cartón",
+  "fr": "Longue-vue en carton",
+  "ja": "紙の望遠鏡",
+  "pt_BR": "Luneta de papelão",
+  "zh_CN": "纸板望远镜"
+ },
+ "It only shows a small round bit of sea. Grandad says that's plenty to start with.": {
+  "de": "Man sieht nur ein kleines rundes Stück Meer. Opa sagt, für den Anfang ist das viel.",
+  "es": "Solo enseña un trocito redondo de mar. El abuelo dice que para empezar es de sobra.",
+  "fr": "On n'y voit qu'un petit rond de mer. Papi dit que c'est bien assez pour commencer.",
+  "ja": "見えるのは、小さくて丸い海だけ。はじめはそれで十分だって、おじいちゃんが言ってる。",
+  "pt_BR": "Só mostra um pedacinho redondo de mar. O vovô diz que já é bastante para começar.",
+  "zh_CN": "只能看到小小一圆块海。爷爷说，刚开始这就够多了。"
+ },
+ "Under the trash on higher ground at Pim's Hill.": {
+  "de": "Unter dem Müll weiter oben, auf Pims Hügel.",
+  "es": "Bajo la basura, en lo alto de la Colina de Pim.",
+  "fr": "Sous les déchets, sur les hauteurs de la Colline de Pim.",
+  "ja": "Pimの丘の高いところ、ゴミの下。",
+  "pt_BR": "Debaixo do lixo, na parte alta da Colina de Pim.",
+  "zh_CN": "在皮姆的小山的高处，垃圾下面。"
+ },
+ "Grandad is right, Lumi. We started with a small round bit, too.": {
+  "de": "Opa hat recht, Lumi. Wir haben auch mit einem kleinen runden Stück angefangen.",
+  "es": "El abuelo tiene razón, Lumi. Nosotros también empezamos con un trocito redondo.",
+  "fr": "Papi a raison, Lumi. Nous aussi, on a commencé par un petit rond.",
+  "ja": "おじいちゃんの言うとおりだよ、Lumi。ぼくたちも、小さくて丸いところから始めた。",
+  "pt_BR": "O vovô tem razão, Lumi. Nós também começamos com um pedacinho redondo.",
+  "zh_CN": "爷爷说得对，Lumi。我们一开始也只有小小一圆块。"
+ },
+ "Ticket Punch": {
+  "de": "Fahrkartenzange",
+  "es": "Picabilletes",
+  "fr": "Poinçonneuse",
+  "ja": "切符ばさみ",
+  "pt_BR": "Furador de bilhetes",
+  "zh_CN": "检票钳"
+ },
+ "Every ticket got a hole like a fish. On the last day I punched hearts. Nobody threw theirs away.": {
+  "de": "Jede Karte bekam ein Loch in Form eines Fischs. Am letzten Tag habe ich Herzen geknipst. Keiner hat seine weggeworfen.",
+  "es": "Cada billete llevaba un agujero con forma de pez. El último día hice corazones. Nadie tiró el suyo.",
+  "fr": "Chaque ticket avait son trou en forme de poisson. Le dernier jour, j'ai fait des cœurs. Personne n'a jeté le sien.",
+  "ja": "切符にはいつも魚の形の穴をあけた。最後の日はハートにした。捨てた人はいなかった。",
+  "pt_BR": "Todo bilhete ganhava um furo em forma de peixe. No último dia, furei corações. Ninguém jogou o seu fora.",
+  "zh_CN": "每张票都打一个鱼形的孔。最后一天，我打的是心形。没有人把票扔掉。"
+ },
+ "Under the trash by the water at the Old Ferry Dock.": {
+  "de": "Unter dem Müll direkt am Wasser, am Alten Fähranleger.",
+  "es": "Bajo la basura, junto al agua, en el Viejo Embarcadero.",
+  "fr": "Sous les déchets, au bord de l'eau, à l'Ancien Embarcadère.",
+  "ja": "古い渡し場の水ぎわ、ゴミの下。",
+  "pt_BR": "Debaixo do lixo, perto da água, no Antigo Cais da Balsa.",
+  "zh_CN": "在旧渡口的水边，垃圾下面。"
+ },
+ "There is one ticket left with no hole in it. I think it is ours.": {
+  "de": "Eine Karte hat noch kein Loch. Ich glaube, das ist unsere.",
+  "es": "Queda un billete sin agujero. Creo que es el nuestro.",
+  "fr": "Il reste un ticket sans trou. Je crois que c'est le nôtre.",
+  "ja": "穴のあいていない切符が1枚残ってる。きっと、ぼくたちの分だ。",
+  "pt_BR": "Sobrou um bilhete sem furo. Acho que é o nosso.",
+  "zh_CN": "还剩一张没打孔的票。我想那是我们的。"
+ },
+ "Kelp Fiddle": {
+  "de": "Tangfiedel",
+  "es": "Violín de algas",
+  "fr": "Violon d'algues",
+  "ja": "海藻のバイオリン",
+  "pt_BR": "Rabeca de algas",
+  "zh_CN": "海带小提琴"
+ },
+ "The strings are dried kelp. When it rains they go soft, and so do the songs.": {
+  "de": "Die Saiten sind aus getrocknetem Tang. Bei Regen werden sie weich, und die Lieder auch.",
+  "es": "Las cuerdas son de alga seca. Cuando llueve se ablandan, y las canciones también.",
+  "fr": "Les cordes sont en algue séchée. Quand il pleut, elles ramollissent, et les chansons aussi.",
+  "ja": "弦は干した海藻。雨がふるとやわらかくなる。歌もやわらかくなる。",
+  "pt_BR": "As cordas são de alga seca. Quando chove, elas amolecem, e as canções também.",
+  "zh_CN": "琴弦是晒干的海带。一下雨弦就变软，歌也跟着变软。"
+ },
+ "Under the trash on higher ground at Kelp Shallows.": {
+  "de": "Unter dem Müll weiter oben, an der Tanguntiefe.",
+  "es": "Bajo la basura, en lo alto de los Bajíos de Algas.",
+  "fr": "Sous les déchets, sur les hauteurs des Hauts-fonds aux Algues.",
+  "ja": "海藻の浅瀬の高いところ、ゴミの下。",
+  "pt_BR": "Debaixo do lixo, na parte alta das Águas Rasas das Algas.",
+  "zh_CN": "在海带浅滩的高处，垃圾下面。"
+ },
+ "It plays one note, Lumi. It is a good one. Let's keep it dry.": {
+  "de": "Sie spielt einen Ton, Lumi. Einen guten. Halten wir sie trocken.",
+  "es": "Toca una nota, Lumi. Es buena. Vamos a guardarlo seco.",
+  "fr": "Il joue une note, Lumi. Une bonne. Gardons-le au sec.",
+  "ja": "音はひとつだけ出るよ、Lumi。いい音だ。ぬらさないようにしよう。",
+  "pt_BR": "Ela toca uma nota, Lumi. É uma boa nota. Vamos deixá-la seca.",
+  "zh_CN": "它能拉出一个音，Lumi。是个好听的音。别让它弄湿了。"
+ },
+ "Tally Counter": {
+  "de": "Handzähler",
+  "es": "Contador de mano",
+  "fr": "Compteur à main",
+  "ja": "手持ちカウンター",
+  "pt_BR": "Contador de mão",
+  "zh_CN": "手按计数器"
+ },
+ "I counted the terns every morning. The last count was one. I think it came to say goodbye.": {
+  "de": "Ich habe jeden Morgen die Seeschwalben gezählt. Zuletzt war es eine. Ich glaube, sie kam, um sich zu verabschieden.",
+  "es": "Contaba los charranes cada mañana. La última vez había uno. Creo que vino a despedirse.",
+  "fr": "Je comptais les sternes chaque matin. La dernière fois, il y en avait une. Je crois qu'elle venait dire au revoir.",
+  "ja": "毎朝、アジサシを数えた。最後の日は一羽。お別れを言いに来たんだと思う。",
+  "pt_BR": "Eu contava as andorinhas-do-mar toda manhã. Na última vez, havia uma. Acho que ela veio se despedir.",
+  "zh_CN": "我每天早上都数燕鸥。最后一次只有一只。我想它是来道别的。"
+ },
+ "Under the trash on higher ground at Tern Rocks.": {
+  "de": "Unter dem Müll weiter oben, an den Seeschwalbenfelsen.",
+  "es": "Bajo la basura, en lo alto de las Rocas del Charrán.",
+  "fr": "Sous les déchets, sur les hauteurs des Rochers des Sternes.",
+  "ja": "アジサシ岩の高いところ、ゴミの下。",
+  "pt_BR": "Debaixo do lixo, na parte alta dos Rochedos das Andorinhas-do-mar.",
+  "zh_CN": "在燕鸥礁的高处，垃圾下面。"
+ },
+ "One is not zero, Lumi. We can count up from one.": {
+  "de": "Eins ist nicht null, Lumi. Ab eins können wir weiterzählen.",
+  "es": "Uno no es cero, Lumi. Podemos seguir contando desde uno.",
+  "fr": "Un, ce n'est pas zéro, Lumi. On peut continuer à compter à partir de un.",
+  "ja": "1は0じゃないよ、Lumi。1から、また数えていける。",
+  "pt_BR": "Um não é zero, Lumi. Podemos contar a partir de um.",
+  "zh_CN": "一不是零，Lumi。我们可以从一接着往上数。"
+ },
+ "Can of Sea Air": {
+  "de": "Dose Meeresluft",
+  "es": "Lata de aire de mar",
+  "fr": "Boîte d'air marin",
+  "ja": "海の空気の缶詰",
+  "pt_BR": "Lata de ar do mar",
+  "zh_CN": "海风罐头"
+ },
+ "The fish ran out before the cans did. This one is full of good sea air. Save it for someone.": {
+  "de": "Die Fische gingen uns vor den Dosen aus. Diese hier ist voll guter Meeresluft. Heb sie für jemanden auf.",
+  "es": "El pescado se acabó antes que las latas. Esta está llena de buen aire de mar. Guárdala para alguien.",
+  "fr": "Le poisson a manqué avant les boîtes. Celle-ci est pleine de bon air marin. Garde-la pour quelqu'un.",
+  "ja": "缶より先に魚がなくなった。これには、いい海の空気がつまっている。だれかのために取っておいて。",
+  "pt_BR": "O peixe acabou antes das latas. Esta está cheia de bom ar do mar. Guarde para alguém.",
+  "zh_CN": "鱼先没了，罐头盒还有剩。这一罐装满了新鲜的海风。留给某个人吧。"
+ },
+ "Under the trash by the water at the Sunk Pier.": {
+  "de": "Unter dem Müll direkt am Wasser, am Versunkenen Steg.",
+  "es": "Bajo la basura, junto al agua, en el Muelle Hundido.",
+  "fr": "Sous les déchets, au bord de l'eau, à la Jetée Engloutie.",
+  "ja": "沈んだ桟橋の水ぎわ、ゴミの下。",
+  "pt_BR": "Debaixo do lixo, perto da água, no Píer Submerso.",
+  "zh_CN": "在沉没的栈桥的水边，垃圾下面。"
+ },
+ "Keep it shut, Lumi. Soon there will be plenty outside.": {
+  "de": "Lass sie zu, Lumi. Bald gibt es draußen genug davon.",
+  "es": "No la abras, Lumi. Pronto habrá de sobra ahí fuera.",
+  "fr": "Ne l'ouvre pas, Lumi. Bientôt, il y en aura plein dehors.",
+  "ja": "開けないでおこう、Lumi。もうすぐ外にもいっぱいになるから。",
+  "pt_BR": "Deixe fechada, Lumi. Logo vai ter bastante lá fora.",
+  "zh_CN": "先别打开，Lumi。很快外面就会有很多了。"
+ },
+ "Rail Lantern": {
+  "de": "Geländerlaterne",
+  "es": "Farol de la barandilla",
+  "fr": "Lanterne du bastingage",
+  "ja": "手すりのランタン",
+  "pt_BR": "Lanterna do parapeito",
+  "zh_CN": "栏杆上的提灯"
+ },
+ "I hung it on the rail every night at seven. If a boat comes, say the soup is hot.": {
+  "de": "Ich habe sie jeden Abend um sieben ans Geländer gehängt. Wenn ein Boot kommt, sagt, die Suppe ist heiß.",
+  "es": "Lo colgaba en la barandilla cada noche a las siete. Si viene un barco, di que la sopa está caliente.",
+  "fr": "Je l'accrochais au bastingage chaque soir à sept heures. Si un bateau vient, dites que la soupe est chaude.",
+  "ja": "毎晩7時に、手すりにつるした。船が来たら、スープは熱いと伝えて。",
+  "pt_BR": "Eu pendurava no parapeito toda noite às sete. Se vier um barco, diga que a sopa está quente.",
+  "zh_CN": "每晚七点，我都把它挂在栏杆上。要是有船来，就说汤是热的。"
+ },
+ "Under the trash on higher ground at Far Rig.": {
+  "de": "Unter dem Müll weiter oben, an der Fernen Plattform.",
+  "es": "Bajo la basura, en lo alto de la Plataforma Lejana.",
+  "fr": "Sous les déchets, sur les hauteurs de la Plateforme du Large.",
+  "ja": "沖のリグの高いところ、ゴミの下。",
+  "pt_BR": "Debaixo do lixo, na parte alta da Plataforma Distante.",
+  "zh_CN": "在远海平台的高处，垃圾下面。"
+ },
+ "The soup is cold by now, Lumi. But somebody did come.": {
+  "de": "Die Suppe ist inzwischen kalt, Lumi. Aber es ist jemand gekommen.",
+  "es": "La sopa ya está fría, Lumi. Pero alguien sí vino.",
+  "fr": "La soupe est froide maintenant, Lumi. Mais quelqu'un est bien venu.",
+  "ja": "スープはもう冷めちゃったね、Lumi。でも、ちゃんと来た人がいるよ。",
+  "pt_BR": "A sopa já esfriou, Lumi. Mas alguém veio, sim.",
+  "zh_CN": "汤早就凉了，Lumi。可还是有人来了。"
+ }
+}

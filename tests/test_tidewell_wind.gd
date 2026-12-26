@@ -56,6 +56,7 @@ class Wind extends Node:
 ## The game round the chart: whether a screen is up, and what it did with the keys.
 class World extends Node:
 	var orbit: World
+	var doc_view: DocumentView
 	var screen: bool = false
 	var given: Array[bool] = []
 
@@ -447,6 +448,72 @@ func test_a_near_place_waits_while_he_lifts_a_find() -> void:
 	var want: Array = Shore.KINDS.duplicate()
 	want.sort()
 	assert_eq(all, want, "each of the six once")
+
+
+## Takes the pages and shows none.
+class Paper extends DocumentView:
+	var shown: Array[Dictionary] = []
+
+	func show_doc(doc: Dictionary) -> void:
+		shown.append(doc)
+
+
+## The map opens while Lumi lifts something, and the game goes on behind it.
+func test_what_he_lifts_waits_for_the_map_to_close() -> void:
+	var run := Beach.new()
+	var shore: Node3D = _beach(run)
+	var paper: Paper = autofree(Paper.new())
+	run.place.doc_view = paper
+	_stand(shore, 0)
+	shore._tend(0, "shore")
+	assert_eq(str(shore._places[0].kind), "crate", "it has a page")
+	shore._take(0)
+	assert_eq(run.place.given, [false] as Array[bool])
+	run.place.screen = true
+	await wait_until(func() -> bool: return run.state["finds"].size() == 1, 8.0)
+	await wait_process_frames(5)
+	assert_eq(run.state["finds"].size(), 1, "it is found all the same")
+	assert_eq(run.place.given, [false] as Array[bool], "he does not walk about under the map")
+	assert_eq(paper.shown.size(), 0, "no page on top of the map")
+	run.place.screen = false
+	await wait_until(func() -> bool: return paper.shown.size() == 1, 2.0)
+	assert_eq(paper.shown.size(), 1, "the page comes after it")
+	assert_eq(shore._busy, -1)
+	assert_eq(run.place.given, [false, true, false] as Array[bool])
+	paper.closed.emit()
+
+
+class Hook extends RefCounted:
+	func hook_xf() -> Transform3D:
+		return Transform3D(Basis(), Vector3(0, 2389, 0))
+
+
+## The evening after the sixth find.
+class Evening extends Beach:
+	var board := Hook.new()
+	var done: bool = false
+
+	func phase() -> String:
+		return "over" if done else "lamp"
+
+	func finish() -> void:
+		done = true
+
+
+func test_he_hangs_the_lantern_up_and_waits_for_the_map_to_close() -> void:
+	var run := Evening.new()
+	var shore: Node3D = _beach(run)
+	shore.hang_lantern()
+	assert_true(shore.hanging)
+	run.place.screen = true
+	await wait_until(func() -> bool: return run.done, 12.0)
+	await wait_process_frames(5)
+	assert_true(run.done, "it hangs, whatever is on the screen")
+	assert_eq(run.place.given, [false] as Array[bool], "he does not walk about under the map")
+	run.place.screen = false
+	await wait_until(func() -> bool: return not shore.hanging, 2.0)
+	assert_false(shore.hanging)
+	assert_eq(run.place.given, [false, true] as Array[bool])
 
 
 func test_a_save_without_the_lantern_is_set_right() -> void:

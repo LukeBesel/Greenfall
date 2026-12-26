@@ -26,6 +26,7 @@ Everything in this folder is current unless a note says otherwise. Older plans, 
 | What is special on Ochre, Rime and Anvil? | [planets/OCHRE.md](planets/OCHRE.md), [planets/RIME_TALES.md](planets/RIME_TALES.md), [planets/ANVIL_CHAPTERS.md](planets/ANVIL_CHAPTERS.md) |
 | What can be bought late, on planets 2 to 5? | [LATE_WORKS.md](LATE_WORKS.md) |
 | Weather, help in puzzles, accessibility | [WEATHER.md](WEATHER.md), [PUZZLE_HELP.md](PUZZLE_HELP.md), [ACCESS.md](ACCESS.md) |
+| How do I put something new in the world at a "Clean N%" step? | [CLEAN_MARKS.md](CLEAN_MARKS.md) |
 | How do I add a planet or its robots? | [NEW_PLANET.md](NEW_PLANET.md), [ROBOTS_LATER_PLANETS.md](ROBOTS_LATER_PLANETS.md) |
 | How do I give robots habits, traits, found things? | [ROBOT_CHARACTER.md](ROBOT_CHARACTER.md) |
 | What are the races, and how hard are they? | [RACES.md](RACES.md) |

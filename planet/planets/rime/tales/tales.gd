@@ -6,6 +6,7 @@ extends Node3D
 ##   light  The long night: lenses of clear ice lead a lantern's light (long_night.gd)
 ##   lake   What a lake sounds like: skating on the ice, reading it (lake.gd)
 ##   hall   The midwinter hall: blocks that slide until something stops them (hall.gd)
+##   wish   Things they wished for: the old crew's drawings, and a ride on one of them (wish.gd)
 ## Dev: --rime-tale=TRAIL walks one from its first step to its last (tools/rime_tale_preview.gd).
 
 const CHAPTERS: Dictionary = {
@@ -13,6 +14,7 @@ const CHAPTERS: Dictionary = {
 	"light": "res://planet/planets/rime/tales/long_night.gd",
 	"lake": "res://planet/planets/rime/tales/lake.gd",
 	"hall": "res://planet/planets/rime/tales/hall.gd",
+	"wish": "res://planet/planets/rime/tales/wish.gd",
 }
 
 var tales: Dictionary = {}  # trail name -> its chapter
