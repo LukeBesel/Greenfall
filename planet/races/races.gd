@@ -44,6 +44,7 @@ var _stands: Dictionary = {}     # id -> Node3D
 var _arches: Dictionary = {}     # "id:n" -> Node3D
 var _wait: float = 0.0
 var _result_t: float = 0.0
+var _lines := preload("res://planet/races/race_lines.gd").new()
 var _cells: Dictionary = {}      # race id -> course_cells
 var _grip: Dictionary = {}       # the sled's own handling, kept during a race on ice
 var _boost: float = 0.0          # the boat's own boost, kept during a race that has a stronger one
@@ -121,6 +122,7 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	_lines.cancel(world)
 	if not run.is_empty():
 		Subtitles.race_hold(false)
 	if _plough > 0.0 and is_instance_valid(_mail()) and _mail().get("boat") != null:  # left in the middle of a race
@@ -307,6 +309,7 @@ func _process(delta: float) -> void:
 		_result_t -= delta
 		if _result_t <= 0.0 and run.is_empty():
 			hud.hide_all()
+	_lines.tick(world, delta, _result_t)
 	_wait -= delta
 	if _wait > 0.0:
 		return
@@ -423,6 +426,7 @@ func start(id: String) -> void:
 	add_child(root)
 	run = {"id": id, "def": def, "ride": ride, "phase": "count", "t": 0.0, "next": 0, "m": 0.0, "rival": rival, "root": root,
 		"gates": def["laid"]["gates"], "mats": [], "lost": 0.0, "was": 0.0, "said": -1, "count": COUNT_S, "flags": {}, "nodes": [], "limit": float(def["rival_s"]), "behind": float(def.get("behind_s", 0.0))}
+	_lines.before(world, id)
 	Subtitles.race_hold(true)
 	_weather(str(def.get("weather", "")))
 	_slip(float(def.get("grip", 1.0)))
@@ -789,6 +793,7 @@ func _slip(grip: float) -> void:
 func _close(keep: bool) -> void:
 	if run.is_empty():
 		return
+	_lines.closed(world, run, keep)
 	if run["phase"] == "count":
 		so.set_input(true)
 	if _plough > 0.0 and _mail() != null and _mail().get("boat") != null:

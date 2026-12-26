@@ -1,0 +1,146 @@
+{
+  "vd_town": {
+    "speaker": "glim",
+    "before": {
+      "text": "A day off, and Scoopie picks a road race."
+    },
+    "won": {
+      "text": "Scoopie nodded. Quite a speech for him."
+    },
+    "retry": {
+      "text": "I’d race him again. He knows all the best streets."
+    }
+  },
+  "vd_flags": {
+    "speaker": "glim",
+    "before": {
+      "text": "Ten flags. I’ve already picked my favourite."
+    },
+    "won": {
+      "text": "You even brought my favourite home."
+    },
+    "retry": {
+      "text": "Next time, my favourite first. Which one was it?"
+    }
+  },
+  "vd_ring": {
+    "speaker": "glim",
+    "before": {
+      "text": "Who gave the Haul Bug a sled?"
+    },
+    "won": {
+      "text": "I bet the Haul Bug wants your sled now."
+    },
+    "retry": {
+      "text": "I’ll admit it. A sled suits him."
+    }
+  },
+  "oc_slalom": {
+    "speaker": "glim",
+    "before": {
+      "text": "I tried counting the bends. I got dizzy."
+    },
+    "won": {
+      "text": "Lovely straight line. In little pieces."
+    },
+    "retry": {
+      "text": "I’ll lie down till the dunes stop spinning."
+    }
+  },
+  "oc_chase": {
+    "speaker": "wren",
+    "before": {
+      "text": "I can see the storm from here. I’ll watch for you."
+    },
+    "won": {
+      "text": "You found every gate in all that sand."
+    },
+    "retry": {
+      "text": "I’m glad I can see you again through the sand."
+    }
+  },
+  "tw_arches": {
+    "speaker": "glim",
+    "before": {
+      "text": "A shower curtain? That hardly counts as a sail."
+    },
+    "won": {
+      "text": "You’ve saved the honour of the mail boat."
+    },
+    "retry": {
+      "text": "I take it back. That curtain is a sail."
+    }
+  },
+  "tw_flags": {
+    "speaker": "wren",
+    "before": {
+      "text": "I’ll count the lights on the water with you."
+    },
+    "won": {
+      "text": "The tenth light went out. Then you came home."
+    },
+    "retry": {
+      "text": "I’ll keep watch over the bay. Take your time."
+    }
+  },
+  "tw_grand": {
+    "speaker": "glim",
+    "before": {
+      "text": "Three drums and a piano. That’s most of a band."
+    },
+    "won": {
+      "text": "You set the tempo. I liked it."
+    },
+    "retry": {
+      "text": "I’ll ask the piano if it knows a slower tune."
+    }
+  },
+  "rm_ice": {
+    "speaker": "glim",
+    "before": {
+      "text": "I asked the ice for a little more grip."
+    },
+    "won": {
+      "text": "I see you two came to an agreement."
+    },
+    "retry": {
+      "text": "The ice is still thinking it over."
+    }
+  },
+  "rm_flags": {
+    "speaker": "wren",
+    "before": {
+      "text": "Twelve flags in the snow. I can see every one."
+    },
+    "won": {
+      "text": "You brought a little colour back from the snow."
+    },
+    "retry": {
+      "text": "Take a moment to warm up. I’m still here."
+    }
+  },
+  "an_hunt": {
+    "speaker": "glim",
+    "before": {
+      "text": "Four seconds of peace and quiet. Luxury."
+    },
+    "won": {
+      "text": "I’d put you in charge of the Night Express."
+    },
+    "retry": {
+      "text": "That Scrap Cutter takes the timetable seriously."
+    }
+  },
+  "an_shift": {
+    "speaker": "glim",
+    "before": {
+      "text": "Two laps? I hope we get a tea break."
+    },
+    "won": {
+      "text": "Two shifts done. That’s two tea breaks."
+    },
+    "retry": {
+      "text": "I’m calling a tea break anyway."
+    }
+  }
+}
