@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 14:43 UTC
+26 December 2026 · 14:46 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -174,6 +174,6 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G155 · one-word-one-thing | `team/astra-one-word-one-thing` | claimed | — | None, starting at `20c122b26` | python3 tools/words/check.py: 0 faults | None |
 | G182 · goal-tests-loose | `team/astra-goal-tests-loose` | claimed | — | None, starting at `77dbf9bf9` | Show for each that it still fails when a goal is dropped or two change places | None |
 | G185 · scale-receipt | `team/astra-scale-receipt` | claimed | — | None, starting at `77dbf9bf9` | Five planets, with and without Baler, active hub, trade; same number at each place or the reason beside it | None |
-| G181 · parts-travel-g181 | `team/astra-parts-travel-g181` | claimed | — | None, starting at `77dbf9bf9` | Test: old save with a shared purse, new planet with its own, planet landed on before | None |
+| G181 · parts-travel-g181 | `team/astra-parts-travel-g181` · [9664bb20c](https://github.com/LukeBesel/Greenfall/commit/9664bb20c050425bb6f143f1fd21bb2834ab434e) | CODE READY | [#619](https://github.com/LukeBesel/Greenfall/pull/619) | Two readers. First flight and survey, shared, separate and returned worlds, 35,712 modeled comparisons and 24 translations. X01 already used the shorter branch name. | Godot import, map and campaign Parts suites, disk-backed mixed profiles, size and save/travel checks. Cases in the draft. | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
