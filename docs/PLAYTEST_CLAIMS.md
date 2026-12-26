@@ -64,14 +64,14 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | D4, D5 | bugs-rime-jobs, bugs-rime-rest | Rime's jobs; Rime's tales and the rest, read | both merged by the lead, tests passed; one small repair on top (`d7515092e`), tests asked for |
 | D6 | bugs-anvil | Anvil's chapters and machines, read | merged by the lead; one open question about an engine left far away |
 | D7 | bugs-late | The big late works on planets 2 to 5, read | merged by the lead, tests passed |
-| D13, D16 | hunt-* | Sound and music that never stops; five old notes: still true? (the laptop's other session) | eleven merged by the lead; the session that had them stands still |
+| D13 | hunt-* | Sound and music that never stops; five old notes: still true? (the laptop's other session) | eleven merged by the lead; the session that had them stands still |
 | A15 | night-shift | Anvil: Night shift, a finished chapter that needs its words | pushed, in review, tests asked for |
 | F4 | asset-sources | Where every picture, model and sound comes from | pushed (`0371e9804`), in review |
 | F5 | planet-six | A guide for whoever builds planet six | guide written (`d3d740ec3`), in review |
 | G7, G8 | next-step | The small base card: easier to read, and one clear next step (pictures come with the drawn queue) | merged by the lead |
-
-The laptop's other session finished six repairs, each with a test that failed before and passes after: `team/playtest-hunt-locker-tabs`, `-hunt-launch-pad`, `-hunt-film-under-map`, `-hunt-core-film-still`, `-hunt-radio-look`, `-hunt-nine-climb-down`. They start from `f7eff10b7`. All of them, and more of its hunts, are merged by the lead.
-Next: A6 to A9 (after A5), A12, A13 (after A10), A17, A22, B11 to B13 (after B10), G9, G10, then the other G and W jobs through the one drawn queue. A11 and every race belong to `team/races`.
 | A22 | faster-plays | Faster play-throughs, and Anvil's train (test tools) | running |
 | D16 | old-notes | Five old notes: still true? (taken over from the session that stands still) | running |
 | own | icons-missing | Pictures the game asks for by name but never draws ("heart", "scoop" show only a dot) | running |
+
+The laptop's other session finished six repairs, each with a test that failed before and passes after: `team/playtest-hunt-locker-tabs`, `-hunt-launch-pad`, `-hunt-film-under-map`, `-hunt-core-film-still`, `-hunt-radio-look`, `-hunt-nine-climb-down`. They start from `f7eff10b7`. All of them, and more of its hunts, are merged by the lead.
+Next: A6 to A9 (after A5), B11 to B13 (after B10), G9, G10, then the other G and W jobs through the one drawn queue. A11 and every race belong to `team/races`.
