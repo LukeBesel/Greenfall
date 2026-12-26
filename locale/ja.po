@@ -11555,7 +11555,7 @@ msgstr "新しいCD：%s（%s）"
 msgid "New CD: %s by %s, from %s"
 msgstr "新しいCD：%s（%s、%s出身）"
 
-#: systems/tunes.gd:483 ui/extras_cd_list.gd:105 ui/extras_cd_list.gd:125
+#: systems/tunes.gd:483 ui/extras_cd_list.gd:115 ui/extras_cd_list.gd:135
 msgid "by %s"
 msgstr "%s"
 
@@ -11583,23 +11583,23 @@ msgstr "300年前の歌だ！"
 msgid "Replay or switch songs"
 msgstr "もう一度聴く・曲を変える"
 
-#: systems/usb_clues.gd:112
+#: systems/usb_clues.gd:120
 msgid "A USB drive! Follow the pink glow for a CD clue."
 msgstr "USBメモリだ！ピンクの光を追ってCDの手がかりを探そう。"
 
-#: systems/usb_clues.gd:152
+#: systems/usb_clues.gd:160
 msgid "E   Read USB drive"
 msgstr "E   USBメモリを読む"
 
-#: systems/usb_clues.gd:164
+#: systems/usb_clues.gd:172
 msgid "USB clue! Find “%s” at %s."
 msgstr "USBの手がかり！「%s」を%sで探そう。"
 
-#: systems/usb_clues.gd:166
+#: systems/usb_clues.gd:174
 msgid "Follow Juno’s pin and clean the hex."
 msgstr "Junoのピンをたどって、ヘックスを片づけよう。"
 
-#: systems/usb_clues.gd:168
+#: systems/usb_clues.gd:176
 msgid "Your map pin stays put."
 msgstr "マップのピンはそのままだよ。"
 
@@ -13713,87 +13713,87 @@ msgstr "ベール"
 msgid "NEXT"
 msgstr "次"
 
-#: ui/extras_cd_list.gd:33
+#: ui/extras_cd_list.gd:35
 msgid "Keep scooping trash in Landing Yard to find your first CD."
 msgstr "着陸ヤードのゴミから最初のCDを探そう。"
 
-#: ui/extras_cd_list.gd:34
+#: ui/extras_cd_list.gd:36
 msgid "Use the CD player at base or fit Juno’s Music upgrade."
 msgstr "基地のCDプレーヤーを使うか、Junoに「ミュージック」を付けよう。"
 
-#: ui/extras_cd_list.gd:45
+#: ui/extras_cd_list.gd:47
 msgid "Hidden under the trash in %s"
 msgstr "%sのゴミの下に隠れている"
 
-#: ui/extras_cd_list.gd:46 ui/tunes_picker.gd:614
+#: ui/extras_cd_list.gd:48 ui/tunes_picker.gd:614
 msgid "Found on %s"
 msgstr "%sで見つかる"
 
-#: ui/extras_cd_list.gd:87
+#: ui/extras_cd_list.gd:97
 msgid "CDS  ·  %d / %d"
 msgstr "CD  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:88 ui/extras_cd_list.gd:137 ui/tunes_picker.gd:356
+#: ui/extras_cd_list.gd:98 ui/extras_cd_list.gd:147 ui/tunes_picker.gd:356
 msgid "Shuffle"
 msgstr "シャッフル"
 
-#: ui/extras_cd_list.gd:88
+#: ui/extras_cd_list.gd:98
 msgid "All your CDs, at random"
 msgstr "持っているCDをランダムに"
 
-#: ui/extras_cd_list.gd:94
+#: ui/extras_cd_list.gd:104
 msgid "CD player: shuffle"
 msgstr "CDプレーヤー：シャッフル"
 
-#: ui/extras_cd_list.gd:110
+#: ui/extras_cd_list.gd:120
 msgid "Not found yet: %s."
 msgstr "まだ見つかっていない：%s。"
 
-#: ui/extras_cd_list.gd:116
+#: ui/extras_cd_list.gd:126
 msgid "Now playing: %s by %s"
 msgstr "再生中：%s（%s）"
 
-#: ui/extras_cd_list.gd:123
+#: ui/extras_cd_list.gd:133
 msgid "CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d"
 msgstr "CDケース  ·  傷あり、各1回だけ再生  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:125 ui/tunes_picker.gd:751
+#: ui/extras_cd_list.gd:135 ui/tunes_picker.gd:751
 msgid "Play once: %s"
 msgstr "1回だけ再生：%s"
 
-#: ui/extras_cd_list.gd:130 ui/tunes_picker.gd:642
+#: ui/extras_cd_list.gd:140 ui/tunes_picker.gd:642
 msgid "NOW PLAYING"
 msgstr "再生中"
 
-#: ui/extras_cd_list.gd:145
+#: ui/extras_cd_list.gd:155
 msgid "Turn off (back to the day's music)"
 msgstr "オフ（いつもの音楽に戻る）"
 
-#: ui/extras_cd_list.gd:147
+#: ui/extras_cd_list.gd:157
 msgid "The CD player goes quiet. The day's music comes back."
 msgstr "CDプレーヤーが静かになった。いつもの音楽が戻ってくる。"
 
-#: ui/extras_cd_list.gd:150
+#: ui/extras_cd_list.gd:160
 msgid "The day's music"
 msgstr "いつもの音楽"
 
-#: ui/extras_cd_list.gd:151
+#: ui/extras_cd_list.gd:161
 msgid "Your CDs come on now and then while you work, with quiet in between. Pick one here, or Shuffle, to play them back to back."
 msgstr "作業中、CDがときどき流れ、合間には静かな時間がある。ここで1枚選ぶか、シャッフルで続けて再生できる。"
 
-#: ui/extras_cd_list.gd:155
+#: ui/extras_cd_list.gd:165
 msgid "Press %s anywhere for the radio."
 msgstr "どこでも%sでラジオを開けるよ。"
 
-#: ui/extras_cd_list.gd:157
+#: ui/extras_cd_list.gd:167
 msgid "The music comes from the CD player, so it's softer far away from it."
 msgstr "音楽はCDプレーヤーから流れるので、離れると小さくなる。"
 
-#: ui/extras_cd_list.gd:158 ui/tunes_picker.gd:516
+#: ui/extras_cd_list.gd:168 ui/tunes_picker.gd:516
 msgid "You find new CDs under the trash as you clean."
 msgstr "掃除をすると、ゴミの下から新しいCDが見つかる。"
 
-#: ui/extras_cd_list.gd:158
+#: ui/extras_cd_list.gd:168
 msgid "You find new CDs under the trash as you clean. Each planet hides its own."
 msgstr "掃除をすると、ゴミの下から新しいCDが見つかる。星ごとに隠れているCDは違う。"
 

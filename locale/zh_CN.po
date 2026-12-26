@@ -11555,7 +11555,7 @@ msgstr "新 CD：%s，演奏：%s"
 msgid "New CD: %s by %s, from %s"
 msgstr "新 CD：%s，演奏：%s，来自 %s"
 
-#: systems/tunes.gd:483 ui/extras_cd_list.gd:105 ui/extras_cd_list.gd:125
+#: systems/tunes.gd:483 ui/extras_cd_list.gd:115 ui/extras_cd_list.gd:135
 msgid "by %s"
 msgstr "演奏：%s"
 
@@ -11583,23 +11583,23 @@ msgstr "三百年前的歌！"
 msgid "Replay or switch songs"
 msgstr "重播或切歌"
 
-#: systems/usb_clues.gd:112
+#: systems/usb_clues.gd:120
 msgid "A USB drive! Follow the pink glow for a CD clue."
 msgstr "发现了 U 盘！跟着粉色的光去找 CD 线索。"
 
-#: systems/usb_clues.gd:152
+#: systems/usb_clues.gd:160
 msgid "E   Read USB drive"
 msgstr "E   读取 U 盘"
 
-#: systems/usb_clues.gd:164
+#: systems/usb_clues.gd:172
 msgid "USB clue! Find “%s” at %s."
 msgstr "U 盘线索！去找“%s”，地点是%s。"
 
-#: systems/usb_clues.gd:166
+#: systems/usb_clues.gd:174
 msgid "Follow Juno’s pin and clean the hex."
 msgstr "跟着 Juno 的标记走，把那个六角格清理干净。"
 
-#: systems/usb_clues.gd:168
+#: systems/usb_clues.gd:176
 msgid "Your map pin stays put."
 msgstr "你的地图路标不会移动。"
 
@@ -13713,87 +13713,87 @@ msgstr "捆包"
 msgid "NEXT"
 msgstr "下捆"
 
-#: ui/extras_cd_list.gd:33
+#: ui/extras_cd_list.gd:35
 msgid "Keep scooping trash in Landing Yard to find your first CD."
 msgstr "在降落场继续清理垃圾，就能找到第一张 CD。"
 
-#: ui/extras_cd_list.gd:34
+#: ui/extras_cd_list.gd:36
 msgid "Use the CD player at base or fit Juno’s Music upgrade."
 msgstr "使用基地的 CD 播放器，或给 Juno 安装音乐升级。"
 
-#: ui/extras_cd_list.gd:45
+#: ui/extras_cd_list.gd:47
 msgid "Hidden under the trash in %s"
 msgstr "藏在%s的垃圾下面"
 
-#: ui/extras_cd_list.gd:46 ui/tunes_picker.gd:614
+#: ui/extras_cd_list.gd:48 ui/tunes_picker.gd:614
 msgid "Found on %s"
 msgstr "可在 %s 找到"
 
-#: ui/extras_cd_list.gd:87
+#: ui/extras_cd_list.gd:97
 msgid "CDS  ·  %d / %d"
 msgstr "CD  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:88 ui/extras_cd_list.gd:137 ui/tunes_picker.gd:356
+#: ui/extras_cd_list.gd:98 ui/extras_cd_list.gd:147 ui/tunes_picker.gd:356
 msgid "Shuffle"
 msgstr "随机播放"
 
-#: ui/extras_cd_list.gd:88
+#: ui/extras_cd_list.gd:98
 msgid "All your CDs, at random"
 msgstr "你所有的 CD，随机播放"
 
-#: ui/extras_cd_list.gd:94
+#: ui/extras_cd_list.gd:104
 msgid "CD player: shuffle"
 msgstr "CD 播放器：随机"
 
-#: ui/extras_cd_list.gd:110
+#: ui/extras_cd_list.gd:120
 msgid "Not found yet: %s."
 msgstr "尚未发现：%s。"
 
-#: ui/extras_cd_list.gd:116
+#: ui/extras_cd_list.gd:126
 msgid "Now playing: %s by %s"
 msgstr "正在播放：%s（%s）"
 
-#: ui/extras_cd_list.gd:123
+#: ui/extras_cd_list.gd:133
 msgid "CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d"
 msgstr "CD 盒  ·  刮花的 CD，每张只能播放一次  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:125 ui/tunes_picker.gd:751
+#: ui/extras_cd_list.gd:135 ui/tunes_picker.gd:751
 msgid "Play once: %s"
 msgstr "播放一次：%s"
 
-#: ui/extras_cd_list.gd:130 ui/tunes_picker.gd:642
+#: ui/extras_cd_list.gd:140 ui/tunes_picker.gd:642
 msgid "NOW PLAYING"
 msgstr "正在播放"
 
-#: ui/extras_cd_list.gd:145
+#: ui/extras_cd_list.gd:155
 msgid "Turn off (back to the day's music)"
 msgstr "关闭（回到日常音乐）"
 
-#: ui/extras_cd_list.gd:147
+#: ui/extras_cd_list.gd:157
 msgid "The CD player goes quiet. The day's music comes back."
 msgstr "CD 播放器安静下来，日常音乐回来了。"
 
-#: ui/extras_cd_list.gd:150
+#: ui/extras_cd_list.gd:160
 msgid "The day's music"
 msgstr "日常音乐"
 
-#: ui/extras_cd_list.gd:151
+#: ui/extras_cd_list.gd:161
 msgid "Your CDs come on now and then while you work, with quiet in between. Pick one here, or Shuffle, to play them back to back."
 msgstr "工作时，CD 会隔一阵播一张。想连续播放，选一张 CD 或点“随机播放”。"
 
-#: ui/extras_cd_list.gd:155
+#: ui/extras_cd_list.gd:165
 msgid "Press %s anywhere for the radio."
 msgstr "在任何地方按 %s 打开收音机。"
 
-#: ui/extras_cd_list.gd:157
+#: ui/extras_cd_list.gd:167
 msgid "The music comes from the CD player, so it's softer far away from it."
 msgstr "音乐来自 CD 播放器，离得越远声音越轻。"
 
-#: ui/extras_cd_list.gd:158 ui/tunes_picker.gd:516
+#: ui/extras_cd_list.gd:168 ui/tunes_picker.gd:516
 msgid "You find new CDs under the trash as you clean."
 msgstr "清理时，你会在垃圾下面找到新的 CD。"
 
-#: ui/extras_cd_list.gd:158
+#: ui/extras_cd_list.gd:168
 msgid "You find new CDs under the trash as you clean. Each planet hides its own."
 msgstr "清理时，你会在垃圾下面找到新的 CD。每颗星球都藏着自己的 CD。"
 

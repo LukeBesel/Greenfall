@@ -11581,7 +11581,7 @@ msgstr "Nuevo CD: %s de %s"
 msgid "New CD: %s by %s, from %s"
 msgstr "Nuevo CD: %s de %s (%s)"
 
-#: systems/tunes.gd:483 ui/extras_cd_list.gd:105 ui/extras_cd_list.gd:125
+#: systems/tunes.gd:483 ui/extras_cd_list.gd:115 ui/extras_cd_list.gd:135
 msgid "by %s"
 msgstr "de %s"
 
@@ -11609,23 +11609,23 @@ msgstr "¡Una canción de hace trescientos años!"
 msgid "Replay or switch songs"
 msgstr "Repetir o cambiar de canción"
 
-#: systems/usb_clues.gd:112
+#: systems/usb_clues.gd:120
 msgid "A USB drive! Follow the pink glow for a CD clue."
 msgstr "¡Una memoria USB! Sigue el brillo rosa para encontrar una pista sobre un CD."
 
-#: systems/usb_clues.gd:152
+#: systems/usb_clues.gd:160
 msgid "E   Read USB drive"
 msgstr "E   Leer memoria USB"
 
-#: systems/usb_clues.gd:164
+#: systems/usb_clues.gd:172
 msgid "USB clue! Find “%s” at %s."
 msgstr "¡Pista de la memoria USB! Busca «%s» en %s."
 
-#: systems/usb_clues.gd:166
+#: systems/usb_clues.gd:174
 msgid "Follow Juno’s pin and clean the hex."
 msgstr "Sigue el marcador de Juno y limpia el hexágono."
 
-#: systems/usb_clues.gd:168
+#: systems/usb_clues.gd:176
 msgid "Your map pin stays put."
 msgstr "Tu marcador del mapa sigue en su sitio."
 
@@ -13743,87 +13743,87 @@ msgstr "PACA"
 msgid "NEXT"
 msgstr "SIG."
 
-#: ui/extras_cd_list.gd:33
+#: ui/extras_cd_list.gd:35
 msgid "Keep scooping trash in Landing Yard to find your first CD."
 msgstr "Tu primer CD está bajo la basura del Patio de aterrizaje."
 
-#: ui/extras_cd_list.gd:34
+#: ui/extras_cd_list.gd:36
 msgid "Use the CD player at base or fit Juno’s Music upgrade."
 msgstr "Usa el reproductor de la base o instala la mejora de música de Juno."
 
-#: ui/extras_cd_list.gd:45
+#: ui/extras_cd_list.gd:47
 msgid "Hidden under the trash in %s"
 msgstr "Escondido bajo la basura en %s"
 
-#: ui/extras_cd_list.gd:46 ui/tunes_picker.gd:614
+#: ui/extras_cd_list.gd:48 ui/tunes_picker.gd:614
 msgid "Found on %s"
 msgstr "Se encuentra en %s"
 
-#: ui/extras_cd_list.gd:87
+#: ui/extras_cd_list.gd:97
 msgid "CDS  ·  %d / %d"
 msgstr "CD  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:88 ui/extras_cd_list.gd:137 ui/tunes_picker.gd:356
+#: ui/extras_cd_list.gd:98 ui/extras_cd_list.gd:147 ui/tunes_picker.gd:356
 msgid "Shuffle"
 msgstr "Aleatorio"
 
-#: ui/extras_cd_list.gd:88
+#: ui/extras_cd_list.gd:98
 msgid "All your CDs, at random"
 msgstr "Todos tus CD, al azar"
 
-#: ui/extras_cd_list.gd:94
+#: ui/extras_cd_list.gd:104
 msgid "CD player: shuffle"
 msgstr "Reproductor de CD: aleatorio"
 
-#: ui/extras_cd_list.gd:110
+#: ui/extras_cd_list.gd:120
 msgid "Not found yet: %s."
 msgstr "Aún no encontrado: %s."
 
-#: ui/extras_cd_list.gd:116
+#: ui/extras_cd_list.gd:126
 msgid "Now playing: %s by %s"
 msgstr "Sonando: %s de %s"
 
-#: ui/extras_cd_list.gd:123
+#: ui/extras_cd_list.gd:133
 msgid "CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d"
 msgstr "ESTUCHE  ·  RAYADOS, UNA ESCUCHA CADA UNO  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:125 ui/tunes_picker.gd:751
+#: ui/extras_cd_list.gd:135 ui/tunes_picker.gd:751
 msgid "Play once: %s"
 msgstr "Escuchar una vez: %s"
 
-#: ui/extras_cd_list.gd:130 ui/tunes_picker.gd:642
+#: ui/extras_cd_list.gd:140 ui/tunes_picker.gd:642
 msgid "NOW PLAYING"
 msgstr "SONANDO AHORA"
 
-#: ui/extras_cd_list.gd:145
+#: ui/extras_cd_list.gd:155
 msgid "Turn off (back to the day's music)"
 msgstr "Apagar (volver a la música del día)"
 
-#: ui/extras_cd_list.gd:147
+#: ui/extras_cd_list.gd:157
 msgid "The CD player goes quiet. The day's music comes back."
 msgstr "El CD deja de sonar. Vuelve la música del día."
 
-#: ui/extras_cd_list.gd:150
+#: ui/extras_cd_list.gd:160
 msgid "The day's music"
 msgstr "La música del día"
 
-#: ui/extras_cd_list.gd:151
+#: ui/extras_cd_list.gd:161
 msgid "Your CDs come on now and then while you work, with quiet in between. Pick one here, or Shuffle, to play them back to back."
 msgstr "Tus CD suenan de vez en cuando mientras trabajas, con silencios entre ellos. Elige uno aquí, o Aleatorio, para oírlos seguidos."
 
-#: ui/extras_cd_list.gd:155
+#: ui/extras_cd_list.gd:165
 msgid "Press %s anywhere for the radio."
 msgstr "Pulsa %s en cualquier lugar para la radio."
 
-#: ui/extras_cd_list.gd:157
+#: ui/extras_cd_list.gd:167
 msgid "The music comes from the CD player, so it's softer far away from it."
 msgstr "Al alejarte del reproductor de CD, la música suena más bajo."
 
-#: ui/extras_cd_list.gd:158 ui/tunes_picker.gd:516
+#: ui/extras_cd_list.gd:168 ui/tunes_picker.gd:516
 msgid "You find new CDs under the trash as you clean."
 msgstr "Al limpiar encuentras nuevos CD bajo la basura."
 
-#: ui/extras_cd_list.gd:158
+#: ui/extras_cd_list.gd:168
 msgid "You find new CDs under the trash as you clean. Each planet hides its own."
 msgstr "Al limpiar encuentras nuevos CD bajo la basura. Cada planeta esconde los suyos."
 
