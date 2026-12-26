@@ -592,7 +592,8 @@ func demo(p: Node) -> void:
 		if await p.fly(site_of(fav)):
 			await _demo_end(p, fav)
 	p.say("all of them are done", favs.all(is_done))
-	p.say("WREN passes the last thanks on", await p.until(func() -> bool: return _list("thanks").is_empty(), 200.0))
+	# Up to three can still be waiting, and WREN leaves a good minute between them.
+	p.say("WREN passes the last thanks on", await p.until(func() -> bool: return _list("thanks").is_empty(), 320.0))
 	left(fun.site())
 	came(fun.site())
 	var last: String = favs[-1]

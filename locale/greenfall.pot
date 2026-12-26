@@ -3766,7 +3766,7 @@ msgstr ""
 msgid "start this board again"
 msgstr ""
 
-#: planet/planets/rime/tales/hall.gd:134 planet/planets/tidewell/fun_favours.gd:197 planet/planets/tidewell/fun_favours.gd:629
+#: planet/planets/rime/tales/hall.gd:134 planet/planets/tidewell/fun_favours.gd:197 planet/planets/tidewell/fun_favours.gd:630
 msgid "read the note"
 msgstr ""
 
@@ -4374,7 +4374,7 @@ msgstr ""
 msgid "BOTTLE %d OF %d"
 msgstr ""
 
-#: planet/planets/tidewell/fun_favours.gd:197 planet/planets/tidewell/fun_favours.gd:603
+#: planet/planets/tidewell/fun_favours.gd:197 planet/planets/tidewell/fun_favours.gd:604
 msgid "look at the drawing"
 msgstr ""
 
