@@ -63,18 +63,22 @@ var _path: Array[Transform3D] = []   # the thing's flight, 60 a second
 var _said: Dictionary = {}
 var _made: int = 0
 var _got: float = 0.0         # seconds of water the ground and the trough have had
-var _model: String = ""
+var _prop_read := preload("res://planet/sites/site_model_read.gd").new()
 
 
 func begin() -> void:
 	_set_up()
 	for g: GeometryInstance3D in _iron:
 		g.transparency = 1.0
-	_model = str(_first()[0])
-	if _model != "":
-		ResourceLoader.load_threaded_request(AssetLib.MODEL_DIR % [_model, _model])
+	var model := str(_first()[0])
+	if model != "":
+		_prop_read.start(AssetLib.MODEL_DIR % [model, model])
 	_pose(0.0)
 	Kit.say(self, ["wake_gurgle", "ochre_pump"], _at(_joint), 0.82, -4.0)
+
+
+func _exit_tree() -> void:
+	_prop_read.discard(get_tree())
 
 
 func seconds() -> float:
@@ -663,8 +667,7 @@ func _step_thing() -> void:
 	if t < LOOK_AT:
 		return
 	if _thing == null:
-		if _model != "":
-			ResourceLoader.load_threaded_get(AssetLib.MODEL_DIR % [_model, _model])
+		_prop_read.take()
 		_make_thing()
 	if t < POP_AT:
 		var m: Transform3D = _mouth(t)
