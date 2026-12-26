@@ -31,13 +31,13 @@
     "pt_BR": "Ache 4 lembranças das ilhas",
     "zh_CN": "在外岛找到 4 件纪念品"
   },
-  "Search from the Ore Barge onward. Ruth's three things count separately.": {
-    "de": "Such ab dem Erzkahn. Ruths drei Sachen zählen extra.",
-    "es": "Busca desde la Barcaza de Mineral en adelante. Las tres cosas de Ruth van aparte.",
-    "fr": "Cherche à partir de la Péniche de Minerai. Les trois objets de Ruth comptent à part.",
-    "ja": "鉱石運搬船から先を探そう。ルースの品3つは別だよ。",
-    "pt_BR": "Procure a partir da Barcaça de Minério. As três coisas da Ruth contam à parte.",
-    "zh_CN": "从矿石驳船开始往后找。露丝的三件东西另算。"
+  "Clear around bases from the Ore Barge onward. Ruth's three things count separately.": {
+    "de": "Räum ab dem Erzkahn rund um die Basen auf. Ruths drei Sachen zählen extra.",
+    "es": "Limpia junto a las bases desde la Barcaza de Mineral. Las tres cosas de Ruth van aparte.",
+    "fr": "Déblaie près des bases à partir de la Péniche de Minerai. Les trois objets de Ruth comptent à part.",
+    "ja": "鉱石運搬船から先の基地の周りをきれいにしよう。ルースの品3つは別だよ。",
+    "pt_BR": "Limpe perto das bases a partir da Barcaça de Minério. As três coisas da Ruth contam à parte.",
+    "zh_CN": "从矿石驳船开始，清理沿途各个基地周围的地面。露丝的三件东西另算。"
   },
   "The post office is still one teapot short.": {
     "de": "Der Post fehlt immer noch eine Teekanne.",
@@ -199,13 +199,13 @@
     "pt_BR": "Ache 9 lembranças das ilhas",
     "zh_CN": "在外岛找到 9 件纪念品"
   },
-  "Clear the ground at Coral Reach and Old Ferry Dock. Each has two keepsakes.": {
-    "de": "Räum in der Korallenbucht und am Alten Fähranleger auf. An beiden Orten liegen je zwei Andenken.",
-    "es": "Limpia el suelo en el Canal de Coral y el Viejo Embarcadero. Hay dos recuerdos en cada uno.",
-    "fr": "Déblaye le sol à la Passe du Corail et à l'Ancien Embarcadère. Il y a deux souvenirs par site.",
-    "ja": "サンゴの瀬と古い渡し場の地面をきれいにしよう。どちらにも2つずつあるよ。",
-    "pt_BR": "Limpe o chão no Canal dos Corais e no Antigo Cais da Balsa. Há duas lembranças em cada lugar.",
-    "zh_CN": "清理珊瑚水道和旧渡口的地面。每处都有两件纪念品。"
+  "Clear near the bases from Coral Reach to Far Rig. Each island hides two keepsakes.": {
+    "de": "Räum von der Korallenbucht bis zur Fernen Plattform bei den Basen auf. Pro Insel gibt es zwei Andenken.",
+    "es": "Limpia junto a las bases del Canal de Coral a la Plataforma Lejana. Cada isla esconde dos recuerdos.",
+    "fr": "Déblaie près des bases de la Passe du Corail à la Plateforme du Large. Chaque île cache deux souvenirs.",
+    "ja": "サンゴの瀬から沖のリグまで、基地の周りをきれいにしよう。島ごとに2つずつあるよ。",
+    "pt_BR": "Limpe perto das bases do Canal dos Corais até a Plataforma Distante. Cada ilha esconde duas lembranças.",
+    "zh_CN": "从珊瑚水道到远海平台，清理各个基地的周边。每座岛都藏着两件纪念品。"
   },
   "A ticket punch and half a tuba. What a trip that must have been.": {
     "de": "Eine Fahrkartenzange und eine halbe Tuba. Was für eine Fahrt das gewesen sein muss.",
