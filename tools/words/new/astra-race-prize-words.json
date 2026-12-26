@@ -1,0 +1,18 @@
+{
+  "With empty hands, hold {drop} to aim.\nLet go to throw.": {
+    "de": "Mit freien Händen {drop} zum Zielen halten.\nZum Werfen loslassen.",
+    "es": "Con las manos libres, mantén {drop} para apuntar.\nSuelta para lanzar.",
+    "fr": "Mains libres, maintiens {drop} pour viser.\nRelâche pour lancer.",
+    "ja": "手が空いたら{drop}を長押しでねらおう。\n離すと投げるよ。",
+    "pt_BR": "Com as mãos livres, segure {drop} para mirar.\nSolte para lançar.",
+    "zh_CN": "空出双手，按住 {drop} 瞄准。\n松开投掷。"
+  },
+  "Jump, then hold {jump} again in midair.": {
+    "de": "Spring und halte in der Luft noch mal {jump} gedrückt.",
+    "es": "Salta y, en el aire, mantén {jump} de nuevo.",
+    "fr": "Saute et, en l’air, maintiens à nouveau {jump}.",
+    "ja": "ジャンプして、空中でもう一度{jump}を長押ししよう。",
+    "pt_BR": "Pule e, no ar, segure {jump} de novo.",
+    "zh_CN": "跳起后，在空中再次按住 {jump}。"
+  }
+}

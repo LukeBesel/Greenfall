@@ -709,7 +709,7 @@ func _finish(t: float) -> void:
 		words = tr("All flags with %.1f s to spare!") % ahead
 	else:
 		words = tr("You won! %.1f s ahead of %s") % [ahead, rival.name_] if ahead >= 0.0 else tr("%s was %.1f s faster") % [rival.name_, -ahead]
-	hud.result(t, words, tr("Your best time") if record and int(mine["tries"]) > 1 else "")
+	var more: String = tr("Your best time") if record and int(mine["tries"]) > 1 else ""
 	if ahead >= 0.0:
 		Audio.play("fanfare", 1.0, -5.0)
 		if rival != null:
@@ -722,9 +722,11 @@ func _finish(t: float) -> void:
 		GameState.stats["races_won"] = int(GameState.stats.get("races_won", 0)) + 1
 		if defs.all(func(d: Dictionary) -> bool: return won(d["id"])):
 			GameState.stats["races_all_here"] = 1  # the achievement "Local Champion"
-		_prize(def)
+		var prize := _prize(def)
+		more = prize if more == "" else prize + "\n" + more
 	elif ahead < 0.0 and def.has("tip"):
 		EventBus.toast.emit(tr(str(def["tip"])), "hint")
+	hud.result(t, words, more)
 	_write_board(def)
 	ended.emit(def["id"], ahead >= 0.0, t)
 
@@ -809,7 +811,7 @@ func _close(keep: bool) -> void:
 
 # --- What is to win ---------------------------------------------------------------------------------
 
-func _prize(def: Dictionary) -> void:
+func _prize(def: Dictionary) -> String:
 	var prize: Dictionary = def["prize"]
 	if prize.has("head"):
 		var earned: Array = GameState.flags.get("style_earned", [])
@@ -825,4 +827,8 @@ func _prize(def: Dictionary) -> void:
 		Tunes.collect_secret_cds()
 	if parts > 0.0:
 		GameState.add_currency(Currencies.PARTS, BigNum.from_float(parts))
-	EventBus.toast.emit(tr("You won: %s") % (prize_name(def) if parts <= 0.0 or prize.has("parts") else tr("+%d Parts") % int(parts)), "reward")
+	# An already owned CD pays Parts. The result must use the amount decided above.
+	var item: String = prize_name(def) if parts <= 0.0 or prize.has("parts") else tr("+%d Parts") % int(parts)
+	var line: String = tr("You won: %s") % item
+	EventBus.toast.emit(line, "reward")
+	return line
