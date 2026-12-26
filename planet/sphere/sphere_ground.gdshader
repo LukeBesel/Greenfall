@@ -214,6 +214,8 @@ void fragment() {
 	// the reward reads at a glance; then moss in the cracks, then grass (verd, below).
 	dirt = mix(dirt, vec3(0.2, 0.18, 0.155) * tint_dirt, 0.3 * (1.0 - far_k));
 	dirt *= mix(vec3(0.72, 0.75, 0.8), vec3(1.26, 1.18, 1.06), land);
+	float grit_k = 0.0;
+	float ash_k = 0.0;
 	if (ground_drift.a + ground_stain.a > 0.0) {
 		// [anvil-look] World-space, so the patches cross cell borders and stay put. The drift noise
 		// is squeezed along the planet's axis: streaks run east-west, as a steady wind lays them.
@@ -225,8 +227,14 @@ void fragment() {
 		float dz = vnoise3(sp * 0.035) * 0.6 + vnoise3(sp * 0.11 + 7.0) * 0.4;
 		float drift_k = smoothstep(0.48, 0.74, dz + (n - 0.45) * 0.2 + (fray - 0.5) * 0.14) * mix(0.5, 1.0, fray) * ground_drift.a;
 		dirt = mix(dirt, ground_drift.rgb * (0.66 + 0.75 * n), drift_k);
+		grit_k = stain_k;
+		ash_k = drift_k;
 	}
 	vec3 clean = mix(tri(tex_clean, p, w), tri(tex_dirt, tpos * sc * 0.7, tw), 0.45) * vec3(0.33, 0.305, 0.285) * tint_clean * mix(0.88, 1.12, land);
+	// Swept, the same beds still show, faintly: dark grit where the stain lay, a pale dust where the ash drifted.
+	// Without them a swept yard was one flat colour from wall to wall.
+	clean = mix(clean, clean * vec3(0.4, 0.5, 0.58), grit_k * 0.8);
+	clean = mix(clean, mix(clean, ground_drift.rgb * (0.4 + 0.6 * n), 0.6), ash_k * 0.7);
 	vec3 grass = tri(tex_grass, p * 0.8, w) * vec3(0.85, 1.0, 0.8) * tint_grass;
 	// The old planted / growing / restored lawn (state 2-4) only where CellVerdure draws no green: on a
 	// self-greening hex it laid a hard-edged lawn over the whole cell the moment its first plant came up.

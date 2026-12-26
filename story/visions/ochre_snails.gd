@@ -63,7 +63,7 @@ class Set extends VisionScenes.Stage:
 		[Vector2(38.0, -44.0), Vector2(26.0, -52.0), Vector2(13.0, -58.0), Vector2(0.0, -62.0), Vector2(-14.0, -65.0)],
 	]
 	## Which road, metres along it at first, metres a second, the second it stops, size.
-	const SNAILS: Array = [[0, 14.0, 0.5, 13.0, 1.0], [0, 6.7, 0.7, 15.5, 0.32], [1, 20.0, 0.45, 14.5, 0.86], [2, 30.0, 0.5, 12.0, 1.06], [3, 21.5, 0.5, 11.0, 0.94]]
+	const SNAILS: Array = [[0, 14.0, 0.5, 13.0, 1.0], [0, 5.7, 0.7, 15.5, 0.32], [1, 20.0, 0.45, 14.5, 0.86], [2, 30.0, 0.5, 12.0, 1.06], [3, 21.5, 0.5, 11.0, 0.94]]
 	## Asleep already, far out: x, z, size.
 	const ASLEEP: Array = [[-30.0, -42.0, 0.9], [-22.0, -60.0, 1.1], [-46.0, -72.0, 1.0], [31.0, -76.0, 0.95], [49.0, -62.0, 1.1], [-9.0, -92.0, 1.05], [23.0, -104.0, 0.9], [62.0, -98.0, 1.0]]
 	const TAIL := 3.3      # from a snail's middle back to the end of its foot, at size 1
