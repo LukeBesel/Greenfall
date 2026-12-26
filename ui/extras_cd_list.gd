@@ -78,7 +78,8 @@ static func _row(parent: Control, text: String, icon: String, icon_col: Color, c
 	return b
 
 
-## `on_btn` gets every row (the panel focuses the first); `rebuild` redraws the tab.
+## The panel schedules one focus after rebuilding. Give it the selected
+## disc or Shuffle, so its deferred focus agrees with the marked row.
 static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callable) -> void:
 	var avail: Array[String] = Tunes.listed()  # [one planet] without the CDs of closed planets
 	var mode: String = Radio.playing()
@@ -94,8 +95,7 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 			rebuild.call())
 	if mode == Tunes.SHUFFLE:
 		ExtrasPanel._mark(shuf)
-	on_btn.call(shuf)
-	var focus: Button = shuf if mode == Tunes.SHUFFLE else null
+	var focus: Button = shuf
 	for id: String in avail:
 		var ok: bool = Tunes.is_found(id)
 		var cur: bool = id == mode
@@ -118,8 +118,6 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 		b.add_theme_color_override("font_color", UITheme.CREAM if playable else UITheme.MUTED)
 		if cur:
 			ExtrasPanel._mark(b)
-		on_btn.call(b)
-		if cur:
 			focus = b
 	if not Tunes.held().is_empty():
 		left.add_child(UITheme.label(_t("CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d") % [Tunes.held().size(), Tunes.case_size()], 14, UITheme.MUTED))
@@ -128,9 +126,7 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 				Tunes.play_scratched(id)
 				rebuild.call())
 			sb.add_theme_color_override("font_color", UITheme.CREAM)
-			on_btn.call(sb)
-	if focus:
-		focus.call_deferred("grab_focus")
+	on_btn.call(focus)
 	var right: VBoxContainer = _col(body, 1.0, _t("NOW PLAYING"))
 	var disc := CollectIcon.new("disc", mode != "", CodexScreen.COLLECT_COLOR, 64.0)
 	disc.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -146,11 +142,10 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 			if str(Tunes.song(id).get("desc", "")) != "":
 				right.add_child(_wrap(_t(str(Tunes.song(id).get("desc", ""))), 15, UITheme.MUTED))
 			right.add_child(_wrap("%s  ·  %s" % [_t(str(a.get("genre", ""))), _t(str(a.get("bio", "")))], 14, UITheme.MUTED))
-		var off: Button = _row(right, _t("Turn off (back to the day's music)"), "", Color.WHITE, func() -> void:
+		_row(right, _t("Turn off (back to the day's music)"), "", Color.WHITE, func() -> void:
 			Radio.play("")
 			EventBus.toast.emit(_t("The CD player goes quiet. The day's music comes back."), "info")
 			rebuild.call(), 44)
-		on_btn.call(off)
 	else:
 		right.add_child(UITheme.label(_t("The day's music"), 22, UITheme.CREAM))
 		right.add_child(_wrap(_t("Your CDs come on now and then while you work, with quiet in between. Pick one here, or Shuffle, to play them back to back."), 15, UITheme.MUTED))

@@ -7761,7 +7761,7 @@ msgid "PAUSED"
 msgstr ""
 
 #: robots/fabricator/bot_fabricator.gd:1125 robots/fabricator/bot_fabricator.gd:1136 robots/sphere/crew_talk.gd:74
-#: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:500 ui/ark_bridge.gd:349
+#: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:500 ui/ark_bridge.gd:351
 #: ui/bench_bots.gd:437 ui/bench_bots.gd:734 ui/bench_bots.gd:768
 msgid "Full"
 msgstr ""
@@ -8406,7 +8406,7 @@ msgstr ""
 msgid "CD “%s”"
 msgstr ""
 
-#: story/asides.gd:220 ui/tunes_picker.gd:805 data/planets/ochre/route.json:goals[ochre_cd_1].short
+#: story/asides.gd:220 ui/tunes_picker.gd:808 data/planets/ochre/route.json:goals[ochre_cd_1].short
 #: data/planets/rime/route.json:objectives[rime_cd].short data/planets/tidewell/route.json:objectives[tw_cd].short
 msgid "Find a CD"
 msgstr ""
@@ -9026,8 +9026,8 @@ msgid "Other planets"
 msgstr ""
 
 #: story/objectives.gd:616 story/objectives.gd:911 story/objectives.gd:1843
-#: story/objectives.gd:4593 story/world_parcels.gd:174 ui/ark_bridge.gd:186
-#: ui/ark_bridge.gd:299
+#: story/objectives.gd:4593 story/world_parcels.gd:174 ui/ark_bridge.gd:187
+#: ui/ark_bridge.gd:301
 msgid "Back to %s"
 msgstr ""
 
@@ -9450,7 +9450,7 @@ msgstr ""
 msgid "Signal %d%%. WREN is clearer now."
 msgstr ""
 
-#: story/story_pause.gd:30 ui/tunes_picker.gd:639
+#: story/story_pause.gd:30 ui/tunes_picker.gd:642
 msgid "Paused"
 msgstr ""
 
@@ -9980,7 +9980,7 @@ msgstr ""
 
 #: systems/contracts.gd:632 ui/glim_panel.gd:511 ui/glim_panel.gd:803
 #: ui/holo_frame.gd:145 ui/list_detail.gd:996 ui/locker_tab.gd:17
-#: ui/pinned_goal.gd:157 ui/tunes_picker.gd:924
+#: ui/pinned_goal.gd:157 ui/tunes_picker.gd:927
 msgid "Locked"
 msgstr ""
 
@@ -11152,7 +11152,7 @@ msgstr ""
 msgid "New CD: %s by %s, from %s"
 msgstr ""
 
-#: systems/tunes.gd:483 ui/extras_cd_list.gd:105 ui/extras_cd_list.gd:127
+#: systems/tunes.gd:483 ui/extras_cd_list.gd:105 ui/extras_cd_list.gd:125
 msgid "by %s"
 msgstr ""
 
@@ -11916,7 +11916,7 @@ msgid "Fly"
 msgstr ""
 
 #: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:499
-#: ui/profile_picker.gd:358 ui/tunes_picker.gd:635
+#: ui/profile_picker.gd:358 ui/tunes_picker.gd:638
 msgid "Play"
 msgstr ""
 
@@ -12160,101 +12160,101 @@ msgstr ""
 msgid "%d plants are thirsty and not growing."
 msgstr ""
 
-#: ui/ark_bridge.gd:112
+#: ui/ark_bridge.gd:113
 msgid "ARK BRIDGE"
 msgstr ""
 
-#: ui/ark_bridge.gd:113
+#: ui/ark_bridge.gd:114
 msgid "Pick heirlooms that help Lumi on every world. The worlds you have cleaned stay clean."
 msgstr ""
 
-#: ui/ark_bridge.gd:118
+#: ui/ark_bridge.gd:119
 msgid "Restoration %d"
 msgstr ""
 
-#: ui/ark_bridge.gd:121
+#: ui/ark_bridge.gd:122
 msgid "+%d banked from %s"
 msgstr ""
 
-#: ui/ark_bridge.gd:121
+#: ui/ark_bridge.gd:122
 msgid "Earn more from Seed Ark waves and restoration"
 msgstr ""
 
-#: ui/ark_bridge.gd:137
+#: ui/ark_bridge.gd:138
 msgid "WORLDS"
 msgstr ""
 
-#: ui/ark_bridge.gd:158
+#: ui/ark_bridge.gd:159
 msgid "HEIRLOOMS  ·  KEPT ON EVERY WORLD"
 msgstr ""
 
-#: ui/ark_bridge.gd:182 ui/glim_panel.gd:81 ui/photo_panel.gd:145
+#: ui/ark_bridge.gd:183 ui/glim_panel.gd:81 ui/photo_panel.gd:145
 #: ui/rocket_picker.gd:101 ui/rocket_picker.gd:292
 msgid "{ui_cancel}  close"
 msgstr ""
 
-#: ui/ark_bridge.gd:222
+#: ui/ark_bridge.gd:224
 msgid "WORLD %d"
 msgstr ""
 
-#: ui/ark_bridge.gd:228 ui/rocket_picker.gd:223 ui/world_picker.gd:115
+#: ui/ark_bridge.gd:230 ui/rocket_picker.gd:223 ui/world_picker.gd:115
 msgid "Not visited yet"
 msgstr ""
 
-#: ui/ark_bridge.gd:230
+#: ui/ark_bridge.gd:232
 msgid "%s  ·  %d hexes  ·  %d ark waves  ·  %d curiosities"
 msgstr ""
 
-#: ui/ark_bridge.gd:232 ui/world_picker.gd:119
+#: ui/ark_bridge.gd:234 ui/world_picker.gd:119
 msgid "restored"
 msgstr ""
 
-#: ui/ark_bridge.gd:238 ui/frontier_rockets.gd:40 ui/system_map.gd:1070
+#: ui/ark_bridge.gd:240 ui/frontier_rockets.gd:40 ui/system_map.gd:1070
 msgid "You are here"
 msgstr ""
 
-#: ui/ark_bridge.gd:238
+#: ui/ark_bridge.gd:240
 msgid "By rocket"
 msgstr ""
 
-#: ui/ark_bridge.gd:247
+#: ui/ark_bridge.gd:249
 msgid "Travel"
 msgstr ""
 
-#: ui/ark_bridge.gd:272 data/goals.json:goals[late_world_1].text
+#: ui/ark_bridge.gd:274 data/goals.json:goals[late_world_1].text
 msgid "Seed a new world"
 msgstr ""
 
-#: ui/ark_bridge.gd:274
+#: ui/ark_bridge.gd:276
 msgid "The Cradle has to come home first."
 msgstr ""
 
-#: ui/ark_bridge.gd:290 ui/frontier_rockets.gd:42 ui/globe_view.gd:638
+#: ui/ark_bridge.gd:292 ui/frontier_rockets.gd:42 ui/globe_view.gd:638
 #: ui/rockets_panel.gd:152 ui/system_map.gd:883
 msgid "Launch"
 msgstr ""
 
-#: ui/ark_bridge.gd:310
+#: ui/ark_bridge.gd:312
 msgid "%d seeds"
 msgstr ""
 
-#: ui/ark_bridge.gd:312
+#: ui/ark_bridge.gd:314
 msgid "robots waiting: %d"
 msgstr ""
 
-#: ui/ark_bridge.gd:314 ui/world_banner.gd:137
+#: ui/ark_bridge.gd:316 ui/world_banner.gd:137
 msgid "research tier %d known"
 msgstr ""
 
-#: ui/ark_bridge.gd:316 ui/world_banner.gd:139
+#: ui/ark_bridge.gd:318 ui/world_banner.gd:139
 msgid "Starting kit: just Lumi. Heirlooms add to it."
 msgstr ""
 
-#: ui/ark_bridge.gd:317 ui/world_banner.gd:140
+#: ui/ark_bridge.gd:319 ui/world_banner.gd:140
 msgid "Starting kit: %s"
 msgstr ""
 
-#: ui/ark_bridge.gd:358
+#: ui/ark_bridge.gd:360
 msgid "Take  (%d picks)"
 msgstr ""
 
@@ -12824,7 +12824,7 @@ msgid "Curiosities"
 msgstr ""
 
 #: ui/codex_screen.gd:24 ui/tunes_picker.gd:453 ui/tunes_picker.gd:519
-#: ui/tunes_picker.gd:641
+#: ui/tunes_picker.gd:644
 msgid "Collection"
 msgstr ""
 
@@ -13250,11 +13250,11 @@ msgstr ""
 msgid "NEW DESIGN UNLOCKED"
 msgstr ""
 
-#: ui/design_toast.gd:75 ui/tunes_picker.gd:971
+#: ui/design_toast.gd:75 ui/tunes_picker.gd:974
 msgid "Wear it at the Locker"
 msgstr ""
 
-#: ui/disc_row.gd:32 ui/scratched_cd_ui.gd:100 ui/tunes_picker.gd:635
+#: ui/disc_row.gd:32 ui/scratched_cd_ui.gd:100 ui/tunes_picker.gd:638
 msgid "1 PLAY"
 msgstr ""
 
@@ -13319,23 +13319,23 @@ msgstr ""
 msgid "Hidden under the trash in %s"
 msgstr ""
 
-#: ui/extras_cd_list.gd:46 ui/tunes_picker.gd:611
+#: ui/extras_cd_list.gd:46 ui/tunes_picker.gd:614
 msgid "Found on %s"
 msgstr ""
 
-#: ui/extras_cd_list.gd:86
+#: ui/extras_cd_list.gd:87
 msgid "CDS  ·  %d / %d"
 msgstr ""
 
-#: ui/extras_cd_list.gd:87 ui/extras_cd_list.gd:141 ui/tunes_picker.gd:356
+#: ui/extras_cd_list.gd:88 ui/extras_cd_list.gd:137 ui/tunes_picker.gd:356
 msgid "Shuffle"
 msgstr ""
 
-#: ui/extras_cd_list.gd:87
+#: ui/extras_cd_list.gd:88
 msgid "All your CDs, at random"
 msgstr ""
 
-#: ui/extras_cd_list.gd:93
+#: ui/extras_cd_list.gd:94
 msgid "CD player: shuffle"
 msgstr ""
 
@@ -13347,47 +13347,47 @@ msgstr ""
 msgid "Now playing: %s by %s"
 msgstr ""
 
-#: ui/extras_cd_list.gd:125
+#: ui/extras_cd_list.gd:123
 msgid "CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d"
 msgstr ""
 
-#: ui/extras_cd_list.gd:127 ui/tunes_picker.gd:748
+#: ui/extras_cd_list.gd:125 ui/tunes_picker.gd:751
 msgid "Play once: %s"
 msgstr ""
 
-#: ui/extras_cd_list.gd:134 ui/tunes_picker.gd:639
+#: ui/extras_cd_list.gd:130 ui/tunes_picker.gd:642
 msgid "NOW PLAYING"
 msgstr ""
 
-#: ui/extras_cd_list.gd:149
+#: ui/extras_cd_list.gd:145
 msgid "Turn off (back to the day's music)"
 msgstr ""
 
-#: ui/extras_cd_list.gd:151
+#: ui/extras_cd_list.gd:147
 msgid "The CD player goes quiet. The day's music comes back."
 msgstr ""
 
-#: ui/extras_cd_list.gd:155
+#: ui/extras_cd_list.gd:150
 msgid "The day's music"
 msgstr ""
 
-#: ui/extras_cd_list.gd:156
+#: ui/extras_cd_list.gd:151
 msgid "Your CDs come on now and then while you work, with quiet in between. Pick one here, or Shuffle, to play them back to back."
 msgstr ""
 
-#: ui/extras_cd_list.gd:160
+#: ui/extras_cd_list.gd:155
 msgid "Press %s anywhere for the radio."
 msgstr ""
 
-#: ui/extras_cd_list.gd:162
+#: ui/extras_cd_list.gd:157
 msgid "The music comes from the CD player, so it's softer far away from it."
 msgstr ""
 
-#: ui/extras_cd_list.gd:163 ui/tunes_picker.gd:516
+#: ui/extras_cd_list.gd:158 ui/tunes_picker.gd:516
 msgid "You find new CDs under the trash as you clean."
 msgstr ""
 
-#: ui/extras_cd_list.gd:163
+#: ui/extras_cd_list.gd:158
 msgid "You find new CDs under the trash as you clean. Each planet hides its own."
 msgstr ""
 
@@ -13709,7 +13709,7 @@ msgstr ""
 msgid "Design %d / %d"
 msgstr ""
 
-#: ui/glim_panel.gd:511 ui/glim_panel.gd:680 ui/tunes_picker.gd:971
+#: ui/glim_panel.gd:511 ui/glim_panel.gd:680 ui/tunes_picker.gd:974
 msgid "Equipped"
 msgstr ""
 
@@ -13721,7 +13721,7 @@ msgstr ""
 msgid "Wear hat"
 msgstr ""
 
-#: ui/glim_panel.gd:550 ui/glim_panel.gd:790 ui/tunes_picker.gd:934
+#: ui/glim_panel.gd:550 ui/glim_panel.gd:790 ui/tunes_picker.gd:937
 msgid "Remove hat"
 msgstr ""
 
@@ -13733,15 +13733,15 @@ msgstr ""
 msgid "Next hat"
 msgstr ""
 
-#: ui/glim_panel.gd:599 ui/locker_cats.gd:182 ui/tunes_picker.gd:789
+#: ui/glim_panel.gd:599 ui/locker_cats.gd:182 ui/tunes_picker.gd:792
 msgid "Forward"
 msgstr ""
 
-#: ui/glim_panel.gd:599 ui/locker_cats.gd:182 ui/tunes_picker.gd:789
+#: ui/glim_panel.gd:599 ui/locker_cats.gd:182 ui/tunes_picker.gd:792
 msgid "Backward"
 msgstr ""
 
-#: ui/glim_panel.gd:611 ui/tunes_picker.gd:922
+#: ui/glim_panel.gd:611 ui/tunes_picker.gd:925
 msgid "Find hats in the trash."
 msgstr ""
 
@@ -13770,7 +13770,7 @@ msgid "Shell"
 msgstr ""
 
 #: ui/glim_panel.gd:743 ui/locker_editors.gd:14 ui/locker_editors.gd:15
-#: ui/tunes_picker.gd:374 ui/tunes_picker.gd:945 ui/tunes_picker.gd:951
+#: ui/tunes_picker.gd:374 ui/tunes_picker.gd:948 ui/tunes_picker.gd:954
 msgid "Glow"
 msgstr ""
 
@@ -15481,7 +15481,7 @@ msgstr ""
 msgid "Juno: I can play this just once. Listen now?"
 msgstr ""
 
-#: ui/scratched_cd_ui.gd:207 ui/tunes_picker.gd:517 ui/tunes_picker.gd:601
+#: ui/scratched_cd_ui.gd:207 ui/tunes_picker.gd:517 ui/tunes_picker.gd:604
 msgid "A scratched CD breaks after one play."
 msgstr ""
 
@@ -15489,11 +15489,11 @@ msgstr ""
 msgid "Leave it here and come back later."
 msgstr ""
 
-#: ui/scratched_cd_ui.gd:212 ui/tunes_picker.gd:731
+#: ui/scratched_cd_ui.gd:212 ui/tunes_picker.gd:734
 msgid "Turn up the volume to play this CD."
 msgstr ""
 
-#: ui/scratched_cd_ui.gd:214 ui/tunes_picker.gd:731 ui/tunes_picker.gd:740
+#: ui/scratched_cd_ui.gd:214 ui/tunes_picker.gd:734 ui/tunes_picker.gd:743
 msgid "Wait for the current CD to finish."
 msgstr ""
 
@@ -16584,8 +16584,8 @@ msgstr ""
 msgid "%s / Esc  close"
 msgstr ""
 
-#: ui/tunes_picker.gd:454 ui/tunes_picker.gd:519 ui/tunes_picker.gd:641
-#: ui/tunes_picker.gd:668
+#: ui/tunes_picker.gd:454 ui/tunes_picker.gd:519 ui/tunes_picker.gd:644
+#: ui/tunes_picker.gd:671
 msgid "Scratched"
 msgstr ""
 
@@ -16593,15 +16593,15 @@ msgstr ""
 msgid "Find scratched CDs in the trash. Each has one play left."
 msgstr ""
 
-#: ui/tunes_picker.gd:605
+#: ui/tunes_picker.gd:608
 msgid "Somebody left this CD in the radio."
 msgstr ""
 
-#: ui/tunes_picker.gd:609
+#: ui/tunes_picker.gd:612
 msgid "Juno can play your collection anywhere."
 msgstr ""
 
-#: ui/tunes_picker.gd:920
+#: ui/tunes_picker.gd:923
 msgid "Build the Locker at the workbench."
 msgstr ""
 
