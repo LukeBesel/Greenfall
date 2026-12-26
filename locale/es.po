@@ -5615,6 +5615,122 @@ msgstr "Grabado en la base: RUTH, LUZ DE LAS SALINAS. DEJADLA ENCENDIDA, POR FAV
 msgid "Ruth's lantern is home, and it is lit. You can see it from the water."
 msgstr "El farol de Ruth está en casa, y encendido. Se ve desde el agua."
 
+#: planet/planets/tidewell/marks/tw_boot_chart.gd:23
+msgid "%s   send both boots off"
+msgstr "%s   soltar las dos botas"
+
+#: planet/planets/tidewell/marks/tw_boot_crate.gd:24
+msgid "%s   knock on the crate"
+msgstr "%s   dar golpecitos en la caja"
+
+#: planet/planets/tidewell/marks/tw_boot_home.gd:26
+msgid "%s   watch the pair"
+msgstr "%s   mirar el par de botas"
+
+#: planet/planets/tidewell/marks/tw_boot_home.gd:67
+msgid "Two boots and a clean sea. There is no hurry."
+msgstr "Dos botas y un mar limpio. No hay prisa."
+
+#: planet/planets/tidewell/marks/tw_boot_mat.gd:23
+msgid "%s   try the boot on"
+msgstr "%s   probarte la bota"
+
+#: planet/planets/tidewell/marks/tw_boot_mat.gd:57
+msgid "Much too big. But there are two of them now!"
+msgstr "Demasiado grandes. ¡Pero ahora son dos!"
+
+#: planet/planets/tidewell/marks/tw_boot_mat.gd:59
+msgid "Much too big. And only one of them."
+msgstr "Demasiado grande. Y solo hay una."
+
+#: planet/planets/tidewell/marks/tw_boot_nests.gd:21
+msgid "%s   look into the boots"
+msgstr "%s   mirar dentro de las botas"
+
+#: planet/planets/tidewell/marks/tw_boot_nests.gd:71
+msgid "Straw, a white feather, and a very good view."
+msgstr "Paja, una pluma blanca y muy buenas vistas."
+
+#: planet/planets/tidewell/marks/tw_boot_nests.gd:73
+msgid "Straw to the toe. Somebody likes it warm."
+msgstr "Paja hasta la punta. A alguien le gusta estar calentito."
+
+#: planet/planets/tidewell/marks/tw_boot_nests.gd:75
+msgid "Half a shell. Somebody has already moved out."
+msgstr "Medio cascarón. Alguien ya se ha mudado."
+
+#: planet/planets/tidewell/marks/tw_boot_post.gd:25
+msgid "%s   turn the boot"
+msgstr "%s   girar la bota"
+
+#: planet/planets/tidewell/marks/tw_boot_shelf.gd:17
+msgid "TAKE A PAIR, BRING A PAIR"
+msgstr "LLÉVATE UN PAR, TRAE UN PAR"
+
+#: planet/planets/tidewell/marks/tw_boot_shelf.gd:24
+msgid "%s   tidy the shelf"
+msgstr "%s   ordenar el estante"
+
+#: planet/planets/tidewell/marks/tw_boot_slide.gd:22
+msgid "%s   send a boot off"
+msgstr "%s   soltar una bota al mar"
+
+#: planet/planets/tidewell/marks/tw_boot_tree.gd:23
+msgid "%s   shake the boot tree"
+msgstr "%s   sacudir el árbol de botas"
+
+#: planet/planets/tidewell/marks/tw_boot_vane.gd:23
+msgid "%s   spin the boot"
+msgstr "%s   hacer girar la bota"
+
+#: planet/planets/tidewell/marks/tw_every_size.gd:26
+msgid "%s   try your size"
+msgstr "%s   probarte tu talla"
+
+#: planet/planets/tidewell/marks/tw_every_size.gd:65
+msgid "The second pair is your size. The last one fits nobody yet."
+msgstr "El segundo par es de tu talla. El último todavía no le vale a nadie."
+
+#: planet/planets/tidewell/marks/tw_first_pair.gd:22
+msgid "%s   click the heels"
+msgstr "%s   dar un taconazo"
+
+#: planet/planets/tidewell/marks/tw_left_pegs.gd:26
+msgid "%s   count the boots"
+msgstr "%s   contar las botas"
+
+#: planet/planets/tidewell/marks/tw_left_pegs.gd:67
+msgid "Five left ones and five right ones. Nobody has to hop home."
+msgstr "Cinco izquierdas y cinco derechas. Nadie tiene que volver a casa a la pata coja."
+
+#: planet/planets/tidewell/marks/tw_left_pegs.gd:69
+msgid "Left, left, left, left and left."
+msgstr "Izquierda, izquierda, izquierda, izquierda e izquierda."
+
+#: planet/planets/tidewell/marks/tw_rain_boot.gd:21
+msgid "%s   look into the boot"
+msgstr "%s   mirar dentro de la bota"
+
+#: planet/planets/tidewell/marks/tw_rain_boot.gd:65
+msgid "Rain so far: half a boot."
+msgstr "Lluvia hasta ahora: media bota."
+
+#: planet/planets/tidewell/marks/tw_rain_boot.gd:67
+msgid "Rain so far: a third of a boot. Somebody was thirsty."
+msgstr "Lluvia hasta ahora: un tercio de bota. Alguien tenía sed."
+
+#: planet/planets/tidewell/marks/tw_rain_boot.gd:69
+msgid "Rain so far: one boot. There is a hole near the top, so it is never two."
+msgstr "Lluvia hasta ahora: una bota. Tiene un agujero arriba, así que nunca llegan a ser dos."
+
+#: planet/planets/tidewell/marks/tw_right_boots.gd:28
+msgid "%s   knock on the boards"
+msgstr "%s   dar golpecitos en las tablas"
+
+#: planet/planets/tidewell/marks/tw_right_boots.gd:80
+msgid "Right, right, right, and so on."
+msgstr "Derecha, derecha, derecha, y así todas."
+
 #: planet/races/race_hud.gd:127
 msgid "Gate %d / %d"
 msgstr "Puerta %d / %d"
@@ -39755,6 +39871,126 @@ msgstr "Foto: Charrán"
 #: data/planets/tidewell/fauna.json:species[tern].photo.desc
 msgid "It hung in the air just long enough. The next picture is only water."
 msgstr "Se quedó suspendido el tiempo justo. La siguiente foto es solo agua."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_post].juno
+msgid "One wet boot. Up there, somebody may see it and come back for it."
+msgstr "Una bota mojada. Ahí arriba quizá alguien la vea y vuelva a por ella."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_post].call
+msgid "There is a boot on a post at Saltpan Landing now."
+msgstr "En el Embarcadero de las Salinas hay ahora una bota sobre un poste."
+
+#: data/planets/tidewell/marks.json:marks[tw_left_pegs].lumi
+msgid "Ten pegs, five boots. Every one of them is a left one."
+msgstr "Diez perchas, cinco botas. Todas son del pie izquierdo."
+
+#: data/planets/tidewell/marks.json:marks[tw_left_pegs].call
+msgid "The crew at North Quay has hung something up to dry."
+msgstr "El equipo del Muelle Norte ha puesto algo a secar."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_mat].juno
+msgid "There is room for a pair here. The sea only brought half of one."
+msgstr "Aquí cabe un par. El mar solo ha traído la mitad."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_mat].call
+msgid "There is a new bench at the Old Ferry Dock."
+msgstr "Hay un banco nuevo en el Viejo Embarcadero."
+
+#: data/planets/tidewell/marks.json:marks[tw_rain_boot].wren
+msgid "I have no rain gauge, so I use a boot. It is a left one. The rain does not mind."
+msgstr "No tengo pluviómetro, así que uso una bota. Es izquierda. A la lluvia le da igual."
+
+#: data/planets/tidewell/marks.json:marks[tw_rain_boot].call
+msgid "WREN measures the rain at the Ore Barge now. With a boot."
+msgstr "WREN mide ahora la lluvia en la Barcaza de Mineral. Con una bota."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_slide].lumi
+msgid "Where does the sea take a left boot? I painted three and let them go."
+msgstr "¿Adónde lleva el mar una bota izquierda? He pintado tres y las he soltado."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_slide].call
+msgid "There is a small slide at Coral Reach. It is not for robots."
+msgstr "Hay un tobogán pequeño en el Canal de Coral. No es para robots."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_chart].wren
+msgid "I watched the water, Lumi. A left boot drifts to the left, a right boot to the right. The sea is very tidy."
+msgstr "He observado el agua, Lumi. Una bota izquierda deriva a la izquierda, y una derecha, a la derecha. El mar es muy ordenado."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_chart].call
+msgid "WREN has drawn something for you at Bell Moorings."
+msgstr "WREN te ha dibujado algo en los Amarres de la Campana."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_vane].juno
+msgid "It shows where the wind goes. A weathercock with a heel."
+msgstr "Señala hacia dónde va el viento. Una veleta con tacón."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_vane].call
+msgid "Something is turning on top of Pim's Hill."
+msgstr "Algo da vueltas en lo alto de la Colina de Pim."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_crate].lumi
+msgid "Eight left boots, packed to go. Somebody on the far side must have the right ones."
+msgstr "Ocho botas izquierdas, listas para viajar. Alguien, al otro lado, tendrá las derechas."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_crate].call
+msgid "A crate is waiting at the Sunk Pier. It is full of boots."
+msgstr "Una caja espera en el Muelle Hundido. Está llena de botas."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_tree].juno
+msgid "The striped boots from Coral Reach! They all came ashore here."
+msgstr "¡Las botas de rayas del Canal de Coral! Todas han llegado a esta orilla."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_tree].call
+msgid "Something striped has come ashore at Kelp Shallows."
+msgstr "Algo a rayas ha llegado a los Bajíos de Algas."
+
+#: data/planets/tidewell/marks.json:marks[tw_right_boots].lumi
+msgid "Right boots. A whole wall of right boots! So this is where the sea takes them."
+msgstr "Botas derechas. ¡Una pared entera de botas derechas! Así que es aquí adonde las lleva el mar."
+
+#: data/planets/tidewell/marks.json:marks[tw_right_boots].call
+msgid "Something is floating beside Far Rig. It looks like a wall of boots."
+msgstr "Algo flota junto a la Plataforma Lejana. Parece una pared de botas."
+
+#: data/planets/tidewell/marks.json:marks[tw_first_pair].juno
+msgid "One yellow, one red. A pair is a pair."
+msgstr "Una amarilla, una roja. Un par es un par."
+
+#: data/planets/tidewell/marks.json:marks[tw_first_pair].call
+msgid "Something is tapping at the Sunk Pier. It sounds like heels."
+msgstr "Algo golpetea en el Muelle Hundido. Suena a tacones."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_nests].lumi
+msgid "A boot makes a good nest. Nobody in there asks if it is left or right."
+msgstr "Una bota es un buen nido. Ahí dentro nadie pregunta si es izquierda o derecha."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_nests].call
+msgid "There are three new front doors at Tern Rocks."
+msgstr "Hay tres puertas nuevas en las Rocas del Charrán."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_shelf].juno
+msgid "Take a pair, bring a pair. Nobody has to hop any more."
+msgstr "Llévate un par, trae un par. Ya nadie tiene que ir a la pata coja."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_shelf].call
+msgid "There is a new shelf at the Ore Barge. It is for everybody."
+msgstr "Hay un estante nuevo en la Barcaza de Mineral. Es para todos."
+
+#: data/planets/tidewell/marks.json:marks[tw_every_size].lumi
+msgid "One of these pairs is just my size. Pity that I hover."
+msgstr "Uno de estos pares es justo de mi talla. Lástima que yo flote."
+
+#: data/planets/tidewell/marks.json:marks[tw_every_size].call
+msgid "Big feet, small feet: there is something for all of them at Bell Moorings."
+msgstr "Pies grandes, pies pequeños: en los Amarres de la Campana hay algo para todos."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_home].juno
+msgid "The first boot, and its other half. The sea needed a while, that is all."
+msgstr "La primera bota y su otra mitad. El mar solo necesitaba un poco de tiempo."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_home].call
+msgid "The boot at Saltpan Landing is not alone any more."
+msgstr "La bota del Embarcadero de las Salinas ya no está sola."
 
 #: data/planets/tidewell/road_folk.json:folk.anchor.prompt
 msgid "E   Take the anchor along"
