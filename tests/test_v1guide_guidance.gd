@@ -16,7 +16,7 @@ func test_tutorial_and_objectives_share_the_same_locator() -> void:
 func test_brief_says_why() -> void:
 	var lines: Array = Intro.brief_lines()
 	var all: String = " ".join(lines).to_lower()
-	assert_true((all.contains("junk") or all.contains("trash")) and all.contains("parts") and all.contains("signal tower"), "pick up junk, find parts, build the tower")
+	assert_true((all.contains("junk") or all.contains("trash")) and all.contains("cubes") and all.contains("signal tower"), "clear the trash, earn cubes, build the tower")
 	assert_true(all.contains("[glitch]"), "WREN still breaks up")
 
 

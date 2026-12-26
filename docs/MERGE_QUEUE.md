@@ -333,6 +333,10 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-option-words` 9d3a0c2b4 (PR 609) | settings say what the player will notice |
 | `team/astra-twice-connected` fb02b11b0 (PR 610) | listeners let go as soon as a visit ends |
 | `team/astra-away-words` b93a13359 (PR 611) | the line on coming back names the pay and where to go on |
+| `team/astra-own-bale-words` 06bd6656d (PR 612) | WREN says in his welcome that scrap pays less on Tidewell, Rime and Anvil, with the rate; Auto-Sort and two planet facts say what they really do |
+| `team/astra-race-lines-in` 6f4b3c5a1 (PR 613) | a short remark from Juno or WREN before and after each race; nothing in the race waits for it |
+| `team/astra-letter-over-line` 58db9d0ff (PR 614) | a letter that is still owed waits until the last spoken page is read |
+| `team/astra-album-dpad` f2b1c4b7c (PR 615) | Album and Keepsakes can be reached whole with the d-pad; locked photos say how to get them |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |
