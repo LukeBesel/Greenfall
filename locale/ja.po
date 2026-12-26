@@ -2527,31 +2527,31 @@ msgstr "ほら。これが湖の音だよ。"
 msgid "Someone asked us to keep them warm. They're more than fine."
 msgstr "温めておいてと頼まれていたんだ。元気すぎるくらいだよ。"
 
-#: planet/planets/rime/fun/ice_blocks.gd:230
+#: planet/planets/rime/fun/ice_blocks.gd:232
 msgid "lean on it again"
 msgstr "もう一度、氷にもたれる"
 
-#: planet/planets/rime/fun/ice_blocks.gd:230
+#: planet/planets/rime/fun/ice_blocks.gd:232
 msgid "lean on the ice"
 msgstr "氷にもたれる"
 
-#: planet/planets/rime/fun/ice_blocks.gd:372
+#: planet/planets/rime/fun/ice_blocks.gd:374
 msgid "All those years in the air, and it still landed on the plate."
 msgstr "何年も宙に浮いていたのに、ちゃんとお皿に着地したね。"
 
-#: planet/planets/rime/fun/ice_blocks.gd:374
+#: planet/planets/rime/fun/ice_blocks.gd:376
 msgid "Somebody here was not a morning person."
 msgstr "ここには、朝が苦手な人がいたみたい。"
 
-#: planet/planets/rime/fun/ice_blocks.gd:376
+#: planet/planets/rime/fun/ice_blocks.gd:378
 msgid "Mostly bills, I expect."
 msgstr "ほとんど請求書だろうね。"
 
-#: planet/planets/rime/fun/ice_blocks.gd:378
+#: planet/planets/rime/fun/ice_blocks.gd:380
 msgid "I think he was better off before we helped."
 msgstr "助ける前のほうが、元気だった気がする。"
 
-#: planet/planets/rime/fun/ice_blocks.gd:380
+#: planet/planets/rime/fun/ice_blocks.gd:382
 msgid "It held longer than most things on Rime."
 msgstr "Rimeのたいていのものより長持ちしたね。"
 

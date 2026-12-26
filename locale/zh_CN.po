@@ -2527,31 +2527,31 @@ msgstr "听。这就是湖的声音。"
 msgid "Someone asked us to keep them warm. They're more than fine."
 msgstr "有人托我们让它们保持温暖。它们好得不得了。"
 
-#: planet/planets/rime/fun/ice_blocks.gd:230
+#: planet/planets/rime/fun/ice_blocks.gd:232
 msgid "lean on it again"
 msgstr "再靠到冰上"
 
-#: planet/planets/rime/fun/ice_blocks.gd:230
+#: planet/planets/rime/fun/ice_blocks.gd:232
 msgid "lean on the ice"
 msgstr "靠到冰上"
 
-#: planet/planets/rime/fun/ice_blocks.gd:372
+#: planet/planets/rime/fun/ice_blocks.gd:374
 msgid "All those years in the air, and it still landed on the plate."
 msgstr "在空中停了这么多年，还是稳稳落在了盘子里。"
 
-#: planet/planets/rime/fun/ice_blocks.gd:374
+#: planet/planets/rime/fun/ice_blocks.gd:376
 msgid "Somebody here was not a morning person."
 msgstr "这里有人不太喜欢早起。"
 
-#: planet/planets/rime/fun/ice_blocks.gd:376
+#: planet/planets/rime/fun/ice_blocks.gd:378
 msgid "Mostly bills, I expect."
 msgstr "大概多半是账单。"
 
-#: planet/planets/rime/fun/ice_blocks.gd:378
+#: planet/planets/rime/fun/ice_blocks.gd:380
 msgid "I think he was better off before we helped."
 msgstr "我觉得我们帮忙之前，他过得更好。"
 
-#: planet/planets/rime/fun/ice_blocks.gd:380
+#: planet/planets/rime/fun/ice_blocks.gd:382
 msgid "It held longer than most things on Rime."
 msgstr "它比 Rime 上大多数东西都撑得久。"
 

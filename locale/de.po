@@ -2527,31 +2527,31 @@ msgstr "Da. So klingt ein See."
 msgid "Someone asked us to keep them warm. They're more than fine."
 msgstr "Jemand hat uns gebeten, sie warm zu halten. Es geht ihnen mehr als gut."
 
-#: planet/planets/rime/fun/ice_blocks.gd:230
+#: planet/planets/rime/fun/ice_blocks.gd:232
 msgid "lean on it again"
 msgstr "wieder ans Eis lehnen"
 
-#: planet/planets/rime/fun/ice_blocks.gd:230
+#: planet/planets/rime/fun/ice_blocks.gd:232
 msgid "lean on the ice"
 msgstr "ans Eis lehnen"
 
-#: planet/planets/rime/fun/ice_blocks.gd:372
+#: planet/planets/rime/fun/ice_blocks.gd:374
 msgid "All those years in the air, and it still landed on the plate."
 msgstr "All die Jahre in der Luft, und er landet trotzdem auf dem Teller."
 
-#: planet/planets/rime/fun/ice_blocks.gd:374
+#: planet/planets/rime/fun/ice_blocks.gd:376
 msgid "Somebody here was not a morning person."
 msgstr "Hier war jemand kein Morgenmensch."
 
-#: planet/planets/rime/fun/ice_blocks.gd:376
+#: planet/planets/rime/fun/ice_blocks.gd:378
 msgid "Mostly bills, I expect."
 msgstr "Vor allem Rechnungen, nehme ich an."
 
-#: planet/planets/rime/fun/ice_blocks.gd:378
+#: planet/planets/rime/fun/ice_blocks.gd:380
 msgid "I think he was better off before we helped."
 msgstr "Ich glaube, vor unserer Hilfe ging es ihm besser."
 
-#: planet/planets/rime/fun/ice_blocks.gd:380
+#: planet/planets/rime/fun/ice_blocks.gd:382
 msgid "It held longer than most things on Rime."
 msgstr "Das hat länger gehalten als das meiste auf Rime."
 
