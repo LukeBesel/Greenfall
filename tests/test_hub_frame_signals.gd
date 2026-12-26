@@ -14,6 +14,23 @@ class Finds extends EasterEggs:
 		scoops += 1
 
 
+class Wildlife extends Fauna:
+	var plans := 0
+	var shots := 0
+	var repairs := 0
+
+	func _plan_sooner() -> void:
+		plans += 1
+		super()
+
+	func _on_photo(_path: String) -> void:
+		shots += 1
+
+	func _on_block_repaired(key: Vector2i) -> void:
+		repairs += 1
+		super(key)
+
+
 var _frame: HubFrame
 var _previous_crew: SphereCrew
 
@@ -118,3 +135,42 @@ func test_crew_change_releases_the_previous_source_even_if_it_survives() -> void
 	finds._connect_crew()
 	assert_eq(first.cell_cleaned.get_connections().size(), 0)
 	assert_eq(second.cell_cleaned.get_connections().size(), 0)
+
+
+func _wildlife(f: HubFrame, _site: int, photo: PhotoMode, town: TownLife) -> Node:
+	var animals := Wildlife.new()
+	f.add_child(animals)
+	animals.set_process(false)
+	animals._watch_yard(photo)
+	animals.bind_town(town)
+	return animals
+
+
+func test_three_hub_visits_only_the_current_animals_respond() -> void:
+	var photo: PhotoMode = autofree(PhotoMode.new())
+	var town: TownLife = autofree(TownLife.new())
+	var visits: Array = []
+	_frame.host("Fauna", _wildlife.bind(photo, town))
+	for i: int in 3:
+		_frame._set_hub(i % 2)
+		var live := _frame.node("Fauna") as Wildlife
+		visits.append(live)
+		live._plan_t = 2.5
+		_send(EventBus.hex_level_changed, visits, [i, 1])
+		assert_eq(live._plan_t, 0.4)
+		live._plan_t = 2.5
+		_send(EventBus.hex_cleaned, visits, [i, Vector3.ZERO, BigNum.zero()])
+		assert_eq(live._plan_t, 0.4)
+		photo.captured.emit("yard.png")
+		town.block_repaired.emit(Vector2i.ZERO)
+		assert_eq(live._plan_t, 0.2)
+	_frame._set_hub(-1)
+	_send(EventBus.hex_level_changed, visits, [0, 1])
+	_send(EventBus.hex_cleaned, visits, [0, Vector3.ZERO, BigNum.zero()])
+	photo.captured.emit("away.png")
+	town.block_repaired.emit(Vector2i.ZERO)
+	for animals: Wildlife in visits:
+		assert_eq(animals.plans, 2, "one level change and one clean hex")
+		assert_eq(animals.shots, 1)
+		assert_eq(animals.repairs, 1)
+	await get_tree().process_frame

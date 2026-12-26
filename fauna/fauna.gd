@@ -160,6 +160,7 @@ var ambience: FaunaAmbience
 var robots_at := PackedVector3Array()  # FaunaLife.robots, good until robots_until
 var robots_until: float = -1.0
 var voice_next: float = 0.0  # the age before which no animal uses its own voice again
+var _photo_source: Node
 var _town: TownLife
 var _just_repaired := Vector2i.MAX
 
@@ -213,11 +214,7 @@ func setup(p_world: Node) -> void:
 	ambience.setup(regs)
 	_build_warm_spots()
 	_setup_feeding()
-	EventBus.hex_level_changed.connect(func(_h: int, _l: int) -> void: _plan_t = minf(_plan_t, 0.4))
-	EventBus.hex_cleaned.connect(func(_h: int, _p: Vector3, _b: BigNum) -> void: _plan_t = minf(_plan_t, 0.4))
-	var ph: Node = world.get("photo")
-	if ph and ph.has_signal("captured"):
-		ph.connect("captured", _on_photo)
+	_watch_yard(world.get("photo"))
 	add_to_group("fauna")
 	if DevHooks.has("fauna-lakes"):  # dev: clean every lake hex (water shots)
 		var fl: HexField = world.field
@@ -249,6 +246,37 @@ func setup(p_world: Node) -> void:
 		FaunaTour.run(self)
 	if _globe and DevHooks.has("fauna-clip"):  # [wildlife] dev: a held camera on one animal for clips (fauna/fauna_clip.gd)
 		FaunaClip.attach(self)
+
+
+## A hop removes the old host immediately but frees it at frame end.
+## Only the animals in the current yard should see a photo or a repair.
+func _watch_yard(photo: Node) -> void:
+	if not EventBus.hex_level_changed.is_connected(_plan_sooner.unbind(2)):
+		EventBus.hex_level_changed.connect(_plan_sooner.unbind(2))
+	if not EventBus.hex_cleaned.is_connected(_plan_sooner.unbind(3)):
+		EventBus.hex_cleaned.connect(_plan_sooner.unbind(3))
+	_watch_photo(photo)
+
+
+func _watch_photo(photo: Node) -> void:
+	if is_instance_valid(_photo_source) and _photo_source.is_connected("captured", _on_photo):
+		_photo_source.disconnect("captured", _on_photo)
+	_photo_source = photo if is_instance_valid(photo) and photo.has_signal("captured") else null
+	if _photo_source:
+		_photo_source.connect("captured", _on_photo)
+
+
+func _plan_sooner() -> void:
+	_plan_t = minf(_plan_t, 0.4)
+
+
+func _exit_tree() -> void:
+	if EventBus.hex_level_changed.is_connected(_plan_sooner.unbind(2)):
+		EventBus.hex_level_changed.disconnect(_plan_sooner.unbind(2))
+	if EventBus.hex_cleaned.is_connected(_plan_sooner.unbind(3)):
+		EventBus.hex_cleaned.disconnect(_plan_sooner.unbind(3))
+	_watch_photo(null)
+	bind_town(null)
 
 
 # --- Planning ----------------------------------------------------------------------------------
@@ -639,7 +667,7 @@ func _in_view(p: Vector3) -> bool:
 ## TownLife and this hub's Fauna share the same tangent frame. A streamed
 ## site can finish loading after the frame or be replaced while it lives.
 func bind_town(town: TownLife) -> void:
-	if is_instance_valid(_town):
+	if is_instance_valid(_town) and _town.block_repaired.is_connected(_on_block_repaired):
 		_town.block_repaired.disconnect(_on_block_repaired)
 	_town = town
 	_just_repaired = Vector2i.MAX
