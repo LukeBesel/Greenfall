@@ -374,6 +374,8 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-calm-films` 882d38064 (PR 650) | Flashes and flicker in ten films and wake shows heed the two calm settings |
 | `team/astra-ochre-tidewell-leads` 393b5eae2 (PR 651) | The same quiet line on Ochre and Tidewell |
 | `team/astra-place-names-grammar` 7305e6e7e (PR 652) | Base names in sentences, six languages; without nine short ones that read worse |
+| `team/astra-base-walk` (653) e4fc7e363 | Index of the 66 bases for the walk at Lumi's height | in `team/update-next`; the pictures are still to be made |
+| `team/astra-art-sources` (654) cfc6e470f | **Backup of ChatGPT's original art files** (516 files, 227 MB, index in SOURCES.tsv) | complete and safe on its own branch. NOT merged on purpose: every copy of the game would grow by 227 MB. Never delete this branch |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |
