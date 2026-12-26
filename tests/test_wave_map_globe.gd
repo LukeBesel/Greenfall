@@ -84,10 +84,9 @@ func test_the_picture_of_a_side_town_follows_its_state() -> void:
 	g.pod_dir = func() -> Vector3: return Vector3.BACK
 	add_child_autofree(g)
 	g._refresh_text()
-	g._here_pin(Vector3.UP)
 	for step: Array in [[0, "dirty"], [2, "progress"], [4, "sprout"]]:
 		town["ok"] = step[0]
 		g._refresh_text()
 		var glyph := g._glyphs.get_child(1) as Sprite3D
-		assert_same(glyph.texture, MapGlyphs.texture(str(step[1])), "%d of 4 hexes clean: %s" % step)
+		assert_eq(str(glyph.get_meta(&"state", "")), str(step[1]), "%d of 4 hexes clean: %s" % step)
 	await get_tree().process_frame  # the rows and pictures it replaced

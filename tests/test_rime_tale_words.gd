@@ -78,6 +78,7 @@ func before_each() -> void:
 	Glim.set_found()
 	YardBuilds.state()["bin"] = true  # his "Let's build the trash bin" comes first on an empty yard
 	YardBuilds.state()["bench"] = true
+	GameState.currencies["cubes"] = BigNum.from_float(1.0e9)  # and how to earn the tower, on an empty purse
 	world = GuideWorld.new()
 	add_child_autofree(world)
 	world.patch = autofree(Patch.new())
