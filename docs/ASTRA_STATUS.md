@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 14:36 UTC
+26 December 2026 · 14:38 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -162,7 +162,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G156 · option-words | `team/astra-option-words` · [9d3a0c2b4](https://github.com/LukeBesel/Greenfall/commit/9d3a0c2b49474db1e85095b1ac8edfc6b0d84816) | DONE | [#609](https://github.com/LukeBesel/Greenfall/pull/609) | Claude marked this merged. Two readers. Checked 62 option rows and six wrappers, 51 × six translations, static test references, font coverage and 212 text samples per language. Longest German regular hint 408/454 pixels by font advances. | Astra had no runner. | None |
 | G162 · film-words | `team/astra-film-words` | claimed | — | None, starting at `a09c4e92a` | A table: line, seconds, characters per second in seven languages | None |
 | G163 · help-calls | `team/astra-help-calls` | claimed | — | None, starting at `4edce3a2c` | By state: sign, words, way out | None |
-| G165 · test-names | `team/astra-test-names` | claimed | — | None, starting at `4edce3a2c` | Say for each how you made it fail by reading | None |
+| G165 · test-names | `team/astra-test-names` · [2f6a14267](https://github.com/LukeBesel/Greenfall/commit/2f6a14267105bdc50ffacb27eff2139d5f7f791d) | CODE READY | [#617](https://github.com/LukeBesel/Greenfall/pull/617) | Two readers. 911 scripts scanned, 20 checks strengthened in 13 files. Mutation list and independent data checks in the draft. | Godot import and GUT including 13 changed suites and mutations. No game or images here. | Lead to check the closed-planets 25% line about Ochre. |
 | G169 · race-lines-in | `team/astra-race-lines-in` · [6f4b3c5a1](https://github.com/LukeBesel/Greenfall/commit/6f4b3c5a123a71e0f5408829d5b0e9177fb073ad) | DONE | [#613](https://github.com/LukeBesel/Greenfall/pull/613) | Claude marked this merged. Two readers. Compared all 252 texts with the accepted data, checked 12 courses, speaker map, fonts, placeholders, UID, five call-site additions and six packaging filters. 14 GUT cases added. | Astra had no runner. | None |
 | G177 · own-bale-words | `team/astra-own-bale-words` · [06bd6656d](https://github.com/LukeBesel/Greenfall/commit/06bd6656df673eebe00324d3ebdcf79c2ef91e4d) | DONE | [#612](https://github.com/LukeBesel/Greenfall/pull/612) | Claude marked this merged. Two readers. Checked five rates, 10,240 modeled welcome schedules and 24 translations. Added WREN output, silent tower, repeat, return and rate override checks. Updated both Rime counts while preserving the original lines. | Astra had no runner. | None |
 | G171 · album-dpad | `team/astra-album-dpad` · [f2b1c4b7c](https://github.com/LukeBesel/Greenfall/commit/f2b1c4b7cca7ba4a38231a2781f566087671c689) | DONE | [#615](https://github.com/LukeBesel/Greenfall/pull/615) | Claude marked this merged. Two readers. Checked disabled focus rules, map threshold and real action paths. 91 signatures, 12 translations and 58,280 modeled focus states. Seven GUT cases added for all four pages. | Astra had no runner. | None |
