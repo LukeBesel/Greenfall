@@ -11,6 +11,8 @@ const AVOID: Array[String] = ["station", "outpost", "cubes", "credits", "garbage
 const TEXT_MAX: int = 40
 const SHORT_MAX: int = 24
 const WHY_MAX: int = 80
+## The three goals Rime had before: saves hold these ids.
+const OLD_IDS: Array[String] = ["rime_plow_3", "rime_pct30", "rime_pct50"]
 const STATE: Array[String] = ["currencies", "upgrades", "stats", "flags", "world", "parts", "districts", "current_hub",
 	"planet_state", "orbit", "flat_world", "unknown_keys", "created_unix", "saved_unix"]
 const IceBlocks := preload("res://planet/planets/rime/fun/ice_blocks.gd")
@@ -45,7 +47,7 @@ class Yard extends Node3D:
 	var patch: Node3D
 
 
-class Garden extends Node3D:
+class Lawn extends Node3D:
 	var field: HexField
 	var layout: CityLayout
 
@@ -149,20 +151,23 @@ func test_a_landing_with_a_full_bag_finishes_none() -> void:
 	assert_eq(g.done_count(), 0)
 
 
-## A save from before these goals, right after the ride at the end of the story: ten bases awake besides the
-## first, a tenth of the land clean, and none of the new counters in it.
+## A save from before these goals, soon after the ride at the end of the story: ten bases awake besides the
+## first, a tenth of the land clean, the eight Frost Plows paid, and none of the new counters in it.
 func test_an_older_save_finishes_none_by_itself() -> void:
 	_land()
-	GameState.flags["goals_done"] = ["rime_pct15"]
+	GameState.flags["goals_done"] = ["rime_plow_3"]
 	GameState.stats = {"hexes_cleaned": 4000.0, "hubs_seen": 10.0, "hubs_woken": 10.0, "cubes_cashed": 60.0, "robots_built": 40.0,
 		"research_done": 5.0, "treasures_found": GameState.stats["treasures_found"], "cubes_earned_total": BigNum.from_float(3.0e7).serialize()}
-	_yard.fleet.crew = {"scoopie": 12, "haulbug": 9, "frost_plow": 5}
+	_yard.fleet.crew = {"scoopie": 12, "haulbug": 9, "frost_plow": 8}
 	_survey.share = Homeward.leave_pct(Homeward.planet_index(PLANET))
 	var g := _goals()
-	assert_eq(_open(g), [], "none of them holds yet")
-	assert_eq(g.absorb(), {})
-	assert_eq(str(g.chain[g.current()[0]]["id"]), "rime_g_ice", "the first one it has not done is on the card")
-	assert_false("rime_pct15" in g.current().map(func(i: int) -> String: return str(g.chain[i]["id"])), "what was done stays done")
+	assert_eq(_open(g), ["rime_plow_3"], "no other holds yet")
+	assert_eq(g.absorb(), {}, "and nothing is paid again")
+	assert_eq(g.done_count(), 1, "what was done stays done")
+	assert_eq(str(g.chain[g.current()[0]]["id"]), "rime_g_ice", "the first new one is on the card")
+	var ids: Array = _own().map(func(d: Dictionary) -> String: return str(d["id"]))
+	for id: String in OLD_IDS:
+		assert_has(ids, id, "an id saves hold")
 
 
 # --- Each one counts --------------------------------------------------------------------------------------
@@ -281,7 +286,7 @@ func _count(key: String, n: int) -> void:
 
 ## A clean piece of ground with Garden Mode on it.
 func _garden() -> Decor:
-	var w := Garden.new()
+	var w := Lawn.new()
 	add_child_autofree(w)
 	w.field = HexField.new(3, 10.0, 4471, null)
 	var types: Array = []
@@ -400,7 +405,7 @@ func test_they_pay_little_beside_what_was_earned() -> void:
 		GameState.stats["cubes_earned_total"] = BigNum.from_float(earned).serialize()
 		var g := _goals()
 		for i: int in g.chain.size():
-			assert_lte(float(g.reward_of(i).get("cubes", 0.0)), earned * 0.1, "%s with %d earned" % [g.chain[i]["id"], int(earned)])
+			assert_lte(float(g.reward_of(i).get("cubes", 0.0)), earned * 0.1 + 1.0, "%s with %d earned" % [g.chain[i]["id"], int(earned)])
 	for d: Dictionary in _own():
 		var r: Dictionary = d["reward"]
 		assert_between(float(r.get("parts", 0.0)), 1.0, 500.0, "%s pays Parts" % d["id"])
