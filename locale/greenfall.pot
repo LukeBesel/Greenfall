@@ -9398,35 +9398,35 @@ msgstr ""
 msgid "CD"
 msgstr ""
 
-#: story/wren.gd:102
+#: story/wren.gd:104
 msgid "Lumi, you saved the seed tray when the rocket fell. I thought you’d reach for the controls."
 msgstr ""
 
-#: story/wren.gd:104
+#: story/wren.gd:106
 msgid "I heard you singing to those seeds again. Shall I send that tune to the other worlds?"
 msgstr ""
 
-#: story/wren.gd:106
+#: story/wren.gd:108
 msgid "Lumi, that song you sing to the seeds… the Big Wheel used to play it every night."
 msgstr ""
 
-#: story/wren.gd:108
+#: story/wren.gd:110
 msgid "You’ve marked five gardens on our flight chart, Lumi. One on every world. Let’s plant them."
 msgstr ""
 
-#: story/wren.gd:207
+#: story/wren.gd:209
 msgid "Lumi? There you are. Verdance's gravity is stronger than I calculated."
 msgstr ""
 
-#: story/wren.gd:210
+#: story/wren.gd:212
 msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
 msgstr ""
 
-#: story/wren.gd:433
+#: story/wren.gd:435
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr ""
 
-#: story/wren.gd:442
+#: story/wren.gd:444
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr ""
 

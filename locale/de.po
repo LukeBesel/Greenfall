@@ -9823,35 +9823,35 @@ msgstr "Vision gespeichert: %s (%d von %d). Im Kodex ({open_juno}) kannst du sie
 msgid "CD"
 msgstr "CD"
 
-#: story/wren.gd:102
+#: story/wren.gd:104
 msgid "Lumi, you saved the seed tray when the rocket fell. I thought you’d reach for the controls."
 msgstr "Lumi, als die Rakete fiel, hast du die Pflanzschale gerettet. Ich dachte, du greifst nach der Steuerung."
 
-#: story/wren.gd:104
+#: story/wren.gd:106
 msgid "I heard you singing to those seeds again. Shall I send that tune to the other worlds?"
 msgstr "Ich habe dich wieder für die Samen singen hören. Soll ich das Lied zu den anderen Welten schicken?"
 
-#: story/wren.gd:106
+#: story/wren.gd:108
 msgid "Lumi, that song you sing to the seeds… the Big Wheel used to play it every night."
 msgstr "Lumi, das Lied, das du den Samen singst … das Riesenrad hat es früher jeden Abend gespielt."
 
-#: story/wren.gd:108
+#: story/wren.gd:110
 msgid "You’ve marked five gardens on our flight chart, Lumi. One on every world. Let’s plant them."
 msgstr "Du hast fünf Gärten auf unserer Flugkarte markiert, Lumi. Auf jeder Welt einen. Pflanzen wir sie."
 
-#: story/wren.gd:207
+#: story/wren.gd:209
 msgid "Lumi? There you are. Verdance's gravity is stronger than I calculated."
 msgstr "Lumi? Da bist du ja. Verdances Schwerkraft ist stärker als berechnet."
 
-#: story/wren.gd:210
+#: story/wren.gd:212
 msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
 msgstr "Für die Umlaufbahn brauchen wir einen stärkeren Rahmen, ein Leitsystem, eine Brennstoffzelle und Triebwerke. Ein kurzer Flug nach dem anderen."
 
-#: story/wren.gd:433
+#: story/wren.gd:435
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr "Ich höre dein Team bis hier oben, Lumi. Gerade hat die Waage im Hof geklingelt."
 
-#: story/wren.gd:442
+#: story/wren.gd:444
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Erinnerst du dich an den ersten Grashalm, Lumi? Schau jetzt mal auf deine Karte [%s]."
 

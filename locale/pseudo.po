@@ -9820,35 +9820,35 @@ msgstr "[Vîšîôñ ķéþţ: %s (%d ôƒ %d). Ŵàţçĥ îţ àĝàîñ îñ 
 msgid "CD"
 msgstr "[ÇÐ ~]"
 
-#: story/wren.gd:102
+#: story/wren.gd:104
 msgid "Lumi, you saved the seed tray when the rocket fell. I thought you’d reach for the controls."
 msgstr "[Ļûmî, ýôû šàvéð ţĥé šééð ţŕàý ŵĥéñ ţĥé ŕôçķéţ ƒéļļ. Î ţĥôûĝĥţ ýôû’ð ŕéàçĥ ƒôŕ ţĥé çôñţŕôļš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/wren.gd:104
+#: story/wren.gd:106
 msgid "I heard you singing to those seeds again. Shall I send that tune to the other worlds?"
 msgstr "[Î ĥéàŕð ýôû šîñĝîñĝ ţô ţĥôšé šééðš àĝàîñ. Šĥàļļ Î šéñð ţĥàţ ţûñé ţô ţĥé ôţĥéŕ ŵôŕļðš? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/wren.gd:106
+#: story/wren.gd:108
 msgid "Lumi, that song you sing to the seeds… the Big Wheel used to play it every night."
 msgstr "[Ļûmî, ţĥàţ šôñĝ ýôû šîñĝ ţô ţĥé šééðš… ţĥé Bîĝ Ŵĥééļ ûšéð ţô þļàý îţ évéŕý ñîĝĥţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/wren.gd:108
+#: story/wren.gd:110
 msgid "You’ve marked five gardens on our flight chart, Lumi. One on every world. Let’s plant them."
 msgstr "[Ýôû’vé màŕķéð ƒîvé ĝàŕðéñš ôñ ôûŕ ƒļîĝĥţ çĥàŕţ, Ļûmî. Ôñé ôñ évéŕý ŵôŕļð. Ļéţ’š þļàñţ ţĥém. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/wren.gd:207
+#: story/wren.gd:209
 msgid "Lumi? There you are. Verdance's gravity is stronger than I calculated."
 msgstr "[Ļûmî? Ţĥéŕé ýôû àŕé. Véŕðàñçé'š ĝŕàvîţý îš šţŕôñĝéŕ ţĥàñ Î çàļçûļàţéð. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/wren.gd:210
+#: story/wren.gd:212
 msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
 msgstr "[Fôŕ ôŕbîţ ŵé ñééð à šţŕôñĝéŕ ƒŕàmé, ĝûîðàñçé, à ƒûéļ çéļļ àñð ţĥŕûšţéŕš. Ôñé šĥôŕţ ĥôþ àţ à ţîmé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/wren.gd:433
+#: story/wren.gd:435
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr "[Î çàñ ĥéàŕ ýôûŕ çŕéŵ ƒŕôm ôŕbîţ, Ļûmî. Ţĥé ýàŕð šçàļé ĵûšţ ŕàñĝ. ~~~~~~~~~~~~~~~~~~~]"
 
-#: story/wren.gd:442
+#: story/wren.gd:444
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "[Ŕémémbéŕ ţĥàţ ƒîŕšţ bļàðé ôƒ ĝŕàšš, Ļûmî? Ļôôķ àţ ýôûŕ màþ ñôŵ [%s]. ~~~~~~~~~~~~~~~~~~~~~]"
 

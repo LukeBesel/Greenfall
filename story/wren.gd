@@ -41,6 +41,8 @@ var _resting := false
 func _ready() -> void:
 	lines = Economy.read_json("res://data/wren_lines.json")
 	line_started.connect(_gate)  # [onboard]
+	if world:
+		add_child(PlanetNews.new())
 	var fleet := world.get("fleet") as SphereFleet if world else null
 	if fleet and fleet.crew:
 		fleet.crew.hub_bale_cashed.connect(_yard_sale.bind(fleet.crew.hub_cell))

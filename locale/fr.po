@@ -9823,35 +9823,35 @@ msgstr "Vision conservée : %s (%d sur %d). Revois-la dans le Codex ({open_juno
 msgid "CD"
 msgstr "CD"
 
-#: story/wren.gd:102
+#: story/wren.gd:104
 msgid "Lumi, you saved the seed tray when the rocket fell. I thought you’d reach for the controls."
 msgstr "Lumi, quand la fusée est tombée, tu as sauvé le plateau de semis. Je pensais que tu prendrais les commandes."
 
-#: story/wren.gd:104
+#: story/wren.gd:106
 msgid "I heard you singing to those seeds again. Shall I send that tune to the other worlds?"
 msgstr "Je t'ai encore entendu chanter pour ces graines. Veux-tu que j'envoie cet air aux autres mondes ?"
 
-#: story/wren.gd:106
+#: story/wren.gd:108
 msgid "Lumi, that song you sing to the seeds… the Big Wheel used to play it every night."
 msgstr "Lumi, cette chanson que tu chantes aux graines… la Grande roue la jouait chaque soir."
 
-#: story/wren.gd:108
+#: story/wren.gd:110
 msgid "You’ve marked five gardens on our flight chart, Lumi. One on every world. Let’s plant them."
 msgstr "Tu as marqué cinq jardins sur notre carte de vol, Lumi. Un sur chaque monde. Allons les planter."
 
-#: story/wren.gd:207
+#: story/wren.gd:209
 msgid "Lumi? There you are. Verdance's gravity is stronger than I calculated."
 msgstr "Lumi ? Ah, te voilà. La gravité de Verdance dépasse mes calculs."
 
-#: story/wren.gd:210
+#: story/wren.gd:212
 msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
 msgstr "Pour atteindre l'orbite, il nous faut un châssis renforcé, un système de guidage, une pile à combustible et des propulseurs. Un petit vol à la fois."
 
-#: story/wren.gd:433
+#: story/wren.gd:435
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr "J'entends ton équipe depuis l'orbite, Lumi. La balance de la cour vient de tinter."
 
-#: story/wren.gd:442
+#: story/wren.gd:444
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Tu te souviens du premier brin d'herbe, Lumi ? Regarde ta carte maintenant [%s]."
 

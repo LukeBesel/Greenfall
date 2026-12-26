@@ -9814,35 +9814,35 @@ msgstr "映像を記録した：%s（%d / %d）。図鑑（{open_juno}）でも�
 msgid "CD"
 msgstr "CD"
 
-#: story/wren.gd:102
+#: story/wren.gd:104
 msgid "Lumi, you saved the seed tray when the rocket fell. I thought you’d reach for the controls."
 msgstr "Lumi、ロケットが落ちたとき、きみは種のトレイを守った。操縦レバーに手を伸ばすと思っていたのに。"
 
-#: story/wren.gd:104
+#: story/wren.gd:106
 msgid "I heard you singing to those seeds again. Shall I send that tune to the other worlds?"
 msgstr "また種に歌っていたね。その歌、ほかの星にも届けようか？"
 
-#: story/wren.gd:106
+#: story/wren.gd:108
 msgid "Lumi, that song you sing to the seeds… the Big Wheel used to play it every night."
 msgstr "Lumi、きみが種に歌うあの歌……昔、観覧車が毎晩流していた曲だよ。"
 
-#: story/wren.gd:108
+#: story/wren.gd:110
 msgid "You’ve marked five gardens on our flight chart, Lumi. One on every world. Let’s plant them."
 msgstr "Lumi、航路図に庭の印が5つ。どの星にも1つずつ。さあ、植えに行こう。"
 
-#: story/wren.gd:207
+#: story/wren.gd:209
 msgid "Lumi? There you are. Verdance's gravity is stronger than I calculated."
 msgstr "Lumi？そこにいたんだね。Verdanceの重力は計算よりも強かった。"
 
-#: story/wren.gd:210
+#: story/wren.gd:212
 msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
 msgstr "軌道に乗るには強化フレーム、誘導システム、燃料電池、スラスターが必要だよ。短い距離を飛んで一つずつ集めよう。"
 
-#: story/wren.gd:433
+#: story/wren.gd:435
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr "軌道上までクルーの音が届いたよ、Lumi。今、ヤードのはかりが鳴った。"
 
-#: story/wren.gd:442
+#: story/wren.gd:444
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Lumi、最初の草の芽を覚えてる？今のマップを見てみて[%s]。"
 

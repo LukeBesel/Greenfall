@@ -9823,35 +9823,35 @@ msgstr "Visão guardada: %s (%d de %d). Veja de novo no Códice ({open_juno})."
 msgid "CD"
 msgstr "CD"
 
-#: story/wren.gd:102
+#: story/wren.gd:104
 msgid "Lumi, you saved the seed tray when the rocket fell. I thought you’d reach for the controls."
 msgstr "Lumi, quando o foguete caiu, você salvou a bandeja de sementes. Achei que você ia agarrar os controles."
 
-#: story/wren.gd:104
+#: story/wren.gd:106
 msgid "I heard you singing to those seeds again. Shall I send that tune to the other worlds?"
 msgstr "Ouvi você cantar para as sementes de novo. Quer que eu envie essa melodia aos outros mundos?"
 
-#: story/wren.gd:106
+#: story/wren.gd:108
 msgid "Lumi, that song you sing to the seeds… the Big Wheel used to play it every night."
 msgstr "Lumi, essa música que você canta para as sementes… a Roda-gigante tocava toda noite."
 
-#: story/wren.gd:108
+#: story/wren.gd:110
 msgid "You’ve marked five gardens on our flight chart, Lumi. One on every world. Let’s plant them."
 msgstr "Você marcou cinco jardins no nosso mapa de voo, Lumi. Um em cada mundo. Vamos plantá-los."
 
-#: story/wren.gd:207
+#: story/wren.gd:209
 msgid "Lumi? There you are. Verdance's gravity is stronger than I calculated."
 msgstr "Lumi? Aí está você. A gravidade de Verdance é maior do que calculei."
 
-#: story/wren.gd:210
+#: story/wren.gd:212
 msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
 msgstr "Para a órbita, precisamos de uma estrutura mais forte, orientação, célula de combustível e propulsores. Um salto curto de cada vez."
 
-#: story/wren.gd:433
+#: story/wren.gd:435
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr "Ouço sua equipe daqui da órbita, Lumi. A balança do pátio acabou de tocar."
 
-#: story/wren.gd:442
+#: story/wren.gd:444
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Lembra daquela primeira folhinha de grama, Lumi? Olhe o mapa agora [%s]."
 
