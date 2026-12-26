@@ -40975,6 +40975,62 @@ msgstr ""
 msgid "The Pan Light shines over the water."
 msgstr ""
 
+#: data/wakes/ochre.json:fallen_wheel.line
+msgid "The {landmark} grinds slag into sand."
+msgstr ""
+
+#: data/wakes/ochre.json:fallen_wheel.chat[0].juno
+msgid "I can count the turns by that one dark bulb."
+msgstr ""
+
+#: data/wakes/ochre.json:spring_terraces.line
+msgid "Water flows from the {landmark}."
+msgstr ""
+
+#: data/wakes/ochre.json:spring_terraces.chat[0].juno
+msgid "I'd forgotten how dark wet sand gets."
+msgstr ""
+
+#: data/wakes/ochre.json:bench_cut.line
+msgid "The {landmark} powers the depot."
+msgstr ""
+
+#: data/wakes/ochre.json:bench_cut.chat[0].juno
+msgid "Could they hear that bell at the bottom of the pit?"
+msgstr ""
+
+#: data/wakes/ochre.json:mirror_field.line
+msgid "The {landmark} draw power from both suns."
+msgstr ""
+
+#: data/wakes/ochre.json:mirror_field.chat[0].juno
+msgid "Think WREN saw that from up there?"
+msgstr ""
+
+#: data/wakes/ochre.json:truck_stop.line
+msgid "{landmark} has fuel for the flight home."
+msgstr ""
+
+#: data/wakes/ochre.json:truck_stop.chat[0].juno
+msgid "I'd leave a light on for the lizard."
+msgstr ""
+
+#: data/wakes/ochre.json:slag_dunes.line
+msgid "The {landmark} calls the next shift."
+msgstr ""
+
+#: data/wakes/ochre.json:slag_dunes.chat[0].juno
+msgid "An echo would have hit the same note."
+msgstr ""
+
+#: data/wakes/ochre.json:glass_flats.line
+msgid "The {landmark} can see all eight bases."
+msgstr ""
+
+#: data/wakes/ochre.json:glass_flats.chat[0].juno
+msgid "We'd be one dot on that map, you and me."
+msgstr ""
+
 #: planet/planets/rime/tales/hall.json:notes[0].title
 msgid "To whoever cuts next"
 msgstr ""

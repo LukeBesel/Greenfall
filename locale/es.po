@@ -41792,6 +41792,62 @@ msgstr "Vidrio de Ochre. Quien esté ahí fuera ya puede encontrar el camino a c
 msgid "The Pan Light shines over the water."
 msgstr "La Luz de las salinas brilla sobre el agua."
 
+#: data/wakes/ochre.json:fallen_wheel.line
+msgid "The {landmark} grinds slag into sand."
+msgstr "La {landmark} hace arena con la escoria."
+
+#: data/wakes/ochre.json:fallen_wheel.chat[0].juno
+msgid "I can count the turns by that one dark bulb."
+msgstr "Con esa bombilla apagada puedo contar las vueltas."
+
+#: data/wakes/ochre.json:spring_terraces.line
+msgid "Water flows from the {landmark}."
+msgstr "Brota agua de la {landmark}."
+
+#: data/wakes/ochre.json:spring_terraces.chat[0].juno
+msgid "I'd forgotten how dark wet sand gets."
+msgstr "Olvidé lo oscura que se pone la arena mojada."
+
+#: data/wakes/ochre.json:bench_cut.line
+msgid "The {landmark} powers the depot."
+msgstr "La {landmark} alimenta el depósito."
+
+#: data/wakes/ochre.json:bench_cut.chat[0].juno
+msgid "Could they hear that bell at the bottom of the pit?"
+msgstr "¿Se oiría esa campana en el fondo de la mina?"
+
+#: data/wakes/ochre.json:mirror_field.line
+msgid "The {landmark} draw power from both suns."
+msgstr "Los {landmark} captan energía de ambos soles."
+
+#: data/wakes/ochre.json:mirror_field.chat[0].juno
+msgid "Think WREN saw that from up there?"
+msgstr "¿Lo habrá visto WREN desde allí arriba?"
+
+#: data/wakes/ochre.json:truck_stop.line
+msgid "{landmark} has fuel for the flight home."
+msgstr "El {landmark} tiene combustible para volver a casa."
+
+#: data/wakes/ochre.json:truck_stop.chat[0].juno
+msgid "I'd leave a light on for the lizard."
+msgstr "Yo dejaría una luz para la lagartija."
+
+#: data/wakes/ochre.json:slag_dunes.line
+msgid "The {landmark} calls the next shift."
+msgstr "La {landmark} llama al relevo."
+
+#: data/wakes/ochre.json:slag_dunes.chat[0].juno
+msgid "An echo would have hit the same note."
+msgstr "Un eco habría dado la misma nota."
+
+#: data/wakes/ochre.json:glass_flats.line
+msgid "The {landmark} can see all eight bases."
+msgstr "Desde el {landmark} se ven las ocho bases."
+
+#: data/wakes/ochre.json:glass_flats.chat[0].juno
+msgid "We'd be one dot on that map, you and me."
+msgstr "En ese mapa, tú y yo seríamos un solo punto."
+
 #: planet/planets/rime/tales/hall.json:notes[0].title
 msgid "To whoever cuts next"
 msgstr "A quien corte el próximo año"

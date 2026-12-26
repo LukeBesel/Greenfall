@@ -41758,6 +41758,62 @@ msgstr "Ochreのガラスだ。海の向こうの誰かも、もう帰り道が�
 msgid "The Pan Light shines over the water."
 msgstr "塩田の灯りが水面を照らしている。"
 
+#: data/wakes/ochre.json:fallen_wheel.line
+msgid "The {landmark} grinds slag into sand."
+msgstr "{landmark}が鉱さいをひいて砂にする。"
+
+#: data/wakes/ochre.json:fallen_wheel.chat[0].juno
+msgid "I can count the turns by that one dark bulb."
+msgstr "あの消えた電球を目印に、何周したか数えられるね。"
+
+#: data/wakes/ochre.json:spring_terraces.line
+msgid "Water flows from the {landmark}."
+msgstr "{landmark}から水が流れ出した。"
+
+#: data/wakes/ochre.json:spring_terraces.chat[0].juno
+msgid "I'd forgotten how dark wet sand gets."
+msgstr "砂ってぬれるとこんなに黒くなるんだっけ。"
+
+#: data/wakes/ochre.json:bench_cut.line
+msgid "The {landmark} powers the depot."
+msgstr "{landmark}が運搬基地に電気を送る。"
+
+#: data/wakes/ochre.json:bench_cut.chat[0].juno
+msgid "Could they hear that bell at the bottom of the pit?"
+msgstr "採掘場の底まで、あの鐘の音が届いたのかな？"
+
+#: data/wakes/ochre.json:mirror_field.line
+msgid "The {landmark} draw power from both suns."
+msgstr "{landmark}が二つの太陽の光で発電する。"
+
+#: data/wakes/ochre.json:mirror_field.chat[0].juno
+msgid "Think WREN saw that from up there?"
+msgstr "上にいるWRENにも見えたかな？"
+
+#: data/wakes/ochre.json:truck_stop.line
+msgid "{landmark} has fuel for the flight home."
+msgstr "{landmark}に帰りの燃料がある。"
+
+#: data/wakes/ochre.json:truck_stop.chat[0].juno
+msgid "I'd leave a light on for the lizard."
+msgstr "ぼくならトカゲに明かりを一つ残すよ。"
+
+#: data/wakes/ochre.json:slag_dunes.line
+msgid "The {landmark} calls the next shift."
+msgstr "{landmark}が次の班を呼ぶ。"
+
+#: data/wakes/ochre.json:slag_dunes.chat[0].juno
+msgid "An echo would have hit the same note."
+msgstr "こだまなら同じ高さの音が返ってくるはずだよ。"
+
+#: data/wakes/ochre.json:glass_flats.line
+msgid "The {landmark} can see all eight bases."
+msgstr "{landmark}から八つの基地が全部見える。"
+
+#: data/wakes/ochre.json:glass_flats.chat[0].juno
+msgid "We'd be one dot on that map, you and me."
+msgstr "そのマップなら、ぼくら二人で点ひとつだね。"
+
 #: planet/planets/rime/tales/hall.json:notes[0].title
 msgid "To whoever cuts next"
 msgstr "次に切る人へ"

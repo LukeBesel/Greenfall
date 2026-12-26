@@ -41789,6 +41789,62 @@ msgstr "[Ĝļàšš ƒŕôm Ôçĥŕé. Ŵĥôévéŕ îš ôûţ ţĥéŕé ç�
 msgid "The Pan Light shines over the water."
 msgstr "[Ţĥé Þàñ Ļîĝĥţ šĥîñéš ôvéŕ ţĥé ŵàţéŕ. ~~~~~~~~~~]"
 
+#: data/wakes/ochre.json:fallen_wheel.line
+msgid "The {landmark} grinds slag into sand."
+msgstr "[Ţĥé {landmark} ĝŕîñðš šļàĝ îñţô šàñð. ~~~~~~~~~~]"
+
+#: data/wakes/ochre.json:fallen_wheel.chat[0].juno
+msgid "I can count the turns by that one dark bulb."
+msgstr "[Î çàñ çôûñţ ţĥé ţûŕñš bý ţĥàţ ôñé ðàŕķ bûļb. ~~~~~~~~~~~~]"
+
+#: data/wakes/ochre.json:spring_terraces.line
+msgid "Water flows from the {landmark}."
+msgstr "[Ŵàţéŕ ƒļôŵš ƒŕôm ţĥé {landmark}. ~~~~~~~~]"
+
+#: data/wakes/ochre.json:spring_terraces.chat[0].juno
+msgid "I'd forgotten how dark wet sand gets."
+msgstr "[Î'ð ƒôŕĝôţţéñ ĥôŵ ðàŕķ ŵéţ šàñð ĝéţš. ~~~~~~~~~~]"
+
+#: data/wakes/ochre.json:bench_cut.line
+msgid "The {landmark} powers the depot."
+msgstr "[Ţĥé {landmark} þôŵéŕš ţĥé ðéþôţ. ~~~~~~~~]"
+
+#: data/wakes/ochre.json:bench_cut.chat[0].juno
+msgid "Could they hear that bell at the bottom of the pit?"
+msgstr "[Çôûļð ţĥéý ĥéàŕ ţĥàţ béļļ àţ ţĥé bôţţôm ôƒ ţĥé þîţ? ~~~~~~~~~~~~~~~]"
+
+#: data/wakes/ochre.json:mirror_field.line
+msgid "The {landmark} draw power from both suns."
+msgstr "[Ţĥé {landmark} ðŕàŵ þôŵéŕ ƒŕôm bôţĥ šûñš. ~~~~~~~~~~~]"
+
+#: data/wakes/ochre.json:mirror_field.chat[0].juno
+msgid "Think WREN saw that from up there?"
+msgstr "[Ţĥîñķ ŴŔÉÑ šàŵ ţĥàţ ƒŕôm ûþ ţĥéŕé? ~~~~~~~~~]"
+
+#: data/wakes/ochre.json:truck_stop.line
+msgid "{landmark} has fuel for the flight home."
+msgstr "[{landmark} ĥàš ƒûéļ ƒôŕ ţĥé ƒļîĝĥţ ĥômé. ~~~~~~~~~~~]"
+
+#: data/wakes/ochre.json:truck_stop.chat[0].juno
+msgid "I'd leave a light on for the lizard."
+msgstr "[Î'ð ļéàvé à ļîĝĥţ ôñ ƒôŕ ţĥé ļîžàŕð. ~~~~~~~~~~]"
+
+#: data/wakes/ochre.json:slag_dunes.line
+msgid "The {landmark} calls the next shift."
+msgstr "[Ţĥé {landmark} çàļļš ţĥé ñéxţ šĥîƒţ. ~~~~~~~~~~]"
+
+#: data/wakes/ochre.json:slag_dunes.chat[0].juno
+msgid "An echo would have hit the same note."
+msgstr "[Àñ éçĥô ŵôûļð ĥàvé ĥîţ ţĥé šàmé ñôţé. ~~~~~~~~~~]"
+
+#: data/wakes/ochre.json:glass_flats.line
+msgid "The {landmark} can see all eight bases."
+msgstr "[Ţĥé {landmark} çàñ šéé àļļ éîĝĥţ bàšéš. ~~~~~~~~~~~]"
+
+#: data/wakes/ochre.json:glass_flats.chat[0].juno
+msgid "We'd be one dot on that map, you and me."
+msgstr "[Ŵé'ð bé ôñé ðôţ ôñ ţĥàţ màþ, ýôû àñð mé. ~~~~~~~~~~~]"
+
 #: planet/planets/rime/tales/hall.json:notes[0].title
 msgid "To whoever cuts next"
 msgstr "[Ţô ŵĥôévéŕ çûţš ñéxţ ~~~~]"
