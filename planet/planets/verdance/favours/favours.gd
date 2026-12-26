@@ -28,13 +28,14 @@ var _places: Array[Transform3D] = []
 var _indices: Array[int] = []
 var _anchors: Array[Node3D] = []
 var _actions := {}
+var _links: Array[Dictionary] = []
 var _visit := 0
 
 
 static func hook(frame: Node3D, ctx: Dictionary) -> Node:
 	var i := int(ctx["hub"])
 	var job := Rules.for_site(i)
-	if job.is_empty() or ctx.get("planet", "") != "verdance":
+	if job.is_empty() or ctx.get("planet", "") != "verdance" or not is_instance_valid(ctx.get("world")):
 		return null
 	var host := VerdanceFavours.new()
 	host._job = job
@@ -67,7 +68,8 @@ func _available() -> bool:
 	var party := get_parent().get_node_or_null("TownEvenings") as TownEvenings
 	if party and party.dance_t >= 0.0:
 		return false
-	return not StoryScene.taken(_world) and not Races.on_screen(_world) and not Surprises.holds(_world, self)
+	return not StoryScene.taken(_world) and not Races.on_screen(_world) \
+			and not YardGames.on_screen(_world) and not Surprises.holds(_world, self)
 
 
 ## Only the beat that was just played occupies the story channel.
@@ -180,7 +182,8 @@ func _put(k: int) -> void:
 	flag.position = Vector3(-1.0 if k else 1.07, -0.11, -0.18)
 	flag.hide()
 	anchor.add_child(flag)
-	var e := _use.register(anchor, USE_M, _prompt.bind(k), _press.bind(k, _visit), _enabled.bind(k, _visit))
+	var e := _use.register(anchor, USE_M, _prompt.bind(k), _press.bind(k, _visit, ""), _enabled.bind(k, _visit))
+	_links.append(e)
 	e["low"] = true  # a job, a build or a ride always wins the button
 	if _saved().get("done", false) or _anchors.size() == 4:
 		_obstacles(true)
@@ -225,6 +228,8 @@ func _refresh() -> void:
 	for step: Dictionary in Rules.choices(_job, _saved()):
 		_actions[int(step["at"])] = step
 	for k: int in _anchors.size():
+		# A queued use of the previous label must not advance another step.
+		_links[k]["use"] = _press.bind(k, _visit, _shown(k))
 		(_anchors[k].get_node("Flag") as MeshInstance3D).visible = _actions.has(k)
 
 
@@ -264,15 +269,18 @@ func _tell(line: String) -> void:
 	EventBus.toast.emit(line, "story")
 
 
-func _press(k: int, visit: int) -> void:
-	if not _enabled(k, visit):
+func _shown(k: int) -> String:
+	return str(_actions[k]["id"]) if _actions.has(k) else ""
+
+
+func _press(k: int, visit: int, shown: String) -> void:
+	if shown != _shown(k) or not _enabled(k, visit):
 		return
 	_introduced = true
 	if not _actions.has(k):
 		_tell(_direction())
 		return
 	var first := not _saved().has("steps")
-	var shown := str(_actions[k]["id"])
 	if not Rules.take(_owner, _job, k, shown):
 		return
 	var saved := _saved()
@@ -312,6 +320,7 @@ func _clear(leaving: bool = false) -> void:
 		if not leaving and is_instance_valid(anchor):
 			anchor.queue_free()
 	_anchors.clear()
+	_links.clear()
 	_actions.clear()
 	_indices.clear()
 	_places.clear()

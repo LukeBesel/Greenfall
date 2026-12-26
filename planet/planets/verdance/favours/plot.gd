@@ -33,9 +33,27 @@ func survey(host: Node3D, world: Node, site: int, yard: SitePrefab) -> void:
 		var a: Variant = TownEvenings.peek(site).get(key)
 		if a is Array and a.size() >= 3:
 			_reserve(Vector3(float(a[0]), float(a[1]), float(a[2])), 5.0)
+	for game: Dictionary in YardGames.all():
+		if game["planet"] == "verdance" and int(game["site"]) == site:
+			kept.append(lane(game))
 	var races := world.get_node_or_null("Races") as Races
 	for race: Dictionary in races.defs if races else []:
 		_reserve(frame.to_local(races.board_xf(race).origin), 6.0)
+
+
+## Keep the line, its approach, the targets and the board free even before
+## the yard game unlocks. Yard positions and turns are in this frame.
+static func lane(game: Dictionary) -> Rect2:
+	var origin := Vector2(game["at"][0], game["at"][1])
+	var angle := deg_to_rad(float(game["turn"]))
+	var forward := Vector2(sin(angle), -cos(angle))
+	var right := Vector2(cos(angle), sin(angle))
+	var side := float(game["wide_m"]) * 0.5
+	var box := Rect2(origin, Vector2.ZERO)
+	for end: float in [-3.0, float(game["long_m"])]:
+		box = box.expand(origin + forward * end + right * side)
+		box = box.expand(origin + forward * end - right * side)
+	return box.expand(origin + right * 4.7 + forward).grow(1.5)
 
 
 func _reserve(local: Vector3, m: float) -> void:

@@ -169,3 +169,44 @@ func test_all_words_including_map_and_reminder_in_all_six_languages() -> void:
 			if words.is_empty():
 				words = str((bank.get(en, {}) as Dictionary).get(lang, ""))
 			assert_false(words.strip_edges().is_empty(), lang + " " + en)
+
+
+func test_last_resort_spots_cannot_borrow_the_empty_can_alley() -> void:
+	var found := false
+	for game: Dictionary in YardGames.all():
+		if game["id"] != "cans":
+			continue
+		found = true
+		var lane := Plot.lane(game)
+		for q: Vector3 in [Plot.candidate(1, 0, 160), Plot.candidate(1, 2, 184)]:
+			assert_true(lane.has_point(Vector2(q.x, q.z)), str(q))
+		var plot := Plot.new()
+		plot.kept.append(lane)
+		var placed: Array[Transform3D] = []
+		assert_null(plot.try_at(Plot.candidate(1, 2, 184), placed, true))
+	assert_true(found)
+
+
+class AtTable extends VerdanceFavours:
+	func _enabled(_k: int, _token: int) -> bool:
+		return true
+
+
+func test_an_old_callback_on_the_same_table_cannot_fit_the_new_lining() -> void:
+	var host := AtTable.new()
+	var job := Rules.for_site(2)
+	host._job = job
+	host._owner = {}
+	for station: int in [0, 1, 0, 3]:
+		var step := Rules.next_at(job, host._saved(), station)
+		assert_true(Rules.take(host._owner, job, station, step["id"]))
+	host._refresh()
+	var old := host._press.bind(2, host._visit, host._shown(2))
+	assert_eq(host._shown(2), "vf_piano_file")
+	assert_true(Rules.take(host._owner, job, 2, host._shown(2)))
+	host._refresh()
+	assert_eq(host._shown(2), "vf_piano_fit")
+	old.call()
+	assert_eq(host._shown(2), "vf_piano_fit")
+	assert_eq(host._saved()["steps"].size(), 5)
+	host.free()
