@@ -155,6 +155,7 @@
       "type": "robot",
       "key": "any",
       "target": 10,
+      "radio": true,
       "lines": [
         "Corran dug this seabed bare in a few years. Putting it right will take longer. I do not mind."
       ]
@@ -308,6 +309,7 @@
       "desc": "Workbench, Upgrades tab. Level 4 opens more to build at the pans.",
       "type": "hub_level",
       "target": 4,
+      "radio": true,
       "lines": [
         "The salt works ran three shifts once. Build it up and it can run ours."
       ]
@@ -426,6 +428,7 @@
       "type": "robot",
       "key": "dredger",
       "target": 4,
+      "radio": true,
       "lines": [
         "The dredging schedule called the kelp beds overburden. I call them a nursery."
       ]
