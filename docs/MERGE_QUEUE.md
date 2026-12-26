@@ -172,6 +172,7 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | Dell, `team/playtest-road-folk` cb576a314 | two old things on each later planet want a lift to another base; here Ochre's boat and Anvil's bolts wait farther out, where the roads begin |
 | Dell, `team/playtest-clean-marks` 62c07dfcb | the shared part for something new in the world at each "Clean N%" step |
 | Dell, `team/playtest-marks-rime` 3bc367cba | Rime's 17, the Kettle Cup |
+| The lead, `team/lift-dry` (PR 443) | Tidewell's anchor gets off on the Ore Barge's pier, not in the sea |
 | PR 440, `team/animals-anvil-looks` 1a0a8bee5 | Anvil's animals with sculpted bodies, goats at Slagback Quarry; the Chinese font was built again for three new signs |
 
 Known problem of the final version (ce28a6d89), repaired only in this update: on flights to Tidewell, Rime and Anvil the travel picture leaves after a second or two and the screen stays black until the planet is built (26 to 66 s on a MacBook). The landing itself is normal.

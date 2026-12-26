@@ -10449,7 +10449,7 @@ msgstr "Você encontrou %s para o Juno. Experimente no Armário."
 msgid "E   Take a ride"
 msgstr "E   Dar uma volta"
 
-#: systems/late/late_ride.gd:820
+#: systems/late/late_ride.gd:822
 msgid "{interact}  to the end"
 msgstr "{interact}  ir para o fim"
 
@@ -37985,6 +37985,22 @@ msgstr "Bancada, aba Melhorias. O sinal da Serra do Retransmissor é fraco. Uma 
 #: data/planets/rime/route.json:objectives[rime_tower4].lines
 msgid "Relay Ridge is still sending, Lumi. Nobody has answered it for three hundred years."
 msgstr "A Serra do Retransmissor ainda transmite, Lumi. Faz trezentos anos que ninguém responde."
+
+#: data/planets/rime/route.json:objectives[rime_pct9].text
+msgid "Clean 9% of Rime"
+msgstr "Limpe 9% de Rime"
+
+#: data/planets/rime/route.json:objectives[rime_pct9].short
+msgid "Rime to 9%"
+msgstr "Rime até 9%"
+
+#: data/planets/rime/route.json:objectives[rime_pct9].desc
+msgid "Clear the marked hexes. Every one warms the domes a little."
+msgstr "Limpe os hexágonos marcados. Cada um aquece um pouco as cúpulas."
+
+#: data/planets/rime/route.json:objectives[rime_pct9].lines
+msgid "All the bases are awake, Lumi. Now the snow between them. The crew left something under it, I think."
+msgstr "Todas as bases estão acordadas, Lumi. Agora a neve entre elas. Acho que a tripulação deixou algo embaixo."
 
 #: data/planets/rime/route.json:objectives[rime_wish_drawings].text
 msgid "Look at the old crew's drawings"

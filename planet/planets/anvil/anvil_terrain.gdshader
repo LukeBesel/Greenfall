@@ -4,12 +4,17 @@ shader_type spatial;
 // iron-oxide dust on the flats, layered sediment strata with dark desert-varnish streaks on mesa
 // walls and pit risers. Restoring spreads crusty lichen first, then red-leaf groundcover, then
 // green in the hollows; slag = 1 makes it dark glassy foundry slag (which greens over too).
+// Every texture on a slope, its relief included, is laid on from the side it faces: laid on from above it
+// ran down the quarry walls in streaks.
 render_mode diffuse_burley, specular_schlick_ggx;
 
 uniform sampler2D tex_a : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D nrm_a : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D tex_b : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D nrm_b : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tex_c : source_color, filter_linear_mipmap_anisotropic, repeat_enable;  // bare rock
+uniform sampler2D nrm_c : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D nrm_d : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;  // burst crust on slag
 uniform sampler2D tex_g : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform vec3 dust_col = vec3(0.78, 0.4, 0.24);
 uniform vec3 rock_col = vec3(0.52, 0.27, 0.17);
@@ -18,7 +23,8 @@ uniform vec3 lichen_col = vec3(0.44, 0.54, 0.3);
 uniform vec3 redleaf_col = vec3(0.62, 0.12, 0.1);
 uniform vec3 green_col = vec3(0.3, 0.52, 0.2);
 uniform float scale_a = 0.14;
-uniform float scale_b = 0.07;
+uniform float scale_b = 0.3;   // grit and stones, seen from Lumi's height
+uniform float scale_c = 0.2;   // the rock face
 uniform float restore = 0.0;
 uniform float slag = 0.0;
 uniform float strata = 1.0;
@@ -67,8 +73,15 @@ float fbm(vec2 p) {
 	return v;
 }
 
-float lum(vec3 c) {
-	return dot(c, vec3(0.3, 0.55, 0.15));
+// All colour here is mixed as it is seen (sRGB). The desktop renderer hands pictures over linear and wants
+// linear back; the compatibility one works in sRGB throughout.
+vec3 seen(vec3 c, bool srgb) {
+	return srgb ? c : pow(max(c, vec3(0.0)), vec3(1.0 / 2.2));
+}
+
+float lum(vec3 c, bool srgb) {
+	float l = dot(c, vec3(0.3, 0.55, 0.15));
+	return srgb ? l : pow(max(l, 0.0), 1.0 / 2.2);
 }
 
 vec3 two_scale(sampler2D t, vec2 p, float s) {
@@ -77,9 +90,75 @@ vec3 two_scale(sampler2D t, vec2 p, float s) {
 	return mix(a, b, 0.4);
 }
 
-vec3 nrm_ws(sampler2D t, vec2 p, float s, vec3 n, float k) {
-	vec3 tn = texture(t, p * s).rgb * 2.0 - 1.0;
-	return normalize(n * max(tn.z, 0.2) + vec3(1.0, 0.0, 0.0) * tn.x * k + vec3(0.0, 0.0, 1.0) * -tn.y * k);
+float h31(vec3 p) {
+	p = fract(p * vec3(0.1031, 0.1137, 0.0973));
+	p += dot(p, p.yzx + 33.33);
+	return fract((p.x + p.y) * p.z);
+}
+
+vec3 h33(vec3 p) {
+	p = fract(p * vec3(0.1031, 0.1030, 0.0973));
+	p += dot(p, p.yxz + 33.33);
+	return fract((p.xxy + p.yxx) * p.zyx);
+}
+
+float vnoise3(vec3 p) {
+	vec3 i = floor(p);
+	vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	vec4 a = vec4(h31(i), h31(i + vec3(1, 0, 0)), h31(i + vec3(0, 1, 0)), h31(i + vec3(1, 1, 0)));
+	vec4 b = vec4(h31(i + vec3(0, 0, 1)), h31(i + vec3(1, 0, 1)), h31(i + vec3(0, 1, 1)), h31(i + vec3(1, 1, 1)));
+	vec4 m = mix(a, b, f.z);
+	return mix(mix(m.x, m.y, f.x), mix(m.z, m.w, f.x), f.y);
+}
+
+// One texture from the three sides, the sides that hardly count left out: its brightness in w, its relief
+// (which way the surface leans, site frame) in xyz.
+vec4 sides(sampler2D t, sampler2D tn, vec3 q, vec3 qx, vec3 qy, vec3 w, float s, bool srgb) {
+	vec4 o = vec4(0.0);
+	q *= s;
+	qx *= s;
+	qy *= s;
+	if (w.y > 0.02) {
+		vec2 k = textureGrad(tn, q.xz, qx.xz, qy.xz).rg * 2.0 - 1.0;
+		o += w.y * vec4(k.x, 0.0, -k.y, lum(textureGrad(t, q.xz, qx.xz, qy.xz).rgb, srgb));
+	}
+	const vec2 up = vec2(1.0, -1.0);
+	if (w.x > 0.02) {
+		vec2 k = textureGrad(tn, q.zy * up, qx.zy * up, qy.zy * up).rg * 2.0 - 1.0;
+		o += w.x * vec4(0.0, k.y, k.x, lum(textureGrad(t, q.zy * up, qx.zy * up, qy.zy * up).rgb, srgb));
+	}
+	if (w.z > 0.02) {
+		vec2 k = textureGrad(tn, q.xy * up, qx.xy * up, qy.xy * up).rg * 2.0 - 1.0;
+		o += w.z * vec4(k.x, k.y, 0.0, lum(textureGrad(t, q.xy * up, qx.xy * up, qy.xy * up).rgb, srgb));
+	}
+	return o;
+}
+
+// The crust's plates: how far to the nearest crack (0 on it), and which way leads away from it.
+vec4 plates(vec3 q) {
+	vec3 c = floor(q - 0.5);
+	float d1 = 9.0;
+	float d2 = 9.0;
+	vec3 a = vec3(0.0);
+	vec3 b = vec3(0.0);
+	for (int k = 0; k < 8; k++) {
+		vec3 g = c + vec3(float(k & 1), float((k >> 1) & 1), float(k >> 2));
+		vec3 v = g + 0.5 + (h33(g) - 0.5) * 0.62 - q;
+		float d = dot(v, v);
+		if (d < d1) {
+			d2 = d1;
+			b = a;
+			d1 = d;
+			a = v;
+		} else if (d < d2) {
+			d2 = d;
+			b = v;
+		}
+	}
+	vec3 e = b - a;
+	float l = max(length(e), 1e-3);
+	return vec4(-e / l, (d2 - d1) * 0.5 / l);
 }
 
 void vertex() {
@@ -95,22 +174,43 @@ void fragment() {
 	float slope = 1.0 - clamp(n.y, 0.0, 1.0);
 	float n1 = fbm(p * 0.011);
 	float n2 = fbm(p * 0.06 + 11.0);
-	float n3 = fbm(p * 0.23 + 5.0);
+	vec3 q = vec3(p.x, wpos.y, p.y);
+	float n3 = vnoise3(q * 0.3) * 0.55 + vnoise3(q * 0.83 + 7.1) * 0.3 + vnoise3(q * 2.3 + 3.7) * 0.15;
 	float dist = cam_d;
-	// Dust: the texture's detail, recoloured.
-	float la = lum(two_scale(tex_a, p, scale_a));
-	vec3 dust = dust_col * la * 1.9 * mix(0.86, 1.1, n2);
-	// Rock: triplanar so cliffs don't smear.
-	vec3 tw = pow(abs(n), vec3(4.0));
+	vec3 qx = dFdx(q);
+	vec3 qy = dFdy(q);
+	// The sides by the face as it truly lies: at a sharp edge the soft normal leans half way over, and a wall
+	// would take its texture from above.
+	vec3 tw = pow(abs(normalize(cross(qx, qy) + n * 1e-9)), vec3(6.0));
 	tw /= (tw.x + tw.y + tw.z);
-	float lb = lum(two_scale(tex_b, p, scale_b)) * tw.y + lum(two_scale(tex_b, wpos.zy, scale_b)) * tw.x + lum(two_scale(tex_b, wpos.xy, scale_b)) * tw.z;
+	float near_k = 1.0 - smoothstep(14.0, 45.0, dist);
+	vec4 grit = sides(tex_b, nrm_b, q, qx, qy, tw, scale_b, OUTPUT_IS_SRGB);
+	// Dust: the texture's detail, recoloured.
+	float la = mix(lum(two_scale(tex_a, p, scale_a), OUTPUT_IS_SRGB), min(grit.w * 2.0, 0.75), 0.65);
+	vec3 dust = dust_col * la * 1.9 * mix(0.86, 1.1, n2);
+	// Not one red all over: beds of dark basalt grit and paler clay show through, their edges broken up by the stones.
+	float bare = n2 * 0.6 + n3 * 0.4 + (grit.w - 0.11) * 0.25;
+	dust = mix(dust, vec3(0.13, 0.1, 0.09) * la * 2.2, smoothstep(0.5, 0.62, bare) * 0.7);
+	dust = mix(dust, mix(dust_col, vec3(0.62, 0.42, 0.28), 0.65) * la * 1.7, smoothstep(0.45, 0.36, bare) * 0.5);
+	// Rock: slabs, with the same rock four times finer over them near the eye.
+	vec4 face = vec4(0.0, 0.0, 0.0, 0.36);
+	if (slope > 0.08 || slag > 0.001) {
+		face = sides(tex_c, nrm_c, q, qx, qy, tw, scale_c, OUTPUT_IS_SRGB);
+		if (near_k > 0.01) {
+			vec4 close = sides(tex_c, nrm_c, q + 0.37, qx, qy, tw, scale_c * 4.3, OUTPUT_IS_SRGB);
+			face = vec4(face.xyz * 2.2 + close.xyz * 1.3 * near_k, face.w * mix(1.0, clamp(close.w * 2.8, 0.4, 1.8), 0.6 * near_k));
+		} else {
+			face.xyz *= 2.2;
+		}
+	}
+	float lb = clamp((face.w - 0.36) * 2.4 + 0.45, 0.08, 1.1);
 	float by = wpos.y + (fbm(p * 0.018) - 0.5) * 9.0;
 	float layer = smoothstep(0.3, 0.75, fbm(vec2(by * 0.21, n1 * 2.0)));
 	float fine = sin(by * 2.3 + n3 * 2.0) * 0.5 + 0.5;
 	vec3 rock = mix(rock_col, band_col, layer * strata) * lb * 1.9 * mix(0.9, 1.05, fine * strata);
-	float varnish = smoothstep(0.55, 0.85, vnoise(vec2((wpos.x + wpos.z) * 0.3, wpos.y * 0.025 + n1)));
+	float varnish = smoothstep(0.55, 0.85, vnoise3(vec3(q.x * 0.55, q.y * 0.09, q.z * 0.55)));
 	rock *= mix(1.0, 0.68, varnish * strata * slope);
-	float mb = smoothstep(0.3, 0.55, slope + (n2 - 0.5) * 0.16);
+	float mb = smoothstep(0.3, 0.55, slope + (n2 - 0.5) * 0.16 + (lb - 0.45) * 0.22);
 	vec3 alb = mix(dust, rock, mb);
 	float rough = mix(0.95, 0.88, mb);
 	float spec = 0.35;
@@ -141,44 +241,91 @@ void fragment() {
 		alb = mix(alb, ash_col * (0.62 + 0.75 * la) * mix(0.9, 1.08, n3), drift * 0.82 * flat_k);
 		rough = mix(rough, 0.97, drift * flat_k);
 	}
-	if (slag > 0.001) {
-		vec3 sl = vec3(0.07, 0.055, 0.05) * (0.7 + 0.7 * n3) + rock_col * 0.1 * la;
-		alb = mix(alb, sl, slag * (1.0 - 0.35 * smoothstep(0.6, 0.9, n2) * (1.0 - slope)));
-		rough = mix(rough, 0.32, slag * (0.4 + 0.6 * n3));
-		spec = mix(spec, 0.6, slag);
-	}
 	vec3 em = vec3(0.0);
-	if (slag > 0.001 && ember > 0.001) {
-		// Still-warm slag: thin glowing cracks, brighter low on the heap, dim by distance.
-		float cr = 1.0 - smoothstep(0.0, 0.035, abs(fbm(p * 0.35 + wpos.y * 0.2) - 0.5));
-		float low = 1.0 - smoothstep(0.0, 9.0, wpos.y - (fbm(p * 0.05) * 4.0));
-		em = ember_col * cr * (0.35 + 0.65 * low) * ember * (1.0 - restore);
+	vec3 lean = vec3(0.0);
+	if (slag > 0.001) {
+		// The crust itself, burst fine as it cooled.
+		vec3 cd = sides(nrm_d, nrm_d, q, qx, qy, tw, 0.33, OUTPUT_IS_SRGB).xyz * smoothstep(0.4, 0.55, n2 + (n3 - 0.5) * 0.4);
+		lean = cd * 1.1;
+		// Tipped load by load: black glass, grey ash, rust and burnt ochre lie in beds, bent and broken off.
+		float bed = by * 0.6 + n3 * 1.5 + n2 * 1.6 + (lb - 0.45) * 1.7;
+		float t1 = vnoise(vec2(bed, n1 * 4.0 + 3.7));
+		float t2 = vnoise(vec2(bed * 2.7 + 9.0, n1 * 3.0));
+		vec3 sl = mix(vec3(0.045, 0.05, 0.064), vec3(0.23, 0.23, 0.24), smoothstep(0.42, 0.58, t1));
+		sl = mix(sl, vec3(0.12, 0.052, 0.034), smoothstep(0.62, 0.7, t2) * 0.7);
+		sl = mix(sl, vec3(0.21, 0.15, 0.09), smoothstep(0.24, 0.14, t2) * smoothstep(0.35, 0.6, t1) * 0.7);
+		// Ash and grit settle where it is level.
+		float lies = smoothstep(0.75, 0.93, n.y + (n3 - 0.5) * 0.25 + (grit.w - 0.3) * 0.2);
+		sl = mix(sl * (0.2 + 1.9 * lb), mix(vec3(0.075, 0.075, 0.084), vec3(0.36, 0.35, 0.35), smoothstep(0.4, 0.58, n2 * 0.4 + n3 * 0.6)) * (0.3 + 2.0 * grit.w), lies);
+		float glass = smoothstep(0.5, 0.36, t1) * (1.0 - lies);
+		alb = mix(alb, sl, min(slag * 1.3, 1.0) * (1.0 - 0.3 * smoothstep(0.6, 0.9, n2) * (1.0 - slope)));
+		rough = mix(rough, mix(0.9, 0.42, glass), slag);
+		spec = mix(spec, mix(0.3, 0.6, glass), slag);
+		if (ember > 0.001 && dist < 160.0) {
+			// Still-warm slag: the crust has burst into plates, and the heat shows deep in some of the cracks,
+			// most of it low on the heap. The burnt lip and the dark wall of a crack stay when it has gone out.
+			vec3 wob = vec3(vnoise3(q * 1.3), vnoise3(q * 1.3 + 31.0), vnoise3(q * 1.3 + 57.0)) - 0.5;
+			vec4 cr = plates(q * 0.46 + wob * 0.3);
+			cr.w += (vnoise3(q * 7.0) - 0.5) * 0.035 + (lb - 0.45) * 0.03;
+			// Measured along the surface: where a crack runs level with it, it would open into a pool.
+			cr.w /= max(length(cr.xyz - n * dot(cr.xyz, n)), 0.12);
+			float open = smoothstep(0.34, 0.62, vnoise3(q * 0.21 + 13.0) + (n3 - 0.5) * 0.3);
+			float wide = 0.006 + 0.026 * open;
+			float aa = 0.3 * length(fwidth(q)) + 0.002;
+			// The far wall of a crack is the one we see into it.
+			vec3 eye = normalize(transpose(mat3(VIEW_MATRIX)) * VIEW);
+			eye = mat3(site_inv) * eye;
+			float inner = cr.w + clamp(dot(cr.xyz, eye), -1.0, 1.0) * wide * 0.4;
+			float gap = 1.0 - smoothstep(wide - aa, wide + aa, cr.w);
+			float lip = (1.0 - smoothstep(wide, wide + 0.035, cr.w)) * (1.0 - smoothstep(30.0, 90.0, dist));
+			alb *= 1.0 - 0.5 * lip;
+			alb = mix(alb, vec3(0.012, 0.009, 0.008), gap);
+			lean = mix(lean, -cr.xyz * 0.9, lip) * (1.0 - gap);
+			float low = 1.0 - smoothstep(0.0, 9.0, wpos.y - n2 * 4.0);
+			float hot = open * (0.3 + 0.7 * low);
+			float core = 1.0 - smoothstep(0.0, wide * 0.9 + aa, inner);
+			vec3 glow = mix(ember_col * vec3(0.55, 0.3, 0.2), vec3(1.0, 0.5, 0.13) * 1.5, core * core * smoothstep(0.35, 0.9, hot));
+			em = (glow * core * gap + ember_col * 0.03 * lip) * hot * min(ember, 1.0) * 2.4 * (1.0 - restore);
+		}
 	}
 	float flat_ = 1.0 - smoothstep(0.25, 0.6, slope);
 	if (restore > 0.001) {
-		float lg = lum(two_scale(tex_g, p, 0.25));
+		float lg = sides(tex_g, nrm_b, q, qx, qy, tw, 0.42, OUTPUT_IS_SRGB).w;
 		// Preserve texture through the lichen and break up large red patches
 		// with the same fine leaf detail that drives the meadow.
-		float cover = clamp(0.42 + lg * 1.25, 0.42, 1.1);
+		float cover = clamp(0.12 + lg * 1.9, 0.2, 1.25);
+		// Mats of small leaves with ragged edges, not a wash of colour: the tallest leaves reach out first.
+		float tuft = (lg - 0.4) * 1.5 + (n3 - 0.5) * 0.9;
+		// It takes hold in the rough of a face first and leaves its bare stone to be seen.
+		float hold = mix(smoothstep(0.62, 0.3, lb), 1.0, flat_) * smoothstep(0.12, 0.34, lg + (n3 - 0.5) * 0.5);
 		float lich = (1.0 - smoothstep(0.42, 0.62, n3 * 0.6 + n2 * 0.6 - restore * 0.6)) * smoothstep(0.0, 0.3, restore);
-		alb = mix(alb, lichen_col * (0.35 + 0.42 * n3) * cover, lich * 0.74 * mix(0.55, 1.0, flat_));
+		alb = mix(alb, seen(lichen_col, OUTPUT_IS_SRGB) * (0.35 + 0.42 * n3) * cover, smoothstep(0.5, 0.75, lich * hold * mix(0.5, 1.0, smoothstep(0.2, 0.7, restore)) + tuft) * step(0.03, lich) * 0.85 * mix(0.75, 1.0, flat_));
 		float red = (1.0 - smoothstep(0.36, 0.68, n2 + slope * 0.9 - restore * 0.32 + (n1 - 0.5) * 0.4)) * smoothstep(0.15, 0.55, restore) * flat_;
-		alb = mix(alb, mix(redleaf_col, rock_col, 0.38) * cover, red * 0.57);
+		alb = mix(alb, mix(redleaf_col, vec3(0.42, 0.27, 0.13), 0.68) * 0.85 * cover, smoothstep(0.55, 0.8, red * 0.85 + tuft) * step(0.03, red) * 0.9);
 		float dry = (1.0 - n2) * 0.8 + slope * 0.9 + (n1 - 0.5) * 0.6 + (n3 - 0.5) * 0.25;
 		float green = (1.0 - smoothstep(0.24, 0.55, dry - restore * 0.16)) * smoothstep(0.36, 0.9, restore) * flat_;
-		alb = mix(alb, mix(green_col, rock_col, 0.24) * cover * (0.38 + 0.48 * lg) * mix(0.8, 1.2, n3), green * 0.86);
+		alb = mix(alb, mix(seen(green_col, OUTPUT_IS_SRGB), rock_col, 0.24) * cover * (0.38 + 0.48 * lg) * mix(0.8, 1.2, n3), smoothstep(0.38, 0.62, green + tuft) * step(0.03, green) * 0.9);
 		rough = mix(rough, 0.82, max(red, green));
 	}
 	alb *= mix(0.84, 1.06, n1);
 	if (rim_r > 0.0) {
-		alb = mix(alb, rim_col * (0.7 + 0.6 * la) * mix(0.9, 1.08, n2), smoothstep(rim_r * 0.72, rim_r * 0.98, length(site_p) + (n3 - 0.5) * 6.0) * (1.0 - slag) * (1.0 - 0.75 * restore));  // a green base keeps its green to the edge
+		alb = mix(alb, seen(rim_col, OUTPUT_IS_SRGB) * (0.7 + 0.6 * la) * mix(0.9, 1.08, n2), smoothstep(rim_r * 0.72, rim_r * 0.98, length(site_p) + (n3 - 0.5) * 6.0) * (1.0 - slag) * (1.0 - 0.75 * restore));  // a green base keeps its green to the edge
 	}
-	float nk = 0.6 * (1.0 - smoothstep(60.0, 260.0, dist));
-	vec3 wn = mix(nrm_ws(nrm_a, p, scale_a, n, nk), nrm_ws(nrm_b, p, scale_b, n, nk * tw.y), mb);
-	ALBEDO = alb;
+	float nk = 1.0 - smoothstep(60.0, 260.0, dist);
+	vec3 sand = vec3(0.0);
+	if (mb < 0.99) {
+		vec2 k = texture(nrm_a, p * scale_a).rg * 2.0 - 1.0;
+		sand = vec3(k.x, 0.0, -k.y) * 0.4;
+	}
+	float stone = max(mb, slag * smoothstep(0.93, 0.7, n.y));
+	vec3 wn = normalize(n + (mix(sand + grit.xyz * 0.9, face.xyz, stone) + lean) * nk);
+	// The hollows of the relief hold the shade the sun does not draw: much of a pit lies out of it.
+	vec3 dent = (wn - n * dot(wn, n)) * (1.0 - 0.6 * restore);
+	alb *= clamp(1.0 + dent.y * 0.7 - length(dent) * 0.45, 0.5, 1.3);
+	ALBEDO = OUTPUT_IS_SRGB ? alb : pow(max(alb, vec3(0.0)), vec3(2.2));
 	// Back from the site's frame to the world (site_inv has no scale), then to view space.
 	NORMAL = normalize((VIEW_MATRIX * vec4(transpose(mat3(site_inv)) * wn, 0.0)).xyz);
 	ROUGHNESS = rough;
 	SPECULAR = spec;
-	EMISSION = em;
+	EMISSION = OUTPUT_IS_SRGB ? em : pow(em, vec3(2.2));
 }

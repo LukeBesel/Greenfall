@@ -1,0 +1,34 @@
+{
+ "Clean 9% of Rime": {
+  "de": "Säubere 9 % von Rime",
+  "es": "Limpia el 9% de Rime",
+  "fr": "Nettoie 9 % de Rime",
+  "ja": "Rimeの9%をきれいにする",
+  "pt_BR": "Limpe 9% de Rime",
+  "zh_CN": "把 Rime 清理到 9%"
+ },
+ "Rime to 9%": {
+  "de": "Rime auf 9 %",
+  "es": "Rime al 9%",
+  "fr": "Rime à 9 %",
+  "ja": "Rimeを9%に",
+  "pt_BR": "Rime até 9%",
+  "zh_CN": "Rime 到 9%"
+ },
+ "Clear the marked hexes. Every one warms the domes a little.": {
+  "de": "Räume die markierten Hexfelder frei. Jedes wärmt die Kuppeln ein wenig.",
+  "es": "Limpia los hexágonos marcados. Cada uno calienta un poco las cúpulas.",
+  "fr": "Nettoie les hexagones marqués. Chacun réchauffe un peu les dômes.",
+  "ja": "印の付いたヘックスをきれいにしよう。ひとつごとにドームが少し暖まる。",
+  "pt_BR": "Limpe os hexágonos marcados. Cada um aquece um pouco as cúpulas.",
+  "zh_CN": "清理标记的六角格。每清一格，穹顶就暖一点。"
+ },
+ "All the bases are awake, Lumi. Now the snow between them. The crew left something under it, I think.": {
+  "de": "Alle Basen sind wach, Lumi. Jetzt der Schnee dazwischen. Darunter hat die Besatzung etwas zurückgelassen, glaube ich.",
+  "es": "Todas las bases están despiertas, Lumi. Ahora la nieve que hay entre ellas. Creo que la tripulación dejó algo debajo.",
+  "fr": "Toutes les bases sont réveillées, Lumi. Maintenant, la neige entre elles. L'équipage a laissé quelque chose dessous, je crois.",
+  "ja": "基地はぜんぶ目を覚ましたよ、Lumi。次はあいだの雪だ。乗組員が下に何か残していったと思う。",
+  "pt_BR": "Todas as bases estão acordadas, Lumi. Agora a neve entre elas. Acho que a tripulação deixou algo embaixo.",
+  "zh_CN": "所有基地都醒了，Lumi。现在轮到它们之间的雪。我想船员在下面留了些东西。"
+ }
+}

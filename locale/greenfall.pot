@@ -10024,7 +10024,7 @@ msgstr ""
 msgid "E   Take a ride"
 msgstr ""
 
-#: systems/late/late_ride.gd:820
+#: systems/late/late_ride.gd:822
 msgid "{interact}  to the end"
 msgstr ""
 
@@ -37167,6 +37167,22 @@ msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_tower4].lines
 msgid "Relay Ridge is still sending, Lumi. Nobody has answered it for three hundred years."
+msgstr ""
+
+#: data/planets/rime/route.json:objectives[rime_pct9].text
+msgid "Clean 9% of Rime"
+msgstr ""
+
+#: data/planets/rime/route.json:objectives[rime_pct9].short
+msgid "Rime to 9%"
+msgstr ""
+
+#: data/planets/rime/route.json:objectives[rime_pct9].desc
+msgid "Clear the marked hexes. Every one warms the domes a little."
+msgstr ""
+
+#: data/planets/rime/route.json:objectives[rime_pct9].lines
+msgid "All the bases are awake, Lumi. Now the snow between them. The crew left something under it, I think."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_wish_drawings].text

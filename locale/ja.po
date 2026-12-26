@@ -10423,7 +10423,7 @@ msgstr "Juno用の「%s」を見つけたよ。ロッカーで試着してみよ
 msgid "E   Take a ride"
 msgstr "E   乗ってみる"
 
-#: systems/late/late_ride.gd:820
+#: systems/late/late_ride.gd:822
 msgid "{interact}  to the end"
 msgstr "{interact}  終わりまで進む"
 
@@ -37951,6 +37951,22 @@ msgstr "作業台の「アップグレード」タブ。中継所の尾根の信
 #: data/planets/rime/route.json:objectives[rime_tower4].lines
 msgid "Relay Ridge is still sending, Lumi. Nobody has answered it for three hundred years."
 msgstr "中継所の尾根はまだ送信しているよ、Lumi。三百年間、誰も返事をしていない。"
+
+#: data/planets/rime/route.json:objectives[rime_pct9].text
+msgid "Clean 9% of Rime"
+msgstr "Rimeの9%をきれいにする"
+
+#: data/planets/rime/route.json:objectives[rime_pct9].short
+msgid "Rime to 9%"
+msgstr "Rimeを9%に"
+
+#: data/planets/rime/route.json:objectives[rime_pct9].desc
+msgid "Clear the marked hexes. Every one warms the domes a little."
+msgstr "印の付いたヘックスをきれいにしよう。ひとつごとにドームが少し暖まる。"
+
+#: data/planets/rime/route.json:objectives[rime_pct9].lines
+msgid "All the bases are awake, Lumi. Now the snow between them. The crew left something under it, I think."
+msgstr "基地はぜんぶ目を覚ましたよ、Lumi。次はあいだの雪だ。乗組員が下に何か残していったと思う。"
 
 #: data/planets/rime/route.json:objectives[rime_wish_drawings].text
 msgid "Look at the old crew's drawings"

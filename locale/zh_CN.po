@@ -10423,7 +10423,7 @@ msgstr "给 Juno 找到了“%s”。去储物柜试戴吧。"
 msgid "E   Take a ride"
 msgstr "E   玩一趟"
 
-#: systems/late/late_ride.gd:820
+#: systems/late/late_ride.gd:822
 msgid "{interact}  to the end"
 msgstr "{interact}  直接到终点"
 
@@ -37951,6 +37951,22 @@ msgstr "工作台，“升级”页签。中继山脊的信号很弱，更高的
 #: data/planets/rime/route.json:objectives[rime_tower4].lines
 msgid "Relay Ridge is still sending, Lumi. Nobody has answered it for three hundred years."
 msgstr "中继山脊还在发信号，Lumi。三百年来，没有人回应过它。"
+
+#: data/planets/rime/route.json:objectives[rime_pct9].text
+msgid "Clean 9% of Rime"
+msgstr "把 Rime 清理到 9%"
+
+#: data/planets/rime/route.json:objectives[rime_pct9].short
+msgid "Rime to 9%"
+msgstr "Rime 到 9%"
+
+#: data/planets/rime/route.json:objectives[rime_pct9].desc
+msgid "Clear the marked hexes. Every one warms the domes a little."
+msgstr "清理标记的六角格。每清一格，穹顶就暖一点。"
+
+#: data/planets/rime/route.json:objectives[rime_pct9].lines
+msgid "All the bases are awake, Lumi. Now the snow between them. The crew left something under it, I think."
+msgstr "所有基地都醒了，Lumi。现在轮到它们之间的雪。我想船员在下面留了些东西。"
 
 #: data/planets/rime/route.json:objectives[rime_wish_drawings].text
 msgid "Look at the old crew's drawings"

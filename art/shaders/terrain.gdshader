@@ -31,6 +31,8 @@ uniform float macro = 0.18;        // large-scale brightness variation
 // The field ground's biome tint (ground_pbr.gdshader biome_tint) so the two meet without a seam.
 uniform vec4 biome_tint = vec4(1.0, 1.0, 1.0, 0.0);
 
+// A base on the globe stands at any tilt: its ground is laid out in the mesh's own frame (y up).
+uniform bool own_frame = false;
 varying vec3 wpos;
 varying vec3 wnrm;
 
@@ -69,9 +71,15 @@ vec3 nrm_ws(sampler2D t, vec2 p, float s, vec3 n, float k) {
 	return normalize(n * max(tn.z, 0.2) + vec3(1.0, 0.0, 0.0) * tn.x * k + vec3(0.0, 0.0, 1.0) * -tn.y * k);
 }
 
+// The same on a steep face, from the side it faces (x: seen along x).
+vec3 nrm_side(sampler2D t, vec3 q, bool x, float s, vec3 n, float k) {
+	vec2 tn = texture(t, (x ? q.zy : q.xy) * s).rg * 2.0 - 1.0;
+	return normalize(n + (x ? vec3(0.0, -tn.y, tn.x) : vec3(tn.x, -tn.y, 0.0)) * k);
+}
+
 void vertex() {
-	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	wpos = own_frame ? VERTEX : (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	wnrm = own_frame ? normalize(NORMAL) : normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 }
 
 void fragment() {
@@ -86,7 +94,8 @@ void fragment() {
 	vec3 b = two_scale(tex_b, p, scale_b) * tint_b;
 	// [vqa] Steep faces (mountains, dune lee sides) were textured straight down from above and
 	// smeared into vertical streaks: blend in side projections there (triplanar).
-	vec3 tw = pow(abs(n), vec3(4.0));
+	// By the face as it truly lies: at a sharp edge the soft normal leans half way over.
+	vec3 tw = pow(abs(normalize(cross(dFdx(wpos), dFdy(wpos)) + n * 1e-9)), vec3(4.0));
 	tw /= (tw.x + tw.y + tw.z);
 	if (tw.y < 0.97) {
 		vec3 ax_a = two_scale(tex_a, wpos.zy, scale_a) * tint_a;
@@ -101,9 +110,13 @@ void fragment() {
 		float lum = dot(alb, vec3(0.3, 0.55, 0.15));
 		alb = mix(alb, lum * biome_tint.rgb * 1.9, biome_tint.a);
 	}
-	float dist = length(CAMERA_POSITION_WORLD - wpos);
+	float dist = length(VERTEX);
 	float nk = 0.6 * (1.0 - smoothstep(60.0, 260.0, dist));
 	vec3 wn = mix(nrm_ws(nrm_a, p, scale_a, n, nk), nrm_ws(nrm_b, p, scale_b, n, nk), mb);
+	if (tw.y < 0.5) {
+		bool x = tw.x > tw.z;
+		wn = mix(nrm_side(nrm_a, wpos, x, scale_a, n, nk), nrm_side(nrm_b, wpos, x, scale_b, n, nk), mb);
+	}
 	float rough = mix(rough_a, rough_b, mb);
 	if (ripple > 0.001) {
 		// Long wavy ripple crests across the wind; they fade where the slope is steep (avalanche
@@ -128,7 +141,7 @@ void fragment() {
 		em = vec3(0.9, 0.95, 1.0) * step(0.997, s) * sparkle * (1.0 - smoothstep(10.0, 45.0, dist)) * (1.0 - mb);
 	}
 	ALBEDO = alb;
-	NORMAL = normalize((VIEW_MATRIX * vec4(wn, 0.0)).xyz);
+	NORMAL = normalize((VIEW_MATRIX * (own_frame ? MODEL_MATRIX * vec4(wn, 0.0) : vec4(wn, 0.0))).xyz);
 	ROUGHNESS = rough;
 	SPECULAR = 0.4;
 	EMISSION = em;

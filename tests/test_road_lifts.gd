@@ -294,6 +294,38 @@ func test_never_in_the_water_and_not_lost_in_it() -> void:
 	assert_eq(int(Lifts.kept(id)["s"]), 2)
 
 
+## Where things can be put down round a pier: on its planks, and in the sea 0.75 m below them.
+class Pier extends TargetReach:
+	var pad: Transform3D
+
+	func set_down(p: Vector3) -> Vector3:
+		var q := pad.affine_inverse() * p
+		return pad * Vector3(q.x, 0.0 if absf(q.x) < 8.0 and absf(q.z) < 8.0 else -0.75, q.z)
+
+
+class Mooring extends Stage:
+	var pier: Pier
+
+	func _reach() -> TargetReach:
+		return pier
+
+	func _yard_things(_i: int, pad: Transform3D) -> Array:
+		return [[pad.origin, 5.0]]
+
+
+## Tidewell's Ore Barge: the first clear spot by the pad lay in the sea between the hull and the pier.
+func test_it_gets_off_on_the_pier_and_not_in_the_sea_beside_it() -> void:
+	var s: Mooring = autofree(Mooring.new())
+	s.terrain = terrain
+	s.dirs = dirs
+	s.pier = Pier.new()
+	var pad := Transform3D(SphereGrid.frame(dirs[3]), _pad(3))
+	s.pier.pad = pad
+	assert_almost_eq((pad.affine_inverse() * s._home_point(3, pad)).y, 0.0, 0.05, "on the planks")
+	s.pier.pad = pad.translated_local(Vector3(0, -1, 0))
+	assert_between(s._home_point(3, pad).distance_to(pad.origin), 5.0, 15.0, "no level place: the next best one")
+
+
 func test_a_globe_without_its_base_has_none_waiting() -> void:
 	var s := _stage(PLANETS[0], _field())
 	s.dirs = [dirs[0]]
