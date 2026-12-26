@@ -1918,7 +1918,7 @@ func _release_ready() -> void:
 
 ## The last planet's Museum: once it costs ten minutes' income or less, a person who wants it buys nothing else.
 func _saving_for_museum() -> bool:
-	if not DevHooks.has("whole-game") or Homeward.current_planet() != Homeward.planets().size() - 1 or not Museum.unlocked() or Museum.built():
+	if not DevHooks.has("whole-game") or DevHooks.has("whole-game-minutes") or Homeward.current_planet() != Homeward.planets().size() - 1 or not Museum.unlocked() or Museum.built():
 		return false
 	var short: float = float(Museum.cost().get("cubes", 0.0)) - GameState.get_currency("cubes").to_float()
 	return short <= GameState.income_rate() * 600.0
