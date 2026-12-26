@@ -78,6 +78,16 @@ class NearbyTalk extends Banter:
 		return true
 
 
+class Party extends TownEvenings:
+	var seated := 0
+
+	func _guests() -> Array:
+		return [["scoopie", 0]]
+
+	func _put_robot(_u: Array) -> void:
+		seated += 1
+
+
 func test_a_reopened_camera_does_not_inherit_the_previous_shot() -> void:
 	var mode: Shutter = add_child_autofree(Shutter.new())
 	mode.set_process(false)
@@ -257,3 +267,22 @@ func test_a_crew_letter_cannot_mark_a_different_save_as_read() -> void:
 	assert_eq(next.opened, 1, "the set is still owed")
 	assert_true(GameState.flags.has("crew_finds_set_rime"))
 	GameState.flags = previous
+
+
+func test_the_old_guest_list_cannot_seat_robots_at_a_new_party() -> void:
+	var stage: Stage = add_child_autofree(Stage.new())
+	var evening := Party.new()
+	evening.world = stage
+	evening.set_process(false)
+	stage.add_child(evening)
+	evening.party = Node3D.new()
+	evening.add_child(evening.party)
+	evening._seat_guests(evening.party)
+	evening.party.free()
+	evening.party = Node3D.new()
+	evening.add_child(evening.party)
+	await get_tree().process_frame
+	assert_eq(evening.seated, 0)
+	evening._seat_guests(evening.party)
+	await get_tree().process_frame
+	assert_eq(evening.seated, 1)

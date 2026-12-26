@@ -470,9 +470,16 @@ func _put_party(at: Transform3D) -> void:
 		var e: Dictionary = ia.register(_anchor, float(cfg(planet).get("use_m", 4.2)), func() -> String: return tr(str(def["prompt"])), use,
 			func() -> bool: return waiting(hub_index) and dance_t < 0.0 and visible and not stormy() and not _planet_moment() and not Races.on_screen(world))
 		e["low"] = true  # never takes E from a thing of the job
+	_seat_guests(party)
+
+
+func _seat_guests(gathering: Node3D) -> void:
 	for u: Array in _guests():
 		await get_tree().process_frame  # one robot a frame
-		if not is_instance_valid(party):
+		# A storm or a trip can pack this one up and start another.
+		if not is_instance_valid(gathering) or gathering != party or not gathering.is_inside_tree() or gathering.is_queued_for_deletion():
+			return
+		if not is_instance_valid(world) or not world.is_inside_tree() or world.is_queued_for_deletion():
 			return
 		_put_robot(u)
 
