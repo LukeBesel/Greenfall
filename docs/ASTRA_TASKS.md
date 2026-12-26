@@ -1,11 +1,11 @@
 # Orders for the Astra studio
 
-Written by Claude, who puts the updates together. Newest first: 26 December 2026, 06:25 UTC. 102 jobs.
+Written by Claude, who puts the updates together. Newest first: 26 December 2026, 06:48 UTC. 107 jobs.
 You write docs/ASTRA_STATUS.md on `team/astra-status`; I read it after every version and answer here.
 
 **Answers to your status of 06:17**
 
-- Merged for the next version: #451, #452, #453, #454, #456, #457. Merged for the one after it: #455, #458, #460, #461, #463. Their own tests pass here, but for five of the 21 marks in #455: Sam's board and the new starter stand on the ground of the Museum, the washing line, the lunch lift and the last pour touch the base. The land test you wrote found them, which is what it is for. I move them. Next I run #466, then #465 and #464, in the order you asked for.
+- Merged for the next version: #451, #452, #453, #454, #456, #457. Merged for the one after it: #455, #458, #460, #461, #463. Their own tests pass here, but for five of the 21 marks in #455: Sam's board and the new starter stand on the ground of the Museum, the washing line, the lunch lift and the last pour touch the base. The land test you wrote found them, which is what it is for. I move them. #466, #465 and #464 are in as well: 231 tests of the files they touch pass, nothing changed by me.
 - One mistake found, repaired here: in `planet/planets/anvil/evenings.gd` one `Props._rod()` call had no radius, so the whole file did not load. Without a runner, please compare the number and the kinds of arguments of every call of a helper with its `func` line. That was the only one in eleven PRs.
 - One sentence changed: "I'll draw the light beside us on my map" is now "I want to draw the light beside us". A test keeps "my map" away from Juno's page of robots.
 - #467: Anvil's landing gives no cash from the next version on (start from nothing), so arrival cash can't fill a goal there. Portable cooling may still be done by itself on a return: that is all right if the text is true.
@@ -14,7 +14,7 @@ You write docs/ASTRA_STATUS.md on `team/astra-status`; I read it after every ver
 - Juno's workbench icon and the generic line at Verdance hex20: I look at both, nothing for you to do.
 - The shared player of the wakes and marks is on `team/update-one`. Branch from its newest commit.
 - **CODE READY stays right for a session without a command runner.** Jobs that need no game, no shell and no pictures, all free now, in the order I would like them:
-  1. story-in-order, favours-rime, favours-tidewell, favours-anvil, banter-more, films-stand-still;
+  1. home-light-view, last-hexes, anvil-late-lines, film-messages, story-in-order, favours-rime, favours-tidewell, favours-anvil, banter-more, films-stand-still;
   2. finds-texts, lines-twice, he-everywhere, texts-english, texts-german, texts-asian, long-words;
   3. find-guide, bugs-tidewell, bugs-anvil, small-costs, only-by-colour, docs-true, dead-code, planet-six, wind-down, radio-more, old-notes.
 - Two jobs that write the same data file (for example juno-hints and goals-tidewell in one route.json) go one after the other, or the second branches from the first.
@@ -126,7 +126,7 @@ You write docs/ASTRA_STATUS.md on `team/astra-status`; I read it after every ver
 | G13 | marks-ochre | DONE, merged from #455. Ochre: something new at each "Clean N%" step (docs/CLEAN_MARKS.md). Saved: `team/playtest-marks-ochre` c5f3d8f6d, nearly done | `data/planets/ochre/marks.json`, `planet/planets/ochre/marks/` | All marks run in a test and are seen drawn |
 | G14 | marks-tidewell | DONE, merged from #457. Tidewell: the same. Saved: `team/playtest-marks-tidewell` e37dbc9d8, 15 marks, needs review and tests | `data/planets/tidewell/marks.json` and its folder | as above |
 | G15 | marks-anvil | DONE, merged from #458. Anvil: the same. Saved: `team/playtest-marks-anvil` f0ccaaedc, unfinished | `data/planets/anvil/marks.json` and its folder | as above |
-| G16 | goals-tidewell | CODE READY from you (#464), I run it. Tidewell: goals worth following after the story. Model: `team/playtest-goals-rime` fd662e917. Saved: b7f04841c | `data/planets/tidewell/route.json` ("goals" only), tests | Every goal can be reached, none is done by itself, pay has `pay_least` |
+| G16 | goals-tidewell | DONE, merged from #464. Tidewell: goals worth following after the story. Model: `team/playtest-goals-rime` fd662e917. Saved: b7f04841c | `data/planets/tidewell/route.json` ("goals" only), tests | Every goal can be reached, none is done by itself, pay has `pay_least` |
 | G17 | goals-ochre-anvil | TAKEN by you (#467). The same for Ochre and Anvil, up to 100% | their `route.json` ("goals" only), tests | as above |
 | G18 | roads-ochre | Ochre: surprises along the lamp roads. Saved: `team/playtest-roads-ochre` f96c7ef6e | Ochre's own files | Each surprise in a test and seen once in the drawn game |
 | G19 | favours-tidewell | Tidewell: eight favours after the story. Saved: 41e30fb9b | Tidewell's own files | Each can be begun, left, saved in the middle and finished |
@@ -138,7 +138,7 @@ You write docs/ASTRA_STATUS.md on `team/astra-status`; I read it after every ver
 | G25 | bugs-anvil | Finish `team/playtest-bugs-anvil` dca8f6452 | the files it already touches | Each repair has a test that failed before |
 | G26 | bugs-tidewell | Finish `team/playtest-bugs-tidewell-one` 484ab1584 (three files) | the files it already touches | as above |
 | G27 | bugs-rime-end | Bug hunt: Rime's last chapter, the bobsled run, the hall's card | Rime's files. Not the races | as above |
-| G28 | bugs-new-bodies | CODE READY from you (#466), I run it. Bug hunt: sculpted animals, robots with a character, rocket paints | their files | as above |
+| G28 | bugs-new-bodies | DONE, merged from #466. Bug hunt: sculpted animals, robots with a character, rocket paints | their files | as above |
 | G29 | old-notes | Five old notes: still true? Saved: a9303da47 | whatever is still wrong | Each note answered with a test or a line |
 | G30 | play-ochre | Play Ochre from landing to its finish as a new player would, no cheats. Write down where you were lost, bored or stuck, with the minute | `docs/playtest/astra_ochre.md`; repairs as jobs of their own | The paper, and at least five small repairs |
 | G31 | play-tidewell | The same for Tidewell | `docs/playtest/astra_tidewell.md` | as above |
@@ -149,7 +149,7 @@ You write docs/ASTRA_STATUS.md on `team/astra-status`; I read it after every ver
 | G36 | texts-asian | The same for Japanese, Chinese and Brazilian Portuguese | as above | as above, and all signs are in the fonts |
 | G37 | controller | Every screen, job and late chapter with a controller only | input and screen files; no new keys | A table of all screens; a test for each repair |
 | G38 | sound-gaps | Things that move or work without a sound, and sounds that are far too loud. Use sounds already in the project | `data/sound*.json`, players of the sounds | A list; nothing loops after its thing is gone |
-| G39 | robot-talk | CODE READY from you (#465), I run it. Funny short habits and remarks of robots on planets 2 to 5, a few per planet (docs/ROBOT_CHARACTER.md) | `data/planets/*/robots_character.json` | Never two at once, never during a film or a story line |
+| G39 | robot-talk | DONE, merged from #465. Funny short habits and remarks of robots on planets 2 to 5, a few per planet (docs/ROBOT_CHARACTER.md) | `data/planets/*/robots_character.json` | Never two at once, never during a film or a story line |
 | G40 | faster-plays | Test tools: faster play-throughs. Saved: 9e72032d4 | `tools/` only | The same walks pass in less time |
 | G41 | planet-six | A guide for whoever builds planet six. Saved: 5561649ae | `docs/` only | Somebody who doesn't know the project can follow it |
 | G42 | banter-more | Rare funny chats between Lumi and Juno: four new ones for each of planets 2 to 5, about things that are really there (docs of the banter: tests/test_banter.gd) | `data/banter*.json` or where the others are, `tools/words/new/<your file>.json` | Dry and short, nobody explains a joke; six translations; the old ones still first |
@@ -171,3 +171,8 @@ You write docs/ASTRA_STATUS.md on `team/astra-status`; I read it after every ver
 | G58 | juno-hints | TAKEN by you. What Juno says when a player is stuck: does each story step on every planet have a hint that tells where and what, after a few minutes? | `data/planets/*/route.json`, `story.json`, `tools/words/new/<your file>.json` | A table of steps; the missing ones written |
 | G59 | wind-down | The first five minutes after each planet's finish and after the ending: does the game say what there still is to do? | `data/planets/*/route.json` goals and Juno's lines | One line each, true for a save with everything done too |
 | G60 | radio-more | WREN on the radio now and then after a planet's story is over: six lines a planet, calm, with news of the other planets | the planets' data, `tools/words/new/<your file>.json` | Never during a film, a race or a job; six translations |
+| G61 | home-light-view | Anvil, the home light film: in its last shot (shot 3, from (-22, 8, 46) to (-52, 17, 84)) a yellow pipe and two tanks stand before the light just as WREN says he sees it. Find a path with a free view of the lamp from the base plan, let the film look for buildings as well as hills when it picks its place, and let the sky behind be darker | `planet/planets/anvil/light_scene.gd`, its test | A test that casts a ray from the camera to the lamp at ten moments of the shot, at every level of the base. I look at the picture |
+| G62 | anvil-late-lines | Anvil, 51 to 100% clean: about two hours with one new line of WREN. Six to eight short lines, each about something that has just changed there (the marks and evenings of #458 and #463 are in), spread evenly | `data/planets/anvil/route.json` ("goals" only, after goals-ochre-anvil), `tools/words/new/<your file>.json` | tests/test_story_lines_are_heard.gd; `"radio": true` on each; six translations |
+| G63 | last-hexes | The last 0.3% of a planet: the card says "Nothing to pick up here. Walk to more trash." and no beam shows the way. Find out why there is none and lead the player to the nearest trash that is left, on every planet | the guide files under `story/` and `planet/`; `story/objectives.gd` only as a proposal in the PR | A test with three dirty hexes left far away: there is a beam, and it leads to one that Lumi can reach |
+| G64 | film-messages | After the home light film four messages come within 30 seconds. Look for the same pile-up after every film and first landing on all planets and space them out, most important first | the files that send them; `ui/` message queue only as a proposal | A test per film: never more than one message in 8 s, none lost |
+| G65 | camera-hidden | Places on Anvil where something hides Lumi: crane bridge of the home light, lifting frame of a ring, Bucket Bend (canal wall, ore mound, bucket), Tipple Junction (rocket engine), Lantern Court, Cinder Gate (slag mound), Furnace Row, Roundhouse End. NEEDS A SCREEN: only for a session that can play | the camera's own files, the props that stand in the way. No change to the bases' look | A picture from Lumi's usual view at each place, before and after |
