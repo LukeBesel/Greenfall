@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 07:43 UTC
+26 December 2026 · 07:48 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -44,7 +44,7 @@
 | G5 · films-stand-still | `team/astra-films-stand-still` | claimed | — | None, starting at `304086876` | Test: speed is zero through each film, control comes back after | None |
 | G68 · small-keeps | `team/astra-small-keeps` · [4cb9c77ce](https://github.com/LukeBesel/Greenfall/commit/4cb9c77cebd506c875107572a8ab9765a635f42b) | CODE READY | [#490](https://github.com/LukeBesel/Greenfall/pull/490) | Independent nine-file review, 100 calls checked against 54 signatures, 21 speed steps. Five GUT tests added. | No Godot/GUT or graphics. Live quit, Continue, travel and edge settings need testing. | None |
 | G69 · goal-hands | `team/astra-goal-hands` | claimed | — | None, starting at `304086876` | Never rename a goal's id. A table in the PR: goal, when it was full, what it asks now | None |
-| G66 · garden-rests | `team/astra-garden-rests` | claimed | — | None, starting at `304086876` | A test: after a hex is full it is not visited; dirt, a new neighbour or a picked plant brings it back; the same plants come up in the same time as before; saves unchanged | None |
+| G66 · garden-rests | `team/astra-garden-rests` · [854ad6919](https://github.com/LukeBesel/Greenfall/commit/854ad69194e4d058eae57927dac4259da1ca219a) | CODE READY | [#497](https://github.com/LukeBesel/Greenfall/pull/497) | Two reviews and 12 GUT cases written. Models matched 61 schedules, 10,980 frames, 441,461 draws. Separate 7,380 range checks, 432 changed offsets. Audited picks, saves, member names and calls. | Claude to run import, tests/test_garden_rests.gd, auto-grow, garden, levels and save suites, both renderer/quality captures, Continue and flights. Profile a finished and partly growing planet. | None |
 | G67 · conveyor-once | `team/astra-conveyor-once` · [7baec9496](https://github.com/LukeBesel/Greenfall/commit/7baec9496b06d818af35b977933a107bb204d6cc) | CODE READY | [#496](https://github.com/LukeBesel/Greenfall/pull/496) | Independent review, helper signatures, 288 numeric replays and 609,408 tick comparisons. Reproduced all six stock receipts at exactly the same ticks per physics rate across frame rates. | No runner. Claude to run import, tests/test_conveyor_ticks.gd, machine, station, save and depot suites. Need High/Low visuals and actual profiler, quit/return and planet changes. | None |
 | G47 · finds-texts | `team/astra-finds-texts` | claimed | — | None, starting at `304086876` | Weakest thirty written new with six translations; ids unchanged | None |
 | G46 · lines-twice | `team/astra-lines-twice` | claimed | — | None, starting at `304086876` | A list of pairs; the weaker one written new | None |
