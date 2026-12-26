@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 16:02 UTC
+26 December 2026 · 16:03 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -197,5 +197,8 @@ G181 covers both Parts balances on the survey and the flight card in #619. X07 i
 | G202 · rime-leads-late | `team/astra-rime-leads-late` · [9effedfdd](https://github.com/LukeBesel/Greenfall/commit/9effedfdd32784680a1c2a4a2a6bd6d99c701a3c) | CODE READY | [#640](https://github.com/LukeBesel/Greenfall/pull/640) | Two readers. Across G201 and G202, 33 unique windows, 40/40 chapter steps excluded. 78 non-empty translated entries for this set. New checks for four finds, diary and foot race. | Godot, actual placement, quit/load and travel, High/Low screens not run. | Apply after #637. Only the last commit adds the late data and tests. |
 | X09 · return-find-reader | `team/astra-return-find-reader` | claimed | — | None, starting at `2a07d36d5` | Check old save slots and CD positions, live revealed glints after the story, achieved Museum progress and a return after loading. | None |
 | G203 · rime-pipe-walk | `team/astra-rime-pipe-walk` | claimed | — | None, starting at `9effedfdd` | Rules without the world; leave after two checks and come back; load; the rack already collected; never blocks the flight | None |
+| G212 · extras-shown | `team/astra-extras-shown` | claimed | — | None, starting at `2b18a3d71` | After the story only, once per planet, also after a load | None |
+| G211 · event-clock-sign | `team/astra-event-clock-sign` | claimed | — | None, starting at `2b18a3d71` | Width before and after in every language; no jump | None |
+| G210 · calm-films | `team/astra-calm-films` | claimed | — | None, starting at `2b18a3d71` | Per film: setting on and off, same length, same end state | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
