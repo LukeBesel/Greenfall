@@ -66,7 +66,7 @@ Times are not a measure of speed: many helpers worked beside it.
 
 | Branch | What failed | State |
 |---|---|---|
-| `base-wake` | nothing wakes at North Quay, Thaw Springs, Derrick Nine, Lantern Lake, Coilworks, Tallstack; one thing of Ochre missing after a load; a paid Sled Post lost (its own fault: without the branch this test passes) | being repaired |
+| `base-wake` `9d09f69cb` | nothing woke at six bases, one thing of Ochre missing after a load, a paid Sled Post lost in `test_far_yard` | by reading all three are faults of the tests, not of the game (bases counted as awake by number across planets; `test_hub_sites` leaves a short time budget behind that `test_far_yard` then runs with). I first blamed the branch for the Sled Post; that was wrong. Tests repaired, asked again |
 | `yard-decor` `4b64385e2` | Lumi's nose went into the heron | repaired with four more faults, tests asked again |
 | `wip-rest` `ffa6635ed` | asking whether the rocket is built wrote an empty record into the save (`systems/camp/yard_builds.gd:48`) | repaired, tests asked again |
 | `tidewell-chess` `a12e9c006` | "flown to site 3": the test looked too early, see below | test repaired, asked again |

@@ -14,7 +14,7 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | B2 | marks-rime | Rime: something new at each "Clean N%" step | 17 marks pushed (`bd1051fea`), in review, tests asked for |
 | B3 | marks-anvil | Anvil: something new at each "Clean N%" step | running |
 | A4 | ochre-finds | Ochre: 24 odd finds in the trash | merged by the lead |
-| A5 | base-wake | Waking a base, the shared part | tests failed at six bases; being repaired |
+| A5 | base-wake | Waking a base, the shared part | shared part done (`9d09f69cb`), tests asked again |
 | A10 | tidewell-chess | Tidewell: chess by bottle post, the switch for surprises | merged by the lead; two repairs on top (`a12e9c006`), tests asked again |
 | A12 | favours-tidewell | Tidewell: eight favours after the story | running |
 | A13 | drift-tidewell | Tidewell: things that drift past, and odd catches | running |
@@ -77,6 +77,10 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | own | finds-ground | Every find on every planet stands on the ground and can be reached: a test, and repairs | running |
 | own | find-guide | The marker leads to the find that is asked for, not to any find of that base; WREN's lines at finds that start by walking up | running |
 | own | films-stand-still | Lumi slides on from a boost or the sled while a film plays, on Verdance, Tidewell, Rime and Anvil (Ochre is repaired) | running |
+| A6 | wakes-ochre | Ochre: every base wakes in its own way, with a sentence from Juno | running |
+| A7 | wakes-tidewell | Tidewell: every base wakes in its own way, with a sentence from Juno | running |
+| A8 | wakes-rime | Rime: every base wakes in its own way, with a sentence from Juno | running |
+| A9 | wakes-anvil | Anvil: sentences only, because its 19 landmarks have shows of their own in `anvil-small` | running |
 
 The laptop's other session finished six repairs, each with a test that failed before and passes after: `team/playtest-hunt-locker-tabs`, `-hunt-launch-pad`, `-hunt-film-under-map`, `-hunt-core-film-still`, `-hunt-radio-look`, `-hunt-nine-climb-down`. They start from `f7eff10b7`. All of them, and more of its hunts, are merged by the lead.
-Next: A6 to A9 (after A5), B11 to B13 (after B10), G9, G10, then the other G and W jobs through the one drawn queue. A11 and every race belong to `team/races`.
+Next: B11 to B13 (after B10), G9, G10, then the other G and W jobs through the one drawn queue. A11 and every race belong to `team/races`.
