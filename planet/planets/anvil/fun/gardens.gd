@@ -694,7 +694,10 @@ func _show_shelf() -> void:
 		await get_tree().physics_frame
 		if visit != _visit:
 			return
-		var free: Vector3 = _by_the_lantern()
+		var mark: Dictionary = await wait_for_landmark(SHELF_SITE)
+		if mark.is_empty() or visit != _visit:
+			return
+		var free: Vector3 = _by_the_lantern(mark["pos"])
 		if free == Vector3.ZERO:
 			return
 		kept = [free.x, free.y, free.z]
@@ -711,8 +714,7 @@ func _show_shelf() -> void:
 
 ## Open paving near the great lantern, wide enough for the shelf and out of the way of everything with
 ## a key: find_spot() keeps to the land outside a base, and this belongs in the court.
-func _by_the_lantern() -> Vector3:
-	var foot: Vector3 = fun.landmark(SHELF_SITE)["pos"]
+func _by_the_lantern(foot: Vector3) -> Vector3:
 	var pad: Vector3 = fun.pad(SHELF_SITE)
 	var up: Vector3 = foot.normalized()
 	var reach: TargetReach = TargetReach.for_world(world, true)

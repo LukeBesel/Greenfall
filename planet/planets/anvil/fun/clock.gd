@@ -201,9 +201,9 @@ func _build_thing(id: String) -> void:
 func _build_post(i: int) -> void:
 	var want: Dictionary = _data("post")
 	var spot: Dictionary = await _yard_spot(i)
-	if spot.is_empty() and fun.site == i:  # no room in the yard: out on the base's land
+	if spot.is_empty() and still_here(i):  # no room in the yard: out on the base's land
 		spot = await fun.find_spot(i, "clock", {"near": 12.0, "far": 60.0})
-	if spot.is_empty() or fun.site != i or is_instance_valid(_clock):
+	if spot.is_empty() or not still_here(i) or is_instance_valid(_clock):
 		return
 	fun.make_room(spot["pos"])
 	var base: Dictionary = fun.base(i)
@@ -227,9 +227,12 @@ func _yard_spot(i: int) -> Dictionary:
 		await get_tree().create_timer(0.5, false).timeout
 		if fun.site != i:
 			return {}
+	var mark: Dictionary = await wait_for_landmark(i)
+	if mark.is_empty():
+		return {}
 	var want: Dictionary = _data("post")
 	var pad: Transform3D = fun.purpose.sm.pad_xf(i)
-	var off: Array[Vector3] = [fun.landmark(i)["pos"]]
+	var off: Array[Vector3] = [mark["pos"]]
 	off.append_array(fun._taken(i))
 	if yard:
 		for key: String in ["bench", "locker", "bot_bay"]:

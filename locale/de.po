@@ -5217,7 +5217,7 @@ msgstr "Alle fünf kleinen Inseln sind bepflanzt. Ab jetzt halten die Wurzeln si
 msgid "%s   answer the harbour radio"
 msgstr "%s   dem Hafenfunk antworten"
 
-#: planet/planets/tidewell/island_jobs.gd:529
+#: planet/planets/tidewell/island_jobs.gd:535
 msgid "The pages, in order"
 msgstr "Die Seiten, der Reihe nach"
 

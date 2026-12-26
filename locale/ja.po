@@ -5217,7 +5217,7 @@ msgstr "5つの小島ぜんぶに植え終わったよ。これからは根っ�
 msgid "%s   answer the harbour radio"
 msgstr "%s   港の無線に応答する"
 
-#: planet/planets/tidewell/island_jobs.gd:529
+#: planet/planets/tidewell/island_jobs.gd:535
 msgid "The pages, in order"
 msgstr "順番どおりのページ"
 

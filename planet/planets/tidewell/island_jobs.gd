@@ -157,6 +157,12 @@ func _arrive() -> void:
 			return  # flown on before it was done: laid out on the next visit
 		_state()["spots"] = found
 		print("[tw-jobs] %s: %d of %d spots" % [_step["id"], found.size(), int(_step["count"])])
+		# A wake or an upgrade can rebuild this same yard during plan(). Keep the saved spots
+		# and let the next poll start the play or the dock once its landmark stands again.
+		if _purpose.landmark(site).is_empty():
+			_leave()
+			_laying_out = false
+			return
 	if play != null:
 		if is_instance_valid(play):
 			play.call("lay_out")

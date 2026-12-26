@@ -5217,7 +5217,7 @@ msgstr "Les cinq îlots sont plantés. Désormais, les racines les gardent propr
 msgid "%s   answer the harbour radio"
 msgstr "%s   répondre à la radio du port"
 
-#: planet/planets/tidewell/island_jobs.gd:529
+#: planet/planets/tidewell/island_jobs.gd:535
 msgid "The pages, in order"
 msgstr "Les pages, dans l'ordre"
 

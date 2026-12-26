@@ -4963,7 +4963,7 @@ msgstr ""
 msgid "%s   answer the harbour radio"
 msgstr ""
 
-#: planet/planets/tidewell/island_jobs.gd:529
+#: planet/planets/tidewell/island_jobs.gd:535
 msgid "The pages, in order"
 msgstr ""
 

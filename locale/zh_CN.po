@@ -5217,7 +5217,7 @@ msgstr "五座小岛都种好了。从现在起，树根会让它们保持干净
 msgid "%s   answer the harbour radio"
 msgstr "%s   回应港口电台"
 
-#: planet/planets/tidewell/island_jobs.gd:529
+#: planet/planets/tidewell/island_jobs.gd:535
 msgid "The pages, in order"
 msgstr "按顺序排好的书页"
 

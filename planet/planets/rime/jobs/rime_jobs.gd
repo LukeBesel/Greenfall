@@ -24,24 +24,42 @@ func _leave() -> void:
 	super()
 
 
+## Each rebuild replaces Content, even if Lumi never leaves this site.
+func _yard(site: int) -> Node3D:
+	if not is_instance_valid(_purpose) or _purpose.site != site or not is_instance_valid(_purpose.sm):
+		return null
+	var p: SitePrefab = _purpose.sm.prefab(site)
+	return p.content if p != null and p.is_built and p.is_inside_tree() else null
+
+
+func _new_job(id: String) -> Node3D:
+	return (load(DIR + id + ".gd") as GDScript).new()
+
+
 func _arrive() -> void:
 	if is_instance_valid(game):
 		return
-	_laying_out = true
 	var site: int = _site
-	game = (load(DIR + str(_step["id"]) + ".gd") as GDScript).new()
+	var yard: Node3D = _yard(site)
+	if yard == null:
+		return
+	_laying_out = true
+	game = _new_job(str(_step["id"]))
 	game.name = "Job_" + str(_step["id"])
 	add_child(game)
 	game.call("setup", self, get_parent(), _step)
 	var mine: Node3D = game
 	if not _state().get("spots") is Array:
 		var found: Array = await mine.call("plan")
-		if not is_instance_valid(mine) or _purpose == null or _purpose.site != site:
+		if not is_instance_valid(mine) or not is_instance_valid(yard) or _yard(site) != yard:
+			_leave()  # discard a partial plan so the next poll can try again
 			_laying_out = false
-			return  # flown on before it was done: laid out on the next visit
+			return
 		_state()["spots"] = found
 		print("[rime-jobs] %s: %d spots for %d" % [_step["id"], found.size(), int(_step["count"])])
 	await mine.call("lay_out")
+	if not is_instance_valid(yard) or _yard(site) != yard:
+		_leave()  # keep the completed plan, drop the half-built game
 	_laying_out = false
 
 
