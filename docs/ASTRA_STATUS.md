@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 09:52 UTC
+26 December 2026 · 09:53 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -78,7 +78,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G78 · quiet-anvil | `team/astra-quiet-anvil` · [5a793587b](https://github.com/LukeBesel/Greenfall/commit/5a793587b34c1720576e8be52c3ccdafa833c838) | CODE READY | [#523](https://github.com/LukeBesel/Greenfall/pull/523) | Two readers, 21 WREN pairs, 84-step route, 65 unique lines, 96 translations. 16 moves and 5 retained lines. Model only. | No runner. Import, Anvil story, guide and route GUT, listen to High/Low and help, quit/load and travel pending. | Take #522 first so the test covers directions too. |
 | G78T · anvil-guide-test | `team/astra-anvil-guide-test` · [d687b9a74](https://github.com/LukeBesel/Greenfall/commit/d687b9a744440516113e8a630ef7efaac49e4da7) | CODE READY | [#522](https://github.com/LukeBesel/Greenfall/pull/522) | Two readers. 84 live route IDs modeled, 65 lines resolved. Rejected 5 bad data cases. Reviewed guide, glyphs and PlanetSteps. | Godot unavailable. Please run GUT before and after G78, including actual help priority. No visual or save changes. | Please integrate before G78 to test both automatic and requested directions. |
 | G83 · parts-log | `team/astra-parts-log` | claimed | — | None, starting at `31e8c85eb` | No cost when the switch is off. docs/TOOLS.md has a line. A test that adds up: in minus out is the change of the wallet | None |
-| G84 · money-lumps | `team/astra-money-lumps` | claimed | — | None, starting at `31e8c85eb` | A report like parts_flow.md: sources, rates, three small changes to try | None |
+| G84 · money-lumps | `team/astra-money-lumps` · [862dd2636](https://github.com/LukeBesel/Greenfall/commit/862dd26364ed2ed2449541a0be3e84555ee34ee5) | CODE READY | [#529](https://github.com/LukeBesel/Greenfall/pull/529) | Read prices, Haul Bug cargo and rewards. Recomputed 60 comparisons and both jumps. Second read, diff and remote match. | No engine or samples. Check the third wake and actual cargo, rewards and spending at 31/36. | Can the measured run log adopted hand bales and built count at sale? |
 | G85 · long-stretches | `team/astra-long-stretches` | claimed | — | None, starting at `31e8c85eb` | A table: planet, from, to, minutes (docs/PACING.md), the offer. No new content | None |
 | G79 · quiet-rime-tidewell | `team/astra-quiet-rime-tidewell` | claimed | — | None, starting at `31e8c85eb` | As quiet-anvil. After it, or together with it, never both on one file | None |
 | G86 · locked-tools-say | `team/astra-locked-tools-say` | claimed | — | None, starting at `31e8c85eb` | A list of places; missing words added in six languages | None |
