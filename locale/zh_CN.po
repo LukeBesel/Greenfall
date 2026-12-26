@@ -5874,7 +5874,7 @@ msgstr "它又出现了。身后拖着什么东西。"
 msgid "It is tired. It hardly comes up any more."
 msgstr "它累了，几乎不再浮上来了。"
 
-#: planet/planets/tidewell/song_run.gd:645 data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_song_boat].hint
+#: planet/planets/tidewell/song_run.gd:645 data/planets/tidewell/route.json:objectives[tw_song_boat].hint
 msgid "Take the wheel of the mail boat."
 msgstr "去掌邮船的舵。"
 
@@ -31180,8 +31180,8 @@ msgid "That is the high side lit. The long roads need more power than the depot 
 msgstr "高处这边都亮了。长路需要的电，运输站现在还供不上。"
 
 #: data/story_arc.json:planets.ochre.ways
-msgid "Look for a glint near the depot. Sam left his lunch tin there."
-msgstr "在运输站附近找找闪光的地方，萨姆把饭盒落在那儿了。"
+msgid "Clear the marked hex by the depot. Sam's tin will glint."
+msgstr "清理运输站旁标出的六角格，就能看到萨姆的饭盒在闪光。"
 
 #: data/story_arc.json:planets.ochre.ways
 msgid "Sam left his shift tally at the Fallen Wheel. Clear its hex."
@@ -31226,25 +31226,25 @@ msgstr "跟着标记去找下一盏没亮的灯，清掉那里的垃圾。"
 msgid "At Spring Terraces, shut gates to gardens that are already green."
 msgstr "在泉水梯田，关上通往已经变绿的花园的水闸。"
 
-#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_bells].hint
-msgid "Put sand in the furnace. Use {interact} there with empty hands."
-msgstr "把沙子倒进炉子，空着手在炉前按{interact}。"
+#: data/story_arc.json:planets.ochre.ways
+msgid "Add sand. With empty hands, press {interact} again to blow a bell."
+msgstr "加沙后空出双手，再按一次{interact}吹制玻璃铃。"
 
 #: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_camps].hint
 msgid "Look for a camp with an unlit lantern. Follow the marker there."
 msgstr "跟着标记，找营灯还没亮的营地。"
 
-#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_organ].hint
-msgid "At Bench Cut, watch which pipes glow. Play them in that order."
-msgstr "在台阶采面看哪些管子亮了，再照着顺序吹响它们。"
+#: data/story_arc.json:planets.ochre.ways
+msgid "Raise the three fallen pipes. Play them in the order they glow."
+msgstr "扶起倒下的三根管子，按光环亮起的顺序吹响它们。"
 
-#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_drawings].hint
-msgid "Walk up to the drawings on the depot pad. No need to build."
-msgstr "走到运输站平台的图纸前。不用建造。"
+#: data/story_arc.json:planets.ochre.ways
+msgid "Pause by each drawing on the depot pad. No need to build."
+msgstr "在运输站平台的每幅图前停一会儿，不用建造。"
 
-#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_photos].hint
-msgid "Open the tin by the diner. Follow the marker to Sam's camera."
-msgstr "打开餐馆旁的铁盒，跟着标记去找萨姆的相机。"
+#: data/story_arc.json:planets.ochre.ways
+msgid "Open the tin by the diner at OH-7. The cameras are at other bases."
+msgstr "打开OH-7餐馆旁的铁盒。相机都在其他基地。"
 
 #: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_mirrors].hint
 msgid "In Mirror Field, press {interact} to turn the mirror the beam hits."
@@ -31258,17 +31258,17 @@ msgstr "回到运输站，开关就在信号塔上。"
 msgid "Go to the cab of OH-7 at the truck stop to answer him."
 msgstr "到卡车驿站的 OH-7 驾驶室前回应他。"
 
-#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_load_glass].hint
-msgid "Follow the marker to the next crate beside OH-3. Load it there."
-msgstr "跟着标记找到 OH-3 旁的下一个箱子，把它装上车。"
+#: data/story_arc.json:planets.ochre.ways
+msgid "At Slag Dunes, press {interact} by each crate beside OH-3."
+msgstr "在矿渣沙丘，到OH-3旁的每个箱子前按{interact}。"
 
 #: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_haul_spring].hint data/planets/ochre/route.json:objectives[ochre_haul_mirror].hint
 msgid "Stay near OH-3, clear of his wheels. Put fallen crates back."
 msgstr "跟在 OH-3 身边，别挡住车轮。把掉下来的箱子装回去。"
 
-#: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_load_green].hint
-msgid "Load the pots beside OH-3. The marker points to the next one."
-msgstr "把 OH-3 旁的花盆装上车。标记会指向下一盆。"
+#: data/story_arc.json:planets.ochre.ways
+msgid "At Spring Terraces, press {interact} at each pot beside OH-3."
+msgstr "在泉水梯田，到OH-3旁的每个花盆前按{interact}。"
 
 #: data/story_arc.json:planets.ochre.ways data/planets/ochre/route.json:objectives[ochre_haul_flats].hint data/planets/ochre/route.json:objectives[ochre_haul_home].hint
 msgid "Use {interact} at stones and gates ahead of OH-3. Stay close."
@@ -31477,11 +31477,9 @@ msgstr "清理北码头标记的六角格。露丝把灯油罐放在那儿了。
 msgid "Clear the marked hex. Robots at every base help too."
 msgstr "清理标记的六角格。各基地的机器人也会帮忙。"
 
-#: data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways data/planets/anvil/route.json:objectives[anvil_tower2].hint
-#: data/planets/anvil/route.json:objectives[anvil_tower3].hint data/planets/rime/route.json:objectives[rime_tower4].hint data/planets/tidewell/route.json:objectives[tw_tower2].hint
-#: data/planets/tidewell/route.json:objectives[tw_tower3].hint
-msgid "Choose the signal tower under Upgrades at the workbench."
-msgstr "在工作台的“升级”里选择信号塔。"
+#: data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways
+msgid "At the workbench, look under Base in Upgrades for the tower."
+msgstr "在工作台打开“升级”，在“基地”里找信号塔。"
 
 #: data/story_arc.json:planets.tidewell.ways
 msgid "Clear the marked hex at Corran Rig for Ruth's headset."
@@ -31491,9 +31489,9 @@ msgstr "清理 Corran 平台上标记的六角格，找出露丝的耳机。"
 msgid "Open Research at the workbench. No tab? Add the desk in Upgrades."
 msgstr "在工作台打开“研究”。找不到？去“升级”加装研究桌。"
 
-#: data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways
-msgid "Clear the hex first. When the CD shines, press {interact} by it."
-msgstr "清理六角格。等 CD 发光后，走近按{interact}。"
+#: data/story_arc.json:planets.tidewell.ways
+msgid "Clear the marked hex on the Ore Barge. Press {interact} by the CD."
+msgstr "清理矿石驳船上标出的六角格，到 CD 旁按{interact}。"
 
 #: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_mail_boat].hint
 msgid "Press {interact} by the mail boat off Saltpan Landing."
@@ -31526,8 +31524,8 @@ msgid "Watch the toy boats circle. Wait for one to come alongside."
 msgstr "看看玩具船怎么绕圈。等一艘开到船边来。"
 
 #: data/story_arc.json:planets.tidewell.ways
-msgid "Hoist the mail sack between the bells. The box is out at sea."
-msgstr "捞起两口钟之间的邮袋，信箱就在海上。"
+msgid "Two bells, then a mail sack. Stay aboard to open the box."
+msgstr "先是两口钟，接着才是邮袋。留在船上开信箱。"
 
 #: data/story_arc.json:planets.tidewell.ways
 msgid "One last stop. Open the box at the landing by your first base."
@@ -31591,12 +31589,12 @@ msgid "Go ashore at the lookout. Check the note beside the spyglass."
 msgstr "在守望台上岸，看看望远镜旁的字条。"
 
 #: data/story_arc.json:planets.tidewell.ways
-msgid "At Long Neck, line the spyglass up with the two white posts."
-msgstr "在长颈角，把望远镜对准两根白柱。"
+msgid "Aim low, halfway between the two white posts."
+msgstr "瞄准两根白柱正中间，贴近水面。"
 
 #: data/story_arc.json:planets.tidewell.ways
-msgid "Use the scale in the spyglass at Gull Head to measure by fingers."
-msgstr "到鸥头角，用望远镜里的刻度量一量有几指宽。"
+msgid "Count two finger widths left from the leaning mast."
+msgstr "从倾斜的桅杆向左量两指宽。"
 
 #: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_lost_chart].hint
 msgid "Open the chart at the last lookout. Pick where all three lines cross."
@@ -31639,9 +31637,9 @@ msgstr "在风暴告示板上再选一座岛，乘火箭飞过去。"
 msgid "One island left. Follow the marker to the last repairs."
 msgstr "还剩一座岛。跟着标记完成最后的准备。"
 
-#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_wind_watch].hint
-msgid "At the storm board, light the lamp. Turn its beam toward each cry."
-msgstr "在风暴告示板前点灯，把光束转向传来呼声的地方。"
+#: data/story_arc.json:planets.tidewell.ways
+msgid "Turn left or right. Keep each group in the beam until it's safe."
+msgstr "向左或向右转，让光束一直照着每一组，直到他们安全抵达。"
 
 #: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_wind_shore].hint
 msgid "Walk the beach by your first base. Check under each flock of gulls."
@@ -31835,6 +31833,10 @@ msgstr "整个月亮都在合着拍子滴水，Lumi。到百分之十，我们�
 msgid "Choose the Heater under Upgrades at the workbench."
 msgstr "在工作台的“升级”里选择加热器。"
 
+#: data/story_arc.json:planets.rime.ways
+msgid "Clear the marked hex at Thaw Springs. Press {interact} by the CD."
+msgstr "清理融雪泉标出的六角格，到 CD 旁按{interact}。"
+
 #: data/story_arc.json:planets.rime.ways data/planets/anvil/route.json:objectives[anvil_base2].hint data/planets/anvil/route.json:objectives[anvil_base3].hint
 #: data/planets/anvil/route.json:objectives[anvil_base4].hint data/planets/anvil/route.json:objectives[anvil_base5].hint data/planets/ochre/route.json:objectives[ochre_base2].hint
 #: data/planets/ochre/route.json:objectives[ochre_base3].hint data/planets/ochre/route.json:objectives[ochre_base4].hint data/planets/ochre/route.json:objectives[ochre_base5].hint
@@ -31853,12 +31855,28 @@ msgid "At the lake hut, check the soles of all three pairs."
 msgstr "到湖边小屋，看看三双靴子的鞋底。"
 
 #: data/story_arc.json:planets.rime.ways
-msgid "Follow Inger's prints. Press {interact} at the flag you choose."
-msgstr "跟着英厄的脚印走，到选中的旗子旁按{interact}。"
+msgid "Follow Inger's ladder-shaped prints to the flag."
+msgstr "跟着英厄带梯子花纹的脚印走到旗子旁。"
 
 #: data/story_arc.json:planets.rime.ways
-msgid "Start at her last prints. See which flag her tracks lead to."
-msgstr "从她最后的脚印出发，看看足迹通向哪面旗子。"
+msgid "Move over the loose snow. Start where the last prints vanish."
+msgstr "从最后一串脚印消失的地方开始，走过松软的积雪。"
+
+#: data/story_arc.json:planets.rime.ways
+msgid "Three pairs have the same tread. Match print size and spacing."
+msgstr "三双鞋的底纹相同。比一比脚印的大小和间距。"
+
+#: data/story_arc.json:planets.rime.ways
+msgid "Past the box, look for raised prints closer together."
+msgstr "过了箱子，找那些凸起更高、挨得更近的脚印。"
+
+#: data/story_arc.json:planets.rime.ways
+msgid "Follow the single row of prints beside the sledge runners."
+msgstr "沿着雪橇滑板印旁的那一行脚印走。"
+
+#: data/story_arc.json:planets.rime.ways
+msgid "Look for the mark behind her left boot. She drags that toe."
+msgstr "看左脚印后面。她的左脚尖会拖出一道痕迹。"
 
 #: data/story_arc.json:planets.rime.ways
 msgid "Go to the shelter door at the end of the tracks."
@@ -31885,8 +31903,8 @@ msgid "Turn the lenses on the ice. Follow the beam from the lantern."
 msgstr "转动冰面上的透镜，顺着提灯的光束看。"
 
 #: data/story_arc.json:planets.rime.ways
-msgid "Trace the light from the lantern to the far bed."
-msgstr "沿着灯光看它能不能照到远处的苗床。"
+msgid "Use the stars in the ice to trace a beam through both beds."
+msgstr "沿着冰面上的星形标记，让光束穿过两块苗床。"
 
 #: data/story_arc.json:planets.rime.ways
 msgid "Turn the lens until its beam lands on the ice in the way."
@@ -31901,8 +31919,8 @@ msgid "Check the bars on the beds before you turn the lenses."
 msgstr "转动透镜前，先看看苗床上的条纹。"
 
 #: data/story_arc.json:planets.rime.ways
-msgid "Find the lens with the rope handle and a free stand for it."
-msgstr "找出带绳把手的透镜，再找个空支架。"
+msgid "Thaw the lens with the rope handle first. Then lift it."
+msgstr "先给带绳提手的透镜解冻，再把它抬起来。"
 
 #: data/story_arc.json:planets.rime.ways
 msgid "You can put the lenses back at the lantern and try again."
@@ -31917,28 +31935,32 @@ msgid "At Ferry Cut, put on the skates by the rack."
 msgstr "在渡船水道的架子旁穿上冰鞋。"
 
 #: data/story_arc.json:planets.rime.ways
-msgid "Aim between the lanterns and glide through."
-msgstr "对准两盏灯之间的空隙滑过去。"
+msgid "Glide through each pair. Steer the other way to brake."
+msgstr "从每对柱子之间滑过。往反方向操控就能刹车。"
 
 #: data/story_arc.json:planets.rime.ways
 msgid "Follow the faint line with your skates, right to the end."
 msgstr "沿着冰上的浅线一直滑到尽头。"
 
 #: data/story_arc.json:planets.rime.ways
-msgid "Build up speed before you reach the line on the ice."
-msgstr "滑到冰面上的线之前先加速。"
+msgid "Speed up until the line glows. Now your skates can cut the ice."
+msgstr "加速到线条发亮，冰刀就能划开冰面了。"
 
 #: data/story_arc.json:planets.rime.ways
 msgid "Check the far end of each line before you set off."
 msgstr "出发前先看看每条线的另一头。"
 
 #: data/story_arc.json:planets.rime.ways
-msgid "Glide from hole to hole. The open ones have blue water."
-msgstr "从一个冰洞滑向下一个。已经打开的洞里水是蓝色的。"
+msgid "Go straight at each crossing. Listen for the ice to ring."
+msgstr "每到交叉点都直着滑过去。听听冰面发出的响声。"
 
 #: data/story_arc.json:planets.rime.ways
-msgid "Press {interact} at the bench on the shore to sit and listen."
-msgstr "在岸边的长椅旁按{interact}，坐下来听。"
+msgid "Keep moving. If you stop, set off from the last blue hole."
+msgstr "一直往前滑。停下后，从上一个蓝色冰洞重新出发。"
+
+#: data/story_arc.json:planets.rime.ways
+msgid "At Lantern Lake, press {interact} by the bench near the rack."
+msgstr "到灯笼湖架子附近的长椅旁按{interact}。"
 
 #: data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_hall_bell].hint
 msgid "Press {interact} by the bell among the ice blocks at Lantern Lake."
@@ -31957,8 +31979,8 @@ msgid "At the bell, you can take back the last push."
 msgstr "敲钟可以撤销上一次推动。"
 
 #: data/story_arc.json:planets.rime.ways
-msgid "The patches of rough snow can stop a sliding block."
-msgstr "粗糙的雪地能让滑行中的冰块停下来。"
+msgid "Stop the block on rough snow. Push again from the side."
+msgstr "让冰块在粗糙的雪地上停住，再从侧面推。"
 
 #: data/story_arc.json:planets.rime.ways
 msgid "Count the blocks and the marks. There's one block to spare."
@@ -31980,13 +32002,13 @@ msgstr "推动第一块冰前，先找到两个特殊标记。"
 msgid "Look for unlit lamps inside the hall. Press {interact} beside each."
 msgstr "在大厅找到没亮的灯，逐盏走近按{interact}。"
 
-#: data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_hall_feast].hint
-msgid "Press {interact} beside the long table inside the ice hall."
-msgstr "在冰厅的长桌旁按{interact}。"
+#: data/story_arc.json:planets.rime.ways
+msgid "Press {interact} at either end of the long table."
+msgstr "在长桌的任意一端按{interact}。"
 
-#: data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_wish_drawings].hint
-msgid "Walk up to each of the three boards on the Drill Camp pad."
-msgstr "到钻探营地的平台上，走到三块图板前逐一查看。"
+#: data/story_arc.json:planets.rime.ways
+msgid "Pause by each of the three drawings on the Drill Camp pad."
+msgstr "在钻探营地平台的三幅图前各停一会儿。"
 
 #: data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_wish_run].hint
 msgid "Choose the Ice Run board on the Drill Camp pad."
@@ -36253,6 +36275,11 @@ msgstr "池子快满了。三台 Scrap Cutter 就能让管道保持畅通。"
 msgid "Workbench, under Base. WREN can hear further with a taller mast."
 msgstr "工作台，“基地”分类。信号塔更高，WREN 就能听得更远。"
 
+#: data/planets/anvil/route.json:objectives[anvil_tower2].hint data/planets/anvil/route.json:objectives[anvil_tower3].hint data/planets/rime/route.json:objectives[rime_tower4].hint
+#: data/planets/tidewell/route.json:objectives[tw_tower2].hint data/planets/tidewell/route.json:objectives[tw_tower3].hint
+msgid "Choose the signal tower under Upgrades at the workbench."
+msgstr "在工作台的“升级”里选择信号塔。"
+
 #: data/planets/anvil/route.json:objectives[anvil_tower2].lines
 msgid "There's a second signal down there, Lumi. Very faint. It sounds like counting."
 msgstr "那下面还有第二个信号，Lumi。很微弱。听起来像是在数数。"
@@ -38469,6 +38496,10 @@ msgstr "挂起六个玻璃铃铛"
 msgid "At Slag Dunes. Scoop coloured sand, blow a bell and hang it."
 msgstr "在矿渣沙丘。舀起彩沙，吹一个铃铛，再挂上去。"
 
+#: data/planets/ochre/route.json:objectives[ochre_bells].hint
+msgid "Put sand in the furnace. Use {interact} there with empty hands."
+msgstr "把沙子倒进炉子，空着手在炉前按{interact}。"
+
 #: data/planets/ochre/route.json:objectives[ochre_bells].lines
 msgid "The smelter crew blew glass bells here after work, Lumi. Their hooks are empty now."
 msgstr "Lumi，冶炼厂的人下班后在这里吹玻璃铃铛。现在挂钩都空着。"
@@ -38533,6 +38564,10 @@ msgstr "风管琴"
 msgid "Put up the fallen pipes, then play back what you hear."
 msgstr "把倒下的管子立起来，再照着听到的弹一遍。"
 
+#: data/planets/ochre/route.json:objectives[ochre_organ].hint
+msgid "At Bench Cut, watch which pipes glow. Play them in that order."
+msgstr "在台阶采面看哪些管子亮了，再照着顺序吹响它们。"
+
 #: data/planets/ochre/route.json:objectives[ochre_organ].lines
 msgid "Hear the wind up here? B shift bolted old drill pipes to the rim, so it could play them something."
 msgstr "听到上面的风了吗？B 班把旧钻管装在坑边，好让风给他们吹支曲子。"
@@ -38560,6 +38595,10 @@ msgstr "矿工的图纸"
 #: data/planets/ochre/route.json:objectives[ochre_drawings].desc
 msgid "On the depot's pad. Build what you like, or nothing at all."
 msgstr "就在运输站的平台上。想建什么就建，不建也行。"
+
+#: data/planets/ochre/route.json:objectives[ochre_drawings].hint
+msgid "Walk up to the drawings on the depot pad. No need to build."
+msgstr "走到运输站平台的图纸前。不用建造。"
 
 #: data/planets/ochre/route.json:objectives[ochre_drawings].lines
 msgid "Somebody drew big plans for this pad, Lumi. Have a look before the long road."
@@ -38608,6 +38647,10 @@ msgstr "萨姆的照片"
 #: data/planets/ochre/route.json:objectives[ochre_photos].desc data/planets/ochre/route.json:goals[ochre_side_photos].why
 msgid "His tin box is at Truck Stop OH-7, next to the diner."
 msgstr "他的铁皮盒在卡车驿站 OH-7，就在餐馆旁边。"
+
+#: data/planets/ochre/route.json:objectives[ochre_photos].hint
+msgid "Open the tin by the diner. Follow the marker to Sam's camera."
+msgstr "打开餐馆旁的铁盒，跟着标记去找萨姆的相机。"
 
 #: data/planets/ochre/route.json:objectives[ochre_photos].lines
 msgid "Sam had a camera, Lumi. His tin box still stands by the diner."
@@ -38721,6 +38764,10 @@ msgstr "装上玻璃"
 msgid "At Slag Dunes, press {interact} at each crate beside the little truck."
 msgstr "在矿渣沙丘，到小卡车旁边的每只箱子前按 {interact}。"
 
+#: data/planets/ochre/route.json:objectives[ochre_load_glass].hint
+msgid "Follow the marker to the next crate beside OH-3. Load it there."
+msgstr "跟着标记找到 OH-3 旁的下一个箱子，把它装上车。"
+
 #: data/planets/ochre/route.json:objectives[ochre_load_glass].lines
 msgid "One order was never sent: load 42. OH-7 can't roll now, but his little brother OH-3 can."
 msgstr "有一单一直没送出去：第 42 车。OH-7 现在开不动了，不过他的弟弟 OH-3 还能开。"
@@ -38752,6 +38799,10 @@ msgstr "装上幼苗"
 #: data/planets/ochre/route.json:objectives[ochre_load_green].desc
 msgid "At Spring Terraces, press {interact} at each pot beside the truck."
 msgstr "在泉水梯田，到卡车旁边的每个花盆前按 {interact}。"
+
+#: data/planets/ochre/route.json:objectives[ochre_load_green].hint
+msgid "Load the pots beside OH-3. The marker points to the next one."
+msgstr "把 OH-3 旁的花盆装上车。标记会指向下一盆。"
 
 #: data/planets/ochre/route.json:objectives[ochre_load_green].lines
 msgid "So that is load 42, a garden. The truck stop's cook ordered it, for the shade."
@@ -41377,6 +41428,10 @@ msgstr "在桌边坐下"
 msgid "Sit at the long table inside the hall to open the guest book."
 msgstr "在大厅的长桌旁坐下，打开留言簿。"
 
+#: data/planets/rime/route.json:objectives[rime_hall_feast].hint
+msgid "Press {interact} beside the long table inside the ice hall."
+msgstr "在冰厅的长桌旁按{interact}。"
+
 #: data/planets/rime/route.json:objectives[rime_hall_feast].lines
 msgid "Eight places. We lay them all, even if it is only the two of us tonight."
 msgstr "八个座位。就算今晚只有我们两个，也要全都摆好。"
@@ -41424,6 +41479,10 @@ msgstr "船员的画"
 #: data/planets/rime/route.json:objectives[rime_wish_drawings].desc
 msgid "Three boards on the pad at Drill Camp. Stand in front of each one."
 msgstr "钻探营地的平台上有三块画板。到每一块前面站一站。"
+
+#: data/planets/rime/route.json:objectives[rime_wish_drawings].hint
+msgid "Walk up to each of the three boards on the Drill Camp pad."
+msgstr "到钻探营地的平台上，走到三块图板前逐一查看。"
 
 #: data/planets/rime/route.json:objectives[rime_wish_drawings].lines
 msgid "Four memos about heat, and not one about the people. The people left drawings. Go and see."
@@ -43876,6 +43935,10 @@ msgstr "灯下的一夜"
 #: data/planets/tidewell/route.json:objectives[tw_wind_watch].desc
 msgid "Light the lamp from the storm board at its foot. Everything you made fast will hold."
 msgstr "在灯脚下的风暴告示板点亮灯。你固定好的一切都会撑住。"
+
+#: data/planets/tidewell/route.json:objectives[tw_wind_watch].hint
+msgid "At the storm board, light the lamp. Turn its beam toward each cry."
+msgstr "在风暴告示板前点灯，把光束转向传来呼声的地方。"
 
 #: data/planets/tidewell/route.json:objectives[tw_wind_watch].lines
 msgid "Everything is tied down. In Pim's letter Ruth stayed at the light. On nights like this one, I think I know why."
@@ -47427,6 +47490,48 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "Look for a glint near the depot. Sam left his lunch tin there."
+#~ msgstr "在运输站附近找找闪光的地方，萨姆把饭盒落在那儿了。"
+
+#~ msgid "Clear the hex first. When the CD shines, press {interact} by it."
+#~ msgstr "清理六角格。等 CD 发光后，走近按{interact}。"
+
+#~ msgid "Hoist the mail sack between the bells. The box is out at sea."
+#~ msgstr "捞起两口钟之间的邮袋，信箱就在海上。"
+
+#~ msgid "At Long Neck, line the spyglass up with the two white posts."
+#~ msgstr "在长颈角，把望远镜对准两根白柱。"
+
+#~ msgid "Use the scale in the spyglass at Gull Head to measure by fingers."
+#~ msgstr "到鸥头角，用望远镜里的刻度量一量有几指宽。"
+
+#~ msgid "Follow Inger's prints. Press {interact} at the flag you choose."
+#~ msgstr "跟着英厄的脚印走，到选中的旗子旁按{interact}。"
+
+#~ msgid "Start at her last prints. See which flag her tracks lead to."
+#~ msgstr "从她最后的脚印出发，看看足迹通向哪面旗子。"
+
+#~ msgid "Trace the light from the lantern to the far bed."
+#~ msgstr "沿着灯光看它能不能照到远处的苗床。"
+
+#~ msgid "Find the lens with the rope handle and a free stand for it."
+#~ msgstr "找出带绳把手的透镜，再找个空支架。"
+
+#~ msgid "Aim between the lanterns and glide through."
+#~ msgstr "对准两盏灯之间的空隙滑过去。"
+
+#~ msgid "Build up speed before you reach the line on the ice."
+#~ msgstr "滑到冰面上的线之前先加速。"
+
+#~ msgid "Glide from hole to hole. The open ones have blue water."
+#~ msgstr "从一个冰洞滑向下一个。已经打开的洞里水是蓝色的。"
+
+#~ msgid "Press {interact} at the bench on the shore to sit and listen."
+#~ msgstr "在岸边的长椅旁按{interact}，坐下来听。"
+
+#~ msgid "The patches of rough snow can stop a sliding block."
+#~ msgstr "粗糙的雪地能让滑行中的冰块停下来。"
 
 #~ msgid "Fit an Air Conditioner"
 #~ msgstr "装上空调"
