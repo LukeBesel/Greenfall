@@ -8817,23 +8817,29 @@ msgstr "%d時間%02d分"
 msgid "%d min"
 msgstr "%d分"
 
-#: story/asides.gd:111 story/asides.gd:176 story/asides.gd:219
+#: story/asides.gd:113 story/asides.gd:178 story/asides.gd:234
+#: story/asides.gd:259
 msgid "Optional: %s at %s"
 msgstr "お好みで：%s（%s）"
 
-#: story/asides.gd:112
+#: story/asides.gd:114
 msgid "Optional: clear the ground for %s at %s. Hexes left: %d"
 msgstr "お好みで：%s（%s）の場所を片づける。残り%dマス"
 
-#: story/asides.gd:219 story/asides.gd:362
+#: story/asides.gd:234 story/asides.gd:401
 msgid "A favour for the crew"
 msgstr "仲間からのお願い"
 
-#: story/asides.gd:297 story/asides.gd:325
+#: story/asides.gd:258 story/objectives.gd:1889 ui/objective_card.gd:580
+#: ui/telescope_panel.gd:46 ui/yard_builds_panel.gd:126
+msgid "Build %s"
+msgstr "%sを建てる"
+
+#: story/asides.gd:336 story/asides.gd:364
 msgid "CD “%s”"
 msgstr "CD「%s」"
 
-#: story/asides.gd:324 ui/tunes_picker.gd:808 data/planets/ochre/route.json:goals[ochre_cd_1].short
+#: story/asides.gd:363 ui/tunes_picker.gd:808 data/planets/ochre/route.json:goals[ochre_cd_1].short
 #: data/planets/rime/route.json:objectives[rime_cd].short data/planets/tidewell/route.json:objectives[tw_cd].short
 msgid "Find a CD"
 msgstr "CDを見つけよう"
@@ -9703,11 +9709,6 @@ msgstr "前哨基地の修理に必要な資材を貯めよう。"
 #: story/objectives.gd:1874
 msgid "Repair outpost"
 msgstr "前哨基地を修理"
-
-#: story/objectives.gd:1889 ui/objective_card.gd:580 ui/telescope_panel.gd:46
-#: ui/yard_builds_panel.gd:126
-msgid "Build %s"
-msgstr "%sを建てる"
 
 #: story/objectives.gd:1900
 msgid "Save up for a robot at this base."

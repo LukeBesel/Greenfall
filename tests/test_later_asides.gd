@@ -84,7 +84,7 @@ var _was_away: bool
 func before_each() -> void:
 	_was_away = InputGuard.away
 	InputGuard.away = false
-	_was = [GameState.flags, GameState.stats, GameState.orbit, PlanetCfg.current, Tunes.file_override, WindStorm.live]
+	_was = [GameState.flags, GameState.stats, GameState.orbit, PlanetCfg.current, Tunes.file_override, WindStorm.live, GameState.currencies]
 	WindStorm.live = null
 	GameState.flags = {"songs": {"first_cd": true, "found": []}}
 	GameState.stats = {}
@@ -123,6 +123,7 @@ func after_each() -> void:
 	PlanetCfg.current = _was[3]
 	Tunes.file_override = _was[4]
 	WindStorm.live = _was[5]
+	GameState.currencies = _was[6]
 
 
 func _visit(planet: String, site: int) -> void:
@@ -601,3 +602,97 @@ func test_verdance_has_a_distant_favour_after_the_games() -> void:
 	assert_eq(_line(), _expected("verdance", 2))
 	GameState.flags["verdance_favours"] = {"vf_piano": {"done": true}}
 	assert_eq(_line(), "")
+
+
+## The board stays on the home pad while Lumi visits a different yard.
+func _drawing(planet: String) -> LateWorks:
+	_visit(planet, 1)
+	_plan(planet)
+	var late := LateWorks.new()
+	late.name = "LateWorks"
+	late.world = _world
+	_world.add_child(late)
+	late.set_process(false)
+	var first: Dictionary = LateWorks.defs(planet)[0]
+	var id := str(first["id"])
+	late.works[id] = {"def": first}
+	late._boards[id] = _prop(late)
+	GameState.flags[LateWorks.OPEN] = true
+	GameState.flags[LateWorks.FLAG] = {"ice_run": 1} if planet == "rime" else {}
+	GameState.currencies = {"cubes": BigNum.from_float(float(LateWorks.cost(id)["cubes"]))}
+	return late
+
+
+func test_first_project_only_at_the_real_price_and_before_stage_one(planet: String = use_parameters(WORLDS)) -> void:
+	_drawing(planet)
+	var first: Dictionary = LateWorks.defs(planet)[0]
+	var id := str(first["id"])
+	var amount := float(LateWorks.cost(id)["cubes"])
+	var before := GameState.flags.duplicate(true)
+	GameState.currencies["cubes"] = BigNum.from_float(amount - 1.0)
+	assert_eq(_line(), "", "one short")
+	GameState.currencies["cubes"] = BigNum.from_float(amount)
+	GameState.stats["time_played"] = 2.0
+	var build: String = tr("Build %s") % tr(first["name"])
+	assert_eq(_line(), tr("Optional: %s at %s") % [build, HubPlan.hub_name(planet, 0)], planet)
+	assert_eq_deep(GameState.flags, before)
+	assert_true(GameState.can_afford_all(LateWorks.cost(id)), "still payable")
+	GameState.currencies["cubes"] = BigNum.from_float(1.0e15)
+	LateWorks.state()[id] = 1
+	assert_eq(_line(), "", "bought during the hint, second stage affordable")
+	_aside = Asides.new()
+	assert_eq(_line(), "", "continue with stage one already built")
+
+
+func test_rime_ice_run_does_not_hide_the_wheel_and_spending_retires_the_line() -> void:
+	_drawing("rime")
+	assert_eq(LateWorks.stage("ice_run"), 1, "the last chapter already built it")
+	assert_string_contains(_line(), tr("The Winter Wheel"))
+	GameState.currencies["cubes"] = BigNum.zero()
+	assert_eq(_line(), "", "the wallet changed between polls")
+
+
+func test_no_project_before_the_boards_open_or_during_a_purchase_film() -> void:
+	var late := _drawing("tidewell")
+	GameState.flags.erase(LateWorks.OPEN)
+	GameState.flags.erase(LateWorks.FLAG)
+	var before := GameState.flags.duplicate(true)
+	assert_eq(_line(), "", "a stale board cannot open the works")
+	assert_eq_deep(GameState.flags, before)
+	GameState.flags[LateWorks.FLAG] = {}
+	GameState.flags[LateWorks.OPEN] = true
+	late._films.append({"id": "reef_hall", "stage": 1})
+	assert_eq(_line(), "", "another purchase queued")
+	late._films.clear()
+	late.filming = true
+	assert_eq(_line(), "")
+	late.filming = false
+	GameState.stats["time_played"] = 2.0
+	assert_string_contains(_line(), tr("The Rain Tree"))
+
+
+func test_project_takes_one_quiet_turn_then_a_distant_favour_can_return() -> void:
+	var late := _drawing("ochre")
+	_world.objectives.step = 0
+	assert_eq(_line(), "", "still in the story")
+	_world.objectives.step = 1
+	var board: Node3D = late._boards["night_sun"]
+	board.hide()
+	assert_eq(_line(), "", "no drawing on the pad")
+	board.show()
+	GameState.stats["time_played"] = 2.0
+	var host := Host.new()
+	host.name = "PlanetHub"
+	_frame.add_child(host)
+	host.add_to_group(&"town_favour_busy")
+	assert_eq(_line(), "", "working on a favour")
+	host.remove_from_group(&"town_favour_busy")
+	host.title = tr("A favour for the crew")
+	assert_eq(_line(), _expected("ochre", 1), "this yard first")
+	host.title = ""
+	HubPlan.state(2)["woken"] = true
+	assert_string_contains(_line(), tr("The Night Sun"))
+	GameState.stats["time_played"] = 22.0
+	assert_eq(_line(), "", "same brief slot as a distant favour")
+	GameState.stats["time_played"] = 602.0
+	assert_eq(_line(), _expected("ochre", 2), "one project reminder is enough")

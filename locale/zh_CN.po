@@ -8817,23 +8817,29 @@ msgstr "%d 小时 %02d 分"
 msgid "%d min"
 msgstr "%d 分钟"
 
-#: story/asides.gd:111 story/asides.gd:176 story/asides.gd:219
+#: story/asides.gd:113 story/asides.gd:178 story/asides.gd:234
+#: story/asides.gd:259
 msgid "Optional: %s at %s"
 msgstr "可选：%s（%s）"
 
-#: story/asides.gd:112
+#: story/asides.gd:114
 msgid "Optional: clear the ground for %s at %s. Hexes left: %d"
 msgstr "可选：为%s（%s）清理场地。剩余格数：%d"
 
-#: story/asides.gd:219 story/asides.gd:362
+#: story/asides.gd:234 story/asides.gd:401
 msgid "A favour for the crew"
 msgstr "帮队员一个忙"
 
-#: story/asides.gd:297 story/asides.gd:325
+#: story/asides.gd:258 story/objectives.gd:1889 ui/objective_card.gd:580
+#: ui/telescope_panel.gd:46 ui/yard_builds_panel.gd:126
+msgid "Build %s"
+msgstr "建造%s"
+
+#: story/asides.gd:336 story/asides.gd:364
 msgid "CD “%s”"
 msgstr "CD《%s》"
 
-#: story/asides.gd:324 ui/tunes_picker.gd:808 data/planets/ochre/route.json:goals[ochre_cd_1].short
+#: story/asides.gd:363 ui/tunes_picker.gd:808 data/planets/ochre/route.json:goals[ochre_cd_1].short
 #: data/planets/rime/route.json:objectives[rime_cd].short data/planets/tidewell/route.json:objectives[tw_cd].short
 msgid "Find a CD"
 msgstr "找到一张 CD"
@@ -9703,11 +9709,6 @@ msgstr "攒够材料修理前哨站。"
 #: story/objectives.gd:1874
 msgid "Repair outpost"
 msgstr "修复前哨站"
-
-#: story/objectives.gd:1889 ui/objective_card.gd:580 ui/telescope_panel.gd:46
-#: ui/yard_builds_panel.gd:126
-msgid "Build %s"
-msgstr "建造%s"
 
 #: story/objectives.gd:1900
 msgid "Save up for a robot at this base."

@@ -2,10 +2,11 @@ extends RefCounted
 ## One small optional line on the goal card during long cleaning goals. On Verdance,
 ## a yard game or a race Lumi has not won yet. The goal, its beam and its progress stay as they are.
 ## Later worlds use only live, ready activities. Shown by ui/objective_card.gd. The line
-## moves on to the next one every TURN_S. A distant favour can fill a
-## quiet card briefly once every ten minutes after the story.
+## moves on to the next one every TURN_S. After the story a quiet card can briefly
+## point home to the first drawing or to a distant favour once every ten minutes.
 
 const OchreRules := preload("res://planet/planets/ochre/favours/favour_rules.gd")
+const PROJECT := -2  # A short turn of its own. Favour sites start at 0, -1 means no active line.
 const FAR_GAP_MS := 600_000
 const FAR_SHOW_MS := 20_000
 const GOALS: Array[String] = ["pct_17", "pct_21", "pct_25"]
@@ -20,6 +21,7 @@ var _focus: int = -1
 var _front_ms: int = 0
 var _far_site := -1
 var _far_planet := ""
+var _project_planet := ""
 var _far_at := -FAR_GAP_MS
 var _far_poll := -LOOK_MS
 var _verdance_jobs: Dictionary = {}
@@ -67,7 +69,7 @@ func line(def: Dictionary, world: Node) -> String:
 	if not def.has("_home_route"):
 		if age >= FAR_GAP_MS and now - _far_poll >= LOOK_MS:
 			fallback = _far.bind(-1)
-		elif previous >= 0 and planet == _far_planet and age < FAR_SHOW_MS:
+		elif previous != -1 and planet == _far_planet and age < FAR_SHOW_MS:
 			fallback = _far.bind(previous)
 	if planet == "verdance" and not fallback.is_valid():
 		return ""
@@ -189,6 +191,19 @@ func _far(world: Node, planet: String, here: int, activity: Node, previous: int)
 		return ""
 	if (sites.purpose != null and sites.purpose.title_node() != null) or (sites.sled != null and sites.sled.mounted):
 		return ""
+	# Use one quiet turn per visit. Recheck the price while it is up, without
+	# swapping in a favour mid-turn or displacing one already on the card.
+	if previous == PROJECT or (previous == -1 and _project_planet != planet):
+		var offer := _project(world, planet)
+		if offer != "":
+			_far_site = PROJECT
+			_far_planet = planet
+			if previous == -1:
+				_project_planet = planet
+				_far_at = _front_ms
+			return offer
+		if previous == PROJECT:
+			return ""
 	match planet:
 		"tidewell":
 			if activity == null or GameState.flags.get("tw_harbour_answered") != true:
@@ -218,6 +233,30 @@ func _far(world: Node, planet: String, here: int, activity: Node, previous: int)
 			_far_at = _front_ms
 		return TranslationServer.translate("Optional: %s at %s") % [TranslationServer.translate("A favour for the crew"), town]
 	return ""
+
+
+## Only the first drawing on the home pad. Rime's story already builds the
+## Ice Run, which is a different drawing. Leave later stages to the player.
+static func _project(world: Node, planet: String) -> String:
+	var late := LateWorks.of(world)
+	if not _up(late) or late.world != world or late.filming or not late._films.is_empty():
+		return ""
+	var drawings := LateWorks.defs(planet)
+	var built: Variant = GameState.flags.get(LateWorks.FLAG)
+	# The live board has opened the works. Avoid creating state on a stale board.
+	if drawings.is_empty() or not built is Dictionary or (built.is_empty() and GameState.flags.get(LateWorks.OPEN) != true):
+		return ""
+	var first: Dictionary = drawings[0]
+	var id := str(first["id"])
+	if not late.works.has(id) or not _up(late._boards.get(id)) or LateWorks.stage(id) != 0 or not LateWorks.offered(id):
+		return ""
+	if not GameState.currencies.has("cubes") or not GameState.can_afford_all(LateWorks.cost(id)):
+		return ""
+	var town := HubPlan.hub_name(planet, int(first["base"]))
+	if town.is_empty():
+		return ""
+	var build: String = TranslationServer.translate("Build %s") % TranslationServer.translate(first["name"])
+	return TranslationServer.translate("Optional: %s at %s") % [build, town]
 
 
 func _waiting(planet: String, hub: Dictionary, activity: Node) -> bool:
