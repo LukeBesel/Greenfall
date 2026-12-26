@@ -45,6 +45,7 @@ const POINTS_NEAR_M: float = 110.0
 const LOADER_REST: float = 1.35   # the loader's arm out of the train's way
 const CATCH: float = 0.9          # brakes this hard by itself on a mark, once the keys are let go
 const PIPE_HALF: float = 3.4      # from the ring in its middle to the end that drags
+const YARD_M: float = 200.0       # a base's own tracks end within this of its middle
 const WARM := Color(1.0, 0.74, 0.42)
 
 ## The line, that also looks at the points the train itself stands across: with the engine still in a side
@@ -662,6 +663,8 @@ func _plan() -> void:
 			var tail: String = _tail()
 			if tail != ENGINE:
 				_moves = line.route_put({tail: GARDEN[tail]})
+				if not line.route_ok:  # Bring a train outside the shunting yard back within reach of the turntable.
+					_moves = line.route_for([], "main", _m("quarry"))
 	if _moves.is_empty() and not line.route_ok and OS.is_debug_build():  # never seen in play; a map changed under the tracks
 		print("[nine] %s: no way (%s), aim %s, trains %s, points %s" % [_planned_for, line.route_ok, _aim, line.to_state()["trains"], line.points])
 
@@ -1821,12 +1824,14 @@ func _places() -> Array:
 		"chain", "pull": return [[SITE_SHED, _m("yard_end") - 12.0]]
 		"signal": return [[SITE_SHED, _m("yard_end") - 12.0], [SITE_KILN, _m("gate1") - 10.0]]
 		"kiln": return [[SITE_KILN, _m("kiln") - 20.0]]
-		"fetch", "bay": return [[SITE_KILN, -1.0]]
+		"fetch", "bay": return [[SITE_KILN, _m("kiln")]]
 		"water": return [[SITE_KILN, _m("kiln") + 62.0]]
 		"stray":
 			if line.wagons(1).has(STRAY):
 				return [[SITE_QUARRY, _m("gate2") - 12.0]]
 			return [[SITE_KILN, _m("kiln") + 62.0], [SITE_QUARRY, _stray_m() - 14.0]]
+		"quarry": return [[SITE_QUARRY, _m("gate2") - 12.0]]
+		"deliver", "book": return [[SITE_QUARRY, _m("quarry")]]
 	return [[SITE_QUARRY, -1.0]]
 
 
@@ -1837,22 +1842,34 @@ func _come_round() -> void:
 		return
 	for place: Array in _places():
 		var hub: Vector3 = trail.call("hub_pos", int(place[0]))
-		if float(place[1]) >= 0.0 and hub.distance_to(lumi) < float(cfg["near_base_m"]) and move_train(float(place[1])):
+		if float(place[1]) >= 0.0 and hub.distance_to(lumi) < float(cfg["near_base_m"]):
+			if hub.distance_to(engine.global_position) > YARD_M:  # else it is there already, at the yard's far end
+				move_train(float(place[1]))
 			return
 
 
-## Shifts the whole train along the main line. False when part of it stands on another track.
+## Return the coupled train to the main line, even from a siding or across points. The coal wagon can
+## stand in front of the engine. Leave other rows, the points and the gates where they were.
 func move_train(engine_m: float) -> bool:
-	var by: float = engine_m - float(line.vehicle(ENGINE)["m"])
-	for id: String in line.train_of(ENGINE):
-		if str(line.vehicle(id)["track"]) != "main":
-			return false
+	if not is_finite(engine_m) or line.train_of(ENGINE).is_empty():
+		return false
+	var nose: float = engine_m + float(line.vehicle(ENGINE)["len"]) * 0.5
+	for id: String in line.wagons(1):
+		nose += float(line.vehicle(id)["len"])
+	if nose > line.length("main") or nose < line.train_length():
+		return false
 	var d: Dictionary = line.to_state()
 	for row: Array in d["trains"]:
-		if row.any(func(v: Dictionary) -> bool: return str(v["id"]) == ENGINE):
-			for v: Dictionary in row:
-				v["m"] = float(v["m"]) + by
-	line.from_state(d)
+		if not row.any(func(v: Dictionary) -> bool: return str(v["id"]) == ENGINE):
+			continue
+		for v: Dictionary in row:
+			v["track"] = "main"
+			v["m"] = nose - float(v["len"]) * 0.5
+			v["rev"] = v["flip"]  # The engine faces increasing metres on the main line.
+			nose -= float(v["len"])
+		break
+	if not line.from_state(d):
+		return false
 	if stage() == "pull":  # the chain is let go of; it is hooked on again
 		(state["done"] as Array).erase("hooked")
 		_chain.visible = false
