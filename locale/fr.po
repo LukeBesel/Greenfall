@@ -1421,7 +1421,7 @@ msgstr "Réverbères"
 msgid "Pump"
 msgstr "Pompe"
 
-#: planet/planets/anvil/night_words.gd:91
+#: planet/planets/anvil/night_words.gd:91 data/planets/anvil/fun/counter.json:sheets[6].title
 msgid "Canteen"
 msgstr "Cantine"
 
@@ -2060,6 +2060,25 @@ msgstr ""
 "Nuit 1 306. Trois cents pots commandés. Il y aura plus de jardins que je n'ai de numéros. Bien.\n"
 "\n"
 "Nuit 1 307. Train à moitié formé. Ordre de rester à mon bureau et de compter. Je sors encore la locomotive et je la ramène, pour que les roues restent rondes. Pour qui trouvera ceci : terre, eau, jeunes arbres, verre. Merci."
+
+#: planet/planets/anvil/fun/bowling_lane.gd:772 ui/bench_lists.gd:19 ui/juno_hub.gd:534
+#: ui/key_hints.gd:128 ui/photo_mode.gd:370 ui/photo_mode.gd:416
+#: ui/settings_panel.gd:1356 ui/upgrades_panel.gd:32
+msgid "Lumi"
+msgstr "Lumi"
+
+#: planet/planets/anvil/fun/clock_card.gd:104 planet/planets/tidewell/lost_chart.gd:340
+msgid "{interact}  [k]/ Esc  [/k]close"
+msgstr "{interact}  [k]/ Échap  [/k]fermer"
+
+#: planet/planets/anvil/fun/clock_card.gd:105 story/star_peek.gd:84 story/tv_broadcast.gd:142
+#: tools/ui_audit_run.gd:496 ui/close_button.gd:40 ui/document_view.gd:58
+#: ui/document_view.gd:135 ui/globe_view.gd:378 ui/juno_hub.gd:542
+#: ui/juno_hub.gd:543 ui/mouse_bar.gd:14 ui/photo_panel.gd:101
+#: ui/profile_picker.gd:430 ui/rocket_picker.gd:104 ui/telescope_view.gd:393
+#: ui/tunes_picker.gd:352 ui/version_choice.gd:22
+msgid "Close"
+msgstr "Fermer"
 
 #: planet/planets/ochre/hubs.gd:373 data/achievements.json:achievements[ochre_load_42].name data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
@@ -2751,7 +2770,7 @@ msgstr "balayer la neige de la table"
 msgid "read what is scratched in the table"
 msgstr "lire ce qui est gravé dans la table"
 
-#: planet/planets/rime/jobs/soup.gd:431
+#: planet/planets/rime/jobs/soup.gd:431 data/planets/anvil/fun/machines_a.json:sites.2.prompt
 msgid "ring the dinner bell"
 msgstr "sonner la cloche du dîner"
 
@@ -4011,10 +4030,6 @@ msgstr "{interact}  passer"
 msgid "{@move}[k]  or mouse[/k]   move the dividers        {interact}   mark the spot        {ui_cancel}   later"
 msgstr "{@move}[k]  ou souris[/k]   déplacer le compas        {interact}   marquer l'endroit        {ui_cancel}   plus tard"
 
-#: planet/planets/tidewell/lost_chart.gd:340
-msgid "{interact}  [k]/ Esc  [/k]close"
-msgstr "{interact}  [k]/ Échap  [/k]fermer"
-
 #: planet/planets/tidewell/lost_chart.gd:602
 msgid "Marigold?"
 msgstr "Marigold ?"
@@ -5234,7 +5249,7 @@ msgid "%d of %d ready"
 msgstr "%d sur %d prêtes"
 
 #: planet/planets/tidewell/wind_chart.gd:231 planet/planets/tidewell/wind_chart.gd:262 ui/bench_bots.gd:365
-#: ui/bench_bots.gd:368 ui/loading_screen.gd:338
+#: ui/bench_bots.gd:368 ui/loading_screen.gd:339
 msgid "Ready"
 msgstr "Prêt"
 
@@ -7052,15 +7067,15 @@ msgstr "Aucun robot libre ne peut y aller. Essaie un hexagone plus proche."
 msgid "Robots heading there or working: %d"
 msgstr "Robots en route ou au travail sur place : %d"
 
-#: robots/sphere/sphere_crew.gd:2533
+#: robots/sphere/sphere_crew.gd:2577
 msgid "%s is free! Back to work."
 msgstr "%s est libre ! Au travail."
 
-#: robots/sphere/sphere_crew.gd:2555
+#: robots/sphere/sphere_crew.gd:2599
 msgid "%s is stuck in sand! Press {open_juno}, choose Robots and walk to Help."
 msgstr "%s est coincé dans le sable ! Appuie sur {open_juno}, choisis Robots et va au repère Aide."
 
-#: robots/sphere/sphere_crew.gd:2555
+#: robots/sphere/sphere_crew.gd:2599
 msgid "%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help."
 msgstr "%s est coincé dans la boue ! Appuie sur {open_juno}, choisis Robots et va au repère Aide."
 
@@ -7125,7 +7140,7 @@ msgstr "La radio est maintenant près de l'établi, elle ne gêne plus."
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Établi réparé ! Appuie sur %s devant lui pour acheter des améliorations."
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:336
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:337
 msgid "Setting the scene"
 msgstr "Mise en place"
 
@@ -8230,15 +8245,6 @@ msgstr "Signal %d %%. WREN peut te joindre."
 msgid "Signal %d%%. WREN is clearer now."
 msgstr "Signal %d %%. On entend mieux WREN maintenant."
 
-#: story/star_peek.gd:84 story/tv_broadcast.gd:142 tools/ui_audit_run.gd:496
-#: ui/close_button.gd:40 ui/document_view.gd:58 ui/document_view.gd:135
-#: ui/globe_view.gd:378 ui/juno_hub.gd:542 ui/juno_hub.gd:543
-#: ui/mouse_bar.gd:14 ui/photo_panel.gd:101 ui/profile_picker.gd:430
-#: ui/rocket_picker.gd:104 ui/telescope_view.gd:393 ui/tunes_picker.gd:352
-#: ui/version_choice.gd:22
-msgid "Close"
-msgstr "Fermer"
-
 #: story/story_pause.gd:30 ui/tunes_picker.gd:628
 msgid "Paused"
 msgstr "Pause"
@@ -9156,7 +9162,7 @@ msgstr "Codex  [%s]"
 msgid "Intercepted: %s"
 msgstr "Intercepté : %s"
 
-#: systems/homeward_director.gd:775 ui/bench_bots.gd:482
+#: systems/homeward_director.gd:775 ui/bench_bots.gd:482 data/planets/anvil/fun/finds.json:found.line
 msgid "%s: %s"
 msgstr "%s : %s"
 
@@ -11183,12 +11189,6 @@ msgstr "Après amélioration, il manquera %s à la réserve."
 msgid "This base"
 msgstr "Cette base"
 
-#: ui/bench_lists.gd:19 ui/juno_hub.gd:534 ui/key_hints.gd:128
-#: ui/photo_mode.gd:370 ui/photo_mode.gd:416 ui/settings_panel.gd:1356
-#: ui/upgrades_panel.gd:32
-msgid "Lumi"
-msgstr "Lumi"
-
 #: ui/bench_lists.gd:19 ui/upgrades_panel.gd:48
 msgid "Machines"
 msgstr "Machines"
@@ -12189,7 +12189,7 @@ msgstr "Pas encore de photo"
 msgid "No pictures yet."
 msgstr "Pas encore de photos."
 
-#: ui/extras_panel.gd:373
+#: ui/extras_panel.gd:373 data/planets/anvil/fun/awards.json:words.past.title
 msgid "BEFORE"
 msgstr "AVANT"
 
@@ -13219,35 +13219,35 @@ msgstr "Ramasse des déchets pour en gagner plus."
 msgid "You still need %s. %s"
 msgstr "Il te manque encore %s. %s"
 
-#: ui/loading_screen.gd:328
+#: ui/loading_screen.gd:329
 msgid "First visit, takes longer"
 msgstr "Première visite, plus long"
 
-#: ui/loading_screen.gd:331
+#: ui/loading_screen.gd:332
 msgid "Engines steady"
 msgstr "Moteurs stables"
 
-#: ui/loading_screen.gd:332
+#: ui/loading_screen.gd:333
 msgid "In transit"
 msgstr "En vol"
 
-#: ui/loading_screen.gd:333
+#: ui/loading_screen.gd:334
 msgid "Approaching the landing pad"
 msgstr "Approche de l'aire d'atterrissage"
 
-#: ui/loading_screen.gd:335
+#: ui/loading_screen.gd:336
 msgid "Loading"
 msgstr "Chargement"
 
-#: ui/loading_screen.gd:337
+#: ui/loading_screen.gd:338
 msgid "Warming up"
 msgstr "Préchauffage"
 
-#: ui/loading_screen.gd:736
+#: ui/loading_screen.gd:737
 msgid "The first start takes longer. After that it is quick."
 msgstr "Le premier démarrage est plus long. Ensuite, c'est rapide."
 
-#: ui/loading_screen.gd:765 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:766 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "Première orbite"
 
@@ -16606,7 +16606,7 @@ msgstr "Ça, c'est les piles."
 msgid "That microwave still has someone's soup in it."
 msgstr "Il y a encore la soupe de quelqu'un dans ce micro-ondes."
 
-#: data/banter.json:moments[soup].beats[1].lumi
+#: data/banter.json:moments[soup].beats[1].lumi data/planets/anvil/fun/finds.json:finds[hat].beats[0].juno
 msgid "Is it still good?"
 msgstr "Elle est encore bonne ?"
 
@@ -17038,7 +17038,7 @@ msgstr "Que quatre, même."
 msgid "I'm racing Gus to the corner."
 msgstr "Je fais la course avec Gus jusqu'au coin."
 
-#: data/banter.json:moments[gus].beats[1].lumi
+#: data/banter.json:moments[gus].beats[1].lumi data/planets/anvil/fun/life.json:scenes.chess.answers[1][0].juno
 msgid "Who's winning?"
 msgstr "Qui gagne ?"
 
@@ -18822,7 +18822,7 @@ msgstr "Jardinière"
 msgid "A white hex planter with a small shrub in it."
 msgstr "Une jardinière hexagonale blanche avec un petit arbuste."
 
-#: data/decor.json:types[bench].name
+#: data/decor.json:types[bench].name data/planets/anvil/fun/counter.json:sheets[11].title
 msgid "Bench"
 msgstr "Banc"
 
@@ -23851,7 +23851,8 @@ msgstr "accrocher le câble"
 msgid "tug the cable twice"
 msgstr "tirer deux fois sur le câble"
 
-#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].prompt data/planets.json:rime.hubs[pipe_bend].chain[pulse].lever.prompt
+#: data/planets.json:rime.hubs[derrick_nine].chain[sledges].prompt data/planets.json:rime.hubs[pipe_bend].chain[pulse].lever.prompt data/planets/anvil/fun/events.json:magnet.prompt
+#: data/planets/anvil/fun/life.json:scenes.belt.prompt
 msgid "pull the lever"
 msgstr "tirer le levier"
 
@@ -26895,7 +26896,7 @@ msgstr "Les terrils de scories sont la pire cicatrice d'Anvil. Quelqu'un a posé
 msgid "Open the valves along the pipes: %d / %d"
 msgstr "Ouvre les vannes le long des tuyaux : %d / %d"
 
-#: data/planets.json:anvil.hubs[stillwater].chain[valves].prompt
+#: data/planets.json:anvil.hubs[stillwater].chain[valves].prompt data/planets/anvil/fun/machines_a.json:sites.5.prompt
 msgid "open the valve"
 msgstr "ouvrir la vanne"
 
@@ -27115,7 +27116,7 @@ msgstr "Plus un seul grincement. Il leur faut maintenant leur plaque tournante."
 msgid "Roundhouse End"
 msgstr "Terminus de la Rotonde"
 
-#: data/planets.json:anvil.hubs[roundhouse_end].landmark.name
+#: data/planets.json:anvil.hubs[roundhouse_end].landmark.name data/planets/anvil/fun/machines_b.json:sites.17.name
 msgid "Roundhouse"
 msgstr "Rotonde"
 
@@ -27151,7 +27152,7 @@ msgstr "Huit pots, et tout pousse. Quelqu'un là-haut l'a noté."
 msgid "Blackglass Cut"
 msgstr "Tranchée de Verre Noir"
 
-#: data/planets.json:anvil.hubs[blackglass_cut].landmark.name
+#: data/planets.json:anvil.hubs[blackglass_cut].landmark.name data/planets/anvil/fun/machines_b.json:sites.16.name
 msgid "Glass Face"
 msgstr "Paroi de verre"
 
@@ -27191,7 +27192,7 @@ msgstr "Neuf arbres fruitiers parmi les tuyaux. C'est un vrai verger, maintenant
 msgid "Pipe Orchard"
 msgstr "Verger de Tuyaux"
 
-#: data/planets.json:anvil.hubs[pipe_orchard].landmark.name
+#: data/planets.json:anvil.hubs[pipe_orchard].landmark.name data/planets/anvil/fun/machines_b.json:sites.18.name
 msgid "Manifold Tree"
 msgstr "Arbre à tuyaux"
 
@@ -27235,7 +27236,7 @@ msgstr "Toutes les poutres sont là. Le pont peut redevenir entier."
 msgid "Twin Flues"
 msgstr "Cheminées Jumelles"
 
-#: data/planets.json:anvil.hubs[twin_flues].landmark.name
+#: data/planets.json:anvil.hubs[twin_flues].landmark.name data/planets/anvil/fun/machines_b.json:sites.14.name
 msgid "Flue Bridge"
 msgstr "Pont des cheminées"
 
@@ -27267,7 +27268,7 @@ msgstr "Toutes les cages sont arrêtées. Écoute ce silence."
 msgid "Ribbon Mill"
 msgstr "Laminoir du Ruban"
 
-#: data/planets.json:anvil.hubs[ribbon_mill].landmark.name
+#: data/planets.json:anvil.hubs[ribbon_mill].landmark.name data/planets/anvil/fun/machines_b.json:sites.15.name
 msgid "Looping Tower"
 msgstr "Tour à boucles"
 
@@ -27311,7 +27312,7 @@ msgstr "Les six registres sont montés. Le robot compteur a retrouvé ses chiffr
 msgid "Tallstack"
 msgstr "Grande Cheminée"
 
-#: data/planets.json:anvil.hubs[tallstack].landmark.name
+#: data/planets.json:anvil.hubs[tallstack].landmark.name data/planets/anvil/fun/machines_b.json:sites.9.name
 msgid "Foundry Tower"
 msgstr "Tour de la fonderie"
 
@@ -27339,7 +27340,7 @@ msgstr "Toute la cour est éclairée. À la grande, maintenant."
 msgid "Lantern Court"
 msgstr "Cour des Lanternes"
 
-#: data/planets.json:anvil.hubs[lantern_court].landmark.name
+#: data/planets.json:anvil.hubs[lantern_court].landmark.name data/planets/anvil/fun/machines_b.json:sites.19.name
 msgid "Great Lantern"
 msgstr "Grande Lanterne"
 
@@ -27375,7 +27376,7 @@ msgstr "Les scories ne coulent plus. Il ne reste que le fourneau."
 msgid "The Pour"
 msgstr "La Coulée"
 
-#: data/planets.json:anvil.hubs[the_pour].landmark.name
+#: data/planets.json:anvil.hubs[the_pour].landmark.name data/planets/anvil/fun/machines_b.json:sites.7.name
 msgid "Lava Forge"
 msgstr "Forge de lave"
 
@@ -27395,7 +27396,7 @@ msgstr "Un fourneau ne s'est jamais éteint. Il peut donner à notre fusée l'é
 msgid "Old Smelt"
 msgstr "Vieille Fonderie"
 
-#: data/planets.json:anvil.hubs[old_smelt].landmark.name
+#: data/planets.json:anvil.hubs[old_smelt].landmark.name data/planets/anvil/fun/machines_b.json:sites.8.name
 msgid "Smelter Frame"
 msgstr "Charpente de la fonderie"
 
@@ -41131,6 +41132,3747 @@ msgstr ""
 "Marit est dehors. Elle dit que la navette n'attendra pas, et qu'elle, si. Alors j'y vais.\n"
 "\n"
 "Inger"
+
+#: data/planets/anvil/fun/awards.json:reasons[bales].note
+msgid "Bales pressed: %s"
+msgstr "Balles pressées : %s"
+
+#: data/planets/anvil/fun/awards.json:reasons[bales].lines
+msgid "Pressed the most bales."
+msgstr "A pressé le plus de balles."
+
+#: data/planets/anvil/fun/awards.json:reasons[bales].lines
+msgid "Most bales pressed. Most of them square."
+msgstr "Le plus de balles pressées. La plupart sont carrées."
+
+#: data/planets/anvil/fun/awards.json:reasons[hauled].note
+msgid "Bales carried: %s"
+msgstr "Balles transportées : %s"
+
+#: data/planets/anvil/fun/awards.json:reasons[hauled].lines
+msgid "Carried the most bales home."
+msgstr "A rapporté le plus de balles."
+
+#: data/planets/anvil/fun/awards.json:reasons[hauled].lines
+msgid "Most bales carried. No complaints from the bales."
+msgstr "Le plus de balles transportées. Aucune plainte de la part des balles."
+
+#: data/planets/anvil/fun/awards.json:reasons[cells].note data/planets/anvil/fun/awards.json:reasons[cells_least].note data/planets/anvil/fun/awards.json:reasons[cells_middle].note
+msgid "Hexes finished: %s"
+msgstr "Hexagones terminés : %s"
+
+#: data/planets/anvil/fun/awards.json:reasons[cells].lines
+msgid "Finished the most ground."
+msgstr "A terminé le plus de terrain."
+
+#: data/planets/anvil/fun/awards.json:reasons[cells].lines
+msgid "Cleaned more ground than anyone here, then looked for more."
+msgstr "A nettoyé plus de terrain que quiconque ici, puis en a cherché d'autre."
+
+#: data/planets/anvil/fun/awards.json:reasons[cells_least].lines
+msgid "Finished the least ground. It is very clean ground."
+msgstr "A terminé le moins de terrain. C'est un terrain très propre."
+
+#: data/planets/anvil/fun/awards.json:reasons[cells_middle].lines
+msgid "Exactly in the middle of the list. Somebody has to hold it together."
+msgstr "Pile au milieu de la liste. Il faut bien que quelqu'un la tienne."
+
+#: data/planets/anvil/fun/awards.json:reasons[junk].lines
+msgid "Picked up more trash than anyone here."
+msgstr "A ramassé plus de déchets que quiconque ici."
+
+#: data/planets/anvil/fun/awards.json:reasons[dumps].note
+msgid "Loads tipped: %s"
+msgstr "Chargements vidés : %s"
+
+#: data/planets/anvil/fun/awards.json:reasons[dumps].lines
+msgid "Fed the baler most often. The baler asked for more."
+msgstr "A nourri la presse à balles le plus souvent. Elle en a redemandé."
+
+#: data/planets/anvil/fun/awards.json:reasons[idle].note
+msgid "Minutes: %s"
+msgstr "Minutes : %s"
+
+#: data/planets/anvil/fun/awards.json:reasons[idle].lines
+msgid "Longest time waiting for something to do."
+msgstr "A attendu le plus longtemps d'avoir quelque chose à faire."
+
+#: data/planets/anvil/fun/awards.json:reasons[idle].lines
+msgid "Did nothing for longer than anyone. Did it well."
+msgstr "N'a rien fait plus longtemps que les autres. L'a très bien fait."
+
+#: data/planets/anvil/fun/awards.json:reasons[idle_least].lines
+msgid "Stood about the least. Please sit down for a minute."
+msgstr "S'est le moins tourné les pouces. Assieds-toi une minute, s'il te plaît."
+
+#: data/planets/anvil/fun/awards.json:reasons[stuck].note
+msgid "Times: %s"
+msgstr "Fois : %s"
+
+#: data/planets/anvil/fun/awards.json:reasons[stuck].lines
+msgid "Got stuck more often than anyone, and got out every time."
+msgstr "S'est coincé plus souvent que les autres, et s'en est sorti chaque fois."
+
+#: data/planets/anvil/fun/awards.json:reasons[stuck].lines
+msgid "Knows every corner here. Has been stuck in most of them."
+msgstr "Connaît chaque recoin. S'est coincé dans la plupart."
+
+#: data/planets/anvil/fun/awards.json:reasons[stuck_long].lines
+msgid "Spent the longest time stuck. Very patient about it."
+msgstr "Est resté coincé le plus longtemps. Avec beaucoup de patience."
+
+#: data/planets/anvil/fun/awards.json:reasons[wall].lines
+msgid "Most time spent facing a wall."
+msgstr "Est resté le plus longtemps face à un mur."
+
+#: data/planets/anvil/fun/awards.json:reasons[wall].lines
+msgid "Looked at a wall longer than anyone. The wall is fine."
+msgstr "A regardé un mur plus longtemps que les autres. Le mur va bien."
+
+#: data/planets/anvil/fun/awards.json:reasons[dist].note
+msgid "Metres driven: %s"
+msgstr "Mètres parcourus : %s"
+
+#: data/planets/anvil/fun/awards.json:reasons[dist].lines
+msgid "Drove the furthest."
+msgstr "A roulé le plus loin."
+
+#: data/planets/anvil/fun/awards.json:reasons[dist].lines
+msgid "Drove further than anyone here. The wheels would like a word."
+msgstr "A roulé plus que quiconque ici. Les roues aimeraient en discuter."
+
+#: data/planets/anvil/fun/awards.json:reasons[dist_least].lines
+msgid "Drove the least. The wheels are like new."
+msgstr "A le moins roulé. Les roues sont comme neuves."
+
+#: data/planets/anvil/fun/awards.json:reasons[far].note
+msgid "Metres from the pad: %s"
+msgstr "Mètres depuis l'aire : %s"
+
+#: data/planets/anvil/fun/awards.json:reasons[far].lines
+msgid "Went the furthest from the pad. Nobody had to go and look."
+msgstr "S'est éloigné le plus de l'aire. Personne n'a dû partir à sa recherche."
+
+#: data/planets/anvil/fun/awards.json:reasons[far_least].lines
+msgid "Never strayed far from the pad. Somebody has to mind the house."
+msgstr "Ne s'est jamais éloigné de l'aire. Il faut bien quelqu'un pour garder la maison."
+
+#: data/planets/anvil/fun/awards.json:reasons[lumi].lines
+msgid "Spent the most time near Lumi. Says it was on the way."
+msgstr "A passé le plus de temps près de Lumi. Dit que c'était sur son chemin."
+
+#: data/planets/anvil/fun/awards.json:reasons[lumi].lines
+msgid "Was always somewhere near Lumi. This counts as work."
+msgstr "Était toujours quelque part près de Lumi. Ça compte comme du travail."
+
+#: data/planets/anvil/fun/awards.json:reasons[mates].lines
+msgid "Best company. Stood next to a colleague longer than anyone."
+msgstr "La meilleure compagnie. Est resté le plus longtemps à côté d'un collègue."
+
+#: data/planets/anvil/fun/awards.json:reasons[fill].lines
+msgid "Fullest load when the shift ended. Not a crumb lost."
+msgstr "Le plus gros chargement en fin de service. Pas une miette perdue."
+
+#: data/planets/anvil/fun/awards.json:reasons[newest].lines
+msgid "Newest here. Welcome."
+msgstr "Tout nouveau ici. Bienvenue."
+
+#: data/planets/anvil/fun/awards.json:reasons[oldest].lines
+msgid "Longest in this crew. Knows where everything was."
+msgstr "Le plus ancien de l'équipe. Sait où tout se trouvait."
+
+#: data/planets/anvil/fun/awards.json:reasons[oldest].lines
+msgid "Was here before the rest of them. Does not mention it."
+msgstr "Était là avant les autres. N'en parle jamais."
+
+#: data/planets/anvil/fun/awards.json:reasons[tier].lines
+msgid "Best kept machine in the crew. Even the bolts match."
+msgstr "La machine la mieux entretenue de l'équipe. Même les boulons sont assortis."
+
+#: data/planets/anvil/fun/awards.json:reasons[bales_ever].note data/planets/anvil/fun/awards.json:reasons[hauled_ever].note
+msgid "Bales so far: %s"
+msgstr "Balles jusqu'ici : %s"
+
+#: data/planets/anvil/fun/awards.json:reasons[bales_ever].lines
+msgid "Most bales pressed since the first day."
+msgstr "Le plus de balles pressées depuis le premier jour."
+
+#: data/planets/anvil/fun/awards.json:reasons[hauled_ever].lines
+msgid "Nobody here has carried more bales. The forks agree."
+msgstr "Personne ici n'a transporté plus de balles. Les fourches confirment."
+
+#: data/planets/anvil/fun/awards.json:reasons[cells_ever].note
+msgid "Hexes so far: %s"
+msgstr "Hexagones jusqu'ici : %s"
+
+#: data/planets/anvil/fun/awards.json:reasons[cells_ever].lines
+msgid "Has cleaned more of Anvil than anyone in the crew."
+msgstr "A nettoyé plus d'Anvil que quiconque dans l'équipe."
+
+#: data/planets/anvil/fun/awards.json:reasons[idle_ever].note
+msgid "Minutes so far: %s"
+msgstr "Minutes jusqu'ici : %s"
+
+#: data/planets/anvil/fun/awards.json:reasons[idle_ever].lines
+msgid "Has waited longer than anyone, all shifts together. Never once sighed."
+msgstr "A attendu plus que les autres, tous services confondus. Sans un seul soupir."
+
+#: data/planets/anvil/fun/awards.json:reasons[stuck_ever].note
+msgid "Times so far: %s"
+msgstr "Fois jusqu'ici : %s"
+
+#: data/planets/anvil/fun/awards.json:reasons[stuck_ever].lines
+msgid "Holds the record for getting stuck. It is a safe record."
+msgstr "Détient le record du nombre de fois coincé. Un record bien à l'abri."
+
+#: data/planets/anvil/fun/awards.json:reasons[planted].note
+msgid "Hexes planted: %s"
+msgstr "Hexagones plantés : %s"
+
+#: data/planets/anvil/fun/awards.json:reasons[planted].lines
+msgid "Planted the most ground."
+msgstr "A planté le plus de terrain."
+
+#: data/planets/anvil/fun/awards.json:reasons[watered].note
+msgid "Hexes watered: %s"
+msgstr "Hexagones arrosés : %s"
+
+#: data/planets/anvil/fun/awards.json:reasons[watered].lines
+msgid "Watered the most. Good for the plants, bad for the floor."
+msgstr "A le plus arrosé. Bon pour les plantes, mauvais pour le carrelage."
+
+#: data/planets/anvil/fun/awards.json:plain[here].lines
+msgid "Was here. That is most of the job."
+msgstr "Était là. C'est déjà l'essentiel du travail."
+
+#: data/planets/anvil/fun/awards.json:plain[here].lines
+msgid "Turned up. It counts."
+msgstr "Est venu. Ça compte."
+
+#: data/planets/anvil/fun/awards.json:plain[here].lines
+msgid "No record broken, nothing else broken either."
+msgstr "Aucun record battu, et rien de cassé non plus."
+
+#: data/planets/anvil/fun/awards.json:plain[pick].lines
+msgid "Lumi wanted this one. No reason given, none needed."
+msgstr "Lumi voulait celui-ci. Aucune raison donnée, aucune nécessaire."
+
+#: data/planets/anvil/fun/awards.json:plain[pick].lines
+msgid "Put up by Lumi. The board does not argue."
+msgstr "Affiché par Lumi. Le tableau ne discute pas."
+
+#: data/planets/anvil/fun/awards.json:also[stuck1].line
+msgid "Also got stuck once and told nobody."
+msgstr "S'est aussi coincé une fois, sans le dire à personne."
+
+#: data/planets/anvil/fun/awards.json:also[stuck2].line
+msgid "Also got stuck twice."
+msgstr "S'est aussi coincé deux fois."
+
+#: data/planets/anvil/fun/awards.json:also[stuck3].line
+msgid "Also got stuck. Let us not say how often."
+msgstr "S'est aussi coincé. Ne disons pas combien de fois."
+
+#: data/planets/anvil/fun/awards.json:also[wall].line
+msgid "Also looked at a wall for a while."
+msgstr "A aussi regardé un mur un moment."
+
+#: data/planets/anvil/fun/awards.json:also[idle].line
+msgid "Also had a good long rest."
+msgstr "A aussi pris un bon long repos."
+
+#: data/planets/anvil/fun/awards.json:also[no_idle].line
+msgid "Also hardly stood still."
+msgstr "N'a presque pas arrêté, non plus."
+
+#: data/planets/anvil/fun/awards.json:also[lumi].line
+msgid "Also kept Lumi company."
+msgstr "A aussi tenu compagnie à Lumi."
+
+#: data/planets/anvil/fun/awards.json:also[far].line
+msgid "Also went a long way out."
+msgstr "Est aussi allé très loin."
+
+#: data/planets/anvil/fun/awards.json:also[dist].line
+msgid "Also drove more than a kilometre."
+msgstr "A aussi roulé plus d'un kilomètre."
+
+#: data/planets/anvil/fun/awards.json:also[new].line
+msgid "Also new here."
+msgstr "Vient aussi d'arriver."
+
+#: data/planets/anvil/fun/awards.json:also[no_cells].line
+msgid "Also finished no ground at all."
+msgstr "N'a aussi terminé aucun terrain."
+
+#: data/planets/anvil/fun/awards.json:also[stuck_life].line
+msgid "Also gets stuck now and then."
+msgstr "Se coince aussi de temps en temps."
+
+#: data/planets/anvil/fun/awards.json:also[never_stuck].line
+msgid "Also has never been stuck. Not where anyone saw it."
+msgstr "Ne s'est aussi jamais coincé. Pas devant témoin."
+
+#: data/planets/anvil/fun/awards.json:words.title.title
+msgid "ROBOT OF THE SHIFT"
+msgstr "ROBOT DU SERVICE"
+
+#: data/planets/anvil/fun/awards.json:words.nobody.text
+msgid "Nobody yet. This is the first sheet."
+msgstr "Encore personne. C'est la première feuille."
+
+#: data/planets/anvil/fun/awards.json:words.header.title
+msgid "NOTICE BOARD"
+msgstr "TABLEAU D'AFFICHAGE"
+
+#: data/planets/anvil/fun/awards.json:words.read.prompt
+msgid "read the notice board"
+msgstr "lire le tableau d'affichage"
+
+#: data/planets/anvil/fun/awards.json:words.hand.prompt
+msgid "put up %s for the next shift"
+msgstr "afficher %s pour le prochain service"
+
+#: data/planets/anvil/fun/awards.json:words.pin.prompt
+msgid "pin the medal on %s"
+msgstr "épingler la médaille sur %s"
+
+#: data/planets/anvil/fun/awards.json:words.handed.text
+msgid "%s goes up at the next shift. Lumi's own choice."
+msgstr "%s sera affiché au prochain service. Choisi par Lumi en personne."
+
+#: data/planets/anvil/fun/awards.json:words.next.text
+msgid "Next shift: %s. Lumi's own choice."
+msgstr "Prochain service : %s. Choisi par Lumi en personne."
+
+#: data/planets/anvil/fun/awards.json:words.who.text
+msgid "%s, %s, %s"
+msgstr "%s, %s, %s"
+
+#: data/planets/anvil/fun/awards.json:words.picked.text
+msgid "Put up by Lumi himself."
+msgstr "Affiché par Lumi lui-même."
+
+#: data/planets/anvil/fun/awards.json:words.moved.text
+msgid "Works at %s now."
+msgstr "Travaille maintenant ici : %s."
+
+#: data/planets/anvil/fun/awards.json:words.gone.text
+msgid "Not on the crew list any more. The sheet stays up."
+msgstr "N'est plus sur la liste de l'équipe. La feuille reste affichée."
+
+#: data/planets/anvil/fun/awards.json:words.medal.text
+msgid "Still waiting for the medal."
+msgstr "Attend encore sa médaille."
+
+#: data/planets/anvil/fun/awards.json:words.medal_done.text
+msgid "Medal pinned on by Lumi."
+msgstr "Médaille épinglée par Lumi."
+
+#: data/planets/anvil/fun/awards.json:pinned[0].text
+msgid "%s holds very still for the medal. Then not at all still."
+msgstr "%s ne bouge plus du tout pour la médaille. Ensuite, c'est tout le contraire."
+
+#: data/planets/anvil/fun/awards.json:pinned[1].text
+msgid "The medal is a tin lid. %s wears it like gold."
+msgstr "La médaille est un couvercle de boîte. %s la porte comme de l'or."
+
+#: data/planets/anvil/fun/awards.json:pinned[2].text
+msgid "%s checks the medal in every shiny thing nearby."
+msgstr "%s admire sa médaille dans tout ce qui brille."
+
+#: data/planets/anvil/fun/awards.json:pinned[3].text
+msgid "%s goes back to work a little taller."
+msgstr "%s retourne au travail, un peu plus grand."
+
+#: data/planets/anvil/fun/awards.json:first_board[0].lumi
+msgid "A notice board. It has a sheet on it for one robot."
+msgstr "Un tableau d'affichage. Il y a une feuille pour un seul robot."
+
+#: data/planets/anvil/fun/awards.json:first_board[1].juno
+msgid "And a paper hat. So it's official."
+msgstr "Et un chapeau en papier. Alors c'est officiel."
+
+#: data/planets/anvil/fun/awards.json:first_hat[0].lumi
+msgid "That one is wearing a newspaper."
+msgstr "Celui-là porte un journal."
+
+#: data/planets/anvil/fun/awards.json:first_hat[1].juno
+msgid "That's the robot of the shift. Go on, there's a medal."
+msgstr "C'est le robot du service. Vas-y, il y a une médaille."
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.sign.name
+msgid "NIGHT SHIFT LANE"
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.first_strike.line
+msgid "All ten in one roll. The arm found %s Parts behind the last drum."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.old[blue].name data/planets/anvil/fun/bowling.json:lanes.16.old[blue].name
+msgid "Blue shift"
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.old[blue].line data/planets/anvil/fun/bowling.json:lanes.16.old[blue].line
+msgid "Blue shift's score is beaten. Taped to the back of the board: %s Parts."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.old[red].name data/planets/anvil/fun/bowling.json:lanes.16.old[red].name
+msgid "Red shift"
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.old[red].line data/planets/anvil/fun/bowling.json:lanes.16.old[red].line
+msgid "Red shift's score is beaten. They left %s Parts for whoever managed it."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.old[both].name data/planets/anvil/fun/bowling.json:lanes.16.old[both].name
+msgid "Both shifts"
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.old[both].line
+msgid "Thirty. Nobody can do better than that. There were %s Parts under the chalk box."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.take.prompt
+msgid "take a slag ball"
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.set.prompt
+msgid "set the ball on the rail"
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.go.prompt
+msgid "let it roll"
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.told.past.line
+msgid "Lumi, a lamp has come on out past the %s. There is a long wooden lane under it."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.told.across.line
+msgid "Lumi, a lamp has come on across the yard from the %s. There is a long wooden lane under it."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.found
+msgid "Ten empty drums in a triangle. Somebody planned that."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.found
+msgid "And a rack of round slag. And a scoreboard. This was not for work."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.miss[0][0].lumi
+msgid "The drums did not notice."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.miss[1][0].lumi
+msgid "The gutter is ten out of ten."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.miss[1][1].juno
+msgid "Nicely rolled, though."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.miss[2][0].juno
+msgid "That one was for the wind, I think."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.miss[3][0].lumi
+msgid "Straight was more to the left. Or right."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.all[0][0].lumi
+msgid "Loud. Good."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.all[1][0].juno
+msgid "All of them, Lumi."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.all[2][0].lumi
+msgid "Ten drums, one ball. That is efficient."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.one[0][0].lumi
+msgid "One left. It is looking at me."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.one[1][0].juno
+msgid "That last one has made up its mind."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.touched[0][0].lumi data/planets/anvil/fun/bowling.json:lanes.16.touched[0][0].lumi
+msgid "I was standing in it. That one does not count."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.10.best[0][0].juno data/planets/anvil/fun/bowling.json:lanes.16.best[0][0].juno
+msgid "That is your best yet. It is on the board."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.16.sign.name
+msgid "THE LONG SLIDE"
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.16.first_strike.line
+msgid "Right in the middle. The arm set down %s Parts next to it."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.16.old[both].line
+msgid "Fifteen. All three in the middle. There were %s Parts under the chalk box."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.16.take.prompt
+msgid "take a slag puck"
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.16.set.prompt
+msgid "set the puck on the rail"
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.16.go.prompt
+msgid "let it slide"
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.16.told.past.line
+msgid "Lumi, a lamp has come on out past the %s. There is a long strip of black glass under it."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.16.told.across.line
+msgid "Lumi, a lamp has come on across the yard from the %s. There is a long strip of black glass under it."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.16.found
+msgid "Rings, painted on the glass. A target?"
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.16.found
+msgid "The glass is swept. Nobody sweeps glass for work."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.16.miss[0][0].lumi
+msgid "It is still going, in spirit."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.16.miss[1][0].juno
+msgid "Very smooth. Very much elsewhere."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.16.miss[2][0].lumi
+msgid "The rings did not move. I checked."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.16.all[0][0].lumi
+msgid "Middle."
+msgstr ""
+
+#: data/planets/anvil/fun/bowling.json:lanes.16.all[1][0].juno
+msgid "It stopped as if it lived there."
+msgstr ""
+
+#: data/planets/anvil/fun/clock.json:signs.gate.name
+msgid "CINDER GATE"
+msgstr "PORTE DES CENDRES"
+
+#: data/planets/anvil/fun/clock.json:signs.office.name
+msgid "IN"
+msgstr "ENTRÉE"
+
+#: data/planets/anvil/fun/clock.json:signs.award.name
+msgid "LONG SERVICE"
+msgstr "LONG SERVICE"
+
+#: data/planets/anvil/fun/clock.json:signs.menu.name
+msgid "CANTEEN"
+msgstr "CANTINE"
+
+#: data/planets/anvil/fun/clock.json:lockers[0].name
+msgid "GRIMSHAW"
+msgstr "GRIMSHAW"
+
+#: data/planets/anvil/fun/clock.json:lockers[1].name
+msgid "O. PELL"
+msgstr "O. PELL"
+
+#: data/planets/anvil/fun/clock.json:lockers[2].name
+msgid "LOOMIE"
+msgstr "LOOMIE"
+
+#: data/planets/anvil/fun/clock.json:lockers[3].name
+msgid "HANDS OFF"
+msgstr "PAS TOUCHE"
+
+#: data/planets/anvil/fun/clock.json:use.clock_in.prompt
+msgid "clock in"
+msgstr "pointer à l'arrivée"
+
+#: data/planets/anvil/fun/clock.json:use.stamp.prompt
+msgid "stamp your works card"
+msgstr "tamponner ta carte de pointage"
+
+#: data/planets/anvil/fun/clock.json:use.card.prompt
+msgid "read your works card"
+msgstr "lire ta carte de pointage"
+
+#: data/planets/anvil/fun/clock.json:use.slip.prompt
+msgid "take the overtime slip"
+msgstr "prendre le bulletin d'heures sup"
+
+#: data/planets/anvil/fun/clock.json:use.tube.prompt
+msgid "open the canister"
+msgstr "ouvrir la cartouche"
+
+#: data/planets/anvil/fun/clock.json:use.page.prompt
+msgid "read the rule book page"
+msgstr "lire la page du règlement"
+
+#: data/planets/anvil/fun/clock.json:use.tannoy.prompt
+msgid "press the answer button"
+msgstr "appuyer sur le bouton de réponse"
+
+#: data/planets/anvil/fun/clock.json:use.locker.prompt
+msgid "look in the locker"
+msgstr "regarder dans le casier"
+
+#: data/planets/anvil/fun/clock.json:use.menu.prompt
+msgid "read the menu"
+msgstr "lire le menu"
+
+#: data/planets/anvil/fun/clock.json:card.title
+msgid "ANVIL FOUNDRY COMPANY  ·  WORKS CARD"
+msgstr "FONDERIES D'ANVIL  ·  CARTE DE POINTAGE"
+
+#: data/planets/anvil/fun/clock.json:card.name
+msgid "LUMI"
+msgstr "LUMI"
+
+#: data/planets/anvil/fun/clock.json:card.shift.text
+msgid "Shift: all of them."
+msgstr "Service : tous."
+
+#: data/planets/anvil/fun/clock.json:card.height.text
+msgid "Height: insufficient. Hired anyway."
+msgstr "Taille : insuffisante. Embauché quand même."
+
+#: data/planets/anvil/fun/clock.json:card.missing.text
+msgid "Stamps: %s of %s. Long service is forty years, or a full card."
+msgstr "Tampons : %s sur %s. Long service : quarante ans, ou une carte pleine."
+
+#: data/planets/anvil/fun/clock.json:card.full.text
+msgid "A full card. Forty years were needed. The machine rounds up."
+msgstr "Une carte pleine. Il fallait quarante ans. La machine arrondit."
+
+#: data/planets/anvil/fun/clock.json:clocked_in[0].lumi
+msgid "I have a job. The company closed three hundred years ago."
+msgstr "J'ai un travail. L'entreprise a fermé il y a trois cents ans."
+
+#: data/planets/anvil/fun/clock.json:clocked_in[1].juno
+msgid "Then nobody can fire you."
+msgstr "Alors personne ne peut te renvoyer."
+
+#: data/planets/anvil/fun/clock.json:clocked_in_late[0].lumi
+msgid "I've worked here for weeks. Now it counts."
+msgstr "Je travaille ici depuis des semaines. Maintenant, ça compte."
+
+#: data/planets/anvil/fun/clock.json:clocked_in_late[1].juno
+msgid "They'll owe you nothing at all."
+msgstr "Ils te devront exactement rien."
+
+#: data/planets/anvil/fun/clock.json:award.line
+msgid "Long-service award: one brass clock. It is standing by the gate. Nobody made a speech."
+msgstr "Récompense pour long service : une horloge en laiton. Elle attend à la porte. Personne n'a fait de discours."
+
+#: data/planets/anvil/fun/clock.json:award_far.line
+msgid "The card is full. The long-service award is waiting by the clock at Cinder Gate."
+msgstr "La carte est pleine. La récompense pour long service attend près de la pointeuse, à la Porte des Cendres."
+
+#: data/planets/anvil/fun/clock.json:slip_line.line
+msgid "The gate clock has printed something. It looks like an overtime slip."
+msgstr "La pointeuse de la porte a imprimé quelque chose. On dirait un bulletin d'heures sup."
+
+#: data/planets/anvil/fun/clock.json:whistle.line
+msgid "The shift whistle. In the casting hall every light comes on for the night shift."
+msgstr "Le sifflet de la relève. Dans la halle de coulée, toutes les lampes s'allument pour l'équipe de nuit."
+
+#: data/planets/anvil/fun/clock.json:whistle_end.line
+msgid "Nobody came. The lights go off again, one at a time."
+msgstr "Personne n'est venu. Les lampes s'éteignent, une par une."
+
+#: data/planets/anvil/fun/clock.json:tube.line
+msgid "The post tube by the clock coughs. Something was stuck in it for a very long time."
+msgstr "Le tube du courrier, près de la pointeuse, tousse. Quelque chose y était coincé depuis très longtemps."
+
+#: data/planets/anvil/fun/clock.json:tannoy.line
+msgid "The tannoy crackles: Would Walter Crabbe please come to the gate. His taxi is waiting."
+msgstr "Le haut-parleur grésille : Monsieur Walter Crabbe est attendu à la porte. Son taxi est là."
+
+#: data/planets/anvil/fun/clock.json:tannoy_answer.line
+msgid "A long crackle. Then: Thank you, Mr Crabbe. No hurry."
+msgstr "Un long grésillement. Puis : Merci, monsieur Crabbe. Rien ne presse."
+
+#: data/planets/anvil/fun/clock.json:locker.line
+msgid "A locker by the yard's edge swings open. The name on the door is nearly right."
+msgstr "Au bord de la cour, un casier s'ouvre. Le nom sur la porte est presque juste."
+
+#: data/planets/anvil/fun/clock.json:locker_look.line
+msgid "A jacket for someone three times his size, and a tin of good screws for the new one."
+msgstr "Une veste pour quelqu'un de trois fois sa taille, et une boîte de bonnes vis pour le nouveau."
+
+#: data/planets/anvil/fun/clock.json:menu.line
+msgid "A lamp comes on over the canteen board. Today's menu is up."
+msgstr "Une lampe s'allume au-dessus du tableau de la cantine. Le menu du jour est affiché."
+
+#: data/planets/anvil/fun/clock.json:page.title
+msgid "Works rules, page 9"
+msgstr "Règlement de l'usine, page 9"
+
+#: data/planets/anvil/fun/clock.json:page.body
+msgid ""
+"41. Workers shall not ride on the ladle.\n"
+"\n"
+"42. Workers shall not ride on the crane.\n"
+"\n"
+"43. Workers shall not ask why rules 41 and 42 were needed.\n"
+"\n"
+"44. Whistling is allowed. The steam whistle has seniority.\n"
+"\n"
+"45. Anyone found asleep will be woken at the end of the shift.\n"
+"\n"
+"46. The last one out turns off the lights."
+msgstr ""
+"41. Il est interdit de monter dans la poche de coulée.\n"
+"\n"
+"42. Il est interdit de monter sur la grue.\n"
+"\n"
+"43. Il est interdit de demander pourquoi il a fallu les articles 41 et 42.\n"
+"\n"
+"44. Siffler est autorisé. Le sifflet à vapeur a plus d'ancienneté.\n"
+"\n"
+"45. Toute personne endormie sera réveillée à la fin du service.\n"
+"\n"
+"46. Le dernier parti éteint la lumière."
+
+#: data/planets/anvil/fun/clock.json:menus[0].name
+msgid "TODAY: SCRAP"
+msgstr "AUJOURD'HUI : FERRAILLE"
+
+#: data/planets/anvil/fun/clock.json:menus[0].title data/planets/anvil/fun/clock.json:menus[1].title data/planets/anvil/fun/clock.json:menus[2].title
+#: data/planets/anvil/fun/clock.json:menus[3].title data/planets/anvil/fun/clock.json:menus[4].title data/planets/anvil/fun/clock.json:menus[5].title
+msgid "Canteen, today"
+msgstr "Cantine, aujourd'hui"
+
+#: data/planets/anvil/fun/clock.json:menus[0].body
+msgid ""
+"Soup: scrap.\n"
+"Main: scrap, with scrap.\n"
+"Vegetarian: rust.\n"
+"Pudding: ask.\n"
+"\n"
+"Seconds are available. Seconds are always available."
+msgstr ""
+"Soupe : ferraille.\n"
+"Plat : ferraille, avec sa ferraille.\n"
+"Végétarien : rouille.\n"
+"Dessert : demander.\n"
+"\n"
+"On peut se resservir. On peut toujours se resservir."
+
+#: data/planets/anvil/fun/clock.json:menus[1].name
+msgid "TODAY: PIE"
+msgstr "AUJOURD'HUI : TOURTE"
+
+#: data/planets/anvil/fun/clock.json:menus[1].body
+msgid ""
+"Pie.\n"
+"\n"
+"The pie is structural. Please do not remove it."
+msgstr ""
+"Tourte.\n"
+"\n"
+"La tourte est porteuse. Prière de ne pas l'enlever."
+
+#: data/planets/anvil/fun/clock.json:menus[2].name
+msgid "TODAY: AS YESTERDAY"
+msgstr "AUJOURD'HUI : COMME HIER"
+
+#: data/planets/anvil/fun/clock.json:menus[2].body
+msgid ""
+"As yesterday.\n"
+"\n"
+"Yesterday: see the day before."
+msgstr ""
+"Comme hier.\n"
+"\n"
+"Hier : voir avant-hier."
+
+#: data/planets/anvil/fun/clock.json:menus[3].name
+msgid "TODAY: SOUP (HOT)"
+msgstr "AUJOURD'HUI : SOUPE (CHAUDE)"
+
+#: data/planets/anvil/fun/clock.json:menus[3].body
+msgid ""
+"Soup, hot.\n"
+"\n"
+"It is poured at 1,400 degrees. Bring your own spoon. Bring a spare."
+msgstr ""
+"Soupe, chaude.\n"
+"\n"
+"Elle est versée à 1 400 degrés. Apportez votre cuillère. Apportez-en une de rechange."
+
+#: data/planets/anvil/fun/clock.json:menus[4].name
+msgid "TODAY: NUTS"
+msgstr "AUJOURD'HUI : ÉCROUS"
+
+#: data/planets/anvil/fun/clock.json:menus[4].body
+msgid ""
+"Nuts.\n"
+"Bolts on request.\n"
+"\n"
+"Washers are for guests."
+msgstr ""
+"Écrous.\n"
+"Boulons sur demande.\n"
+"\n"
+"Les rondelles sont pour les invités."
+
+#: data/planets/anvil/fun/clock.json:menus[5].name
+msgid "TODAY: CLOSED"
+msgstr "AUJOURD'HUI : FERMÉ"
+
+#: data/planets/anvil/fun/clock.json:menus[5].body
+msgid ""
+"Closed for a short break.\n"
+"\n"
+"Back in ten minutes. (Signed: the cook. Three hundred years ago.)"
+msgstr ""
+"Fermé pour une courte pause.\n"
+"\n"
+"De retour dans dix minutes. (Signé : le cuisinier. Il y a trois cents ans.)"
+
+#: data/planets/anvil/fun/clock.json:slip.title
+msgid "Overtime slip no. %s"
+msgstr "Bulletin d'heures sup n° %s"
+
+#: data/planets/anvil/fun/clock.json:slip.all.text
+msgid "Hexes cleaned since the last slip: %s"
+msgstr "Hexagones nettoyés depuis le dernier bulletin : %s"
+
+#: data/planets/anvil/fun/clock.json:slip.own.text
+msgid "By L. Loomie in person: %s"
+msgstr "Par L. Loomie en personne : %s"
+
+#: data/planets/anvil/fun/clock.json:slip.crews.text
+msgid "By robots, who were not asked: %s"
+msgstr "Par des robots, à qui on n'a rien demandé : %s"
+
+#: data/planets/anvil/fun/clock.json:slip.facts[far].text
+msgid "Farthest from his rocket on foot: %s m"
+msgstr "Le plus loin de sa fusée, à pied : %s m"
+
+#: data/planets/anvil/fun/clock.json:slip.facts[walk].text
+msgid "Walked: %s m. Boots issued: none."
+msgstr "Parcouru : %s m. Bottes fournies : aucune."
+
+#: data/planets/anvil/fun/clock.json:slip.facts[bales].text
+msgid "Bales weighed: %s"
+msgstr "Balles pesées : %s"
+
+#: data/planets/anvil/fun/clock.json:slip.facts[bases].text
+msgid "Other bases visited: %s"
+msgstr "Autres bases visitées : %s"
+
+#: data/planets/anvil/fun/clock.json:slip.verdict.text
+msgid "Verdict: %s"
+msgstr "Verdict : %s"
+
+#: data/planets/anvil/fun/clock.json:verdicts[0].text
+msgid "Satisfactory. This is the highest mark."
+msgstr "Satisfaisant. C'est la meilleure note."
+
+#: data/planets/anvil/fun/clock.json:verdicts[1].text
+msgid "Too fast. The others will feel bad. There are no others."
+msgstr "Trop rapide. Les autres vont se vexer. Il n'y a pas d'autres."
+
+#: data/planets/anvil/fun/clock.json:verdicts[2].text
+msgid "Approved. Payment will follow the paymaster, who left."
+msgstr "Approuvé. La paie suivra le payeur, qui est parti."
+
+#: data/planets/anvil/fun/clock.json:verdicts[3].text
+msgid "Tea break not taken. Two are now owed."
+msgstr "Pause thé non prise. On en doit maintenant deux."
+
+#: data/planets/anvil/fun/clock.json:verdicts[4].text
+msgid "The floor was swept. The floor was outdoors. Noted."
+msgstr "Le sol a été balayé. Le sol était dehors. Noté."
+
+#: data/planets/anvil/fun/clock.json:verdicts[5].text
+msgid "No accidents. The accident book has asked for a holiday."
+msgstr "Aucun accident. Le registre des accidents demande des vacances."
+
+#: data/planets/anvil/fun/clock.json:verdicts[6].text
+msgid "The worker is still short. The work is not."
+msgstr "L'ouvrier est toujours petit. L'ouvrage, non."
+
+#: data/planets/anvil/fun/clock.json:verdicts[7].text
+msgid "Promotion considered. There is nobody left to be promoted over."
+msgstr "Promotion envisagée. Il ne reste personne au-dessus de qui monter."
+
+#: data/planets/anvil/fun/clock.json:verdicts[8].text
+msgid "Ground can be seen again. Please check whether this is allowed."
+msgstr "On revoit le sol. Prière de vérifier si c'est autorisé."
+
+#: data/planets/anvil/fun/clock.json:verdicts[9].text
+msgid "One worker did the work of forty. Thirty-nine have been marked late."
+msgstr "Un ouvrier a fait le travail de quarante. Trente-neuf sont notés en retard."
+
+#: data/planets/anvil/fun/clock.json:verdicts[10].text
+msgid "Uniform missing. Enthusiasm accepted instead."
+msgstr "Uniforme absent. L'enthousiasme est accepté à la place."
+
+#: data/planets/anvil/fun/clock.json:verdicts[11].text
+msgid "Good. Do it again tomorrow. Tomorrow is also this shift."
+msgstr "Bien. À refaire demain. Demain, c'est encore ce service."
+
+#: data/planets/anvil/fun/clock.json:verdicts[12].text
+msgid "Overtime rate: time and a half. Time has been paid. Half is in the post."
+msgstr "Heures sup : une fois et demie. La fois est payée. La demie est au courrier."
+
+#: data/planets/anvil/fun/clock.json:verdicts[13].text
+msgid "Dust levels are down. The dust department has been informed."
+msgstr "Moins de poussière. Le service des poussières est prévenu."
+
+#: data/planets/anvil/fun/clock.json:verdicts[14].text
+msgid "This clock has seen worse. This clock has not seen better."
+msgstr "Cette pointeuse a vu pire. Cette pointeuse n'a pas vu mieux."
+
+#: data/planets/anvil/fun/clock.json:verdicts[15].text
+msgid "Complaints received: none. Birds received: several."
+msgstr "Plaintes reçues : aucune. Oiseaux reçus : plusieurs."
+
+#: data/planets/anvil/fun/clock.json:verdicts[16].text
+msgid "The canteen reports one portion of scrap fewer. Well done."
+msgstr "La cantine signale une portion de ferraille en moins. Bravo."
+
+#: data/planets/anvil/fun/clock.json:verdicts[17].text
+msgid "Worker observed looking at the view. The view is new. Excused."
+msgstr "Ouvrier vu en train d'admirer la vue. La vue est neuve. Excusé."
+
+#: data/planets/anvil/fun/clock.json:verdicts[18].text
+msgid "Work of this kind was never ordered. It should have been."
+msgstr "Un travail de ce genre n'a jamais été commandé. On aurait dû."
+
+#: data/planets/anvil/fun/clock.json:verdicts[19].text
+msgid "You may go home. You may also stay. The clock would like that."
+msgstr "Vous pouvez rentrer. Vous pouvez aussi rester. La pointeuse aimerait bien."
+
+#: data/planets/anvil/fun/clock.json:stamps.cinder_gate.line
+msgid "Cinder Gate. He is on the payroll. The payroll is closed."
+msgstr "Porte des Cendres. Il est sur la liste de paie. La liste est close."
+
+#: data/planets/anvil/fun/clock.json:stamps.coilworks.line
+msgid "Coilworks. Eleven kilometres of steel, rolled up. Nobody has asked for it back."
+msgstr "Laminoir. Onze kilomètres d'acier, enroulés. Personne ne les a réclamés."
+
+#: data/planets/anvil/fun/clock.json:stamps.furnace_row.line
+msgid "Furnace Row. Lunch is from twelve until ten past. Chew quickly."
+msgstr "Rue des Fourneaux. Déjeuner de midi à midi dix. Mâchez vite."
+
+#: data/planets/anvil/fun/clock.json:stamps.tipple_junction.line
+msgid "Tipple Junction. All trains are running late. The next one by some years."
+msgstr "Gare de Déversement. Tous les trains ont du retard. Le prochain, quelques années."
+
+#: data/planets/anvil/fun/clock.json:stamps.slagback.line
+msgid "Slagback Quarry. In goes a hill of ore. Out comes a hill of slag. Mind the hill."
+msgstr "Carrière de Scories. Il entre une colline de minerai. Il sort une colline de scories. Attention à la colline."
+
+#: data/planets/anvil/fun/clock.json:stamps.stillwater.line
+msgid "Stillwater Towers. They made clouds here. It was never on the bill."
+msgstr "Tours des Eaux Calmes. Ici, on faisait des nuages. Ils n'ont jamais été facturés."
+
+#: data/planets/anvil/fun/clock.json:stamps.barge_cut.line
+msgid "Barge Cut. All barges are present. The canal sends its apologies."
+msgstr "Canal des Péniches. Toutes les péniches sont là. Le canal vous prie de l'excuser."
+
+#: data/planets/anvil/fun/clock.json:stamps.bucket_bend.line
+msgid "Bucket Bend. A wheel, a river of mud, and somebody kept count of the buckets. Badly."
+msgstr "Méandre des Godets. Une roue, une rivière de boue, et quelqu'un comptait les godets. Mal."
+
+#: data/planets/anvil/fun/clock.json:stamps.raincatch.line
+msgid "Raincatch. Rain is expected. It has been expected for some time."
+msgstr "Recueille-Pluie. On attend la pluie. On l'attend depuis un moment."
+
+#: data/planets/anvil/fun/clock.json:stamps.kiln_street.line
+msgid "Kiln Street. A million bricks were fired here. None were rehired."
+msgstr "Rue des Fours. Un million de briques sont passées au four ici. Aucune ne s'est plainte de la chaleur."
+
+#: data/planets/anvil/fun/clock.json:stamps.switchback_yard.line
+msgid "Switchback Yard. Going up takes all morning. Going down takes the brakes."
+msgstr "Triage des Lacets. Monter prend toute la matinée. Descendre prend les freins."
+
+#: data/planets/anvil/fun/clock.json:stamps.roundhouse_end.line
+msgid "Roundhouse End. The end of the line. Turn round and it's the start."
+msgstr "Terminus de la Rotonde. La fin de la ligne. Retourne-toi, et c'est le début."
+
+#: data/planets/anvil/fun/clock.json:stamps.blackglass_cut.line
+msgid "Blackglass Cut. This was waste. Then it cooled down and got ideas."
+msgstr "Tranchée de Verre Noir. C'étaient des déchets. Puis ils ont refroidi et ont eu des idées."
+
+#: data/planets/anvil/fun/clock.json:stamps.pipe_orchard.line
+msgid "Pipe Orchard. Yield: water, steam, and one complaint about leaves."
+msgstr "Verger de Tuyaux. Récolte : de l'eau, de la vapeur et une plainte à propos des feuilles."
+
+#: data/planets/anvil/fun/clock.json:stamps.twin_flues.line
+msgid "Twin Flues. One chimney would have been enough. Nobody liked to say so."
+msgstr "Cheminées Jumelles. Une seule cheminée aurait suffi. Personne n'a osé le dire."
+
+#: data/planets/anvil/fun/clock.json:stamps.ribbon_mill.line
+msgid "Ribbon Mill. Steel so thin that you can't feel it. Please don't feel it."
+msgstr "Laminoir du Ruban. Un acier si fin qu'on ne le sent pas. Prière de ne pas essayer."
+
+#: data/planets/anvil/fun/clock.json:stamps.tallstack.line
+msgid "Tallstack. Smoke leaves by the top. Staff leave by the gate."
+msgstr "Grande Cheminée. La fumée sort par le haut. Le personnel sort par la porte."
+
+#: data/planets/anvil/fun/clock.json:stamps.lantern_court.line
+msgid "Lantern Court. Night work. Darkness is supplied."
+msgstr "Cour des Lanternes. Travail de nuit. L'obscurité est fournie."
+
+#: data/planets/anvil/fun/clock.json:stamps.the_pour.line
+msgid "The Pour. The floor may be hot. The floor may be the product."
+msgstr "La Coulée. Le sol peut être chaud. Le sol peut être le produit."
+
+#: data/planets/anvil/fun/clock.json:stamps.old_smelt.line
+msgid "Old Smelt. The roof is on the floor. Please wipe your feet on it."
+msgstr "Vieille Fonderie. Le toit est par terre. Prière de s'y essuyer les pieds."
+
+#: data/planets/anvil/fun/counter.json:header.text
+msgid "T A L L Y   S H E E T   ·   Sheet %d of %d"
+msgstr "F E U I L L E   D E   C O M P T A G E   ·   Feuille %d sur %d"
+
+#: data/planets/anvil/fun/counter.json:read.prompt
+msgid "read the tally sheet"
+msgstr "lire la feuille de comptage"
+
+#: data/planets/anvil/fun/counter.json:again.prompt
+msgid "read sheet %d again"
+msgstr "relire la feuille %d"
+
+#: data/planets/anvil/fun/counter.json:new_post[0].juno
+msgid "There's a paper on that post."
+msgstr "Il y a un papier sur ce poteau."
+
+#: data/planets/anvil/fun/counter.json:new_post[1].lumi
+msgid "It wasn't there before."
+msgstr "Il n'y était pas avant."
+
+#: data/planets/anvil/fun/counter.json:broom[0].juno
+msgid "That broom was somewhere else last time."
+msgstr "Ce balai était ailleurs, la dernière fois."
+
+#: data/planets/anvil/fun/counter.json:broom[1].lumi
+msgid "The steps are clean, though."
+msgstr "Mais les marches sont propres."
+
+#: data/planets/anvil/fun/counter.json:window[0].juno
+msgid "A light just went out up there."
+msgstr "Une lumière vient de s'éteindre, là-haut."
+
+#: data/planets/anvil/fun/counter.json:window[1].lumi
+msgid "He heard us coming."
+msgstr "Il nous a entendus arriver."
+
+#: data/planets/anvil/fun/counter.json:pots[0].lumi
+msgid "Every pot has a number."
+msgstr "Chaque pot a un numéro."
+
+#: data/planets/anvil/fun/counter.json:pots[1].juno
+msgid "And wet soil."
+msgstr "Et de la terre humide."
+
+#: data/planets/anvil/fun/counter.json:chair[0].juno
+msgid "There was only one chair here before."
+msgstr "Avant, il n'y avait qu'une chaise ici."
+
+#: data/planets/anvil/fun/counter.json:chair[1].lumi
+msgid "Now there are two."
+msgstr "Maintenant, il y en a deux."
+
+#: data/planets/anvil/fun/counter.json:stays[0].juno
+msgid "Lumi. He put it back on."
+msgstr "Lumi. Il l'a rallumée."
+
+#: data/planets/anvil/fun/counter.json:stays[1].lumi
+msgid "He knows it's us."
+msgstr "Il sait que c'est nous."
+
+#: data/planets/anvil/fun/counter.json:sheets[0].title
+msgid "Trash, general"
+msgstr "Déchets, en général"
+
+#: data/planets/anvil/fun/counter.json:sheets[0].body
+msgid ""
+"Pieces picked up: {junk}.\n"
+"Boots, left: {boots}.\n"
+"Boots, right: 0.\n"
+"\n"
+"I looked again.\n"
+"Boots, right: 0.\n"
+"\n"
+"Picked up by: one small unit. Not on the staff list.\n"
+"\n"
+"Counted by: 0001.\n"
+"Checked by: post vacant."
+msgstr ""
+"Objets ramassés : {junk}.\n"
+"Bottes, gauches : {boots}.\n"
+"Bottes, droites : 0.\n"
+"\n"
+"J'ai revérifié.\n"
+"Bottes, droites : 0.\n"
+"\n"
+"Ramassé par : une petite unité. Absente de la liste du personnel.\n"
+"\n"
+"Compté par : 0001.\n"
+"Vérifié par : poste vacant."
+
+#: data/planets/anvil/fun/counter.json:sheets[0].after[0].lumi
+msgid "He counted the boots."
+msgstr "Il a compté les bottes."
+
+#: data/planets/anvil/fun/counter.json:sheets[0].after[1].juno
+msgid "So it isn't just us."
+msgstr "Alors on n'est pas les seuls."
+
+#: data/planets/anvil/fun/counter.json:sheets[1].title
+msgid "Ground"
+msgstr "Sol"
+
+#: data/planets/anvil/fun/counter.json:sheets[1].body
+msgid ""
+"Hexes to go: {left}.\n"
+"Hexes clean: {hexes}.\n"
+"\n"
+"The second number used to be 0. I had it printed on the form, to save ink.\n"
+"I've crossed it out and written it in by hand.\n"
+"\n"
+"Counted by: 0001.\n"
+"Checked by: post vacant."
+msgstr ""
+"Hexagones restants : {left}.\n"
+"Hexagones propres : {hexes}.\n"
+"\n"
+"Le second chiffre était toujours 0. Je l'avais fait imprimer sur le formulaire, pour économiser l'encre.\n"
+"Je l'ai barré et je l'ai écrit à la main.\n"
+"\n"
+"Compté par : 0001.\n"
+"Vérifié par : poste vacant."
+
+#: data/planets/anvil/fun/counter.json:sheets[2].title
+msgid "Bales"
+msgstr "Balles"
+
+#: data/planets/anvil/fun/counter.json:sheets[2].body
+msgid ""
+"Bales pressed: {bales}.\n"
+"Of those, perfect: {perfect}.\n"
+"Of those, stacked a little crooked: some. I straightened what I could reach.\n"
+"\n"
+"There's no column for straightening. I've put it under Bales."
+msgstr ""
+"Balles pressées : {bales}.\n"
+"Dont parfaites : {perfect}.\n"
+"Dont empilées un peu de travers : quelques-unes. J'ai redressé ce que je pouvais atteindre.\n"
+"\n"
+"Il n'y a pas de colonne pour redresser. Je l'ai mis sous Balles."
+
+#: data/planets/anvil/fun/counter.json:sheets[3].title
+msgid "Staff"
+msgstr "Personnel"
+
+#: data/planets/anvil/fun/counter.json:sheets[3].body
+msgid ""
+"On the list: 4,112.\n"
+"In today: 0.\n"
+"\n"
+"At work today, not on the list:\n"
+"Robots: {crew}.\n"
+"Small units: 1.\n"
+"\n"
+"I've marked the 4,112 as late. Absent needs a signature."
+msgstr ""
+"Sur la liste : 4 112.\n"
+"Présents aujourd'hui : 0.\n"
+"\n"
+"Au travail aujourd'hui, hors liste :\n"
+"Robots : {crew}.\n"
+"Petites unités : 1.\n"
+"\n"
+"J'ai noté les 4 112 en retard. Pour absent, il faut une signature."
+
+#: data/planets/anvil/fun/counter.json:sheets[3].after[0].juno
+msgid "Four thousand people, all late."
+msgstr "Quatre mille personnes, toutes en retard."
+
+#: data/planets/anvil/fun/counter.json:sheets[3].after[1].lumi
+msgid "He's still holding the door."
+msgstr "Il leur tient encore la porte."
+
+#: data/planets/anvil/fun/counter.json:sheets[4].title
+msgid "Small unit, movements of"
+msgstr "Petite unité, déplacements"
+
+#: data/planets/anvil/fun/counter.json:sheets[4].body
+msgid ""
+"Distance covered, in metres: {dist}.\n"
+"Same jobs by the shortest way, in metres: {short}.\n"
+"Stops for no reason: {stops}.\n"
+"\n"
+"I watched one of the stops. It stood there and looked at the hills. Then it went back to work.\n"
+"\n"
+"I've left the reason blank. I stood there a while myself, to check."
+msgstr ""
+"Distance parcourue, en mètres : {dist}.\n"
+"Les mêmes tâches par le plus court chemin, en mètres : {short}.\n"
+"Arrêts sans raison : {stops}.\n"
+"\n"
+"J'ai observé un des arrêts. Ça s'est arrêté là et ça a regardé les collines. Puis ça a repris le travail.\n"
+"\n"
+"J'ai laissé la raison en blanc. Je suis resté là un moment, moi aussi, pour vérifier."
+
+#: data/planets/anvil/fun/counter.json:sheets[4].after[0].juno
+msgid "You do stop a lot."
+msgstr "C'est vrai que tu t'arrêtes souvent."
+
+#: data/planets/anvil/fun/counter.json:sheets[4].after[1].lumi
+msgid "They're good hills."
+msgstr "Ce sont de belles collines."
+
+#: data/planets/anvil/fun/counter.json:sheets[5].title
+msgid "Clipboards"
+msgstr "Porte-blocs"
+
+#: data/planets/anvil/fun/counter.json:sheets[5].body
+msgid ""
+"Sheets put up before this one: {before}.\n"
+"Sheets read: {before}.\n"
+"Sheets I expected to be read: 0.\n"
+"\n"
+"Each time, the clip was shut again and the paper was straight. That isn't the wind.\n"
+"\n"
+"Counted by: 0001.\n"
+"Checked by: somebody."
+msgstr ""
+"Feuilles affichées avant celle-ci : {before}.\n"
+"Feuilles lues : {before}.\n"
+"Feuilles que je pensais voir lues : 0.\n"
+"\n"
+"Chaque fois, la pince était refermée et le papier bien droit. Ce n'est pas le vent.\n"
+"\n"
+"Compté par : 0001.\n"
+"Vérifié par : quelqu'un."
+
+#: data/planets/anvil/fun/counter.json:sheets[5].after[0].lumi
+msgid "He noticed I put them back straight."
+msgstr "Il a remarqué que je les remets bien droites."
+
+#: data/planets/anvil/fun/counter.json:sheets[6].body
+msgid ""
+"Meals served since closing: 0.\n"
+"Chairs: 64.\n"
+"Steps: 3.\n"
+"Mornings since the small unit came: {days}.\n"
+"Mornings the steps were swept: {days}.\n"
+"\n"
+"Nobody has asked for the steps to be swept. Nobody has asked for them not to be."
+msgstr ""
+"Repas servis depuis la fermeture : 0.\n"
+"Chaises : 64.\n"
+"Marches : 3.\n"
+"Matins depuis l'arrivée de la petite unité : {days}.\n"
+"Matins où les marches ont été balayées : {days}.\n"
+"\n"
+"Personne n'a demandé qu'on balaie les marches. Personne n'a demandé qu'on ne les balaie pas."
+
+#: data/planets/anvil/fun/counter.json:sheets[7].title
+msgid "Sounds, after dark"
+msgstr "Bruits, après la nuit tombée"
+
+#: data/planets/anvil/fun/counter.json:sheets[7].body
+msgid ""
+"Old list:\n"
+"Wind. Drips. Me.\n"
+"\n"
+"New list:\n"
+"Robots: {crew}.\n"
+"Rocket landings: {landings}.\n"
+"Radios, turned low: 1.\n"
+"\n"
+"The new list takes longer to write down. I've started going out earlier."
+msgstr ""
+"Ancienne liste :\n"
+"Vent. Gouttes. Moi.\n"
+"\n"
+"Nouvelle liste :\n"
+"Robots : {crew}.\n"
+"Atterrissages de fusée : {landings}.\n"
+"Radios, à bas volume : 1.\n"
+"\n"
+"La nouvelle liste est plus longue à écrire. Je sors plus tôt, maintenant."
+
+#: data/planets/anvil/fun/counter.json:sheets[8].title
+msgid "Small unit, second count"
+msgstr "Petite unité, second comptage"
+
+#: data/planets/anvil/fun/counter.json:sheets[8].body
+msgid ""
+"Units of this kind: 1.\n"
+"Counted again: 1.\n"
+"Hours on site: {hours}.\n"
+"Hours anyone paid for: 0.\n"
+"\n"
+"Correction to sheet 5: I wrote \"it\". He reads these.\n"
+"Please read \"he\"."
+msgstr ""
+"Unités de ce type : 1.\n"
+"Recomptées : 1.\n"
+"Heures sur le site : {hours}.\n"
+"Heures payées par quelqu'un : 0.\n"
+"\n"
+"Correction à la feuille 5 : j'ai écrit « ça ». Il lit ces feuilles.\n"
+"Prière de lire « il »."
+
+#: data/planets/anvil/fun/counter.json:sheets[8].after[0].juno
+msgid "He changed one word."
+msgstr "Il a changé un mot."
+
+#: data/planets/anvil/fun/counter.json:sheets[8].after[1].lumi
+msgid "It's a good word."
+msgstr "C'est un bon mot."
+
+#: data/planets/anvil/fun/counter.json:sheets[9].title
+msgid "Flower pots"
+msgstr "Pots de fleurs"
+
+#: data/planets/anvil/fun/counter.json:sheets[9].body
+msgid ""
+"Pots seen on the round: several.\n"
+"Lines for pots on this form: 0.\n"
+"\n"
+"I gave each pot a number, so they don't get mixed up. That's not the same as reporting them.\n"
+"\n"
+"Watered: only when it was on my way.\n"
+"I've changed my way."
+msgstr ""
+"Pots vus pendant la ronde : plusieurs.\n"
+"Lignes prévues pour les pots sur ce formulaire : 0.\n"
+"\n"
+"J'ai donné un numéro à chaque pot, pour ne pas les mélanger. Ce n'est pas la même chose que les signaler.\n"
+"\n"
+"Arrosés : seulement quand c'était sur mon chemin.\n"
+"J'ai changé de chemin."
+
+#: data/planets/anvil/fun/counter.json:sheets[10].title
+msgid "Birds"
+msgstr "Oiseaux"
+
+#: data/planets/anvil/fun/counter.json:sheets[10].body
+msgid ""
+"Birds, all years before this one: 0.\n"
+"Birds, today: 3.\n"
+"Hexes clean: {hexes}.\n"
+"\n"
+"I think the last two are connected.\n"
+"\n"
+"One sat on the clipboard while I wrote this. It may be one of the 3. I only counted it once, to be fair to the others."
+msgstr ""
+"Oiseaux, toutes les années avant celle-ci : 0.\n"
+"Oiseaux, aujourd'hui : 3.\n"
+"Hexagones propres : {hexes}.\n"
+"\n"
+"Je crois que les deux derniers sont liés.\n"
+"\n"
+"L'un d'eux s'est posé sur le porte-bloc pendant que j'écrivais. C'est peut-être un des 3. Je ne l'ai compté qu'une fois, pour être juste envers les autres."
+
+#: data/planets/anvil/fun/counter.json:sheets[11].body
+msgid ""
+"Benches: 1.\n"
+"Seats: 3.\n"
+"Hours watched: 6.\n"
+"People seated: 0.\n"
+"Ground in view that is clean, in percent: {pct}.\n"
+"\n"
+"At the end I sat down, so the total wouldn't be 0.\n"
+"People seated: 1, if nobody objects.\n"
+"I waited. Nobody did."
+msgstr ""
+"Bancs : 1.\n"
+"Places : 3.\n"
+"Heures d'observation : 6.\n"
+"Personnes assises : 0.\n"
+"Sol propre en vue, en pour cent : {pct}.\n"
+"\n"
+"À la fin, je me suis assis, pour que le total ne soit pas 0.\n"
+"Personnes assises : 1, si personne ne s'y oppose.\n"
+"J'ai attendu. Personne ne s'y est opposé."
+
+#: data/planets/anvil/fun/counter.json:sheets[11].after[0].juno
+msgid "We could sit there too, next time."
+msgstr "La prochaine fois, on pourrait s'y asseoir aussi."
+
+#: data/planets/anvil/fun/counter.json:sheets[11].after[1].lumi
+msgid "Then he'd have to write 3."
+msgstr "Alors il devrait écrire 3."
+
+#: data/planets/anvil/fun/counter.json:sheets[12].title
+msgid "Windows, warm"
+msgstr "Fenêtres, chaudes"
+
+#: data/planets/anvil/fun/counter.json:sheets[12].body
+msgid ""
+"Bases with a light on: {bases}.\n"
+"Before that: 1. It was my desk lamp.\n"
+"\n"
+"I go past some of them twice. It adds eleven minutes to the round.\n"
+"\n"
+"Nobody has complained about the delay. I'd have been the one to write it down."
+msgstr ""
+"Bases avec une lumière allumée : {bases}.\n"
+"Avant cela : 1. C'était ma lampe de bureau.\n"
+"\n"
+"Je passe deux fois devant certaines. La ronde dure onze minutes de plus.\n"
+"\n"
+"Personne ne s'est plaint du retard. C'est moi qui aurais dû le noter."
+
+#: data/planets/anvil/fun/counter.json:sheets[13].title
+msgid "Names"
+msgstr "Noms"
+
+#: data/planets/anvil/fun/counter.json:sheets[13].body
+msgid ""
+"Small unit, name on the staff list: none.\n"
+"Name heard on the radio: Lumi.\n"
+"\n"
+"Pieces Lumi has picked up: {junk}.\n"
+"Pieces that were his: 0.\n"
+"\n"
+"I checked that last number three times.\n"
+"\n"
+"Counted by: 0001.\n"
+"Checked by: Lumi."
+msgstr ""
+"Petite unité, nom sur la liste du personnel : aucun.\n"
+"Nom entendu à la radio : Lumi.\n"
+"\n"
+"Objets ramassés par Lumi : {junk}.\n"
+"Objets qui étaient à lui : 0.\n"
+"\n"
+"J'ai vérifié ce dernier chiffre trois fois.\n"
+"\n"
+"Compté par : 0001.\n"
+"Vérifié par : Lumi."
+
+#: data/planets/anvil/fun/counter.json:sheets[13].after[0].lumi
+msgid "He wrote my name down."
+msgstr "Il a écrit mon nom."
+
+#: data/planets/anvil/fun/counter.json:sheets[13].after[1].juno
+msgid "In ink, too."
+msgstr "Et à l'encre, en plus."
+
+#: data/planets/anvil/fun/counter.json:sheets[14].title
+msgid "Gardens"
+msgstr "Jardins"
+
+#: data/planets/anvil/fun/counter.json:sheets[14].body
+msgid ""
+"Standing order: report every garden.\n"
+"Gardens reported: 0.\n"
+"Days on which I could have reported them: {days}.\n"
+"Gardens found: see below.\n"
+"\n"
+"\n"
+"\n"
+"The space above is blank on purpose. It was a nice count, and I'd like to keep it."
+msgstr ""
+"Consigne permanente : signaler chaque jardin.\n"
+"Jardins signalés : 0.\n"
+"Jours où j'aurais pu les signaler : {days}.\n"
+"Jardins trouvés : voir ci-dessous.\n"
+"\n"
+"\n"
+"\n"
+"L'espace ci-dessus est vide exprès. C'était un joli compte, et j'aimerais le garder."
+
+#: data/planets/anvil/fun/counter.json:sheets[15].title
+msgid "Errors"
+msgstr "Erreurs"
+
+#: data/planets/anvil/fun/counter.json:sheets[15].body
+msgid ""
+"Errors, all years before this one: 0.\n"
+"Errors, this week: 1.\n"
+"\n"
+"I was counting this yard. I got to {pct} percent clean, saw a small tree, and lost my place.\n"
+"I went back to the start. Then I went back to the tree.\n"
+"\n"
+"Time lost: one hour. I'd have guessed less."
+msgstr ""
+"Erreurs, toutes les années avant celle-ci : 0.\n"
+"Erreurs, cette semaine : 1.\n"
+"\n"
+"Je comptais cette cour. J'en étais à {pct} pour cent de propre, j'ai vu un petit arbre et j'ai perdu le fil.\n"
+"Je suis retourné au début. Puis je suis retourné à l'arbre.\n"
+"\n"
+"Temps perdu : une heure. J'aurais dit moins."
+
+#: data/planets/anvil/fun/counter.json:sheets[16].title
+msgid "Not counted this week"
+msgstr "Non compté cette semaine"
+
+#: data/planets/anvil/fun/counter.json:sheets[16].body
+msgid ""
+"Rivets. Drips. Stairs.\n"
+"Nothing fell down.\n"
+"\n"
+"Bales melted: {sold}. The scale counts those. It's a good scale.\n"
+"\n"
+"Robots at work: {crew}. They know how many they are."
+msgstr ""
+"Rivets. Gouttes. Escaliers.\n"
+"Rien n'est tombé.\n"
+"\n"
+"Balles fondues : {sold}. C'est la balance qui les compte. C'est une bonne balance.\n"
+"\n"
+"Robots au travail : {crew}. Ils savent combien ils sont."
+
+#: data/planets/anvil/fun/counter.json:sheets[17].title
+msgid "Ground, again"
+msgstr "Sol, encore"
+
+#: data/planets/anvil/fun/counter.json:sheets[17].body
+msgid ""
+"Hexes clean: {hexes}.\n"
+"Hexes to go: {left}.\n"
+"\n"
+"On sheet 2 I had those the other way round.\n"
+"\n"
+"Reason for the change: I looked out of the window before I sat down to write."
+msgstr ""
+"Hexagones propres : {hexes}.\n"
+"Hexagones restants : {left}.\n"
+"\n"
+"Sur la feuille 2, je les avais mis dans l'autre sens.\n"
+"\n"
+"Raison du changement : j'ai regardé par la fenêtre avant de m'asseoir pour écrire."
+
+#: data/planets/anvil/fun/counter.json:sheets[18].title
+msgid "Letters"
+msgstr "Lettres"
+
+#: data/planets/anvil/fun/counter.json:sheets[18].body
+msgid ""
+"Sheets sent to Head Office, all years: 109,572.\n"
+"Replies: 0.\n"
+"\n"
+"Sheets left on a post: 19.\n"
+"Read: 18, and now this one.\n"
+"\n"
+"I've changed the address."
+msgstr ""
+"Feuilles envoyées au siège, toutes années confondues : 109 572.\n"
+"Réponses : 0.\n"
+"\n"
+"Feuilles laissées sur un poteau : 19.\n"
+"Lues : 18, et maintenant celle-ci.\n"
+"\n"
+"J'ai changé l'adresse."
+
+#: data/planets/anvil/fun/counter.json:sheets[18].after[0].lumi
+msgid "He means me."
+msgstr "Il parle de moi."
+
+#: data/planets/anvil/fun/counter.json:sheets[19].title
+msgid "Last sheet"
+msgstr "Dernière feuille"
+
+#: data/planets/anvil/fun/counter.json:sheets[19].body
+msgid ""
+"Things counted on this sheet: 0.\n"
+"\n"
+"There's a plant on my window sill. I know how many leaves it has, because I looked. I'm going to forget that one.\n"
+"\n"
+"The lamp in the office will be on tonight. It isn't for work.\n"
+"\n"
+"The pencil is yours, if you want it.\n"
+"\n"
+"Counted by: nobody.\n"
+"Checked by: Lumi."
+msgstr ""
+"Choses comptées sur cette feuille : 0.\n"
+"\n"
+"Il y a une plante sur le rebord de ma fenêtre. Je sais combien de feuilles elle a, parce que j'ai regardé. Ce nombre-là, je vais l'oublier.\n"
+"\n"
+"La lampe du bureau sera allumée ce soir. Ce n'est pas pour le travail.\n"
+"\n"
+"Le crayon est à toi, si tu le veux.\n"
+"\n"
+"Compté par : personne.\n"
+"Vérifié par : Lumi."
+
+#: data/planets/anvil/fun/counter.json:sheets[19].after[0].juno
+msgid "What do we do with the pencil?"
+msgstr "Qu'est-ce qu'on fait du crayon ?"
+
+#: data/planets/anvil/fun/counter.json:sheets[19].after[1].lumi
+msgid "Leave it here. He might want to draw."
+msgstr "Laisse-le ici. Il aura peut-être envie de dessiner."
+
+#: data/planets/anvil/fun/events.json:cart.hello[0].juno
+msgid "Lumi. That cart isn't tied to anything."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:cart.found
+msgid "Caught it. A few Parts between the ore, and a kettle, travelling alone."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:cart.met[0].lumi
+msgid "Where was it going?"
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:cart.met[1].juno
+msgid "Downhill. It had no other plans."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:magnet.hello[0].juno
+msgid "That magnet just switched itself on."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:magnet.robot[0].juno
+msgid "It has one of ours."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:magnet.robot[1].lumi
+msgid "He looks calm about it."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:magnet.scrap[0].juno
+msgid "It's collecting. Keep your distance, you're mostly metal."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:magnet.scrap[1].lumi
+msgid "So are you."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:magnet.free_robot
+msgid "The magnet lets go. The robot goes back to work and won't discuss it."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:magnet.free
+msgid "The magnet lets go. One bucket, one stove pipe and a few Parts."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:valve.prompt
+msgid "turn the valve"
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:valve.hello[0].juno
+msgid "Something over there knows a tune."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:valve.off
+msgid "Quiet again."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:valve.last[0].lumi
+msgid "I turned it off."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:valve.last[1].juno
+msgid "You did. It disagreed."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:ring.hello[0].juno
+msgid "That chimney is clearing its throat."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:ring.round[0].lumi
+msgid "It's a perfect circle."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:ring.round[1].juno
+msgid "And you're a perfect middle. Hold still."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:ring.round[2].lumi
+msgid "I have soot in my joints."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:balloon.prompt
+msgid "read the report"
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:balloon.hello[0].juno
+msgid "Something is coming down. Slowly, and with a box."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:balloon.paper.header
+msgid "A N V I L   W O R K S   ·   W E A T H E R"
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:balloon.paper.title
+msgid "Report from the balloon, forty years late"
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:balloon.paper.body
+msgid ""
+"Sent up on a Monday to see if the smoke had a top.\n"
+"\n"
+"08:00   Smoke.\n"
+"12:00   Smoke.\n"
+"16:00   Above the smoke. The sky is blue up here. Please tell someone.\n"
+"\n"
+"Nobody has pulled the line. Will wait for instructions.\n"
+"\n"
+"Day 14 610.   The smoke is gone. I can see the ground from here. Coming down to check."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:balloon.read[0].lumi
+msgid "It's going back up."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:balloon.read[1].juno
+msgid "It has a job. And a better view now."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:trolley.prompt
+msgid "take the last sandwich"
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:trolley.hello[0].juno
+msgid "Lunch is coming. I don't know whose."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:trolley.offer[0].lumi
+msgid "I don't eat."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:trolley.offer[1].juno
+msgid "Take it. It has been going round for forty years."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:trolley.taken
+msgid "One sandwich, cheese. The trolley rings twice and calls it a day."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:drums.hello[0].juno
+msgid "Those drums are standing very close together."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:drums.goes[0].lumi
+msgid "Should I stop it?"
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:drums.goes[1].juno
+msgid "They waited forty years for this. Let them."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:drums.rang
+msgid "The last drum rings the bell for the end of the shift. There were a few Parts in the tin."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:vending.prompt
+msgid "take what fell out"
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:vending.hello[0].juno
+msgid "That machine was dead a minute ago."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:vending.things[0].line
+msgid "A small parcel: a few Parts, and a receipt that says \"paid\". You didn't."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:vending.things[1].line
+msgid "A small parcel: a few Parts, and one left glove. The right one costs extra."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:vending.things[2].line
+msgid "A small parcel: a few Parts, and a token for a different machine."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:vending.things[3].line
+msgid "A small parcel: a few Parts, and a card that says \"thank you for waiting\"."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:vending.got[0].lumi
+msgid "I didn't put anything in."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:vending.got[1].juno
+msgid "Maybe the last customer did."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:slag.hello[0].juno
+msgid "Listen. The slag is cooling down."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:slag.sang[0].lumi
+msgid "They all knew the same song."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:slag.sang[1].juno
+msgid "They were all the same furnace once."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:crates.hello[0].juno
+msgid "One of those crates just looked at us."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:crates.follow[0].lumi
+msgid "Why are they following me?"
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:crates.follow[1].juno
+msgid "You moved first. You're the conveyor now."
+msgstr ""
+
+#: data/planets/anvil/fun/events.json:crates.stop
+msgid "The crates line up and stop. This must be the place. The smallest one had a few Parts."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:pick.prompt
+msgid "see what this is"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:look.prompt
+msgid "look at: %s"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:rack.title
+msgid "LOST PROPERTY"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:first[0].juno
+msgid "There's a lost property rack at Cinder Gate."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:first[1].lumi
+msgid "Then it isn't lost any more."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:ninth[0].lumi
+msgid "Where did the two shifts meet?"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:ninth[1].juno
+msgid "At the gate. Cinder Gate."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:nella[0].lumi
+msgid "Nella again."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:nella[1].juno
+msgid "She taught somebody to lift biscuits."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:book.prompt
+msgid "read the lost property book"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:book.header
+msgid "L O S T   P R O P E R T Y"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:book.title
+msgid "Handed in, not collected"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:book.body
+msgid ""
+"Still out there somewhere:\n"
+"\n"
+"%s"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:book.note
+msgid ""
+"Everything in this book has been handed in. Nobody has come for any of it.\n"
+"\n"
+"It can stay as long as it likes."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:book.desc
+msgid "%s: one thing"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:book.text
+msgid "%s: %s things"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:book.line
+msgid "The rest is at bases further down the line."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:last_page.header
+msgid "T H E   S H I F T   B O O K"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:last_page.title
+msgid "Last page"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:last_page.body
+msgid ""
+"Pranks: Red 49, Blue 49. First to fifty buys the tea.\n"
+"\n"
+"Last day today. They let both shifts in at once, to empty the lockers. All these years we had four minutes a day together, here at the gate, one lot coming in and the other going home.\n"
+"\n"
+"Nobody wanted to win. So nobody did number fifty.\n"
+"\n"
+"The kettle's on. It's red.\n"
+"\n"
+"Red Shift\n"
+"Blue Shift\n"
+"\n"
+"P.S. The horn still quacks."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[kettle].name
+msgid "Red kettle"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[kettle].note
+msgid "Blue Shift's kettle. Somebody has painted it red. The note inside says it wasn't Red Shift. The note is in red paint."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[kettle].signs[0].text
+msgid "BLUE SHIFT"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[lunchbox].name
+msgid "Red's lunch box"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[lunchbox].note
+msgid "Welded shut all the way round, very neatly. Scratched in the lid: \"Eat slower. Blue Shift.\""
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[lunchbox].signs[0].text
+msgid "RED SHIFT"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[boots].name
+msgid "Blue's boots"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[boots].note
+msgid "Two blue boots, filled with iron up to the ankles. The tag says: \"Now you'll know where you left them. Red Shift.\""
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[boots].signs[0].text data/planets/anvil/fun/finds.json:finds[tally].signs[1].text
+msgid "BLUE"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[shovel].name
+msgid "Folding shovel"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[shovel].note
+msgid "Blue Shift put a hinge in Red's best shovel. It took them three nights to build, and it worked for one second."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[cake].name
+msgid "Birthday cake"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[cake].note
+msgid "From Red Shift to Blue. It's fire brick under the icing. The candles were real, and somebody did blow them out."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[cake].signs[0].text
+msgid "HAPPY BIRTHDAY BLUE"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[cake].beats[0].juno
+msgid "There's a bite out of it."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[cake].beats[1].lumi
+msgid "Out of a brick?"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[cake].beats[2].juno
+msgid "A small one."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[horn].name
+msgid "Shift horn"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[horn].note
+msgid "Red Shift blew it at six every morning. One night Blue Shift put something inside. It never sounded angry again."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[tally].name
+msgid "Score board"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[tally].note
+msgid "Pranks: forty-one each. Under the chalk, very small: \"No tricks tonight. Sam's mother is ill. We'll mind your furnace. Blue.\""
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[tally].signs[0].text
+msgid "RED"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[flask].name
+msgid "Flask of soup"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[flask].note
+msgid "Red Shift left it out on the coldest night. The back of the tag says: \"We looked at it for an hour. It really was soup. Blue.\""
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[flask].signs[0].text
+msgid "NO TRICK"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[ribbon].name
+msgid "Steel ribbon"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[ribbon].note
+msgid "A bow in rolled steel, thin as paper. The tag says: \"Our kettle came back blue. We painted it red again. It was better. Blue Shift.\""
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[gloves].name
+msgid "Two gloves"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[gloves].note
+msgid "One red, one blue, wired together at the fingers. They hung here at the gate, where one shift came in and the other went home."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[doorframe].name
+msgid "Piece of a door frame"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[doorframe].note
+msgid "Pencil marks for Nella at four, five and six. The last one is much higher: \"Nella, 29. First day on the crane.\""
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[doorframe].signs[0].text
+msgid "Nella, 4"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[doorframe].signs[1].text
+msgid "Nella, 5"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[doorframe].signs[2].text
+msgid "Nella, 6"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[doorframe].signs[3].text
+msgid "Nella, 29"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[cushion].name
+msgid "Crane seat cushion"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[cushion].note
+msgid "It comes from a crane driver's cab. Stitched by hand: \"Sit up straight, Nella.\" It's worn flat in the middle."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[cushion].signs[0].text
+msgid "Sit up straight, Nella."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[tincrane].name
+msgid "Tin crane"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[tincrane].note
+msgid "Small enough for a kitchen table, and the hook works. Under the base: \"For my girl, from Nella. Lifts one biscuit.\""
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[hat].name
+msgid "Hard hat with lunch"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[hat].note
+msgid "Somebody put their lunch down in it for a minute. The sandwich has outlasted the company."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[hat].beats[1].lumi
+msgid "It's a stone now."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[hat].beats[2].juno
+msgid "So, no."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[board].name
+msgid "Safety board"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[board].note
+msgid "There was only ever the one number, and it's riveted on. The dent is from when it fell on somebody."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[board].signs[0].text
+msgid "DAYS WITHOUT AN ACCIDENT"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[trophy].name
+msgid "Trophy"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[trophy].note
+msgid "First prize for the quietest hammer. Won nine years running by somebody from Accounts."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[trophy].signs[0].text
+msgid "QUIETEST HAMMER"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[spoon].name
+msgid "Canteen spoon"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[spoon].note
+msgid "Chained to a brick, so that nobody would take it. Somebody took both."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[lamp].name
+msgid "Signal lamp"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[lamp].note
+msgid "Red for stop, green for go. The middle one is worn out from use."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[lamp].signs[0].text
+msgid "STOP"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[lamp].signs[1].text
+msgid "ASK HAROLD"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[lamp].signs[2].text
+msgid "GO"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[hammer].name
+msgid "Hammer, probably"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[hammer].note
+msgid "It was labelled so that nobody would hit things with it. The label is badly dented."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[hammer].signs[0].text
+msgid "NOT A HAMMER"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[jar].name
+msgid "Jar of sea"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[jar].note
+msgid "Tap water, salt and a paper boat. A child at Stillwater had asked what the sea was like, and somebody did their best."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[jar].signs[0].text
+msgid "THE SEA"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[ring].name
+msgid "Life ring"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[ring].note
+msgid "Cast iron. The order form only said that it had to be strong."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[ring].signs[0].text
+msgid "LIFE RING"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[ring].beats[0].juno
+msgid "Would it float?"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[ring].beats[1].lumi
+msgid "Once."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[umbrella].name
+msgid "Umbrella"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[umbrella].note
+msgid "Riveted boiler plate. It has never once turned inside out. Its owner had one very strong arm."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[teapot].name
+msgid "Teapot"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[teapot].note
+msgid "The potters had a cannon mould and wanted tea. It holds nineteen cups and pours them all at once."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[cart].name
+msgid "Wind-up ore cart"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[cart].note
+msgid "Built in somebody's lunch breaks, with a brake that works. The big ones never had one of those."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[cart].prompt
+msgid "wind up the ore cart"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[pipesax].name
+msgid "Pipe saxophone"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[pipesax].note
+msgid "Three bends, a funnel and a tap. It plays one note. The plumber always said it was the right one."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[bell].name
+msgid "Bell"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[bell].note
+msgid "It has no tongue. It was made for the quiet room."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[bell].prompt
+msgid "ring the bell"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[bell].line
+msgid "Nothing happens."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[mask].name
+msgid "Welder's mask"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[mask].note
+msgid "Somebody painted a smile on it. From the outside, the welder was always pleased to see you."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[hooks].name
+msgid "Row of coat hooks"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[hooks].note
+msgid "Okoro, Finch, Marsh, Bell, and one that says 0001. That one has never held a coat. Somebody kept it polished."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[hooks].signs[0].text
+msgid "OKORO"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[hooks].signs[1].text
+msgid "FINCH"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[hooks].signs[2].text
+msgid "MARSH"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[hooks].signs[3].text
+msgid "BELL"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[poster].name
+msgid "Safety poster"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[poster].note
+msgid "Everybody had to read it and sign it. Nobody has signed. Somebody has corrected the spelling."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[poster].signs[0].text
+msgid "HEVY THINGS FALL"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[poster].signs[1].text
+msgid "SIGNED"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[globe].name
+msgid "Snow globe"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[globe].note
+msgid "A present from Rime, kept on top of a furnace. The snow has melted. It's a puddle with a house in it now."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[globe].signs[0].text
+msgid "RIME"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[sparks].name
+msgid "Tin of spare sparks"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[sparks].note
+msgid "\"Keep closed,\" it says. Somebody didn't. From the look of the lid, every spark was still in there."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[sparks].signs[0].text
+msgid "SPARE SPARKS"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[mirror].name
+msgid "Worker of the Month"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[mirror].note
+msgid "There's no photograph in the frame. It's a mirror."
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[mirror].signs[0].text
+msgid "WORKER OF THE MONTH"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[mirror].beats[0].lumi
+msgid "Who is it?"
+msgstr ""
+
+#: data/planets/anvil/fun/finds.json:finds[mirror].beats[1].juno
+msgid "It's you, Lumi."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.0.name
+msgid "The boot shelf"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.0.prompt
+msgid "set the boot upright"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.0.after[0].lumi
+msgid "Six boots and one that got up again."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.1.name
+msgid "The cable drum"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.1.prompt
+msgid "take the old door"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.1.put.prompt
+msgid "stand the door against the wind"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.1.hint
+msgid "The wind has them flat. They could use a wall."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.1.after[0].lumi
+msgid "A door with nothing behind it. It works."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.2.name
+msgid "The bathtub"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.2.prompt
+msgid "open the tap a little"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.2.after[0].juno
+msgid "The duck was here first. I asked."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.3.name
+msgid "The hopper wagon"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.3.prompt
+msgid "push the wagon toward the light"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.3.after[0].lumi
+msgid "Two metres. Its longest trip in years."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.4.name
+msgid "The slag pot"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.4.prompt
+msgid "lift the sheet off"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.4.after[0].lumi
+msgid "It grew sideways to get round that."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.5.name
+msgid "The gearbox"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.5.hint
+msgid "A foot pump. I don't have feet. I can hop."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.5.after[0].juno
+msgid "Three hops. That's a watering can, more or less."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.6.name
+msgid "The rowing boat"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.6.prompt
+msgid "turn the bucket over"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.6.after[0].lumi
+msgid "The first boat I've seen that wants the water in."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.7.name
+msgid "The night ladle"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.7.prompt
+msgid "turn the lamp away"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.7.after[0].lumi
+msgid "Now it knows when it's night."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.8.name
+msgid "The smelter window"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.8.prompt
+msgid "prop the window open"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.8.after[0].juno
+msgid "Fresh air. It didn't know there was any."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.9.name
+msgid "The filing cabinet"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.9.prompt
+msgid "pull out a drawer"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.9.after[0].juno
+msgid "Filed under F."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.9.after[1].lumi
+msgid "Flowers?"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.9.after[2].juno
+msgid "Furnace invoices."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.10.name
+msgid "The signal post"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.10.prompt
+msgid "prop the stem up"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.10.after[0].lumi
+msgid "The signal says go. It went up."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.11.name
+msgid "The umbrella"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.11.hint
+msgid "Something small is circling. It won't land while I move."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.11.after[0].lumi
+msgid "It landed. I didn't do anything. That was the whole job."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.12.name
+msgid "The cracked jar"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.12.prompt
+msgid "take an armful of bricks"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.12.put.prompt
+msgid "close the gap with bricks"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.12.hint
+msgid "The soil is running out of the side. The potters left bricks nearby."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.12.after[0].juno
+msgid "The potters would have made a new jar."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.12.after[1].lumi
+msgid "It likes this one."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.13.name
+msgid "The digger bucket"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.13.hint
+msgid "Stones in the gutter. I could just walk through them."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.13.after[0].lumi
+msgid "I kicked stones for a while. It counts as work."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.14.name
+msgid "The engine block"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.14.prompt
+msgid "take the lantern"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.14.put.prompt
+msgid "hang the lantern beside it"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.14.hint
+msgid "Eight cylinders, eight flowers, and no sun between two chimneys."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.14.after[0].lumi
+msgid "Running on all eight."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.15.name
+msgid "The steel ribbon"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.15.hint
+msgid "It's wrapped up in steel ribbon. If I take the end and walk round it..."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.15.after[0].juno
+msgid "You're going to be dizzy."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.15.after[1].lumi
+msgid "I'm already dizzy."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.16.name
+msgid "The glass bed"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.16.prompt
+msgid "turn the mirror"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.16.after[0].lumi
+msgid "The sun goes round. The mirror helps it with the corner."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.17.name
+msgid "The engine wheel"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.17.prompt
+msgid "fill the oil can with water"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.17.put.prompt
+msgid "water the wheel"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.17.hint
+msgid "Dry as a bearing. There's a standpipe over there."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.17.after[0].lumi
+msgid "No engine will miss it. This wheel has stopped for good."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.18.name
+msgid "The pipe organ"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.18.prompt
+msgid "close the valve a little"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.18.after[0].juno
+msgid "It was drowning, very politely."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.19.name
+msgid "The old lantern"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.19.hint
+msgid "There's a moth on the frame. If I stand very still..."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:gardens.19.after[0].lumi
+msgid "A lantern with something alight in it after all."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:where.past.juno
+msgid "Petals on the wind, Lumi. From somewhere past the %s."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:where.before.juno
+msgid "I can see petals between here and the %s."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:where.left.juno
+msgid "Something is in flower out there. Face the %s, then look left."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:where.right.juno
+msgid "Something is in flower out there. Face the %s, then look right."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:where.behind.juno
+msgid "Petals, Lumi. Behind us, away from the %s."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:first[0].lumi
+msgid "A garden. It has no number."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:first[1].juno
+msgid "He counted before we cleaned. This one came after."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:ten[0].juno
+msgid "That's ten. Somebody has been carrying things about at Lantern Court."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:ten[1].lumi
+msgid "One of ours?"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:ten[2].juno
+msgid "Ours are all here."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:twenty[0].juno
+msgid "Twenty. There's a bench at Pipe Orchard. It wasn't there before."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:shelf.arrive[0].juno
+msgid "Look by the lantern. One pot for every garden you found."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:shelf.arrive[1].lumi
+msgid "I never told anyone."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:shelf.arrive[2].juno
+msgid "You wrote it on a board, Lumi."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:board.prompt
+msgid "read the chalkboard"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:board.title
+msgid "Not on the list"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:board.header
+msgid "C I N D E R   G A T E"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:board.empty.body
+msgid ""
+"The last count was 215. Then somebody cleaned up, and things came up that nobody planted.\n"
+"\n"
+"The rest of the board is still empty."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:board.row.line
+msgid "%s   %s, %s"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:board.seen.line
+msgid "Petals on the wind: %s"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:board.hand.line
+msgid "In another hand: %s"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:board.ten.line
+msgid "There is a shelf at Lantern Court now."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:board.all.line
+msgid "235. Come and sit down. Pipe Orchard."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:bench.prompt
+msgid "sit down"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:bench.note
+msgid ""
+"235\n"
+"not reported"
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:bench.sit[0].juno
+msgid "You're sitting down."
+msgstr ""
+
+#: data/planets/anvil/fun/gardens.json:bench.sit[1].lumi
+msgid "I had time to learn."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.gong.prompt
+msgid "ring the lunch gong"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.gong.meet[0].juno
+msgid "A pot on the table and a gong. Somebody means to eat."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.gong.meet[1].lumi
+msgid "They run on oil. It's still lunch."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.gong.back[0][0].juno
+msgid "One more bowl on the table than last time."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.gong.back[1][0].lumi
+msgid "They keep setting places. Good."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.gong.answers[0][0].lumi
+msgid "Lunch is served."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.gong.answers[1][0].juno
+msgid "They come every time you ring. They never check the clock."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.gong.answers[2][0].lumi
+msgid "The best sound at Cinder Gate."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.belt.meet[0].juno
+msgid "One bale, going round and round."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.belt.meet[1].lumi
+msgid "It must be nearly there by now."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.belt.back[0][0].juno
+msgid "That bale has a new label on it. It's been a long way round."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.belt.back[1][0].lumi
+msgid "Still travelling."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.belt.answers[0][0].lumi
+msgid "Back the way it came."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.belt.answers[1][0].juno
+msgid "Now it can see everything from the other side."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.belt.answers[2][0].lumi
+msgid "No bale has gone further on this planet."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.mugs.prompt
+msgid "take a mug of warm oil"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.mugs.meet[0].juno
+msgid "The canteen wall. Two on a break, and one mug too many."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.mugs.meet[1].lumi
+msgid "I think that one is for me."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.mugs.back[0][0].juno
+msgid "Another empty mug on the wall. Nobody does the washing up."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.mugs.back[1][0].lumi
+msgid "They kept a mug warm."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.mugs.answers[0][0].lumi
+msgid "Warm. It tastes of bolts."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.mugs.answers[1][0].juno
+msgid "How is it?"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.mugs.answers[1][1].lumi
+msgid "Like a hug for the bearings."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.mugs.answers[2][0].lumi
+msgid "Ten minutes. The scrap can wait."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.signal.prompt
+msgid "pull the signal lever"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.signal.meet[0].juno
+msgid "A whole signal for one little tub."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.signal.meet[1].lumi
+msgid "Rules are rules."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.signal.back[0][0].juno
+msgid "The heap by the track has grown. That tub has been busy."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.signal.back[1][0].lumi
+msgid "One tub, no delays."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.signal.answers[0][0].lumi
+msgid "It stops when it's told. It's a good tub."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.signal.answers[1][0].juno
+msgid "Somewhere a timetable just got a line longer."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.cairn.prompt
+msgid "lay a stone on top"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.cairn.meet[0].juno
+msgid "They're stacking slag stones. No reason given."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.cairn.meet[1].lumi
+msgid "It doesn't need one."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.cairn.back[0][0].juno
+msgid "The stack is higher than when we left."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.cairn.back[1][0].lumi
+msgid "Still standing."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.cairn.answers[0][0].lumi
+msgid "Slowly. Slowly. There."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.cairn.answers[1][0].juno
+msgid "Nobody breathe."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.cairn.answers[1][1].lumi
+msgid "I don't."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.cairn.answers[2][0].lumi
+msgid "It leans a bit. So do I."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.boats.prompt
+msgid "push the boats along"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.boats.meet[0].juno
+msgid "Tin boats. Somebody launched a fleet at Stillwater."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.boats.meet[1].lumi
+msgid "The water is good for something again."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.boats.back[0][0].juno
+msgid "There's a new boat in the basin."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.boats.back[1][0].lumi
+msgid "The fleet is growing."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.boats.answers[0][0].lumi
+msgid "Fair wind."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.boats.answers[1][0].juno
+msgid "The one with the patched sail is my favourite."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.barge.prompt
+msgid "ring for the barge"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.barge.meet[0].juno
+msgid "A barge, a tunnel and a bell. That's the whole harbour."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.barge.meet[1].lumi
+msgid "It's on time, too."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.barge.back[0][0].juno
+msgid "Different load on the barge today."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.barge.back[1][0].lumi
+msgid "It carries something new every time we come."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.barge.answers[0][0].lumi
+msgid "Off it goes."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.barge.answers[1][0].juno
+msgid "Where does it go in there?"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.barge.answers[1][1].lumi
+msgid "Out the other side. I hope."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.brazier.prompt
+msgid "put a lump on the fire"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.brazier.meet[0].juno
+msgid "Two of ours, warming their wheels."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.brazier.meet[1].lumi
+msgid "Next to the hottest furnace on Anvil."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.brazier.back[0][0].juno
+msgid "Somebody has cast another little thing for the plank."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.brazier.back[1][0].lumi
+msgid "The row on the plank is longer."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.brazier.answers[0][0].lumi
+msgid "That will last the evening."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.brazier.answers[1][0].juno
+msgid "They like this fire better than the big one."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.brazier.answers[1][1].lumi
+msgid "You can sit round this one."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.chimes.prompt
+msgid "strike the next pipe"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.chimes.meet[0].juno
+msgid "Listen. That's scrap, that is."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.chimes.meet[1].lumi
+msgid "It always could. Nobody hung it up."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.chimes.back[0][0].juno
+msgid "They've hung up another pipe. That's a new note."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.chimes.back[1][0].lumi
+msgid "The tune is getting longer."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.chimes.answers[0][0].lumi
+msgid "One note at a time."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.chimes.answers[1][0].juno
+msgid "The bent one is flat."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.chimes.answers[1][1].lumi
+msgid "I like the bent one."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.easel.prompt
+msgid "look at the picture"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.easel.meet[0].juno
+msgid "One of the crew has taken up painting."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.easel.meet[1].lumi
+msgid "The stack is standing very still for it."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.easel.back[0][0].juno
+msgid "The picture is further along. So is the stack."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.easel.back[1][0].lumi
+msgid "There's more of it now."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.easel.answers[0][0].lumi
+msgid "It's a good likeness. Tall."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.easel.answers[1][0].juno
+msgid "Will it get all of it on there?"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.easel.answers[1][1].lumi
+msgid "It may need a second picture."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.marbles.prompt
+msgid "send another ball down"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.marbles.meet[0].juno
+msgid "A whole switchback yard, small enough to put away."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.marbles.meet[1].lumi
+msgid "And no wagon stuck on it."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.marbles.back[0][0].juno
+msgid "The run is one bend longer than before."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.marbles.back[1][0].lumi
+msgid "More bends. Good."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.marbles.answers[0][0].lumi
+msgid "Mind the points."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.marbles.answers[1][0].juno
+msgid "I could watch that all day."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.marbles.answers[1][1].lumi
+msgid "We have."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.drips.prompt
+msgid "tap the pipe"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.drips.meet[0].juno
+msgid "A leak, and somebody put tins under it."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.drips.meet[1].lumi
+msgid "In the right order."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.drips.back[0][0].juno
+msgid "There's another tin under the pipe."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.drips.back[1][0].lumi
+msgid "The leak knows more notes now."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.drips.answers[0][0].lumi
+msgid "Nobody mend that pipe."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.drips.answers[1][0].juno
+msgid "And that one is waiting for rain."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.drips.answers[1][1].lumi
+msgid "It brought the umbrella first. Sensible."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.potter.prompt
+msgid "give the wheel a kick"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.potter.meet[0].juno
+msgid "The potters' wheel is turning again."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.potter.meet[1].lumi
+msgid "With wheels at the wheel."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.potter.back[0][0].juno
+msgid "One more pot on the shelf than last time."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.potter.back[1][0].lumi
+msgid "The shelf is filling up."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.potter.answers[0][0].lumi
+msgid "It was a jug. Now it's a bowl."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.potter.answers[1][0].juno
+msgid "Wonky."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.potter.answers[1][1].lumi
+msgid "Handmade."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.fishing.prompt
+msgid "pull in the line"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.fishing.meet[0].juno
+msgid "There are no fish in that."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.fishing.meet[1].lumi
+msgid "I don't think that's what it's for."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.fishing.back[0][0].juno
+msgid "Something new on the rack. It caught that while we were away."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.fishing.back[1][0].lumi
+msgid "A good week for boots and spoons."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.fishing.answers[0][0].lumi
+msgid "Not a fish."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.fishing.answers[1][0].juno
+msgid "A keeper?"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.fishing.answers[1][1].lumi
+msgid "It threw it back."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.fishing.answers[2][0].lumi
+msgid "Patience. And mud."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.phone.prompt
+msgid "speak into the tin"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.phone.meet[0].juno
+msgid "Two tins and a string. One listens, one talks."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.phone.meet[1].lumi
+msgid "Neither of them speaks."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.phone.back[0][0].juno
+msgid "Another bow on the string. I think that means news."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.phone.back[1][0].lumi
+msgid "They've been talking."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.phone.answers[0][0].lumi
+msgid "It heard me."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.phone.answers[1][0].juno
+msgid "What did you say?"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.phone.answers[1][1].lumi
+msgid "Hello. It was a good line."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.kites.prompt
+msgid "let out more line"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.kites.meet[0].juno
+msgid "Kites, Lumi. At a steelworks."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.kites.meet[1].lumi
+msgid "They had the ribbon."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.kites.back[0][0].juno
+msgid "The tails have more bows on than before."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.kites.back[1][0].lumi
+msgid "Longer tails. They fly better."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.kites.answers[0][0].lumi
+msgid "Higher."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.kites.answers[1][0].juno
+msgid "You could see the head office from up there."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.mirror.prompt
+msgid "wipe the glass"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.mirror.meet[0].juno
+msgid "It's polishing that slab so it can see itself."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.mirror.meet[1].lumi
+msgid "It looks well."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.mirror.back[0][0].juno
+msgid "More of the glass is clear now. Room for two in there."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.mirror.back[1][0].lumi
+msgid "It got further along the slab."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.mirror.answers[0][0].lumi
+msgid "There I am."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.mirror.answers[1][0].juno
+msgid "You have dust on your ear."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.mirror.answers[1][1].lumi
+msgid "I always have dust on my ear."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.train.prompt
+msgid "sound the whistle"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.train.meet[0].juno
+msgid "The end of the line has a smaller line on it."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.train.meet[1].lumi
+msgid "This one goes round."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.train.back[0][0].juno
+msgid "The little train has another wagon."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.train.back[1][0].lumi
+msgid "A longer train. Same timetable."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.train.answers[0][0].lumi
+msgid "All aboard. Nobody fits."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.train.answers[1][0].juno
+msgid "Can we stay for one more round?"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.train.answers[1][1].lumi
+msgid "One more round."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.press.prompt
+msgid "turn the press"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.press.meet[0].juno
+msgid "Apple juice. Not one of them can drink it."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.press.meet[1].lumi
+msgid "They like making it."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.press.back[0][0].juno
+msgid "More jars on the shelf than last time."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.press.back[1][0].lumi
+msgid "The orchard is keeping up."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.press.answers[0][0].lumi
+msgid "It smells of autumn. I looked that up."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.press.answers[1][0].juno
+msgid "Who's it for?"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.press.answers[1][1].lumi
+msgid "Whoever comes."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.chess.prompt
+msgid "look at the board"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.chess.meet[0].juno
+msgid "Chess. They nod to each other and then nothing happens for a week."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.chess.meet[1].lumi
+msgid "It's a fast game."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.chess.back[0][0].juno
+msgid "They've moved. One piece, since last time."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.chess.back[1][0].lumi
+msgid "The board has changed. Just a little."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.chess.answers[0][0].lumi
+msgid "A bold move. I think."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.chess.answers[1][1].lumi
+msgid "They both look pleased."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.cart.meet[0].juno
+msgid "Where is that tub going?"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.cart.meet[1].lumi
+msgid "Round."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.washing.meet[0].juno
+msgid "Washing on the line. Whose is it?"
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.washing.meet[1].lumi
+msgid "It was in the lockers. Now it's clean."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.stall.meet[0].juno
+msgid "Vegetables. Real ones."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.stall.meet[1].lumi
+msgid "The ground is good for it again."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.bunting.meet[0].lumi
+msgid "Flags. Somebody is pleased with the place."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.hut.meet[0].juno
+msgid "There's a light on in there."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.hut.meet[1].lumi
+msgid "And nobody turned it on for us."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.sleeper.meet[0].juno
+msgid "Shh. That one is asleep on its wheels."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.sleeper.meet[1].lumi
+msgid "It earned it."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.polish.meet[0].juno
+msgid "It's been polishing that one rail all day."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.polish.meet[1].lumi
+msgid "It's a very good rail."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.fence.meet[0].juno
+msgid "A few planks a day. No hurry."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.fence.meet[1].lumi
+msgid "Nice colour."
+msgstr ""
+
+#: data/planets/anvil/fun/life.json:scenes.bench.meet[0].lumi
+msgid "A bench. We could sit a minute."
+msgstr ""
+
+#: data/planets/anvil/fun/machines_a.json:sites.1.prompt
+msgid "pull the crane's lever"
+msgstr "tirer le levier de la grue"
+
+#: data/planets/anvil/fun/machines_a.json:sites.1.first[0].juno
+msgid "You pulled one lever and it moved ten tons."
+msgstr "Tu as tiré un levier et il a déplacé dix tonnes."
+
+#: data/planets/anvil/fun/machines_a.json:sites.1.first[1].lumi
+msgid "I should pull it again. To be sure."
+msgstr "Je devrais recommencer. Pour être sûr."
+
+#: data/planets/anvil/fun/machines_a.json:sites.2.first[0].juno
+msgid "That's the dinner bell. Nobody's coming, but it still works."
+msgstr "C'est la cloche du repas. Personne ne vient, mais elle marche encore."
+
+#: data/planets/anvil/fun/machines_a.json:sites.2.first[1].lumi
+msgid "I came."
+msgstr "Moi, je suis venu."
+
+#: data/planets/anvil/fun/machines_a.json:sites.3.prompt
+msgid "throw the signal lever"
+msgstr "basculer le levier des signaux"
+
+#: data/planets/anvil/fun/machines_a.json:sites.3.first[0].juno
+msgid "All five clear. Any train on Anvil could come through now."
+msgstr "Les cinq sont ouverts. N'importe quel train d'Anvil pourrait passer."
+
+#: data/planets/anvil/fun/machines_a.json:sites.3.first[1].lumi
+msgid "I looked both ways. Just in case."
+msgstr "J'ai regardé des deux côtés. Au cas où."
+
+#: data/planets/anvil/fun/machines_a.json:sites.4.prompt
+msgid "turn the winch wheel"
+msgstr "tourner la roue du treuil"
+
+#: data/planets/anvil/fun/machines_a.json:sites.4.first[0].juno
+msgid "It lifts, it lowers. I could watch that all day."
+msgstr "Ça monte, ça descend. Je pourrais regarder ça toute la journée."
+
+#: data/planets/anvil/fun/machines_a.json:sites.4.first[1].lumi
+msgid "I think someone else did."
+msgstr "Je crois que quelqu'un l'a déjà fait."
+
+#: data/planets/anvil/fun/machines_a.json:sites.5.first[0].juno
+msgid "Clean water, right out of the pipe. You can hear it's happy."
+msgstr "De l'eau propre, au sortir du tuyau. On entend qu'il est content."
+
+#: data/planets/anvil/fun/machines_a.json:sites.5.first[1].lumi
+msgid "Pipes can be happy. Good to know."
+msgstr "Les tuyaux peuvent être contents. C'est bon à savoir."
+
+#: data/planets/anvil/fun/machines_a.json:sites.6.prompt
+msgid "pull the loader's lever"
+msgstr "tirer le levier du chargeur"
+
+#: data/planets/anvil/fun/machines_a.json:sites.6.first[0].juno
+msgid "One tub, loaded. The canal's going to need a barge."
+msgstr "Une cuve, chargée. Il va falloir une péniche au canal."
+
+#: data/planets/anvil/fun/machines_a.json:sites.6.first[1].lumi
+msgid "Or a lot of tubs."
+msgstr "Ou beaucoup de cuves."
+
+#: data/planets/anvil/fun/machines_a.json:sites.10.prompt
+msgid "let the ball go"
+msgstr "lâcher la boule"
+
+#: data/planets/anvil/fun/machines_a.json:sites.10.first[0].juno
+msgid "They tested the points with an iron ball. That's what they told the foreman."
+msgstr "Ils testaient les aiguillages avec une boule de fer. C'est ce qu'ils disaient au contremaître."
+
+#: data/planets/anvil/fun/machines_a.json:sites.10.first[1].lumi
+msgid "I would have told the foreman that too."
+msgstr "Moi aussi, j'aurais dit ça au contremaître."
+
+#: data/planets/anvil/fun/machines_a.json:sites.11.prompt
+msgid "pull the rain chain"
+msgstr "tirer la chaîne de pluie"
+
+#: data/planets/anvil/fun/machines_a.json:sites.11.first[0].lumi
+msgid "Five cups of rain, and it makes a tune."
+msgstr "Cinq coupes de pluie, et ça fait un air."
+
+#: data/planets/anvil/fun/machines_a.json:sites.11.first[1].juno
+msgid "It's never quite the same tune. I counted."
+msgstr "Ce n'est jamais tout à fait le même air. J'ai compté."
+
+#: data/planets/anvil/fun/machines_a.json:sites.12.prompt
+msgid "pull the damper chain"
+msgstr "tirer la chaîne du registre"
+
+#: data/planets/anvil/fun/machines_a.json:sites.12.first[0].juno
+msgid "Three kilns, and each one has its own cough."
+msgstr "Trois fours, et chacun tousse à sa façon."
+
+#: data/planets/anvil/fun/machines_a.json:sites.12.first[1].lumi
+msgid "The small one is my favourite."
+msgstr "Le petit est mon préféré."
+
+#: data/planets/anvil/fun/machines_a.json:sites.13.prompt
+msgid "pull the starting chain"
+msgstr "tirer la chaîne de démarrage"
+
+#: data/planets/anvil/fun/machines_a.json:sites.13.first[0].juno
+msgid "It's digging. Slowly, but it's digging."
+msgstr "Elle creuse. Lentement, mais elle creuse."
+
+#: data/planets/anvil/fun/machines_a.json:sites.13.first[1].lumi
+msgid "I also start slowly."
+msgstr "Moi aussi, je démarre lentement."
+
+#: data/planets/anvil/fun/machines_b.json:sites.17.prompt
+msgid "turn the turntable"
+msgstr "faire tourner le pont tournant"
+
+#: data/planets/anvil/fun/machines_b.json:sites.17.bell.prompt
+msgid "ring for a turn"
+msgstr "sonner pour faire un tour"
+
+#: data/planets/anvil/fun/machines_b.json:sites.17.first[0].juno
+msgid "Stand on the deck and ring its bell. I'd call that a train ride."
+msgstr "Monte sur le plateau et sonne sa cloche. Moi, j'appelle ça un voyage en train."
+
+#: data/planets/anvil/fun/machines_b.json:sites.17.first[1].lumi
+msgid "Round once. Same station."
+msgstr "Un tour complet. Même gare."
+
+#: data/planets/anvil/fun/machines_b.json:sites.16.prompt
+msgid "tap the glass"
+msgstr "tapoter le verre"
+
+#: data/planets/anvil/fun/machines_b.json:sites.16.first[0].lumi
+msgid "Every piece has its own note."
+msgstr "Chaque morceau a sa note à lui."
+
+#: data/planets/anvil/fun/machines_b.json:sites.16.first[1].juno
+msgid "Play it five. I think the big wall is listening."
+msgstr "Joue-lui-en cinq. Je crois que la grande paroi écoute."
+
+#: data/planets/anvil/fun/machines_b.json:sites.18.prompt
+msgid "open the old valve"
+msgstr "ouvrir la vieille vanne"
+
+#: data/planets/anvil/fun/machines_b.json:sites.18.first[0].juno
+msgid "All those branches and not one apple. It does its best."
+msgstr "Toutes ces branches et pas une pomme. Il fait de son mieux."
+
+#: data/planets/anvil/fun/machines_b.json:sites.18.first[1].lumi
+msgid "It makes weather. Small weather."
+msgstr "Il fait la pluie et le beau temps. En petit."
+
+#: data/planets/anvil/fun/machines_b.json:sites.14.prompt
+msgid "pull the flue chain"
+msgstr "tirer la chaîne de la cheminée"
+
+#: data/planets/anvil/fun/machines_b.json:sites.14.first[0].lumi
+msgid "One asks. The other one answers."
+msgstr "L'une demande. L'autre répond."
+
+#: data/planets/anvil/fun/machines_b.json:sites.14.first[1].juno
+msgid "They've stood side by side for years. They must have a lot to say."
+msgstr "Elles sont côte à côte depuis des années. Elles doivent avoir beaucoup à se dire."
+
+#: data/planets/anvil/fun/machines_b.json:sites.15.prompt
+msgid "wind the last strip"
+msgstr "enrouler le dernier ruban"
+
+#: data/planets/anvil/fun/machines_b.json:sites.15.first[0].juno
+msgid "The last strip this mill ever rolled. Nobody came to fetch it."
+msgstr "Le dernier ruban sorti de ce laminoir. Personne n'est venu le chercher."
+
+#: data/planets/anvil/fun/machines_b.json:sites.15.first[1].lumi
+msgid "Too shiny to bale."
+msgstr "Trop brillant pour finir en balle."
+
+#: data/planets/anvil/fun/machines_b.json:sites.9.prompt
+msgid "try the tower post"
+msgstr "essayer le courrier de la tour"
+
+#: data/planets/anvil/fun/machines_b.json:sites.9.first[0].lumi
+msgid "Up it goes. A long way up."
+msgstr "Et ça monte. Très haut."
+
+#: data/planets/anvil/fun/machines_b.json:sites.9.first[1].juno
+msgid "And back again. That's a polite tower."
+msgstr "Et ça redescend. C'est une tour polie."
+
+#: data/planets/anvil/fun/machines_b.json:sites.19.prompt
+msgid "light a paper lantern"
+msgstr "allumer une lanterne en papier"
+
+#: data/planets/anvil/fun/machines_b.json:sites.19.first[0].juno
+msgid "Hold it till it tugs, then let go."
+msgstr "Tiens-la jusqu'à ce qu'elle tire, puis lâche."
+
+#: data/planets/anvil/fun/machines_b.json:sites.19.first[1].lumi
+msgid "It tugged."
+msgstr "Elle a tiré."
+
+#: data/planets/anvil/fun/machines_b.json:sites.7.prompt
+msgid "work the small bellows"
+msgstr "actionner le petit soufflet"
+
+#: data/planets/anvil/fun/machines_b.json:sites.7.first[0].lumi
+msgid "A small fire. Just the right size."
+msgstr "Un petit feu. Juste la bonne taille."
+
+#: data/planets/anvil/fun/machines_b.json:sites.7.first[1].juno
+msgid "The big one has worked long enough. Let it rest."
+msgstr "Le grand a assez travaillé. Qu'il se repose."
+
+#: data/planets/anvil/fun/machines_b.json:sites.8.prompt
+msgid "water the old frame"
+msgstr "arroser la vieille charpente"
+
+#: data/planets/anvil/fun/machines_b.json:sites.8.first[0].juno
+msgid "I think that flower just looked at you."
+msgstr "Je crois que cette fleur vient de te regarder."
+
+#: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
+msgid "I'll stand up straight, then."
+msgstr "Alors je vais me tenir droit."
+
+#: data/planets/anvil/fun/spotless.json:say
+msgid "%s is finished. The works blow their whistle one last time."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:prompt
+msgid "read the plaque"
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:header
+msgid "C A S T   I N   I R O N"
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:after[0].lumi
+msgid "It's so quiet."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:after[1].juno
+msgid "That's what finished sounds like."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:plaques.0.line
+msgid "Every ship that left had a piece of this yard in it. Most of them never wrote."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:plaques.1.line
+msgid "Four hundred coils a week, all of them round."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:plaques.2.line
+msgid "Sixty families, one canteen, and a rule about boots on the stairs."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:plaques.3.line
+msgid "All lines met here. So did everyone who had missed a connection."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:plaques.4.line
+msgid "Where the works kept what it didn't want to look at."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:plaques.5.line
+msgid "It took in heat and gave back clouds. The clouds were never billed."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:plaques.6.line
+msgid "Nine barges a day, and a tenth on days nobody checked."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:plaques.13.line
+msgid "The wheel dug, the canal bent, and both blamed the other."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:plaques.11.line
+msgid "It caught rain for the whole works. On dry days it practised."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:plaques.12.line
+msgid "Every brick on Anvil started here, soft."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:plaques.10.line
+msgid "The long way up. The wagons never complained about the way down."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:plaques.17.line
+msgid "The last stop. Drivers were asked to turn round and mean it."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:plaques.16.line
+msgid "Nobody meant to make the glass. It is the best thing they made."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:plaques.18.line
+msgid "Nine hundred joints. Someone knew every drip by name."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:plaques.14.line
+msgid "Two chimneys that shared one bridge and one opinion about the wind."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:plaques.15.line
+msgid "Steel so thin you could read through it, if it had said anything."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:plaques.9.line
+msgid "The tallest stack on Anvil. You could see it from home, and feel late."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:plaques.19.line
+msgid "The street behind the shifts. People slept here in three turns."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:plaques.7.line
+msgid "The furnace that never went out. Nobody could remember who lit it."
+msgstr ""
+
+#: data/planets/anvil/fun/spotless.json:plaques.8.line
+msgid "The first one built, and the first one tired."
+msgstr ""
 
 #~ msgid "All the bases are awake, Lumi. Now the snow between them. The crew left something under it, I think."
 #~ msgstr "Toutes les bases sont réveillées, Lumi. Maintenant, la neige entre elles. L'équipage a laissé quelque chose dessous, je crois."
