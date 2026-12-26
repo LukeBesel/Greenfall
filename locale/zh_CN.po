@@ -43781,6 +43781,86 @@ msgstr "最后一斗上来是空的。粉笔还在手里，我就给大家画了
 msgid "Under the trash at North Shaft."
 msgstr "在北部竖井的垃圾下面。"
 
+#: data/planets/rime/treasures.json:treasures[halt_lamp_glass].owner
+msgid "The night driver"
+msgstr "夜班司机"
+
+#: data/planets/rime/treasures.json:treasures[halt_lamp_glass].name
+msgid "Fifth Light"
+msgstr "第五盏灯"
+
+#: data/planets/rime/treasures.json:treasures[halt_lamp_glass].note
+msgid "Four lamps for the road. We kept this bit of glass in the waiting room to finish our game."
+msgstr "路上有四盏灯。我们把这块玻璃留在候车室，好下完那盘棋。"
+
+#: data/planets/rime/treasures.json:treasures[halt_lamp_glass].juno
+msgid "Your move, Lumi. I've got the bolts."
+msgstr "该你走了，Lumi。我用螺栓。"
+
+#: data/planets/rime/treasures.json:treasures[halt_lamp_glass].hint
+msgid "After Rime's story, look for a glint at Ice Road Halt."
+msgstr "Rime的故事结束后，到冰路驿站找找闪光的东西。"
+
+#: data/planets/rime/treasures.json:treasures[winch_spanner].owner
+msgid "The winch hand"
+msgstr "绞车工"
+
+#: data/planets/rime/treasures.json:treasures[winch_spanner].name
+msgid "Winch Spanner"
+msgstr "绞车扳手"
+
+#: data/planets/rime/treasures.json:treasures[winch_spanner].note
+msgid "Uncoupled the last two sledges. Read the order. Coupled them up again."
+msgstr "把最后两辆雪橇拆开了。读了工单。又把它们连上了。"
+
+#: data/planets/rime/treasures.json:treasures[winch_spanner].juno
+msgid "Three colours of paint. That's a busy spanner."
+msgstr "三种颜色的漆。这把扳手可真忙。"
+
+#: data/planets/rime/treasures.json:treasures[winch_spanner].hint
+msgid "After Rime's story, look for a glint at Derrick Nine."
+msgstr "Rime的故事结束后，到九号钻塔找找闪光的东西。"
+
+#: data/planets/rime/treasures.json:treasures[meltwater_sample].owner
+msgid "The ice sorter"
+msgstr "分冰工"
+
+#: data/planets/rime/treasures.json:treasures[meltwater_sample].name
+msgid "Meltwater Sample"
+msgstr "融水样本"
+
+#: data/planets/rime/treasures.json:treasures[meltwater_sample].note
+msgid "I sent one round piece of ice, one square and one wedge. They got a jar of water."
+msgstr "我寄了三块冰，一块圆的，一块方的，一块楔形的。他们收到了一罐水。"
+
+#: data/planets/rime/treasures.json:treasures[meltwater_sample].juno
+msgid "Which hopper takes a jar?"
+msgstr "罐子该放进哪个料斗？"
+
+#: data/planets/rime/treasures.json:treasures[meltwater_sample].hint
+msgid "After Rime's story, look for a glint at Melt Works."
+msgstr "Rime的故事结束后，到融冰厂找找闪光的东西。"
+
+#: data/planets/rime/treasures.json:treasures[ferry_compass].owner
+msgid "The ferry pilot"
+msgstr "渡船驾驶员"
+
+#: data/planets/rime/treasures.json:treasures[ferry_compass].name
+msgid "Ferry Compass"
+msgstr "渡船罗盘"
+
+#: data/planets/rime/treasures.json:treasures[ferry_compass].note
+msgid "I wrapped the compass in a sock to keep it warm. It still points at the engine."
+msgstr "怕罗盘冻着，我拿袜子把它包了起来。指针还是朝着发动机。"
+
+#: data/planets/rime/treasures.json:treasures[ferry_compass].juno
+msgid "I'd steer by the lantern."
+msgstr "换我就看着提灯开。"
+
+#: data/planets/rime/treasures.json:treasures[ferry_compass].hint
+msgid "After Rime's story, look for a glint at Ferry Cut."
+msgstr "Rime的故事结束后，到渡船水道找找闪光的东西。"
+
 #: data/planets/rime/visions.json:visions[rime_heart].desc
 msgid "Deep under the ice there was a sea that had never seen the sky. It was warm, and it was not empty."
 msgstr "冰层深处有一片从未见过天空的海。它是温暖的，也不是空的。"

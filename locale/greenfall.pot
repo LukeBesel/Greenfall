@@ -42984,6 +42984,86 @@ msgstr ""
 msgid "Under the trash at North Shaft."
 msgstr ""
 
+#: data/planets/rime/treasures.json:treasures[halt_lamp_glass].owner
+msgid "The night driver"
+msgstr ""
+
+#: data/planets/rime/treasures.json:treasures[halt_lamp_glass].name
+msgid "Fifth Light"
+msgstr ""
+
+#: data/planets/rime/treasures.json:treasures[halt_lamp_glass].note
+msgid "Four lamps for the road. We kept this bit of glass in the waiting room to finish our game."
+msgstr ""
+
+#: data/planets/rime/treasures.json:treasures[halt_lamp_glass].juno
+msgid "Your move, Lumi. I've got the bolts."
+msgstr ""
+
+#: data/planets/rime/treasures.json:treasures[halt_lamp_glass].hint
+msgid "After Rime's story, look for a glint at Ice Road Halt."
+msgstr ""
+
+#: data/planets/rime/treasures.json:treasures[winch_spanner].owner
+msgid "The winch hand"
+msgstr ""
+
+#: data/planets/rime/treasures.json:treasures[winch_spanner].name
+msgid "Winch Spanner"
+msgstr ""
+
+#: data/planets/rime/treasures.json:treasures[winch_spanner].note
+msgid "Uncoupled the last two sledges. Read the order. Coupled them up again."
+msgstr ""
+
+#: data/planets/rime/treasures.json:treasures[winch_spanner].juno
+msgid "Three colours of paint. That's a busy spanner."
+msgstr ""
+
+#: data/planets/rime/treasures.json:treasures[winch_spanner].hint
+msgid "After Rime's story, look for a glint at Derrick Nine."
+msgstr ""
+
+#: data/planets/rime/treasures.json:treasures[meltwater_sample].owner
+msgid "The ice sorter"
+msgstr ""
+
+#: data/planets/rime/treasures.json:treasures[meltwater_sample].name
+msgid "Meltwater Sample"
+msgstr ""
+
+#: data/planets/rime/treasures.json:treasures[meltwater_sample].note
+msgid "I sent one round piece of ice, one square and one wedge. They got a jar of water."
+msgstr ""
+
+#: data/planets/rime/treasures.json:treasures[meltwater_sample].juno
+msgid "Which hopper takes a jar?"
+msgstr ""
+
+#: data/planets/rime/treasures.json:treasures[meltwater_sample].hint
+msgid "After Rime's story, look for a glint at Melt Works."
+msgstr ""
+
+#: data/planets/rime/treasures.json:treasures[ferry_compass].owner
+msgid "The ferry pilot"
+msgstr ""
+
+#: data/planets/rime/treasures.json:treasures[ferry_compass].name
+msgid "Ferry Compass"
+msgstr ""
+
+#: data/planets/rime/treasures.json:treasures[ferry_compass].note
+msgid "I wrapped the compass in a sock to keep it warm. It still points at the engine."
+msgstr ""
+
+#: data/planets/rime/treasures.json:treasures[ferry_compass].juno
+msgid "I'd steer by the lantern."
+msgstr ""
+
+#: data/planets/rime/treasures.json:treasures[ferry_compass].hint
+msgid "After Rime's story, look for a glint at Ferry Cut."
+msgstr ""
+
 #: data/planets/rime/visions.json:visions[rime_heart].desc
 msgid "Deep under the ice there was a sea that had never seen the sky. It was warm, and it was not empty."
 msgstr ""

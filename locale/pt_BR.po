@@ -43815,6 +43815,86 @@ msgstr "O último vagonete subiu vazio. Eu ainda tinha o giz, então desenhei um
 msgid "Under the trash at North Shaft."
 msgstr "Debaixo do lixo no Poço Norte."
 
+#: data/planets/rime/treasures.json:treasures[halt_lamp_glass].owner
+msgid "The night driver"
+msgstr "O motorista da noite"
+
+#: data/planets/rime/treasures.json:treasures[halt_lamp_glass].name
+msgid "Fifth Light"
+msgstr "A quinta luz"
+
+#: data/planets/rime/treasures.json:treasures[halt_lamp_glass].note
+msgid "Four lamps for the road. We kept this bit of glass in the waiting room to finish our game."
+msgstr "Quatro luzes na estrada. Com este caco de vidro, deu pra terminar a partida na sala de espera."
+
+#: data/planets/rime/treasures.json:treasures[halt_lamp_glass].juno
+msgid "Your move, Lumi. I've got the bolts."
+msgstr "Sua vez, Lumi. Eu jogo com os parafusos."
+
+#: data/planets/rime/treasures.json:treasures[halt_lamp_glass].hint
+msgid "After Rime's story, look for a glint at Ice Road Halt."
+msgstr "Quando a história de Rime terminar, procure um brilho na Parada da Estrada de Gelo."
+
+#: data/planets/rime/treasures.json:treasures[winch_spanner].owner
+msgid "The winch hand"
+msgstr "O operador do guincho"
+
+#: data/planets/rime/treasures.json:treasures[winch_spanner].name
+msgid "Winch Spanner"
+msgstr "Chave do guincho"
+
+#: data/planets/rime/treasures.json:treasures[winch_spanner].note
+msgid "Uncoupled the last two sledges. Read the order. Coupled them up again."
+msgstr "Desengatei os dois últimos trenós. Li a ordem. Engatei os dois de novo."
+
+#: data/planets/rime/treasures.json:treasures[winch_spanner].juno
+msgid "Three colours of paint. That's a busy spanner."
+msgstr "Três cores de tinta. Essa chave trabalhou bastante."
+
+#: data/planets/rime/treasures.json:treasures[winch_spanner].hint
+msgid "After Rime's story, look for a glint at Derrick Nine."
+msgstr "Quando a história de Rime terminar, procure um brilho na Torre Nove."
+
+#: data/planets/rime/treasures.json:treasures[meltwater_sample].owner
+msgid "The ice sorter"
+msgstr "O separador de gelo"
+
+#: data/planets/rime/treasures.json:treasures[meltwater_sample].name
+msgid "Meltwater Sample"
+msgstr "Amostra de degelo"
+
+#: data/planets/rime/treasures.json:treasures[meltwater_sample].note
+msgid "I sent one round piece of ice, one square and one wedge. They got a jar of water."
+msgstr "Mandei um gelo redondo, um quadrado e um em forma de cunha. Receberam um pote de água."
+
+#: data/planets/rime/treasures.json:treasures[meltwater_sample].juno
+msgid "Which hopper takes a jar?"
+msgstr "Em qual funil vai o pote?"
+
+#: data/planets/rime/treasures.json:treasures[meltwater_sample].hint
+msgid "After Rime's story, look for a glint at Melt Works."
+msgstr "Quando a história de Rime terminar, procure um brilho na Usina de Degelo."
+
+#: data/planets/rime/treasures.json:treasures[ferry_compass].owner
+msgid "The ferry pilot"
+msgstr "O piloto da balsa"
+
+#: data/planets/rime/treasures.json:treasures[ferry_compass].name
+msgid "Ferry Compass"
+msgstr "Bússola da balsa"
+
+#: data/planets/rime/treasures.json:treasures[ferry_compass].note
+msgid "I wrapped the compass in a sock to keep it warm. It still points at the engine."
+msgstr "Enrolei a bússola numa meia pra ela não passar frio. Ainda aponta pro motor."
+
+#: data/planets/rime/treasures.json:treasures[ferry_compass].juno
+msgid "I'd steer by the lantern."
+msgstr "Eu me guiaria pela lanterna."
+
+#: data/planets/rime/treasures.json:treasures[ferry_compass].hint
+msgid "After Rime's story, look for a glint at Ferry Cut."
+msgstr "Quando a história de Rime terminar, procure um brilho no Canal da Balsa."
+
 #: data/planets/rime/visions.json:visions[rime_heart].desc
 msgid "Deep under the ice there was a sea that had never seen the sky. It was warm, and it was not empty."
 msgstr "Bem fundo sob o gelo havia um mar que nunca tinha visto o céu. Era quente, e não estava vazio."

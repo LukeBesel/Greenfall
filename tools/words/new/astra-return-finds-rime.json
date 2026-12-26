@@ -1,0 +1,162 @@
+{
+  "The night driver": {
+    "de": "Der Nachtfahrer",
+    "es": "El conductor nocturno",
+    "fr": "Le chauffeur de nuit",
+    "ja": "夜勤の運転手",
+    "pt_BR": "O motorista da noite",
+    "zh_CN": "夜班司机"
+  },
+  "Fifth Light": {
+    "de": "Das fünfte Licht",
+    "es": "La quinta luz",
+    "fr": "La cinquième lumière",
+    "ja": "五つ目の明かり",
+    "pt_BR": "A quinta luz",
+    "zh_CN": "第五盏灯"
+  },
+  "Four lamps for the road. We kept this bit of glass in the waiting room to finish our game.": {
+    "de": "Vier Lampen für die Straße. Mit dem Rest vom Glas konnten wir im Warteraum zu Ende spielen.",
+    "es": "Cuatro luces para el camino. Con este trozo de vidrio pudimos terminar la partida en la sala de espera.",
+    "fr": "Quatre lampes pour la route. Ce bout de verre nous a permis de finir la partie dans la salle d’attente.",
+    "ja": "道にランプが四つ。待合室にこのガラスを残して、勝負がつくまで遊んだ。",
+    "pt_BR": "Quatro luzes na estrada. Com este caco de vidro, deu pra terminar a partida na sala de espera.",
+    "zh_CN": "路上有四盏灯。我们把这块玻璃留在候车室，好下完那盘棋。"
+  },
+  "Your move, Lumi. I've got the bolts.": {
+    "de": "Du bist dran, Lumi. Ich spiele mit den Schrauben.",
+    "es": "Te toca, Lumi. Yo juego con los tornillos.",
+    "fr": "À toi, Lumi. Je joue avec les boulons.",
+    "ja": "Lumiの番だよ。ぼくはボルトの方ね。",
+    "pt_BR": "Sua vez, Lumi. Eu jogo com os parafusos.",
+    "zh_CN": "该你走了，Lumi。我用螺栓。"
+  },
+  "After Rime's story, look for a glint at Ice Road Halt.": {
+    "de": "Wenn die Geschichte auf Rime zu Ende ist, achte am Eisstraßenhalt auf ein Funkeln.",
+    "es": "Cuando termine la historia de Rime, busca un destello en la Parada del Camino de Hielo.",
+    "fr": "Une fois l'histoire de Rime terminée, cherche un éclat à la Halte de la route gelée.",
+    "ja": "Rimeの物語が終わったら、氷の道の停留所で光るものを探そう。",
+    "pt_BR": "Quando a história de Rime terminar, procure um brilho na Parada da Estrada de Gelo.",
+    "zh_CN": "Rime的故事结束后，到冰路驿站找找闪光的东西。"
+  },
+  "The winch hand": {
+    "de": "Der Windenführer",
+    "es": "El operario del cabrestante",
+    "fr": "Le treuilliste",
+    "ja": "ウインチ係",
+    "pt_BR": "O operador do guincho",
+    "zh_CN": "绞车工"
+  },
+  "Winch Spanner": {
+    "de": "Schlüssel für die Winde",
+    "es": "Llave del cabrestante",
+    "fr": "Clé du treuil",
+    "ja": "ウインチのスパナ",
+    "pt_BR": "Chave do guincho",
+    "zh_CN": "绞车扳手"
+  },
+  "Uncoupled the last two sledges. Read the order. Coupled them up again.": {
+    "de": "Die letzten beiden Schlitten abgekoppelt. Den Auftrag gelesen. Wieder angekoppelt.",
+    "es": "Desenganché los dos últimos trineos. Leí la orden. Los volví a enganchar.",
+    "fr": "J’ai dételé les deux derniers traîneaux. J’ai lu la consigne. Je les ai rattelés.",
+    "ja": "最後のそり二台を切り離した。指示書を読んだ。もう一度つないだ。",
+    "pt_BR": "Desengatei os dois últimos trenós. Li a ordem. Engatei os dois de novo.",
+    "zh_CN": "把最后两辆雪橇拆开了。读了工单。又把它们连上了。"
+  },
+  "Three colours of paint. That's a busy spanner.": {
+    "de": "Drei Lackfarben. Der Schlüssel hatte gut zu tun.",
+    "es": "Tres colores de pintura. Esa llave tuvo mucho trabajo.",
+    "fr": "Trois couleurs de peinture. Elle a servi, cette clé.",
+    "ja": "三色のペンキ。ずいぶん働いたスパナだね。",
+    "pt_BR": "Três cores de tinta. Essa chave trabalhou bastante.",
+    "zh_CN": "三种颜色的漆。这把扳手可真忙。"
+  },
+  "After Rime's story, look for a glint at Derrick Nine.": {
+    "de": "Wenn die Geschichte auf Rime zu Ende ist, achte bei Bohrturm Neun auf ein Funkeln.",
+    "es": "Cuando termine la historia de Rime, busca un destello en la Torre Nueve.",
+    "fr": "Une fois l'histoire de Rime terminée, cherche un éclat au Derrick Neuf.",
+    "ja": "Rimeの物語が終わったら、第九掘削塔で光るものを探そう。",
+    "pt_BR": "Quando a história de Rime terminar, procure um brilho na Torre Nove.",
+    "zh_CN": "Rime的故事结束后，到九号钻塔找找闪光的东西。"
+  },
+  "The ice sorter": {
+    "de": "Der Eissortierer",
+    "es": "El clasificador de hielo",
+    "fr": "Le trieur de glace",
+    "ja": "氷の仕分け係",
+    "pt_BR": "O separador de gelo",
+    "zh_CN": "分冰工"
+  },
+  "Meltwater Sample": {
+    "de": "Schmelzwasserprobe",
+    "es": "Muestra de deshielo",
+    "fr": "Échantillon d’eau de fonte",
+    "ja": "融氷水のサンプル",
+    "pt_BR": "Amostra de degelo",
+    "zh_CN": "融水样本"
+  },
+  "I sent one round piece of ice, one square and one wedge. They got a jar of water.": {
+    "de": "Ich schickte ein rundes Stück Eis, ein quadratisches und einen Keil. An kam ein Glas Wasser.",
+    "es": "Envié un trozo de hielo redondo, otro cuadrado y una cuña. Les llegó un tarro de agua.",
+    "fr": "J’ai envoyé un glaçon rond, un carré et un en forme de coin. Ils ont reçu un bocal d’eau.",
+    "ja": "丸い氷と四角い氷とくさび形の氷を一つずつ送った。届いたのは水が入ったびん一つ。",
+    "pt_BR": "Mandei um gelo redondo, um quadrado e um em forma de cunha. Receberam um pote de água.",
+    "zh_CN": "我寄了三块冰，一块圆的，一块方的，一块楔形的。他们收到了一罐水。"
+  },
+  "Which hopper takes a jar?": {
+    "de": "In welchen Trichter kommt das Glas?",
+    "es": "¿En qué tolva va el tarro?",
+    "fr": "On met le bocal dans quelle trémie ?",
+    "ja": "びんはどのホッパーに入れるの？",
+    "pt_BR": "Em qual funil vai o pote?",
+    "zh_CN": "罐子该放进哪个料斗？"
+  },
+  "After Rime's story, look for a glint at Melt Works.": {
+    "de": "Wenn die Geschichte auf Rime zu Ende ist, achte im Schmelzwerk auf ein Funkeln.",
+    "es": "Cuando termine la historia de Rime, busca un destello en la Planta de Deshielo.",
+    "fr": "Une fois l'histoire de Rime terminée, cherche un éclat à l’Usine de Fonte.",
+    "ja": "Rimeの物語が終わったら、融氷工場で光るものを探そう。",
+    "pt_BR": "Quando a história de Rime terminar, procure um brilho na Usina de Degelo.",
+    "zh_CN": "Rime的故事结束后，到融冰厂找找闪光的东西。"
+  },
+  "The ferry pilot": {
+    "de": "Der Fährmann",
+    "es": "El piloto del transbordador",
+    "fr": "Le pilote du bac",
+    "ja": "渡し船の船長",
+    "pt_BR": "O piloto da balsa",
+    "zh_CN": "渡船驾驶员"
+  },
+  "Ferry Compass": {
+    "de": "Fährkompass",
+    "es": "Brújula del transbordador",
+    "fr": "Boussole du bac",
+    "ja": "渡し船の方位磁針",
+    "pt_BR": "Bússola da balsa",
+    "zh_CN": "渡船罗盘"
+  },
+  "I wrapped the compass in a sock to keep it warm. It still points at the engine.": {
+    "de": "Damit der Kompass warm bleibt, steckt er in einer Socke. Er zeigt immer noch zum Motor.",
+    "es": "Envolví la brújula en un calcetín para que no pasara frío. Sigue apuntando al motor.",
+    "fr": "J’ai glissé la boussole dans une chaussette pour la garder au chaud. Elle indique toujours le moteur.",
+    "ja": "方位磁針が冷えないように靴下で包んだ。やっぱり針はエンジンを指している。",
+    "pt_BR": "Enrolei a bússola numa meia pra ela não passar frio. Ainda aponta pro motor.",
+    "zh_CN": "怕罗盘冻着，我拿袜子把它包了起来。指针还是朝着发动机。"
+  },
+  "I'd steer by the lantern.": {
+    "de": "Ich würde nach der Laterne steuern.",
+    "es": "Yo me guiaría por el farol.",
+    "fr": "Je me fierais à la lanterne.",
+    "ja": "ぼくならランタンを目印にするよ。",
+    "pt_BR": "Eu me guiaria pela lanterna.",
+    "zh_CN": "换我就看着提灯开。"
+  },
+  "After Rime's story, look for a glint at Ferry Cut.": {
+    "de": "Wenn die Geschichte auf Rime zu Ende ist, achte am Fährkanal auf ein Funkeln.",
+    "es": "Cuando termine la historia de Rime, busca un destello en el Canal del Transbordador.",
+    "fr": "Une fois l'histoire de Rime terminée, cherche un éclat à la Passe du Bac.",
+    "ja": "Rimeの物語が終わったら、渡し船の水路で光るものを探そう。",
+    "pt_BR": "Quando a história de Rime terminar, procure um brilho no Canal da Balsa.",
+    "zh_CN": "Rime的故事结束后，到渡船水道找找闪光的东西。"
+  }
+}

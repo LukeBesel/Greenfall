@@ -43812,6 +43812,86 @@ msgstr "[Ţĥé ļàšţ ţûb çàmé ûþ émþţý. Î šţîļļ ĥàð ţĥ
 msgid "Under the trash at North Shaft."
 msgstr "[Ûñðéŕ ţĥé ţŕàšĥ àţ Ñôŕţĥ Šĥàƒţ. ~~~~~~~~]"
 
+#: data/planets/rime/treasures.json:treasures[halt_lamp_glass].owner
+msgid "The night driver"
+msgstr "[Ţĥé ñîĝĥţ ðŕîvéŕ ~~~]"
+
+#: data/planets/rime/treasures.json:treasures[halt_lamp_glass].name
+msgid "Fifth Light"
+msgstr "[Fîƒţĥ Ļîĝĥţ ~]"
+
+#: data/planets/rime/treasures.json:treasures[halt_lamp_glass].note
+msgid "Four lamps for the road. We kept this bit of glass in the waiting room to finish our game."
+msgstr "[Fôûŕ ļàmþš ƒôŕ ţĥé ŕôàð. Ŵé ķéþţ ţĥîš bîţ ôƒ ĝļàšš îñ ţĥé ŵàîţîñĝ ŕôôm ţô ƒîñîšĥ ôûŕ ĝàmé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/treasures.json:treasures[halt_lamp_glass].juno
+msgid "Your move, Lumi. I've got the bolts."
+msgstr "[Ýôûŕ môvé, Ļûmî. Î'vé ĝôţ ţĥé bôļţš. ~~~~~~~~~~]"
+
+#: data/planets/rime/treasures.json:treasures[halt_lamp_glass].hint
+msgid "After Rime's story, look for a glint at Ice Road Halt."
+msgstr "[Àƒţéŕ Ŕîmé'š šţôŕý, ļôôķ ƒôŕ à ĝļîñţ àţ Îçé Ŕôàð Ĥàļţ. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/treasures.json:treasures[winch_spanner].owner
+msgid "The winch hand"
+msgstr "[Ţĥé ŵîñçĥ ĥàñð ~~]"
+
+#: data/planets/rime/treasures.json:treasures[winch_spanner].name
+msgid "Winch Spanner"
+msgstr "[Ŵîñçĥ Šþàññéŕ ~~]"
+
+#: data/planets/rime/treasures.json:treasures[winch_spanner].note
+msgid "Uncoupled the last two sledges. Read the order. Coupled them up again."
+msgstr "[Ûñçôûþļéð ţĥé ļàšţ ţŵô šļéðĝéš. Ŕéàð ţĥé ôŕðéŕ. Çôûþļéð ţĥém ûþ àĝàîñ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/treasures.json:treasures[winch_spanner].juno
+msgid "Three colours of paint. That's a busy spanner."
+msgstr "[Ţĥŕéé çôļôûŕš ôƒ þàîñţ. Ţĥàţ'š à bûšý šþàññéŕ. ~~~~~~~~~~~~~]"
+
+#: data/planets/rime/treasures.json:treasures[winch_spanner].hint
+msgid "After Rime's story, look for a glint at Derrick Nine."
+msgstr "[Àƒţéŕ Ŕîmé'š šţôŕý, ļôôķ ƒôŕ à ĝļîñţ àţ Ðéŕŕîçķ Ñîñé. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/treasures.json:treasures[meltwater_sample].owner
+msgid "The ice sorter"
+msgstr "[Ţĥé îçé šôŕţéŕ ~~]"
+
+#: data/planets/rime/treasures.json:treasures[meltwater_sample].name
+msgid "Meltwater Sample"
+msgstr "[Méļţŵàţéŕ Šàmþļé ~~~]"
+
+#: data/planets/rime/treasures.json:treasures[meltwater_sample].note
+msgid "I sent one round piece of ice, one square and one wedge. They got a jar of water."
+msgstr "[Î šéñţ ôñé ŕôûñð þîéçé ôƒ îçé, ôñé šqûàŕé àñð ôñé ŵéðĝé. Ţĥéý ĝôţ à ĵàŕ ôƒ ŵàţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/treasures.json:treasures[meltwater_sample].juno
+msgid "Which hopper takes a jar?"
+msgstr "[Ŵĥîçĥ ĥôþþéŕ ţàķéš à ĵàŕ? ~~~~~~]"
+
+#: data/planets/rime/treasures.json:treasures[meltwater_sample].hint
+msgid "After Rime's story, look for a glint at Melt Works."
+msgstr "[Àƒţéŕ Ŕîmé'š šţôŕý, ļôôķ ƒôŕ à ĝļîñţ àţ Méļţ Ŵôŕķš. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/treasures.json:treasures[ferry_compass].owner
+msgid "The ferry pilot"
+msgstr "[Ţĥé ƒéŕŕý þîļôţ ~~]"
+
+#: data/planets/rime/treasures.json:treasures[ferry_compass].name
+msgid "Ferry Compass"
+msgstr "[Féŕŕý Çômþàšš ~~]"
+
+#: data/planets/rime/treasures.json:treasures[ferry_compass].note
+msgid "I wrapped the compass in a sock to keep it warm. It still points at the engine."
+msgstr "[Î ŵŕàþþéð ţĥé çômþàšš îñ à šôçķ ţô ķééþ îţ ŵàŕm. Îţ šţîļļ þôîñţš àţ ţĥé éñĝîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/treasures.json:treasures[ferry_compass].juno
+msgid "I'd steer by the lantern."
+msgstr "[Î'ð šţééŕ bý ţĥé ļàñţéŕñ. ~~~~~~]"
+
+#: data/planets/rime/treasures.json:treasures[ferry_compass].hint
+msgid "After Rime's story, look for a glint at Ferry Cut."
+msgstr "[Àƒţéŕ Ŕîmé'š šţôŕý, ļôôķ ƒôŕ à ĝļîñţ àţ Féŕŕý Çûţ. ~~~~~~~~~~~~~~~]"
+
 #: data/planets/rime/visions.json:visions[rime_heart].desc
 msgid "Deep under the ice there was a sea that had never seen the sky. It was warm, and it was not empty."
 msgstr "[Ðééþ ûñðéŕ ţĥé îçé ţĥéŕé ŵàš à šéà ţĥàţ ĥàð ñévéŕ šééñ ţĥé šķý. Îţ ŵàš ŵàŕm, àñð îţ ŵàš ñôţ émþţý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
