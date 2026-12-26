@@ -8064,11 +8064,11 @@ msgstr ""
 msgid "E   Fix the workbench"
 msgstr ""
 
-#: scenes/slice_orbit.gd:1333
+#: scenes/slice_orbit.gd:1334
 msgid "The radio is by the workbench now, out of the way."
 msgstr ""
 
-#: scenes/slice_orbit.gd:1482 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1483 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr ""
 
@@ -38178,6 +38178,10 @@ msgstr ""
 msgid "More green than dust now. The lizards are out on the warm stones."
 msgstr ""
 
+#: data/planets/ochre/route.json:goals[ochre_pct_55].lines
+msgid "From up here, the lamps on Sam's road look like stitches."
+msgstr ""
+
 #: data/planets/ochre/route.json:goals[ochre_g_path].text
 msgid "Place five garden decorations"
 msgstr ""
@@ -38200,6 +38204,10 @@ msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_60].why
 msgid "The mirrors run clean all day, and so does the wind pump."
+msgstr ""
+
+#: data/planets/ochre/route.json:goals[ochre_pct_60].lines
+msgid "Red, cream, red, cream. I can see the survey mast from here."
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_65].text
@@ -38238,6 +38246,10 @@ msgstr ""
 msgid "Grass seed travels on the wind now. Follow the marker."
 msgstr ""
 
+#: data/planets/ochre/route.json:goals[ochre_pct_70].lines
+msgid "Eighteen blades on the wind pump. I had to stop the picture to count."
+msgstr ""
+
 #: data/planets/ochre/route.json:goals[ochre_pct_75].text
 msgid "Clean 75% of Ochre"
 msgstr ""
@@ -38260,6 +38272,10 @@ msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_80].why
 msgid "Past 75%, Ochre needs the Tide Pump. It is found on Tidewell."
+msgstr ""
+
+#: data/planets/ochre/route.json:goals[ochre_pct_80].lines
+msgid "The mirrors caught the sun again. Give me a moment to dim my camera."
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_g_dew].text
@@ -38294,6 +38310,10 @@ msgstr ""
 msgid "Nine tenths. Only the baked ground round the smelter is left."
 msgstr ""
 
+#: data/planets/ochre/route.json:goals[ochre_pct_90].lines
+msgid "Look down into the pool below the spring, Lumi. There's a second sky."
+msgstr ""
+
 #: data/planets/ochre/route.json:goals[ochre_pct_95].text
 msgid "Clean 95% of Ochre"
 msgstr ""
@@ -38316,6 +38336,10 @@ msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_100].why
 msgid "The last ground. Then the spring breaks through and runs across the pit."
+msgstr ""
+
+#: data/planets/ochre/route.json:goals[ochre_pct_100].lines
+msgid "OH-7 has the best view on Ochre. His garden is right at eye level."
 msgstr ""
 
 #: data/planets/ochre/treasures.json:treasures[peach_windmill].owner
@@ -40846,6 +40870,10 @@ msgstr ""
 msgid "The pipes are warm to the touch again. The heat stays here this time."
 msgstr ""
 
+#: data/planets/rime/route.json:goals[rime_pct60].lines
+msgid "The orange hat fits the kettle with the number one, Lumi."
+msgstr ""
+
 #: data/planets/rime/route.json:goals[rime_g_animals].text
 msgid "Meet five kinds of animals"
 msgstr ""
@@ -40882,6 +40910,10 @@ msgstr ""
 msgid "What is left lies between the bases. Follow the marker."
 msgstr ""
 
+#: data/planets/rime/route.json:goals[rime_pct70].lines
+msgid "At Ferry Cut, one little rope is all that keeps that kettle on Rime."
+msgstr ""
+
 #: data/planets/rime/route.json:goals[rime_g_bases].text
 msgid "Wake every base on Rime"
 msgstr ""
@@ -40906,6 +40938,10 @@ msgstr ""
 msgid "Four fifths of the moon. At night the ice creaks. It is only stretching."
 msgstr ""
 
+#: data/planets/rime/route.json:goals[rime_pct80].lines
+msgid "I counted seven flowers in that kettle under the glass. Did I miss one?"
+msgstr ""
+
 #: data/planets/rime/route.json:goals[rime_pct90].text
 msgid "Clean 90% of Rime"
 msgstr ""
@@ -40916,6 +40952,10 @@ msgstr ""
 
 #: data/planets/rime/route.json:goals[rime_pct90].why
 msgid "Past 80%, Rime needs the Heat Core. It is found on Anvil."
+msgstr ""
+
+#: data/planets/rime/route.json:goals[rime_pct90].lines
+msgid "A whole bench facing the loudspeaker. One cushion. Who got it?"
 msgstr ""
 
 #: data/planets/rime/route.json:goals[rime_g_pumps].text
@@ -40936,6 +40976,14 @@ msgstr ""
 
 #: data/planets/rime/route.json:goals[rime_pct100].why
 msgid "The last of the ice. The whole crew wants to be there when it goes."
+msgstr ""
+
+#: data/planets/rime/route.json:goals[rime_pct100].lines
+msgid "Two brooms by the ice. I wish I could take the other one, Lumi."
+msgstr ""
+
+#: data/planets/rime/route.json:goals[rime_pct100].lines
+msgid "I counted the flags twice, Lumi. I didn't want anyone left out."
 msgstr ""
 
 #: data/planets/rime/treasures.json:treasures[bite_bell].owner
@@ -43251,6 +43299,14 @@ msgid "Follow the marker to the trash that is left. Most of it is in deep water.
 msgstr ""
 
 #: data/planets/tidewell/route.json:goals[tw_sea75].lines
+msgid "Five little islands for the mangroves. They fit in one of my pictures now."
+msgstr ""
+
+#: data/planets/tidewell/route.json:goals[tw_sea75].lines
+msgid "Have you seen a line of tern chicks, Lumi? The last one has to run."
+msgstr ""
+
+#: data/planets/tidewell/route.json:goals[tw_sea75].lines
 msgid "Pim wrote that you could see a green sea from the hill. You can see it again."
 msgstr ""
 
@@ -43292,6 +43348,14 @@ msgstr ""
 
 #: data/planets/tidewell/route.json:goals[tw_sea100].desc data/planets/tidewell/route.json:goals[tw_sea100].why
 msgid "To finish restoring Tidewell, get the Heat Core at 25% on Anvil."
+msgstr ""
+
+#: data/planets/tidewell/route.json:goals[tw_sea100].lines
+msgid "Three lookouts for one ferry. They must have kept watch for days."
+msgstr ""
+
+#: data/planets/tidewell/route.json:goals[tw_sea100].lines
+msgid "The nest boxes under the Tern Light are just the right size for a nap."
 msgstr ""
 
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines

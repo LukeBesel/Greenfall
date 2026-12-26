@@ -759,6 +759,7 @@ func _build_story() -> void:
 	goals.world = w
 	w.add_child(goals)
 	w.set("goals", goals)
+	w.add_child(LateRadio.new())
 	var tut := Tutorial.new()
 	tut.world = w
 	w.add_child(tut)

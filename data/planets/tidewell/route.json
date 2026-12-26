@@ -1304,7 +1304,15 @@
         "parts": 400
       },
       "pay_least": 150000,
+      "radio": true,
+      "radio_at": [
+        0.53,
+        0.61,
+        0.69
+      ],
       "lines": [
+        "Five little islands for the mangroves. They fit in one of my pictures now.",
+        "Have you seen a line of tern chicks, Lumi? The last one has to run.",
         "Pim wrote that you could see a green sea from the hill. You can see it again."
       ]
     },
@@ -1354,7 +1362,15 @@
         "parts": 600
       },
       "pay_least": 400000,
+      "radio": true,
+      "radio_at": [
+        0.79,
+        0.87,
+        0.96
+      ],
       "lines": [
+        "Three lookouts for one ferry. They must have kept watch for days.",
+        "The nest boxes under the Tern Light are just the right size for a nap.",
         "Nearly there. I want to see what this sea looks like with nothing left in it."
       ]
     }

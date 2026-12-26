@@ -8471,11 +8471,11 @@ msgstr "E   打开工作台"
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:1333
+#: scenes/slice_orbit.gd:1334
 msgid "The radio is by the workbench now, out of the way."
 msgstr "收音机现在放在工作台旁边，不再挡路了。"
 
-#: scenes/slice_orbit.gd:1482 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1483 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -38949,6 +38949,10 @@ msgstr "Ochre 到 55%"
 msgid "More green than dust now. The lizards are out on the warm stones."
 msgstr "现在绿色比尘土还多。蜥蜴们都趴到温热的石头上了。"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_55].lines
+msgid "From up here, the lamps on Sam's road look like stitches."
+msgstr "从我这儿看，萨姆路上的灯就像一针一针缝上去的。"
+
 #: data/planets/ochre/route.json:goals[ochre_g_path].text
 msgid "Place five garden decorations"
 msgstr "放置五件花园装饰"
@@ -38972,6 +38976,10 @@ msgstr "Ochre 到 60%"
 #: data/planets/ochre/route.json:goals[ochre_pct_60].why
 msgid "The mirrors run clean all day, and so does the wind pump."
 msgstr "镜子整天都干干净净地运转，风力水泵也一样。"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_60].lines
+msgid "Red, cream, red, cream. I can see the survey mast from here."
+msgstr "红，米白，红，米白。从这儿都能看见测量塔。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_65].text
 msgid "Clean 65% of Ochre"
@@ -39009,6 +39017,10 @@ msgstr "Ochre 到 70%"
 msgid "Grass seed travels on the wind now. Follow the marker."
 msgstr "现在风里飘着草籽。跟着标记走。"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_70].lines
+msgid "Eighteen blades on the wind pump. I had to stop the picture to count."
+msgstr "风力水泵有十八片叶片。我得把画面停下来才数得清。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_75].text
 msgid "Clean 75% of Ochre"
 msgstr "把 Ochre 清理到 75%"
@@ -39032,6 +39044,10 @@ msgstr "Ochre 到 80%"
 #: data/planets/ochre/route.json:goals[ochre_pct_80].why
 msgid "Past 75%, Ochre needs the Tide Pump. It is found on Tidewell."
 msgstr "超过 75% 之后，Ochre 需要潮汐泵。它在 Tidewell 上。"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_80].lines
+msgid "The mirrors caught the sun again. Give me a moment to dim my camera."
+msgstr "阳光又照到镜子上了。等一下，我把镜头调暗些。"
 
 #: data/planets/ochre/route.json:goals[ochre_g_dew].text
 msgid "Study Dew Catchers"
@@ -39065,6 +39081,10 @@ msgstr "Ochre 到 90%"
 msgid "Nine tenths. Only the baked ground round the smelter is left."
 msgstr "十分之九了。只剩冶炼厂周围那片烤硬的地面。"
 
+#: data/planets/ochre/route.json:goals[ochre_pct_90].lines
+msgid "Look down into the pool below the spring, Lumi. There's a second sky."
+msgstr "往泉水下面的池子里看，Lumi。那儿还有一片天。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_95].text
 msgid "Clean 95% of Ochre"
 msgstr "把 Ochre 清理到 95%"
@@ -39088,6 +39108,10 @@ msgstr "Ochre 到 100%"
 #: data/planets/ochre/route.json:goals[ochre_pct_100].why
 msgid "The last ground. Then the spring breaks through and runs across the pit."
 msgstr "最后一片地面了。清完之后，泉水会冲出来，流过整个矿坑。"
+
+#: data/planets/ochre/route.json:goals[ochre_pct_100].lines
+msgid "OH-7 has the best view on Ochre. His garden is right at eye level."
+msgstr "OH-7 看到的风景是 Ochre 最好的。他一抬眼就是自己的花园。"
 
 #: data/planets/ochre/treasures.json:treasures[peach_windmill].owner
 msgid "The pump minder"
@@ -41629,6 +41653,10 @@ msgstr "Rime 到 60%"
 msgid "The pipes are warm to the touch again. The heat stays here this time."
 msgstr "管道摸上去又是温的了。这一次，热量会留在这里。"
 
+#: data/planets/rime/route.json:goals[rime_pct60].lines
+msgid "The orange hat fits the kettle with the number one, Lumi."
+msgstr "Lumi，那顶橙色的帽子正好能给一号水壶戴。"
+
 #: data/planets/rime/route.json:goals[rime_g_animals].text
 msgid "Meet five kinds of animals"
 msgstr "遇见五种动物"
@@ -41665,6 +41693,10 @@ msgstr "Rime 到 70%"
 msgid "What is left lies between the bases. Follow the marker."
 msgstr "剩下的都在基地之间。跟着标记走。"
 
+#: data/planets/rime/route.json:goals[rime_pct70].lines
+msgid "At Ferry Cut, one little rope is all that keeps that kettle on Rime."
+msgstr "渡船水道的那把水壶，全靠一根细绳才没飞出 Rime。"
+
 #: data/planets/rime/route.json:goals[rime_g_bases].text
 msgid "Wake every base on Rime"
 msgstr "唤醒 Rime 的所有基地"
@@ -41689,6 +41721,10 @@ msgstr "Rime 到 80%"
 msgid "Four fifths of the moon. At night the ice creaks. It is only stretching."
 msgstr "这颗卫星的五分之四。夜里冰会吱嘎作响，它只是在舒展身子。"
 
+#: data/planets/rime/route.json:goals[rime_pct80].lines
+msgid "I counted seven flowers in that kettle under the glass. Did I miss one?"
+msgstr "玻璃罩下的水壶里，我数到七朵花。有漏掉的吗？"
+
 #: data/planets/rime/route.json:goals[rime_pct90].text
 msgid "Clean 90% of Rime"
 msgstr "把 Rime 清理到 90%"
@@ -41700,6 +41736,10 @@ msgstr "Rime 到 90%"
 #: data/planets/rime/route.json:goals[rime_pct90].why
 msgid "Past 80%, Rime needs the Heat Core. It is found on Anvil."
 msgstr "超过 80% 之后，Rime 需要热能核心。它在 Anvil 上。"
+
+#: data/planets/rime/route.json:goals[rime_pct90].lines
+msgid "A whole bench facing the loudspeaker. One cushion. Who got it?"
+msgstr "扬声器前一整条长凳，就一个坐垫。谁坐上去了？"
 
 #: data/planets/rime/route.json:goals[rime_g_pumps].text
 msgid "Study Heat Pumps"
@@ -41720,6 +41760,14 @@ msgstr "Rime 到 100%"
 #: data/planets/rime/route.json:goals[rime_pct100].why
 msgid "The last of the ice. The whole crew wants to be there when it goes."
 msgstr "最后的冰。整支队伍都想亲眼看着它消失。"
+
+#: data/planets/rime/route.json:goals[rime_pct100].lines
+msgid "Two brooms by the ice. I wish I could take the other one, Lumi."
+msgstr "冰面旁两把扫帚。Lumi，真想拿起另一把陪你一起扫。"
+
+#: data/planets/rime/route.json:goals[rime_pct100].lines
+msgid "I counted the flags twice, Lumi. I didn't want anyone left out."
+msgstr "我把旗子数了两遍，Lumi。一个都不想漏掉。"
 
 #: data/planets/rime/treasures.json:treasures[bite_bell].owner
 msgid "The fisher, Lantern Lake"
@@ -44034,6 +44082,14 @@ msgid "Follow the marker to the trash that is left. Most of it is in deep water.
 msgstr "跟着标记找到剩下的垃圾。大部分在深水里。"
 
 #: data/planets/tidewell/route.json:goals[tw_sea75].lines
+msgid "Five little islands for the mangroves. They fit in one of my pictures now."
+msgstr "给红树林留的五座小岛。我终于把它们拍进了同一张照片。"
+
+#: data/planets/tidewell/route.json:goals[tw_sea75].lines
+msgid "Have you seen a line of tern chicks, Lumi? The last one has to run."
+msgstr "Lumi，你见过小燕鸥排队走路吗？最后那只得跑着才能跟上。"
+
+#: data/planets/tidewell/route.json:goals[tw_sea75].lines
 msgid "Pim wrote that you could see a green sea from the hill. You can see it again."
 msgstr "皮姆写过，从小山上能看到绿色的大海。现在又能看到了。"
 
@@ -44076,6 +44132,14 @@ msgstr "Tidewell 到 100%"
 #: data/planets/tidewell/route.json:goals[tw_sea100].desc data/planets/tidewell/route.json:goals[tw_sea100].why
 msgid "To finish restoring Tidewell, get the Heat Core at 25% on Anvil."
 msgstr "要彻底修复 Tidewell，先在 Anvil 达到 25%，拿到热能核心。"
+
+#: data/planets/tidewell/route.json:goals[tw_sea100].lines
+msgid "Three lookouts for one ferry. They must have kept watch for days."
+msgstr "一艘渡船，三座守望台。他们一定盼了好多天。"
+
+#: data/planets/tidewell/route.json:goals[tw_sea100].lines
+msgid "The nest boxes under the Tern Light are just the right size for a nap."
+msgstr "燕鸥灯下的那些巢箱，大小正好够睡个午觉。"
 
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."

@@ -8480,11 +8480,11 @@ msgstr "E   Ouvrir l'établi"
 msgid "E   Fix the workbench"
 msgstr "E   Réparer l'établi"
 
-#: scenes/slice_orbit.gd:1333
+#: scenes/slice_orbit.gd:1334
 msgid "The radio is by the workbench now, out of the way."
 msgstr "La radio est maintenant près de l'établi, elle ne gêne plus."
 
-#: scenes/slice_orbit.gd:1482 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1483 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Établi réparé ! Appuie sur %s devant lui pour acheter des améliorations."
 
@@ -38983,6 +38983,10 @@ msgstr "Ochre à 55 %"
 msgid "More green than dust now. The lizards are out on the warm stones."
 msgstr "Plus de vert que de poussière, maintenant. Les lézards sont sortis sur les pierres chaudes."
 
+#: data/planets/ochre/route.json:goals[ochre_pct_55].lines
+msgid "From up here, the lamps on Sam's road look like stitches."
+msgstr "D'ici, les lampes de la route de Sam font une ligne de petits points de couture."
+
 #: data/planets/ochre/route.json:goals[ochre_g_path].text
 msgid "Place five garden decorations"
 msgstr "Place cinq décorations de jardin"
@@ -39006,6 +39010,10 @@ msgstr "Ochre à 60 %"
 #: data/planets/ochre/route.json:goals[ochre_pct_60].why
 msgid "The mirrors run clean all day, and so does the wind pump."
 msgstr "Les miroirs tournent sans accroc toute la journée, et l'éolienne aussi."
+
+#: data/planets/ochre/route.json:goals[ochre_pct_60].lines
+msgid "Red, cream, red, cream. I can see the survey mast from here."
+msgstr "Rouge, crème, rouge, crème. D'ici je vois le mât de mesure."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_65].text
 msgid "Clean 65% of Ochre"
@@ -39043,6 +39051,10 @@ msgstr "Ochre à 70 %"
 msgid "Grass seed travels on the wind now. Follow the marker."
 msgstr "Les graines d'herbe voyagent avec le vent, maintenant. Suis le repère."
 
+#: data/planets/ochre/route.json:goals[ochre_pct_70].lines
+msgid "Eighteen blades on the wind pump. I had to stop the picture to count."
+msgstr "Dix-huit pales sur l'éolienne. J'ai dû arrêter l'image pour les compter."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_75].text
 msgid "Clean 75% of Ochre"
 msgstr "Nettoie 75 % d'Ochre"
@@ -39066,6 +39078,10 @@ msgstr "Ochre à 80 %"
 #: data/planets/ochre/route.json:goals[ochre_pct_80].why
 msgid "Past 75%, Ochre needs the Tide Pump. It is found on Tidewell."
 msgstr "Au-delà de 75 %, Ochre a besoin de la Pompe à marée. Elle se trouve sur Tidewell."
+
+#: data/planets/ochre/route.json:goals[ochre_pct_80].lines
+msgid "The mirrors caught the sun again. Give me a moment to dim my camera."
+msgstr "Le soleil donne à nouveau sur les miroirs. Une seconde, je règle ma caméra."
 
 #: data/planets/ochre/route.json:goals[ochre_g_dew].text
 msgid "Study Dew Catchers"
@@ -39099,6 +39115,10 @@ msgstr "Ochre à 90 %"
 msgid "Nine tenths. Only the baked ground round the smelter is left."
 msgstr "Neuf dixièmes. Il ne reste que le sol cuit autour de la fonderie."
 
+#: data/planets/ochre/route.json:goals[ochre_pct_90].lines
+msgid "Look down into the pool below the spring, Lumi. There's a second sky."
+msgstr "Regarde dans le bassin sous la source, Lumi. Il y a un deuxième ciel."
+
 #: data/planets/ochre/route.json:goals[ochre_pct_95].text
 msgid "Clean 95% of Ochre"
 msgstr "Nettoie 95 % d'Ochre"
@@ -39122,6 +39142,10 @@ msgstr "Ochre à 100 %"
 #: data/planets/ochre/route.json:goals[ochre_pct_100].why
 msgid "The last ground. Then the spring breaks through and runs across the pit."
 msgstr "La dernière parcelle. Ensuite, la source jaillira et traversera la mine."
+
+#: data/planets/ochre/route.json:goals[ochre_pct_100].lines
+msgid "OH-7 has the best view on Ochre. His garden is right at eye level."
+msgstr "C'est OH-7 qui a la plus belle vue d'Ochre. Son jardin est juste à hauteur des yeux."
 
 #: data/planets/ochre/treasures.json:treasures[peach_windmill].owner
 msgid "The pump minder"
@@ -41663,6 +41687,10 @@ msgstr "Rime à 60 %"
 msgid "The pipes are warm to the touch again. The heat stays here this time."
 msgstr "Les tuyaux sont de nouveau tièdes. Cette fois, la chaleur reste ici."
 
+#: data/planets/rime/route.json:goals[rime_pct60].lines
+msgid "The orange hat fits the kettle with the number one, Lumi."
+msgstr "Le bonnet orange va à la bouilloire numéro un, Lumi."
+
 #: data/planets/rime/route.json:goals[rime_g_animals].text
 msgid "Meet five kinds of animals"
 msgstr "Rencontre cinq espèces d'animaux"
@@ -41699,6 +41727,10 @@ msgstr "Rime à 70 %"
 msgid "What is left lies between the bases. Follow the marker."
 msgstr "Ce qui reste se trouve entre les bases. Suis le repère."
 
+#: data/planets/rime/route.json:goals[rime_pct70].lines
+msgid "At Ferry Cut, one little rope is all that keeps that kettle on Rime."
+msgstr "À la Passe du Bac, il ne tient qu'à une ficelle que la bouilloire reste sur Rime."
+
 #: data/planets/rime/route.json:goals[rime_g_bases].text
 msgid "Wake every base on Rime"
 msgstr "Réveille toutes les bases de Rime"
@@ -41723,6 +41755,10 @@ msgstr "Rime à 80 %"
 msgid "Four fifths of the moon. At night the ice creaks. It is only stretching."
 msgstr "Quatre cinquièmes de la lune. La nuit, la glace craque. Elle s'étire, c'est tout."
 
+#: data/planets/rime/route.json:goals[rime_pct80].lines
+msgid "I counted seven flowers in that kettle under the glass. Did I miss one?"
+msgstr "J'ai compté sept fleurs dans la bouilloire sous verre. J'en ai oublié une ?"
+
 #: data/planets/rime/route.json:goals[rime_pct90].text
 msgid "Clean 90% of Rime"
 msgstr "Nettoie 90 % de Rime"
@@ -41734,6 +41770,10 @@ msgstr "Rime à 90 %"
 #: data/planets/rime/route.json:goals[rime_pct90].why
 msgid "Past 80%, Rime needs the Heat Core. It is found on Anvil."
 msgstr "Au-delà de 80 %, Rime a besoin du Cœur thermique. Il se trouve sur Anvil."
+
+#: data/planets/rime/route.json:goals[rime_pct90].lines
+msgid "A whole bench facing the loudspeaker. One cushion. Who got it?"
+msgstr "Tout un banc face au haut-parleur. Un seul coussin. Qui y avait droit ?"
 
 #: data/planets/rime/route.json:goals[rime_g_pumps].text
 msgid "Study Heat Pumps"
@@ -41754,6 +41794,14 @@ msgstr "Rime à 100 %"
 #: data/planets/rime/route.json:goals[rime_pct100].why
 msgid "The last of the ice. The whole crew wants to be there when it goes."
 msgstr "La dernière glace. Toute l'équipe veut être là quand elle partira."
+
+#: data/planets/rime/route.json:goals[rime_pct100].lines
+msgid "Two brooms by the ice. I wish I could take the other one, Lumi."
+msgstr "Deux balais au bord de la glace. J'aimerais tant prendre le deuxième, Lumi."
+
+#: data/planets/rime/route.json:goals[rime_pct100].lines
+msgid "I counted the flags twice, Lumi. I didn't want anyone left out."
+msgstr "J'ai compté les drapeaux deux fois, Lumi. Je ne voulais oublier personne."
 
 #: data/planets/rime/treasures.json:treasures[bite_bell].owner
 msgid "The fisher, Lantern Lake"
@@ -44068,6 +44116,14 @@ msgid "Follow the marker to the trash that is left. Most of it is in deep water.
 msgstr "Suis le repère jusqu'aux déchets qui restent. Presque tous sont en eau profonde."
 
 #: data/planets/tidewell/route.json:goals[tw_sea75].lines
+msgid "Five little islands for the mangroves. They fit in one of my pictures now."
+msgstr "Cinq îlots pour les palétuviers. J'arrive à les prendre tous sur la même photo."
+
+#: data/planets/tidewell/route.json:goals[tw_sea75].lines
+msgid "Have you seen a line of tern chicks, Lumi? The last one has to run."
+msgstr "Tu as vu les petits des sternes à la file, Lumi ? Le dernier doit courir."
+
+#: data/planets/tidewell/route.json:goals[tw_sea75].lines
 msgid "Pim wrote that you could see a green sea from the hill. You can see it again."
 msgstr "Pim écrivait qu'on voyait une mer verte depuis la colline. On la voit de nouveau."
 
@@ -44110,6 +44166,14 @@ msgstr "Tidewell à 100 %"
 #: data/planets/tidewell/route.json:goals[tw_sea100].desc data/planets/tidewell/route.json:goals[tw_sea100].why
 msgid "To finish restoring Tidewell, get the Heat Core at 25% on Anvil."
 msgstr "Pour finir de restaurer Tidewell, obtiens le Cœur thermique à 25 % sur Anvil."
+
+#: data/planets/tidewell/route.json:goals[tw_sea100].lines
+msgid "Three lookouts for one ferry. They must have kept watch for days."
+msgstr "Trois postes de guet pour un seul bac. Ils ont dû le guetter pendant des jours."
+
+#: data/planets/tidewell/route.json:goals[tw_sea100].lines
+msgid "The nest boxes under the Tern Light are just the right size for a nap."
+msgstr "Les nichoirs sous le Feu des sternes ont la taille idéale pour une sieste."
 
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
