@@ -1,0 +1,242 @@
+{
+  "Clear the marked hex by the depot. Sam's tin will glint.": {
+    "de": "Säubere das markierte Hexfeld am Depot. Dann blitzt Sams Brotdose auf.",
+    "es": "Limpia el hexágono marcado junto al depósito. Verás brillar la fiambrera de Sam.",
+    "fr": "Nettoie l’hexagone marqué près du dépôt. Tu verras briller la gamelle de Sam.",
+    "ja": "基地のそばで印のあるヘックスを片付けると、サムの弁当箱が光るよ。",
+    "pt_BR": "Limpe o hexágono marcado perto do depósito. A marmita do Sam vai brilhar.",
+    "zh_CN": "清理运输站旁标出的六角格，就能看到萨姆的饭盒在闪光。"
+  },
+  "Add sand. With empty hands, press {interact} again to blow a bell.": {
+    "de": "Füll Sand ein. Drück dann mit leeren Händen erneut {interact}, um die Glocke zu blasen.",
+    "es": "Echa arena. Con las manos vacías, pulsa otra vez {interact} para soplar la campana.",
+    "fr": "Verse du sable. Les mains vides, appuie encore sur {interact} pour souffler la cloche.",
+    "ja": "砂を入れたら、手を空けてもう一度{interact}を押してガラスのベルを吹こう。",
+    "pt_BR": "Ponha areia. De mãos vazias, aperte {interact} de novo para soprar o sino.",
+    "zh_CN": "加沙后空出双手，再按一次{interact}吹制玻璃铃。"
+  },
+  "Pause by each drawing on the depot pad. No need to build.": {
+    "de": "Bleib auf der Depotplattform bei jeder Zeichnung kurz stehen. Bauen musst du nichts.",
+    "es": "Párate ante cada dibujo en la plataforma del depósito. No hace falta construir.",
+    "fr": "Arrête-toi devant chaque dessin sur la plateforme du dépôt. Inutile de construire.",
+    "ja": "基地のパッドで、それぞれの絵の前に少し立ち止まろう。何も建てなくていいよ。",
+    "pt_BR": "Pare um pouco diante de cada desenho na plataforma do depósito. Não precisa construir.",
+    "zh_CN": "在运输站平台的每幅图前停一会儿，不用建造。"
+  },
+  "Open the tin by the diner at OH-7. The cameras are at other bases.": {
+    "de": "Öffne die Dose am Imbiss bei OH-7. Die Kameras stehen an anderen Basen.",
+    "es": "Abre la lata junto al bar de OH-7. Las cámaras están en otras bases.",
+    "fr": "Ouvre la boîte près du restaurant d’OH-7. Les appareils photo sont dans d’autres bases.",
+    "ja": "OH-7の食堂のそばで缶を開けよう。カメラはほかの基地にあるよ。",
+    "pt_BR": "Abra a lata perto da lanchonete do OH-7. As câmeras ficam em outras bases.",
+    "zh_CN": "打开OH-7餐馆旁的铁盒。相机都在其他基地。"
+  },
+  "At Slag Dunes, press {interact} by each crate beside OH-3.": {
+    "de": "Drück in den Schlackendünen an jeder Kiste neben OH-3 {interact}.",
+    "es": "En las Dunas de Escoria, pulsa {interact} ante cada caja junto a OH-3.",
+    "fr": "Aux Dunes de Scories, appuie sur {interact} à chaque caisse près d’OH-3.",
+    "ja": "鉱さいの砂丘でOH-3の横にある箱の前で一つずつ{interact}を押そう。",
+    "pt_BR": "Nas Dunas de Escória, aperte {interact} em cada caixa ao lado do OH-3.",
+    "zh_CN": "在矿渣沙丘，到OH-3旁的每个箱子前按{interact}。"
+  },
+  "At Spring Terraces, press {interact} at each pot beside OH-3.": {
+    "de": "Drück auf den Quellterrassen an jedem Topf neben OH-3 {interact}.",
+    "es": "En las Terrazas del Manantial, pulsa {interact} ante cada maceta junto a OH-3.",
+    "fr": "Aux Terrasses de la source, appuie sur {interact} à chaque pot près d’OH-3.",
+    "ja": "泉の段々畑でOH-3の横にある鉢の前で一つずつ{interact}を押そう。",
+    "pt_BR": "Nos Terraços da nascente, aperte {interact} em cada vaso ao lado do OH-3.",
+    "zh_CN": "在泉水梯田，到OH-3旁的每个花盆前按{interact}。"
+  },
+  "Raise the three fallen pipes. Play them in the order they glow.": {
+    "de": "Richte die drei Rohre auf. Spiel sie in der Reihenfolge, in der die Ringe leuchten.",
+    "es": "Levanta los tres tubos caídos. Tócalos en el orden en que se encienden los aros.",
+    "fr": "Redresse les trois tuyaux. Joue-les dans l’ordre où les anneaux s’allument.",
+    "ja": "倒れたパイプを3本起こして、輪が光った順に鳴らそう。",
+    "pt_BR": "Erga os três tubos caídos. Toque na ordem em que os aros acendem.",
+    "zh_CN": "扶起倒下的三根管子，按光环亮起的顺序吹响它们。"
+  },
+  "At the workbench, look under Base in Upgrades for the tower.": {
+    "de": "Öffne an der Werkbank „Upgrades“. Unter „Basis“ findest du den Funkturm.",
+    "es": "En el banco de trabajo, abre Mejoras. La torre está en Base.",
+    "fr": "À l’établi, ouvre Améliorations. La tour radio est dans Base.",
+    "ja": "作業台で「アップグレード」を開こう。「基地」に信号塔があるよ。",
+    "pt_BR": "Na bancada, abra Melhorias. A torre de sinal fica em Base.",
+    "zh_CN": "在工作台打开“升级”，在“基地”里找信号塔。"
+  },
+  "Clear the marked hex on the Ore Barge. Press {interact} by the CD.": {
+    "de": "Räum das markierte Feld auf dem Erzkahn frei. Drück bei der CD {interact}.",
+    "es": "Limpia el hexágono marcado en la Barcaza de Mineral. Pulsa {interact} junto al CD.",
+    "fr": "Nettoie l’hexagone marqué sur la Péniche de Minerai. Appuie sur {interact} près du CD.",
+    "ja": "鉱石運搬船で印のついたマスを片付けて、CDのそばで{interact}を押そう。",
+    "pt_BR": "Limpe o hexágono marcado na Barcaça de Minério. Aperte {interact} perto do CD.",
+    "zh_CN": "清理矿石驳船上标出的六角格，到 CD 旁按{interact}。"
+  },
+  "Two bells, then a mail sack. Stay aboard to open the box.": {
+    "de": "Erst zwei Glocken, dann der Postsack. Öffne den Briefkasten vom Boot aus.",
+    "es": "Dos campanas y luego el saco de correo. Abre el buzón desde el barco.",
+    "fr": "Deux cloches, puis le sac postal. Ouvre la boîte depuis le bateau.",
+    "ja": "鐘が2つ、その先に郵便袋があるよ。船に乗ったままポストを開けよう。",
+    "pt_BR": "Dois sinos, depois o saco de cartas. Abra a caixa sem sair do barco.",
+    "zh_CN": "先是两口钟，接着才是邮袋。留在船上开信箱。"
+  },
+  "Aim low, halfway between the two white posts.": {
+    "de": "Ziel tief, genau in die Mitte zwischen den beiden weißen Pfählen.",
+    "es": "Apunta bajo, justo a medio camino entre los dos postes blancos.",
+    "fr": "Vise au ras de l’eau, pile entre les deux poteaux blancs.",
+    "ja": "白い柱2本のちょうど真ん中、水面のすぐ上を狙おう。",
+    "pt_BR": "Mire baixo, bem no meio dos dois postes brancos.",
+    "zh_CN": "瞄准两根白柱正中间，贴近水面。"
+  },
+  "Count two finger widths left from the leaning mast.": {
+    "de": "Miss vom schiefen Mast aus zwei Fingerbreit nach links.",
+    "es": "Mide dos dedos hacia la izquierda desde el mástil inclinado.",
+    "fr": "Compte deux largeurs de doigt à gauche du mât penché.",
+    "ja": "傾いたマストから左へ、指2本分を測ろう。",
+    "pt_BR": "Meça dois dedos para a esquerda a partir do mastro inclinado.",
+    "zh_CN": "从倾斜的桅杆向左量两指宽。"
+  },
+  "Turn left or right. Keep each group in the beam until it's safe.": {
+    "de": "Dreh nach links oder rechts. Halt jede Gruppe im Licht, bis sie sicher ist.",
+    "es": "Gira a la izquierda o a la derecha. Alumbra a cada grupo hasta que esté a salvo.",
+    "fr": "Tourne à gauche ou à droite. Éclaire chaque groupe jusqu’à sa mise à l’abri.",
+    "ja": "左右に光を向けて、みんなが無事に着くまで一組ずつ照らし続けよう。",
+    "pt_BR": "Vire para a esquerda ou a direita. Ilumine cada grupo até chegar em segurança.",
+    "zh_CN": "向左或向右转，让光束一直照着每一组，直到他们安全抵达。"
+  },
+  "Clear the marked hex at Thaw Springs. Press {interact} by the CD.": {
+    "de": "Räum das markierte Feld an den Tauquellen frei. Drück bei der CD {interact}.",
+    "es": "Despeja la marca en los Manantiales del Deshielo. Pulsa {interact} junto al CD.",
+    "fr": "Nettoie l’hexagone marqué aux Sources du Dégel. Appuie sur {interact} près du CD.",
+    "ja": "雪解けの泉で印のついたマスを片付けて、CDのそばで{interact}を押そう。",
+    "pt_BR": "Limpe o hexágono marcado nas Nascentes do Degelo. Aperte {interact} perto do CD.",
+    "zh_CN": "清理融雪泉标出的六角格，到 CD 旁按{interact}。"
+  },
+  "Follow Inger's ladder-shaped prints to the flag.": {
+    "de": "Folg Ingers Abdrücken mit dem Leitermuster bis zur Fahne.",
+    "es": "Sigue las huellas de Inger con marcas de escalera hasta la bandera.",
+    "fr": "Suis les traces d’Inger en forme d’échelle jusqu’au drapeau.",
+    "ja": "はしご模様のインゲルの足跡を旗までたどろう。",
+    "pt_BR": "Siga as pegadas de Inger com marcas de escada até a bandeira.",
+    "zh_CN": "跟着英厄带梯子花纹的脚印走到旗子旁。"
+  },
+  "Move over the loose snow. Start where the last prints vanish.": {
+    "de": "Geh über den lockeren Schnee. Fang da an, wo die letzten Spuren verschwinden.",
+    "es": "Pasa sobre la nieve suelta. Empieza donde se pierden las últimas huellas.",
+    "fr": "Passe sur la neige poudreuse. Commence là où les dernières traces disparaissent.",
+    "ja": "足跡が途切れた所から、ふかふかの雪の上を進もう。",
+    "pt_BR": "Passe pela neve solta. Comece onde somem as últimas pegadas.",
+    "zh_CN": "从最后一串脚印消失的地方开始，走过松软的积雪。"
+  },
+  "Three pairs have the same tread. Match print size and spacing.": {
+    "de": "Drei Paar Stiefel haben dasselbe Profil. Vergleich Größe und Abstand der Spuren.",
+    "es": "Tres pares tienen el mismo dibujo. Compara el tamaño y la separación de las huellas.",
+    "fr": "Trois paires ont le même motif. Compare la taille et l’écart des traces.",
+    "ja": "靴底の模様が同じなのは3人。足跡の大きさと歩幅を比べよう。",
+    "pt_BR": "Três pares têm solas iguais. Compare o tamanho e o espaço entre as pegadas.",
+    "zh_CN": "三双鞋的底纹相同。比一比脚印的大小和间距。"
+  },
+  "Past the box, look for raised prints closer together.": {
+    "de": "Hinter der Kiste stehen die Abdrücke höher und dichter beieinander.",
+    "es": "Pasada la caja, busca huellas en relieve más juntas.",
+    "fr": "Après la caisse, cherche des empreintes en relief plus rapprochées.",
+    "ja": "箱の先で、雪が盛り上がって間隔の狭い足跡を探そう。",
+    "pt_BR": "Depois da caixa, procure pegadas em relevo mais próximas umas das outras.",
+    "zh_CN": "过了箱子，找那些凸起更高、挨得更近的脚印。"
+  },
+  "Follow the single row of prints beside the sledge runners.": {
+    "de": "Folg der einzelnen Spur neben den Schlittenkufen.",
+    "es": "Sigue la única fila de huellas junto a los patines del trineo.",
+    "fr": "Suis la file d’empreintes le long des patins de la luge.",
+    "ja": "そりの跡の横に一列に続く足跡をたどろう。",
+    "pt_BR": "Siga a fila de pegadas ao lado dos patins do trenó.",
+    "zh_CN": "沿着雪橇滑板印旁的那一行脚印走。"
+  },
+  "Look for the mark behind her left boot. She drags that toe.": {
+    "de": "Such hinter dem linken Stiefelabdruck nach der Schleifspur ihrer Fußspitze.",
+    "es": "Busca el surco detrás de la bota izquierda. Arrastra la punta.",
+    "fr": "Cherche le trait derrière sa botte gauche. Elle traîne la pointe du pied.",
+    "ja": "左足の跡の後ろを見て。つま先を引きずった跡があるよ。",
+    "pt_BR": "Procure o risco atrás da bota esquerda. Ela arrasta a ponta do pé.",
+    "zh_CN": "看左脚印后面。她的左脚尖会拖出一道痕迹。"
+  },
+  "Thaw the lens with the rope handle first. Then lift it.": {
+    "de": "Tau zuerst die Linse mit dem Seilgriff auf. Dann heb sie an.",
+    "es": "Descongela primero la lente con el asa de cuerda. Luego levántala.",
+    "fr": "Dégèle d’abord la lentille à poignée de corde. Ensuite, soulève-la.",
+    "ja": "まず縄の取っ手のついたレンズの氷を解かして、持ち上げよう。",
+    "pt_BR": "Descongele a lente com a alça de corda. Depois levante a lente.",
+    "zh_CN": "先给带绳提手的透镜解冻，再把它抬起来。"
+  },
+  "Glide through each pair. Steer the other way to brake.": {
+    "de": "Gleite zwischen den Pfosten durch. Lenk zum Bremsen in die Gegenrichtung.",
+    "es": "Deslízate entre cada par de postes. Para frenar, gira al lado contrario.",
+    "fr": "Glisse entre chaque paire de poteaux. Braque dans l’autre sens pour freiner.",
+    "ja": "柱と柱の間を順に滑ろう。逆方向に動かすとブレーキがかかるよ。",
+    "pt_BR": "Deslize entre cada par de postes. Para frear, vire para o outro lado.",
+    "zh_CN": "从每对柱子之间滑过。往反方向操控就能刹车。"
+  },
+  "Speed up until the line glows. Now your skates can cut the ice.": {
+    "de": "Lauf schneller, bis die Linie leuchtet. Jetzt schneiden die Kufen ins Eis.",
+    "es": "Acelera hasta que brille la línea. Ya puedes cortar el hielo con los patines.",
+    "fr": "Accélère jusqu’à ce que la ligne brille. Tes patins peuvent alors entailler la glace.",
+    "ja": "線が光るまでスピードを上げよう。これでスケートの刃が氷を切れるよ。",
+    "pt_BR": "Acelere até a linha brilhar. Agora os patins conseguem cortar o gelo.",
+    "zh_CN": "加速到线条发亮，冰刀就能划开冰面了。"
+  },
+  "Go straight at each crossing. Listen for the ice to ring.": {
+    "de": "Lauf an jeder Kreuzung geradeaus. Hör, wie das Eis klingt.",
+    "es": "Sigue recto en cada cruce. Escucha cómo suena el hielo.",
+    "fr": "File tout droit à chaque croisement. Écoute sonner la glace.",
+    "ja": "交差する所ではまっすぐ進もう。氷が鳴る音を聞いてみて。",
+    "pt_BR": "Siga em frente em cada cruzamento. Ouça o som do gelo.",
+    "zh_CN": "每到交叉点都直着滑过去。听听冰面发出的响声。"
+  },
+  "Keep moving. If you stop, set off from the last blue hole.": {
+    "de": "Bleib in Bewegung. Nach einem Halt geht’s am letzten blauen Loch weiter.",
+    "es": "Sigue en movimiento. Si te paras, retoma el camino desde el último agujero azul.",
+    "fr": "Continue de glisser. Si tu t’arrêtes, repars du dernier trou bleu.",
+    "ja": "滑り続けよう。止まったら、最後に通った青い穴から再開できるよ。",
+    "pt_BR": "Continue deslizando. Se parar, recomece no último buraco azul.",
+    "zh_CN": "一直往前滑。停下后，从上一个蓝色冰洞重新出发。"
+  },
+  "At Lantern Lake, press {interact} by the bench near the rack.": {
+    "de": "Drück am Laternensee bei der Bank neben dem Gestell {interact}.",
+    "es": "En el Lago de los Faroles, pulsa {interact} en el banco junto al perchero.",
+    "fr": "Au Lac des Lanternes, appuie sur {interact} près du banc à côté du râtelier.",
+    "ja": "ランタン湖で棚の近くのベンチまで行って、{interact}を押そう。",
+    "pt_BR": "No Lago das Lanternas, aperte {interact} no banco perto do cabideiro.",
+    "zh_CN": "到灯笼湖架子附近的长椅旁按{interact}。"
+  },
+  "Stop the block on rough snow. Push again from the side.": {
+    "de": "Lass den Block im rauen Schnee anhalten. Schieb ihn von der Seite weiter.",
+    "es": "Frena el bloque en la nieve áspera. Vuelve a empujarlo desde un lado.",
+    "fr": "Arrête le bloc sur la neige rugueuse. Pousse-le ensuite de côté.",
+    "ja": "ざらざらの雪でブロックを止めて、次は横から押そう。",
+    "pt_BR": "Pare o bloco na neve áspera. Depois empurre de lado.",
+    "zh_CN": "让冰块在粗糙的雪地上停住，再从侧面推。"
+  },
+  "Press {interact} at either end of the long table.": {
+    "de": "Drück an einem der beiden Enden des langen Tischs {interact}.",
+    "es": "Pulsa {interact} en cualquiera de los dos extremos de la mesa larga.",
+    "fr": "Appuie sur {interact} à l’un des deux bouts de la longue table.",
+    "ja": "長いテーブルのどちらかの端で{interact}を押そう。",
+    "pt_BR": "Aperte {interact} em uma das pontas da mesa comprida.",
+    "zh_CN": "在长桌的任意一端按{interact}。"
+  },
+  "Pause by each of the three drawings on the Drill Camp pad.": {
+    "de": "Bleib auf dem Landeplatz im Bohrlager bei jeder der drei Zeichnungen kurz stehen.",
+    "es": "Párate ante cada uno de los tres dibujos en la plataforma del Campamento de perforación.",
+    "fr": "Arrête-toi devant chacun des trois dessins sur la piste du Camp de forage.",
+    "ja": "ドリルキャンプの発着場にある3枚の絵の前で一つずつ立ち止まろう。",
+    "pt_BR": "Pare diante de cada um dos três desenhos na plataforma do Acampamento de perfuração.",
+    "zh_CN": "在钻探营地平台的三幅图前各停一会儿。"
+  },
+  "Use the stars in the ice to trace a beam through both beds.": {
+    "de": "Folg den Sternen im Eis, um den Strahl durch beide Beete zu lenken.",
+    "es": "Usa las estrellas del hielo para guiar el haz por los dos bancales.",
+    "fr": "Suis les étoiles dans la glace pour guider le faisceau à travers les deux parterres.",
+    "ja": "氷の星印を目印にして、両方の苗床に光が通るようにしよう。",
+    "pt_BR": "Use as estrelas no gelo para guiar o feixe pelos dois canteiros.",
+    "zh_CN": "沿着冰面上的星形标记，让光束穿过两块苗床。"
+  }
+}
