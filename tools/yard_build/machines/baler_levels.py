@@ -35,8 +35,9 @@ def _hydraulics(k, level):
     if k.far:
         for x in (-.33, .33):
             box(x, 3.44, 0, .31, 1.12, .31, hot, 2)
-            for y in (2.92, 3.96):
-                box(x, y, 0, .395, .11, .385, iron, 2)
+            # Far omits the 80 mm crosshead plate. Seat the boot on the beam.
+            box(x, 2.885, 0, .395, .18, .385, iron, 2)
+            box(x, 3.96, 0, .395, .11, .385, iron, 2)
         box(1.22, .95, -.14, .31, .35, .54, blue, 2)
         box(left, .62, -.04, .32, .89, .78, skin, 2)
         stages = (
@@ -111,7 +112,7 @@ def _hydraulics(k, level):
             for y in (2.79, 3.626):
                 box(x, y, -.05, .334, .119, .33, skin)
             if k.near:
-                box(x, 3.203, .107, .079, .571, .02, chrome)
+                box(x, 3.203, .100, .079, .571, .02, chrome)
     if level >= 9:
         for x in (left, right):
             box(x, 3.879, -.17, .327, .421, .605, rail)
