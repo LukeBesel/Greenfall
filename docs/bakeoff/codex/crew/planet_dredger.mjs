@@ -149,6 +149,22 @@ function strip(m){
 // swinging bucket. The knuckle, cylinder and hoses stay outboard. Only
 // the two shafts cross back to the motor and the original line of hoist.
 const port=-315, cylinder=-405;
+// Twin salvage windlasses on the Mk III. Keep both stern thruster seats
+// free for the fan units that take over on the hover chassis.
+function reels(m){
+  if(m.far)return;
+  for(const s of both){
+    m.plate([s*383,0,0],[[541,-4],[622,-4],[690,212],[615,224]],38,"brushed",[0,-90]);
+    m.drum([s*389,177,651],34,72,m.near?6:4,"iron",axle,"hub");
+    const roll=m.near?[[-72,118],[-55,118],[-55,82],[55,82],[55,118],[72,118]]:
+      [[-72,118],[-55,82],[55,82],[72,118]];
+    m.turn([s*484,177,651],roll,8,
+      m.near?["zinc","slate","copper","slate","zinc"]:["zinc","copper","zinc"],[0,0,-90*s],m.near?"amber":"hub");
+    if(!m.near)continue;
+    m.drum([s*562,177,651],48,21,6,"iron",[0,0,-90*s],"hub");
+    m.tube([[s*318,-4,552],[s*318,121,556],[s*318,146,625],[s*318,-4,632]],11,4,"zinc");
+  }
+}
 function turret(m){
   m.pad([0,54,-15],[213,112,294],41,19,"paint");
   m.drum([(port+52)*.5,120,-40],39,158-port,m.choose(5,7,11),"slate",axle,"white");
@@ -234,5 +250,5 @@ function jaw(m){
     m.box([76,-108,z],[17,36,28],"brushed",0,[0,0,-52]);
   }
 }
-export const parts={hull,growth,bumpers,raft,fan,deck,strip,turret,jib,trace,grab,jaw};
+export const parts={hull,growth,bumpers,raft,fan,deck,strip,reels,turret,jib,trace,grab,jaw};
 write("planet_dredger",parts);

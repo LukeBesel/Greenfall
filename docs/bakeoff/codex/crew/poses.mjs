@@ -73,6 +73,7 @@ export function draw(files,id,tier,grade,working=null){
       mount("deck");
       if(!junk)mount("bumpers");
       if(tier>=3)mount("strip");
+      if(tier===3)mount("reels");
       cap([0,.432,.44],.58,.8,true);
       const [pitch,slew,length,open]=working||[55,0,.22,0];
       frame([-.2,.1,-.46],[0,slew],[1,1,1],()=>{

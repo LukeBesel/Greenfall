@@ -109,7 +109,7 @@ static func build(v: RobotVisual) -> void:
 			wm.set_meta("r", wr)
 
 	if lit:
-		rig.put(b, "seam", Vector3.ZERO, Vector3.ZERO, "glow", Mats.lamp(LINE, 1.3))
+		rig.fit(b, "seam", {"glow": Mats.lamp(LINE, 1.3)})
 	var py: float = 0.34
 	var pz: float = -_col_r(py) + 0.008
 	if salv:

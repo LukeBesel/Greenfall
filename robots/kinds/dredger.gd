@@ -123,6 +123,8 @@ static func build(v: RobotVisual) -> void:
 	rig.fit(b, "deck", paints, at)
 	if lk != "salvage":
 		rig.put(b, "bumpers", at)
+	if lk == "modern":
+		rig.put(b, "reels", at)
 	v.hopper_point = Vector3(0, deck + 0.02, HOLD_Z)
 	# Cab at the stern: a pale machinery housing (the shoulders), a dark neck, and the big head on
 	# top, turned on the neck to watch the grab.

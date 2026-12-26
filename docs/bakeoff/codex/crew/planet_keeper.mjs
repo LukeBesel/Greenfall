@@ -94,7 +94,19 @@ function tower(m){
   m.tube([[-111,279,149],[-120,337,177],[-124,454,161],[-97,493,147]],11,6,"copper");
 }
 function seam(m){
-  if(m.mid)m.turn([0,0,0],[[600,182],[609,182]],m.near?19:11,"glow",[],false);
+  if(m.far)return;
+  m.turn([0,0,0],[[600,182],[609,182]],m.near?19:11,"glow",[],false);
+  // A second radio on each side, set behind the door and clear of the mast.
+  for(const s of both)m.at([252*s,432,191],[0,0,-s*9],()=>{
+    m.beam([-149*s,65,-122],[-34*s,65,-19],54,54,"brushed");
+    const c=m.near?18:0;
+    m.shell([0,0,0],[[-134,120,128,c],[91,120,128,c],[124,88,96,c]],["enamel","slate"]);
+    m.box([60*s,-29,0],[9,114,78],"vent");
+    m.turn([0,0,0],m.near?[[119,23],[152,23],[160,12],[274,12]]:[[119,23],[155,15],[274,12]],
+      m.near?6:4,m.near?["brass","iron","slate"]:["brass","slate"]);
+    m.box([0,56,-64],[70,19,7],"glow");
+    if(m.near)m.box([0,-48,64],[68,73,8],"grip");
+  });
 }
 function service(m){
   if(m.far)return;
