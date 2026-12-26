@@ -138,8 +138,8 @@ const WHEEL_R: float = 0.115
 
 func _fish_tin(n: Node3D, p: Array) -> void:
 	for side: float in [-1.0, 1.0]:
-		_upright(n, p, side * 2.22, RAIL_Y)
-		Props._rod(p, Vector3(side * 2.22, 1.22, BACK), Vector3(side * 1.62, RAIL_Y, BACK), 0.045, OAK)
+		_upright(n, p, side * 2.22, RAIL_Y - 0.14)
+		Props._rod(p, Vector3(side * 2.22, 1.22, BACK), Vector3(side * 1.62, RAIL_Y - 0.10, BACK), 0.045, OAK)
 	# Inset the timber under the steel running surface. Coincident top faces flicker.
 	Props._p(p, ProcMesh.box(Vector3(4.68, 0.10, 0.44)), Vector3(0, RAIL_Y - 0.09, -0.25), TEAL)
 	Props._p(p, ProcMesh.box(Vector3(4.70, 0.04, 0.46)), Vector3(0, RAIL_Y - 0.02, -0.25), Props.STEEL)
