@@ -604,25 +604,44 @@ func _same_find(host: int, flags: Dictionary, pid: String) -> bool:
 
 ## A missed letter is still owed on the next visit. Check the reader before polling the screen, too.
 func _letter_reader(delay: float) -> DocumentView:
-	if not is_inside_tree() or not is_instance_valid(world) or not is_instance_valid(world.get("doc_view")):
+	if not is_inside_tree() or not is_instance_valid(world):
 		return null
-	var dv := world.get("doc_view") as DocumentView
 	var host: int = world.get_instance_id()
 	var flags: Dictionary = GameState.flags
 	var pid: String = PlanetCfg.current
+	# A spread load can yield between the hub hosts and the document view.
+	if world.get("doc_view") == null and world.get("building") == true and world.has_signal("built"):
+		await Signal(world, &"built")
+		if not _same_find(host, flags, pid):
+			return null
+	if not is_instance_valid(world.get("doc_view")):
+		return null
+	var dv := world.get("doc_view") as DocumentView
 	await StoryScene.wait(self, delay, false)
 	while _same_find(host, flags, pid) and is_instance_valid(dv) and world.get("doc_view") == dv:
 		if not dv.is_inside_tree() or dv.is_queued_for_deletion():
 			return null
-		if _letter_turn():  # never over a flight, a story film or a screen that leaves the game running
+		if not dv.is_open and _letter_turn():
 			return dv
 		await StoryScene.wait(self, 0.5, false)
 	return null
 
 
+## Continue can restore both a set letter and a crew letter. Keep each
+## owed through the last page, including a warning or a line still with WREN.
 func _letter_turn() -> bool:
 	var home: HomewardDirector = HomewardDirector.of(world)
-	return home == null or home._quiet()
+	if home and not home._quiet():  # flight, film or another screen
+		return false
+	var bar := Subtitles.current
+	if is_instance_valid(bar) and bar.world == world and (Subtitles.chat_up or bar.needs_bar()):
+		return false
+	# A short aside has a bubble but does not reserve the radio.
+	var talk := world.get_node_or_null("Banter") as Banter
+	if talk and not talk.playing.is_empty():
+		return false
+	var radio := world.get("wren") as Wren
+	return radio == null or not radio.heard() or radio.queued() == 0
 
 
 func _dev_frame(patch: Node3D, at: Vector3) -> void:

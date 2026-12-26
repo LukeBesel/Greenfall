@@ -16,6 +16,8 @@ func before_all() -> void:
 	for k: String in ["fresh", "orbit", "no-intro"]:
 		DevHooks.args[k] = "1"
 	GameState.new_game()
+	# The screen test starts with a completed set and the briefing behind Lumi.
+	GameState.flags["onboard_brief"] = true
 	_world = (load("res://scenes/slice.tscn") as PackedScene).instantiate()
 	add_child(_world)
 	var t0: int = Time.get_ticks_msec()
@@ -72,6 +74,7 @@ func _last_treasure() -> Treasures:
 
 
 func test_the_last_treasures_letter_waits_for_the_open_screen() -> void:
+	assert_true(bool(GameState.flags.get("onboard_brief", false)), "the briefing was already heard")
 	var t := _last_treasure()
 	assert_not_null(t)
 	if t == null:
