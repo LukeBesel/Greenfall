@@ -402,7 +402,11 @@ func _next_beat() -> void:
 ## The bar's reading speed. "And?" may be quicker than the bar's shortest line: it is half the joke.
 static func read_s(text: String) -> float:
 	var s: float = Subtitles.duration_for(text)
-	return s if s > Subtitles.MIN_S else maxf(1.9, text.length() * (Subtitles.MS_PER_CHAR_CJK if text.unicode_at(0) >= 0x2E80 else Subtitles.MS_PER_CHAR) + Subtitles.BASE_S)
+	if s <= Subtitles.MIN_S:
+		var cjk := not text.is_empty() and text.unicode_at(0) >= 0x2E80
+		var per_char := Subtitles.MS_PER_CHAR_CJK if cjk else Subtitles.MS_PER_CHAR
+		s = maxf(1.9, text.length() * per_char + Subtitles.BASE_S)
+	return Subtitles.reading_time(text.length(), s, ThoughtBubble.FADE_S)
 
 
 func _play(delta: float) -> void:

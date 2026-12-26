@@ -8,9 +8,9 @@ extends CanvasLayer
 ##     chromatic flicker and a 1-2 frame scramble that resolves within ~150 ms), then stays clean.
 ##   - Story-redacted text glitches HEAVILY, but only the marked spans: wrap them in
 ##     [glitch]...[/glitch] (or write [REDACTED] / ████), and the rest of the line stays clean.
-##   - Each line stays fully visible for duration_for(text) = 55 ms per character + 1.2 s
-##     (at least 2.5 s; Chinese and Japanese 120 ms per character), then fades, then a short gap
-##     before the next one. That is never faster than about 15 characters a second.
+##   - Each line stays fully visible for 55 ms per character + 1.2 s (at least 2.5 s,
+##     Chinese and Japanese 120 ms per character), or longer to keep to 15 characters
+##     a second. The fades and the short gap come outside that reading time.
 ##   - Long lines are split at sentence (then clause) boundaries into chunks of at most 80
 ##     characters (30 CJK); [a11y] a chunk longer than one subtitle line (42, CJK 16) shows on two
 ##     balanced lines (wrap_two), the way broadcast subtitles do.
@@ -29,6 +29,7 @@ const SIGNAL_GAP := 28
 const MS_PER_CHAR: float = 0.055
 const BASE_S: float = 1.2
 const MIN_S: float = 2.5
+const MAX_CPS: float = 15.0
 const FADE_S: float = 0.3
 const GAP_S: float = 0.45
 const MAX_CHARS: int = 80
@@ -330,10 +331,17 @@ static func beeps_for(speaker: String, first_chunk: bool) -> int:
 	return 1 if speaker in PACED_SPEAKERS and first_chunk else 0
 
 
+## Apply the limit to the actual translated text on screen. Only a bubble spends
+## part of its timer fading in. The subtitle bar times that phase separately.
+static func reading_time(visible_chars: int, planned_s: float, fade_in_s: float = 0.0) -> float:
+	return maxf(planned_s, fade_in_s + visible_chars / MAX_CPS)
+
+
 ## Seconds a line (or chunk) stays fully visible. `stay`: the player's own multiplier (hold_now).
 static func duration_for(text: String, stay: float = 1.0) -> float:
 	var p: String = plain(text)
-	return maxf(MIN_S, p.length() * (MS_PER_CHAR_CJK if _is_cjk(p) else MS_PER_CHAR) + BASE_S) * stay
+	var planned := maxf(MIN_S, p.length() * (MS_PER_CHAR_CJK if _is_cjk(p) else MS_PER_CHAR) + BASE_S)
+	return reading_time(p.length(), planned) * stay
 
 
 ## How much longer spoken lines stay now (Settings.subtitle_hold; unseen lines keep the usual time).

@@ -659,7 +659,7 @@ msgstr "鳥たちはきみを気に入ったみたい。パンくず袋をコレ
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "このネコはきみを自分のものだと決めたらしい。%sだよ。これからはこの基地で暮らすって。"
 
-#: fauna/fauna.gd:3472 planet/planets/tidewell/sea_life.gd:1072 ui/subtitles.gd:902
+#: fauna/fauna.gd:3472 planet/planets/tidewell/sea_life.gd:1072 ui/subtitles.gd:910
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新しく発見：%s。図鑑に追加されたよ。"
 
@@ -9944,7 +9944,7 @@ msgstr "今夜は数えてみたんだ、Lumi。途中でわからなくなっ�
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
 msgstr "実績を%d個解除。図鑑（{open_juno}）で見られる。"
 
-#: systems/achievements.gd:325 ui/subtitles.gd:900
+#: systems/achievements.gd:325 ui/subtitles.gd:908
 msgid "Achievement: %s. %s"
 msgstr "実績：%s。%s"
 

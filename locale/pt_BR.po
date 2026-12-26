@@ -659,7 +659,7 @@ msgstr "Os pássaros decidiram que você é gente boa. Saco de migalhas adiciona
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "A gata decidiu que você é dela. Conheça %s. Agora ela mora nesta base."
 
-#: fauna/fauna.gd:3472 planet/planets/tidewell/sea_life.gd:1072 ui/subtitles.gd:902
+#: fauna/fauna.gd:3472 planet/planets/tidewell/sea_life.gd:1072 ui/subtitles.gd:910
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Novo avistamento: %s. Já está no Códice."
 
@@ -9953,7 +9953,7 @@ msgstr "Esta noite tentei contar todas, Lumi. Perdi a conta."
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
 msgstr "%d conquistas desbloqueadas. Veja no Códice ({open_juno})."
 
-#: systems/achievements.gd:325 ui/subtitles.gd:900
+#: systems/achievements.gd:325 ui/subtitles.gd:908
 msgid "Achievement: %s. %s"
 msgstr "Conquista: %s. %s"
 
