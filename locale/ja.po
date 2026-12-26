@@ -18485,6 +18485,110 @@ msgstr "行って帰って"
 msgid "Win Flag Hunt on Verdance."
 msgstr "Verdanceの旗あつめで勝つ。"
 
+#: data/banter.json:weather.verdance.dust_wind.lumi
+msgid "I just swept that particular bit of dust."
+msgstr "そのほこり、今そうじしたのに。"
+
+#: data/banter.json:weather.verdance.ground_mist.lumi
+msgid "Good thing I know where the ground is."
+msgstr "地面の場所、覚えててよかった。"
+
+#: data/banter.json:weather.verdance.rain_breath.juno
+msgid "The ground just let out a long sigh."
+msgstr "地面が長いため息をついたね。"
+
+#: data/banter.json:weather.verdance.seed_drift.lumi
+msgid "Nearly counted that seed twice."
+msgstr "あの種、二回数えるところだった。"
+
+#: data/banter.json:weather.verdance.night_mist.juno
+msgid "The fog left the lights on for us."
+msgstr "霧が明かりを残してくれたよ。"
+
+#: data/banter.json:weather.ochre.sand_drift.lumi
+msgid "Sand in the sealed compartment. Again."
+msgstr "密閉したはずの箱に、また砂が。"
+
+#: data/banter.json:weather.ochre.gold_dust.juno
+msgid "Same dust. Much better lighting."
+msgstr "同じほこり。光でこうも変わるんだね。"
+
+#: data/banter.json:weather.ochre.heat_still.lumi
+msgid "I can hear my fan thinking about it."
+msgstr "ファンが迷ってる音がする。"
+
+#: data/banter.json:weather.ochre.star_dust.juno
+msgid "A star just landed on my visor."
+msgstr "星がひとつ、バイザーにとまったよ。"
+
+#: data/banter.json:weather.ochre.first_rain.lumi
+msgid "Rain. Today's date gets a star."
+msgstr "雨だ。今日の日付に星をつけよう。"
+
+#: data/banter.json:weather.ochre.rain_scent.lumi
+msgid "I'd keep a jar of that smell."
+msgstr "このにおい、びんに入れておきたい。"
+
+#: data/banter.json:weather.tidewell.sea_fog.juno
+msgid "I can see all the way to you."
+msgstr "君のところまでは見えるよ。"
+
+#: data/banter.json:weather.tidewell.rain_mist.lumi
+msgid "The rain's going back up."
+msgstr "雨が上に戻ってく。"
+
+#: data/banter.json:weather.tidewell.sea_breeze.lumi
+msgid "Salt on both sides of the glass now."
+msgstr "ガラスの内も外も塩だ。"
+
+#: data/banter.json:weather.tidewell.silver_haze.juno
+msgid "Where did the sea end again?"
+msgstr "海って、どこまでだっけ？"
+
+#: data/banter.json:weather.tidewell.sea_glow.lumi
+msgid "Someone left the sea on."
+msgstr "誰か海を消し忘れた。"
+
+#: data/banter.json:weather.rime.ice_fog.lumi
+msgid "The fog's freezing to my face."
+msgstr "霧が顔に凍りついてる。"
+
+#: data/banter.json:weather.rime.blowing_snow.juno
+msgid "I thought snow went down."
+msgstr "雪って下に降ると思ってた。"
+
+#: data/banter.json:weather.rime.diamond_dust.lumi
+msgid "Six corners on that one."
+msgstr "あれは角が六つ。"
+
+#: data/banter.json:weather.rime.diamond_dusk.juno
+msgid "All that sky in one bit of ice."
+msgstr "小さな氷の中に空が丸ごと。"
+
+#: data/banter.json:weather.rime.aurora_night.lumi
+msgid "I keep forgetting to blink."
+msgstr "まばたきするの、忘れてた。"
+
+#: data/banter.json:weather.anvil.ash_fall.lumi
+msgid "One flake missed me."
+msgstr "ひとひらだけ、よけられた。"
+
+#: data/banter.json:weather.anvil.ember_night.juno
+msgid "Fireflies would be a lot cooler."
+msgstr "ホタルなら、もう少し冷たいのに。"
+
+#: data/banter.json:weather.anvil.ground_steam.lumi
+msgid "The floor's boiling the rain."
+msgstr "地面が雨を沸かしてる。"
+
+#: data/banter.json:weather.anvil.clear_wind.juno
+msgid "Seeds. I was expecting soot."
+msgstr "種だ。すすかと思った。"
+
+#: data/banter.json:weather.anvil.copper_dusk.lumi
+msgid "Even the air looks like copper."
+msgstr "空気まで銅の色だ。"
+
 #: data/banter.json:moments[nine_lefts].beats[0].lumi
 msgid "Nine boots so far. All left."
 msgstr "長ぐつ、これで9つ目。ぜんぶ左。"
