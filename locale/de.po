@@ -942,12 +942,12 @@ msgid "Beetles left: %d"
 msgstr "Käfer übrig: %d"
 
 #: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/snow.gd:46
-#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:262
+#: planet/games/throw_game.gd:45 planet/games/tower.gd:73 planet/games/yard_games.gd:262
 msgid "Master: %d points"
 msgstr "Meister: %d Punkte"
 
 #: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/snow.gd:46
-#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:258
+#: planet/games/throw_game.gd:45 planet/games/tower.gd:73 planet/games/yard_games.gd:258
 msgid "To win: %d points"
 msgstr "Zum Gewinnen: %d Punkte"
 
@@ -986,6 +986,18 @@ msgstr "Halte {drop}, schau zum Ziel, lass los"
 #: planet/games/throw_game.gd:45
 msgid "Throws left: %d"
 msgstr "Würfe übrig: %d"
+
+#: planet/games/tower.gd:57
+msgid "Press {interact} to let the bale go"
+msgstr "Drück {interact}, um den Ballen fallen zu lassen"
+
+#: planet/games/tower.gd:73
+msgid "May still fall: %d"
+msgstr "Dürfen noch fallen: %d"
+
+#: planet/games/tower.gd:163
+msgid "The tower is done!"
+msgstr "Der Turm steht!"
 
 #: planet/games/yard_games.gd:248
 msgid "The Scoopies have set up a game: %s. Look for its board."
@@ -30963,6 +30975,14 @@ msgstr "Ohrenschützer"
 msgid "Get the master score in Snowball Fight"
 msgstr "Erreiche die Meisterpunktzahl in der Schneeballschlacht"
 
+#: data/style_parts.json:options.head[bale].name
+msgid "Tiny bale"
+msgstr "Kleiner Ballen"
+
+#: data/style_parts.json:options.head[bale].unlock.text
+msgid "Get the master score in Bale Tower"
+msgstr "Erreiche die Meisterpunktzahl im Ballenturm"
+
 #: data/style_parts.json:options.chest[recycle].name
 msgid "Recycle"
 msgstr "Recycling"
@@ -33263,6 +33283,22 @@ msgstr "Schneebälle überall auf Rime"
 #: data/yard_games.json:games[snow].told
 msgid "Unlocked: snowballs. On Rime, hold {drop} with an empty chest to throw one."
 msgstr "Freigeschaltet: Schneebälle. Halte auf Rime {drop} mit leerem Brustfach, um einen zu werfen."
+
+#: data/yard_games.json:games[tower].name
+msgid "Bale Tower"
+msgstr "Ballenturm"
+
+#: data/yard_games.json:games[tower].how
+msgid "Stack the bales, one on the other"
+msgstr "Staple die Ballen aufeinander"
+
+#: data/yard_games.json:games[tower].unlock
+msgid "Steady hands: carry one more bale"
+msgstr "Ruhige Hände: Trag einen Ballen mehr"
+
+#: data/yard_games.json:games[tower].told
+msgid "Unlocked: steady hands. You can carry one more bale, on every planet."
+msgstr "Freigeschaltet: ruhige Hände. Du kannst einen Ballen mehr tragen, auf jedem Planeten."
 
 #: data/planets/anvil/chapters.json:chapters[cinder_gate].line
 msgid "Start at the gate, Lumi. One load at a time."

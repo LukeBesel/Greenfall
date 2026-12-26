@@ -941,12 +941,12 @@ msgid "Beetles left: %d"
 msgstr ""
 
 #: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/snow.gd:46
-#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:262
+#: planet/games/throw_game.gd:45 planet/games/tower.gd:73 planet/games/yard_games.gd:262
 msgid "Master: %d points"
 msgstr ""
 
 #: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/snow.gd:46
-#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:258
+#: planet/games/throw_game.gd:45 planet/games/tower.gd:73 planet/games/yard_games.gd:258
 msgid "To win: %d points"
 msgstr ""
 
@@ -984,6 +984,18 @@ msgstr ""
 
 #: planet/games/throw_game.gd:45
 msgid "Throws left: %d"
+msgstr ""
+
+#: planet/games/tower.gd:57
+msgid "Press {interact} to let the bale go"
+msgstr ""
+
+#: planet/games/tower.gd:73
+msgid "May still fall: %d"
+msgstr ""
+
+#: planet/games/tower.gd:163
+msgid "The tower is done!"
 msgstr ""
 
 #: planet/games/yard_games.gd:248
@@ -30189,6 +30201,14 @@ msgstr ""
 msgid "Get the master score in Snowball Fight"
 msgstr ""
 
+#: data/style_parts.json:options.head[bale].name
+msgid "Tiny bale"
+msgstr ""
+
+#: data/style_parts.json:options.head[bale].unlock.text
+msgid "Get the master score in Bale Tower"
+msgstr ""
+
 #: data/style_parts.json:options.chest[recycle].name
 msgid "Recycle"
 msgstr ""
@@ -32457,6 +32477,22 @@ msgstr ""
 
 #: data/yard_games.json:games[snow].told
 msgid "Unlocked: snowballs. On Rime, hold {drop} with an empty chest to throw one."
+msgstr ""
+
+#: data/yard_games.json:games[tower].name
+msgid "Bale Tower"
+msgstr ""
+
+#: data/yard_games.json:games[tower].how
+msgid "Stack the bales, one on the other"
+msgstr ""
+
+#: data/yard_games.json:games[tower].unlock
+msgid "Steady hands: carry one more bale"
+msgstr ""
+
+#: data/yard_games.json:games[tower].told
+msgid "Unlocked: steady hands. You can carry one more bale, on every planet."
 msgstr ""
 
 #: data/planets/anvil/chapters.json:chapters[cinder_gate].line

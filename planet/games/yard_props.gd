@@ -141,3 +141,59 @@ static func pipe(seed_: int) -> Node3D:
 	body.add_child(c)
 	root.add_child(body)
 	return root
+
+
+const BALE := Vector3(1.5, 0.8, 1.1)
+
+## A pressed bale for the tower: scraps of colour, two straps. Its middle is the origin.
+static func bale(seed_: int) -> Node3D:
+	var root := Node3D.new()
+	var b := _builder(6500 + seed_ % 6)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 91 + seed_ % 6
+	b.box("steel", BALE * 0.96, KitMesh.xf(Vector3.ZERO), 0.05)
+	var tints: Array = ["pad:#e8743b", "pad:#2f8f9d", "pad:#8a5a9e", "pad:#f1ead8", "pad:#c9a13b", "steel"]
+	for i: int in 26:  # crushed pieces that show on its sides
+		var size := Vector3(rng.randf_range(0.16, 0.42), rng.randf_range(0.1, 0.24), BALE.z + rng.randf_range(-0.02, 0.03))
+		var at := Vector3(rng.randf_range(-0.5, 0.5) * (BALE.x - size.x), rng.randf_range(-0.5, 0.5) * (BALE.y - size.y), 0)
+		b.box(tints[i % 6], size, KitMesh.xf(at, Vector3(0, 0, rng.randf_range(-4, 4))), 0.012)
+	for x: float in [-0.42, 0.42]:
+		b.box("pad:#17130f", Vector3(0.07, BALE.y + 0.02, BALE.z + 0.06), KitMesh.xf(Vector3(x, 0, 0)), 0.01)
+	return _done(root, b)
+
+
+## A crane's mast, and its arm with the trolley's rail: the arm's middle is over the origin.
+static func mast(side: float, high: float) -> Node3D:
+	var root := Node3D.new()
+	var b := _builder(6510)
+	for x: float in [-0.22, 0.22]:
+		for z: float in [-0.22, 0.22]:
+			b.rod("pad:#c9a13b", Vector3(side + x, 0, z), Vector3(side + x, high, z), 0.045, 8)
+	for i: int in int(high / 0.8):
+		var y: float = i * 0.8
+		for z: float in [-0.22, 0.22]:
+			b.rod("pad:#c9a13b", Vector3(side - 0.22, y, z), Vector3(side + 0.22, y + 0.8, z), 0.024, 6)
+	b.box("steel", Vector3(1.4, 0.16, 1.4), KitMesh.xf(Vector3(side, 0.08, 0)), 0.03)
+	return _done(root, b)
+
+
+static func jib(side: float) -> Node3D:
+	var root := Node3D.new()
+	var b := _builder(6511)
+	var long_: float = absf(side) * 2.0
+	b.box("pad:#c9a13b", Vector3(long_ + 0.6, 0.2, 0.2), KitMesh.xf(Vector3.ZERO), 0.02)
+	b.box("steel", Vector3(0.75, 0.75, 0.75), KitMesh.xf(Vector3(side, 0, 0)), 0.04)
+	return _done(root, b)
+
+
+## The trolley with its hook, the bale hangs HOOK_M under it.
+const HOOK_M: float = 1.3
+
+static func hook() -> Node3D:
+	var root := Node3D.new()
+	var b := _builder(6512)
+	b.box("pad:#e8743b", Vector3(0.55, 0.26, 0.42), KitMesh.xf(Vector3(0, -0.12, 0)), 0.03)
+	b.rod("steel", Vector3(0, -0.2, 0), Vector3(0, -HOOK_M + 0.65, 0), 0.025, 8)
+	for x: float in [-0.42, 0.42]:
+		b.rod("steel", Vector3(0, -HOOK_M + 0.67, 0), Vector3(x, -HOOK_M + 0.4, 0), 0.02, 6)
+	return _done(root, b)

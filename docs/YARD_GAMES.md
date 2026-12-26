@@ -10,7 +10,8 @@ each can be played again as often as one likes.
 | Can Alley | Verdance, second base | 8 points: a strong arm, throws go 1.44 times as far | 20 points: the propeller cap |
 | Beetle Bop | Ochre, base 4 | 10 points: gliding (press the hop key again in the air and hold it) | 25 points: beetle feelers |
 | Gull Drop | Tidewell, base 3 | 10 points: a lucky hand, throws near a bin curve in | 32 points: a gull for his head |
-| Snowball Fight | Rime, base 9 | 8 points: snowballs anywhere on Rime, with an empty chest | 25 points: earmuffs |
+| Snowball Fight | Rime, base 9 | 6 points: snowballs anywhere on Rime, with an empty chest | 20 points: earmuffs |
+| Bale Tower | Anvil, base 10 | 7 points: steady hands, one more bale to carry | 26 points: a tiny bale to wear |
 
 - **What there is:** `data/yard_games.json`; its `_doc` line explains each field.
 - **Code:** `planet/games/`. `yard_games.gd` puts up the boards, starts and ends a game and keeps the scores.

@@ -354,6 +354,19 @@
         }
       },
       {
+        "id": "bale",
+        "name": "Tiny bale",
+        "build": "hat_bale",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "game_tower_master",
+            "target": 1
+          },
+          "text": "Get the master score in Bale Tower"
+        }
+      },
+      {
         "id": "halo",
         "name": "Halo",
         "parts": [

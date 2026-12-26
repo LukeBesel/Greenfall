@@ -32,6 +32,7 @@ static func build(kind: String) -> Node3D:
 		"hat_feelers": _feelers(b)
 		"hat_gull": _gull(b)
 		"hat_earmuffs": _earmuffs(b)
+		"hat_bale": _bale(b)
 	var m: MeshInstance3D = KitMesh.instance(b, "restored", true)
 	m.layers = 1 | PatchModel.HERO_LAYER
 	m.scale = Vector3.ONE * SIZE
@@ -193,3 +194,14 @@ static func _earmuffs(b: KitMesh.Builder) -> void:
 	for s: float in [-1.0, 1.0]:
 		var side := KitMesh.xf(Vector3(s * 0.212, -0.115, 0.0), Vector3(0, 0, -90.0 * s))
 		_turned(b, "pad:#f1ede2", [Vector2(0.0, -0.035), Vector2(0.05, -0.03), Vector2(0.074, 0.0), Vector2(0.05, 0.036), Vector2(0.0, 0.046)], side, 20)
+
+
+## A pressed bale, small enough to balance on his head.
+static func _bale(b: KitMesh.Builder) -> void:
+	var tilt := KitMesh.xf(Vector3(0, 0.1, 0), Vector3(0, 14, 3))
+	b.box("steel", Vector3(0.24, 0.19, 0.24), tilt, 0.022)
+	for i: int in 9:
+		var a: float = i * 2.4
+		b.box([RED, YELLOW, KNIT, "pad:#2f8f9d"][i % 4], Vector3(0.07, 0.05, 0.246), tilt * KitMesh.xf(Vector3(sin(a) * 0.075, cos(a * 1.7) * 0.058, 0)), 0.006)
+	for x: float in [-0.065, 0.065]:
+		b.box("pad:#17130f", Vector3(0.018, 0.197, 0.25), tilt * KitMesh.xf(Vector3(x, 0, 0)), 0.004)
