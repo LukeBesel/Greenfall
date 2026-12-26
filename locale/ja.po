@@ -2473,6 +2473,244 @@ msgstr "%sを鍋に入れる"
 msgid "Stir first, says the board. The bench by the stove has room."
 msgstr "まず混ぜる、と黒板に書いてある。ストーブのそばのベンチに置けるよ。"
 
+#: planet/planets/rime/marks/kettle_board.gd:32
+msgid "THE KETTLE CUP"
+msgstr "やかんカップ"
+
+#: planet/planets/rime/marks/kettle_board.gd:35 planet/planets/rime/marks/kettle_cup.gd:21 data/planets.json:rime.hubs[drill_camp].name
+msgid "Drill Camp"
+msgstr "ドリルキャンプ"
+
+#: planet/planets/rime/marks/kettle_board.gd:35 planet/planets/rime/marks/kettle_cup.gd:22 data/planets.json:rime.hubs[mess_hall].name
+msgid "Mess Hall"
+msgstr "食堂"
+
+#: planet/planets/rime/marks/kettle_board.gd:38
+msgid "One kettle to go"
+msgstr "残り ひとつ"
+
+#: planet/planets/rime/marks/kettle_board.gd:40
+msgid "%s   read the house rules"
+msgstr "%s   きまりを読む"
+
+#: planet/planets/rime/marks/kettle_board.gd:60
+msgid "Eight all. The end."
+msgstr "8対8。おしまい。"
+
+#: planet/planets/rime/marks/kettle_board.gd:65
+msgid "H O U S E   R U L E S"
+msgstr "き ま り"
+
+#: planet/planets/rime/marks/kettle_board.gd:65
+msgid "The Kettle Cup"
+msgstr "やかんカップ"
+
+#: planet/planets/rime/marks/kettle_board.gd:65
+msgid ""
+"1. Every base plays with one kettle. Fill it with tea and let it freeze.\n"
+"\n"
+"2. Slide it at the rings. The nearest kettle gets the point.\n"
+"\n"
+"3. Nobody touches a kettle that is still moving. Nobody talks to it either.\n"
+"\n"
+"4. Soup is not tea.\n"
+"\n"
+"5. No ramps.\n"
+"\n"
+"6. The last kettle of the winter is only played when everybody is there."
+msgstr ""
+"1. どの基地も、やかんはひとつ。お茶を入れて凍らせること。\n"
+"\n"
+"2. 輪に向かってすべらせる。いちばん近いやかんに1点。\n"
+"\n"
+"3. 動いているやかんにはさわらない。話しかけるのもだめ。\n"
+"\n"
+"4. スープはお茶ではない。\n"
+"\n"
+"5. スロープは禁止。\n"
+"\n"
+"6. 冬の最後のやかんは、みんながそろってからすべらせる。"
+
+#: planet/planets/rime/marks/kettle_cup.gd:38
+msgid "%s   polish the cup"
+msgstr "%s   カップをみがく"
+
+#: planet/planets/rime/marks/kettle_cup.gd:52
+msgid "It shines. You can see your own eye in it."
+msgstr "ぴかぴかだ。自分の目が映っている。"
+
+#: planet/planets/rime/marks/kettle_depth.gd:30
+msgid ""
+"1 point\n"
+"for distance"
+msgstr ""
+"飛距離で\n"
+"1点"
+
+#: planet/planets/rime/marks/kettle_depth.gd:35
+msgid "%s   drop a pebble in"
+msgstr "%s   小石を落とす"
+
+#: planet/planets/rime/marks/kettle_depth.gd:58
+msgid "Clonk, from very far down. That is the kettle."
+msgstr "ずっと下のほうで、コン。あれがやかんだ。"
+
+#: planet/planets/rime/marks/kettle_garden.gd:46
+msgid "%s   turn it to the light"
+msgstr "%s   光のほうへ向ける"
+
+#: planet/planets/rime/marks/kettle_garden.gd:57
+msgid "The flowers will be busy with that for a week."
+msgstr "これで花たちは、一週間はいそがしい。"
+
+#: planet/planets/rime/marks/kettle_giant.gd:25 planet/planets/rime/marks/kettle_giant.gd:39
+msgid ""
+"MOVED SO FAR:\n"
+"%d mm"
+msgstr ""
+"動いた距離：\n"
+"%d mm"
+
+#: planet/planets/rime/marks/kettle_giant.gd:27
+msgid "%s   push the giant kettle"
+msgstr "%s   巨大なやかんを押す"
+
+#: planet/planets/rime/marks/kettle_giant.gd:43
+msgid "It moved! One whole millimeter."
+msgstr "動いた！まるまる1ミリ。"
+
+#: planet/planets/rime/marks/kettle_hats.gd:62
+msgid "%s   hang the orange hat back"
+msgstr "%s   オレンジの帽子をかけ直す"
+
+#: planet/planets/rime/marks/kettle_hats.gd:62
+msgid "%s   put the orange hat on the kettle"
+msgstr "%s   オレンジの帽子をやかんにかぶせる"
+
+#: planet/planets/rime/marks/kettle_hats.gd:68
+msgid "It fits the kettle with the 1. It fits very well."
+msgstr "1番のやかんにぴったり。とてもよく似合う。"
+
+#: planet/planets/rime/marks/kettle_lane.gd:54
+msgid "%s   sweep the ice"
+msgstr "%s   氷を掃く"
+
+#: planet/planets/rime/marks/kettle_lane.gd:87
+msgid "Smooth as glass. A kettle would like this."
+msgstr "ガラスみたいにつるつる。やかんもよろこびそうだ。"
+
+#: planet/planets/rime/marks/kettle_last.gd:75
+msgid "%s   slide the kettle again"
+msgstr "%s   もう一度すべらせる"
+
+#: planet/planets/rime/marks/kettle_last.gd:75
+msgid "%s   slide the last kettle"
+msgstr "%s   最後のやかんをすべらせる"
+
+#: planet/planets/rime/marks/kettle_last.gd:96
+msgid "Exactly as near as the other one. Eight all, and nobody has lost."
+msgstr "もうひとつのやかんと、ぴったり同じ近さ。8対8、だれも負けなかった。"
+
+#: planet/planets/rime/marks/kettle_lights.gd:31
+msgid "%s   change the lights"
+msgstr "%s   明かりを切り替える"
+
+#: planet/planets/rime/marks/kettle_lights.gd:53
+msgid "Small rings for the good ones, big rings for the soup team."
+msgstr "小さい輪は上手な人用、大きい輪はスープ組用。"
+
+#: planet/planets/rime/marks/kettle_one.gd:25
+msgid "%s   knock on the kettle"
+msgstr "%s   やかんをたたく"
+
+#: planet/planets/rime/marks/kettle_one.gd:47
+msgid "Clonk. It is full to the lid, and frozen solid."
+msgstr "コン。ふたのところまでいっぱいで、かちかちに凍っている。"
+
+#: planet/planets/rime/marks/kettle_radio.gd:15
+msgid "Radio: \"And it slides.\""
+msgstr "ラジオ「すべり出しました」"
+
+#: planet/planets/rime/marks/kettle_radio.gd:16
+msgid "Radio: \"It is still sliding.\""
+msgstr "ラジオ「まだすべっています」"
+
+#: planet/planets/rime/marks/kettle_radio.gd:17
+msgid "Radio: \"The brooms are out. Look at them sweep! You cannot, of course. This is radio.\""
+msgstr "ラジオ「ほうきが出ました。見てください、この掃きっぷり！見えませんね。ラジオですから」"
+
+#: planet/planets/rime/marks/kettle_radio.gd:18
+msgid "Radio: \"It is getting slower. So is the Mess Hall.\""
+msgstr "ラジオ「だんだん遅くなってきました。食堂チームもです」"
+
+#: planet/planets/rime/marks/kettle_radio.gd:19
+msgid "Radio: \"It has stopped. Nobody breathes.\""
+msgstr "ラジオ「止まりました。だれも息をしていません」"
+
+#: planet/planets/rime/marks/kettle_radio.gd:20
+msgid "Radio: \"Somebody has sneezed.\""
+msgstr "ラジオ「だれかがくしゃみをしました」"
+
+#: planet/planets/rime/marks/kettle_radio.gd:21
+msgid "Radio: \"They are measuring. They have dropped the tape measure into the tea.\""
+msgstr "ラジオ「距離を測っています。巻き尺をお茶に落としました」"
+
+#: planet/planets/rime/marks/kettle_radio.gd:22
+msgid "Radio: \"One point! We will be back after the soup.\""
+msgstr "ラジオ「1点！続きはスープのあとで」"
+
+#: planet/planets/rime/marks/kettle_radio.gd:51
+msgid "%s   listen to an old match"
+msgstr "%s   昔の試合を聞く"
+
+#: planet/planets/rime/marks/kettle_ramp.gd:43
+msgid "%s   let the kettle go"
+msgstr "%s   やかんを放す"
+
+#: planet/planets/rime/marks/kettle_ramp.gd:57
+msgid "Whee! And the winch brings it back up, for the next one."
+msgstr "ひゅーん！ウインチが引き上げて、またすべれるようになる。"
+
+#: planet/planets/rime/marks/kettle_skates.gd:35
+msgid "%s   give it a push"
+msgstr "%s   ひと押しする"
+
+#: planet/planets/rime/marks/kettle_skates.gd:52
+msgid "Off it goes. Nobody knows how many points it would get."
+msgstr "すべり出した。何点になるのかは、だれにも分からない。"
+
+#: planet/planets/rime/marks/kettle_soup.gd:47
+msgid "%s   lift the lid"
+msgstr "%s   ふたを開ける"
+
+#: planet/planets/rime/marks/kettle_soup.gd:59
+msgid "Pea soup, by the smell. It is a very old smell."
+msgstr "においからすると、豆のスープ。とても古いにおいだ。"
+
+#: planet/planets/rime/marks/kettle_sunk.gd:34
+msgid "%s   pull the kettle up"
+msgstr "%s   やかんを引き上げる"
+
+#: planet/planets/rime/marks/kettle_sunk.gd:47
+msgid "Up it comes. The water below is still warm, so it will not stay."
+msgstr "上がってきた。下の水はまだ温かいから、また沈んでしまう。"
+
+#: planet/planets/rime/marks/kettle_vane.gd:45
+msgid "%s   spin the mugs"
+msgstr "%s   マグカップを回す"
+
+#: planet/planets/rime/marks/kettle_vane.gd:64
+msgid "Four mugs to catch the wind. One of them still has a tea bag in it."
+msgstr "風を受けるマグカップが四つ。ひとつには、まだティーバッグが入っている。"
+
+#: planet/planets/rime/marks/kettle_whistle.gd:41
+msgid "%s   blow the whistle"
+msgstr "%s   笛を鳴らす"
+
+#: planet/planets/rime/marks/kettle_whistle.gd:54
+msgid "Loud enough for the whole moon."
+msgstr "月じゅうに聞こえる大きさだ。"
+
 #: planet/planets/rime/tales/hall.gd:132
 msgid "start this board again"
 msgstr "この盤をやり直す"
@@ -22801,10 +23039,6 @@ msgstr "夜のフェリーを導いた灯台に明かりをともそう。"
 msgid "A moon drilled for heat until it froze."
 msgstr "熱を掘り尽くされ、凍りついた月。"
 
-#: data/planets.json:rime.hubs[drill_camp].name
-msgid "Drill Camp"
-msgstr "ドリルキャンプ"
-
 #: data/planets.json:rime.hubs[drill_camp].landmark.name
 msgid "Camp Mast"
 msgstr "キャンプのマスト"
@@ -24242,10 +24476,6 @@ msgstr "箱のとなりに何か置いて、反対側に少しだけ重い物を
 #: data/planets.json:rime.hubs[cold_store].chain[scales].orders[3].lines
 msgid "The cheese is heavier than the tins. By about one small box."
 msgstr "チーズは缶づめより重い。だいたい小さな箱1つ分ね。"
-
-#: data/planets.json:rime.hubs[mess_hall].name
-msgid "Mess Hall"
-msgstr "食堂"
 
 #: data/planets.json:rime.hubs[mess_hall].landmark.name
 msgid "Hall Tank"
@@ -35883,6 +36113,142 @@ msgstr "夜勤から日勤へ。小さな穴がたくさんあいたランプ。
 #: data/planets/rime/finds.json:finds[ri_star_present].hint
 msgid "One parcel, still tied. The crew didn't even shake it."
 msgstr "まだひもで結んだままの包み。クルーは振ってもいない。"
+
+#: data/planets/rime/marks.json:marks[kettle_one].juno
+msgid "A kettle, all alone on the ice, with a number painted on it. Who gives a kettle a number?"
+msgstr "氷の上に、やかんがひとつだけ。番号が書いてあるよ。やかんに番号をつけるなんて、だれだろう？"
+
+#: data/planets/rime/marks.json:marks[kettle_one].call
+msgid "Something round has come up out of the snow at Drill Camp."
+msgstr "ドリルキャンプで、雪の中から丸いものが出てきた。"
+
+#: data/planets/rime/marks.json:marks[kettle_board].juno
+msgid "A score board! They slid kettles at a target, Lumi. Seven all, and one kettle to go."
+msgstr "得点板だ！やかんを的に向かってすべらせてたんだね、Lumi。7対7で、残りはやかんひとつ。"
+
+#: data/planets/rime/marks.json:marks[kettle_board].call
+msgid "The snow has let go of something at Drill Camp. It has writing on it."
+msgstr "ドリルキャンプで、雪が何かを手放した。字が書いてある。"
+
+#: data/planets/rime/marks.json:marks[kettle_sunk].wren
+msgid "Thaw Springs filled their kettle with hot tea. It went through the ice and came last. They did this every year."
+msgstr "雪解けの泉は、やかんに熱いお茶を入れた。氷をとかして沈み、最下位になった。毎年それをやっていたよ。"
+
+#: data/planets/rime/marks.json:marks[kettle_sunk].call
+msgid "Something is steaming in the snow at Thaw Springs."
+msgstr "雪解けの泉で、雪の中から湯気が立っている。"
+
+#: data/planets/rime/marks.json:marks[kettle_ramp].wren
+msgid "Derrick Nine built a ramp. The rule against ramps is one day younger than the ramp."
+msgstr "第九掘削塔はスロープを作った。スロープ禁止のきまりは、その次の日にできたんだ。"
+
+#: data/planets/rime/marks.json:marks[kettle_ramp].call
+msgid "Something tall has come out of the snow at Derrick Nine, behind the yard."
+msgstr "第九掘削塔の庭の裏で、雪の中から背の高いものが出てきた。"
+
+#: data/planets/rime/marks.json:marks[kettle_giant].wren
+msgid "The Melt Works cast the biggest kettle of all. It has moved four centimeters. They were very proud."
+msgstr "融氷工場は、いちばん大きなやかんを作った。動いたのは4センチ。みんなとても誇らしげだったよ。"
+
+#: data/planets/rime/marks.json:marks[kettle_giant].call
+msgid "Something very big has come out of the snow at the Melt Works."
+msgstr "融氷工場で、雪の中からとても大きなものが出てきた。"
+
+#: data/planets/rime/marks.json:marks[kettle_lights].juno
+msgid "Lantern Lake liked to play at night, Lumi. So they made themselves a target out of light."
+msgstr "ランタン湖の人たちは、夜に遊ぶのが好きだったんだね、Lumi。だから光で的を作ったんだ。"
+
+#: data/planets/rime/marks.json:marks[kettle_lights].call
+msgid "There are new lights in the snow at Lantern Lake."
+msgstr "ランタン湖の雪の中に、新しい明かりがともっている。"
+
+#: data/planets/rime/marks.json:marks[kettle_hats].juno
+msgid "Twelve little hats, one for every kettle! Somebody did not want them to be cold."
+msgstr "小さな帽子が12個、やかんひとつにひとつずつ！寒くないようにって、だれかが編んだんだね。"
+
+#: data/planets/rime/marks.json:marks[kettle_hats].call
+msgid "Something made of wool has come out of the snow at Drill Camp."
+msgstr "ドリルキャンプで、雪の中から毛糸のものが出てきた。"
+
+#: data/planets/rime/marks.json:marks[kettle_vane].wren
+msgid "The Weather Hut used its kettle as a wind vane. When the spout pointed at the door, they made tea."
+msgstr "気象観測小屋は、やかんで風の向きを見ていた。注ぎ口がドアを向いたら、お茶の時間だ。"
+
+#: data/planets/rime/marks.json:marks[kettle_vane].call
+msgid "Something is turning in the wind at the Weather Hut."
+msgstr "気象観測小屋で、何かが風に回っている。"
+
+#: data/planets/rime/marks.json:marks[kettle_skates].wren
+msgid "The ferry crew put skates on their kettle. Nobody ever beat it, because it never stopped."
+msgstr "渡し船の人たちは、やかんにスケートをはかせた。だれも勝てなかったよ。止まらなかったからね。"
+
+#: data/planets/rime/marks.json:marks[kettle_skates].call
+msgid "Something is going round in circles at Ferry Cut."
+msgstr "渡し船の水路で、何かがぐるぐる回っている。"
+
+#: data/planets/rime/marks.json:marks[kettle_whistle].wren
+msgid "The referee's whistle. Pipe Bend built it, so that nobody could say they had not heard it."
+msgstr "審判の笛だ。「聞こえなかった」と言わせないために、配管の曲がり角の人たちが作った。"
+
+#: data/planets/rime/marks.json:marks[kettle_whistle].call
+msgid "A whistle has come out of the snow at Pipe Bend. A large one."
+msgstr "配管の曲がり角で、雪の中から笛が出てきた。大きな笛だ。"
+
+#: data/planets/rime/marks.json:marks[kettle_garden].juno
+msgid "This team filled its kettle with earth. They lost every match, Lumi, and look what they grew."
+msgstr "このチームは、やかんに土を入れたの。試合は全部負けたけど、Lumi、見て、こんなに育ってる。"
+
+#: data/planets/rime/marks.json:marks[kettle_garden].call
+msgid "Something is in flower at Glasshouse Ridge."
+msgstr "温室の尾根で、何かが花を咲かせている。"
+
+#: data/planets/rime/marks.json:marks[kettle_depth].wren
+msgid "The Borehole's kettle slid past the target, past the fence and down the shaft. They gave it a point for distance."
+msgstr "ボーリング坑のやかんは、的を過ぎ、柵を過ぎ、縦穴に落ちた。飛距離で1点もらったよ。"
+
+#: data/planets/rime/marks.json:marks[kettle_depth].call
+msgid "There is a new pipe at The Borehole. It goes down very far."
+msgstr "ボーリング坑に新しい管がある。とても深くまで続いている。"
+
+#: data/planets/rime/marks.json:marks[kettle_radio].wren
+msgid "Relay Ridge sent every match out over the radio. I have all of them. It is mostly sweeping."
+msgstr "中継所の尾根は、全試合をラジオで流していた。録音は全部ある。ほとんどほうきの音だよ。"
+
+#: data/planets/rime/marks.json:marks[kettle_radio].call
+msgid "An old loudspeaker has come out of the snow at Relay Ridge."
+msgstr "中継所の尾根で、雪の中から古いスピーカーが出てきた。"
+
+#: data/planets/rime/marks.json:marks[kettle_soup].wren
+msgid "The Mess Hall's first kettle was a soup pot. They sawed the spout on the night before the match."
+msgstr "食堂の最初のやかんは、スープ鍋だった。注ぎ口は試合の前の晩につけたんだ。"
+
+#: data/planets/rime/marks.json:marks[kettle_soup].call
+msgid "The snow at the Mess Hall smells of soup."
+msgstr "食堂の雪から、スープのにおいがする。"
+
+#: data/planets/rime/marks.json:marks[kettle_lane].juno
+msgid "There it is, the lane from the last match! Everything lies just as they left it."
+msgstr "あった、最後の試合のレーンだ！何もかも、あのときのままだね。"
+
+#: data/planets/rime/marks.json:marks[kettle_lane].call
+msgid "The snow at Drill Camp has let go of something long."
+msgstr "ドリルキャンプの雪が、長いものを手放した。"
+
+#: data/planets/rime/marks.json:marks[kettle_last].juno
+msgid "Every base has sent its flag, Lumi. Now everybody is there. The last kettle is yours."
+msgstr "どの基地からも旗が届いたよ、Lumi。これでみんなそろった。最後のやかんは、あなたの番。"
+
+#: data/planets/rime/marks.json:marks[kettle_last].call
+msgid "Flags are up at Drill Camp. Twelve of them."
+msgstr "ドリルキャンプに旗が立った。12本もある。"
+
+#: data/planets/rime/marks.json:marks[kettle_cup].juno
+msgid "The Kettle Cup itself! Two names are on it already, and there is room for one more."
+msgstr "これが本物のやかんカップ！もう名前がふたつ入っていて、あとひとつ書けるよ。"
+
+#: data/planets/rime/marks.json:marks[kettle_cup].call
+msgid "Something shines in the snow at Drill Camp."
+msgstr "ドリルキャンプの雪の中で、何かが光っている。"
 
 #: data/planets/rime/road_folk.json:folk.ball.prompt
 msgid "E   Take the beach ball along"

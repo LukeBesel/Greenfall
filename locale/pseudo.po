@@ -2470,6 +2470,244 @@ msgstr "[þûţ %s îñ ţĥé þôţ ~~~]"
 msgid "Stir first, says the board. The bench by the stove has room."
 msgstr "[Šţîŕ ƒîŕšţ, šàýš ţĥé bôàŕð. Ţĥé béñçĥ bý ţĥé šţôvé ĥàš ŕôôm. ~~~~~~~~~~~~~~~~~~]"
 
+#: planet/planets/rime/marks/kettle_board.gd:32
+msgid "THE KETTLE CUP"
+msgstr "[ŢĤÉ ĶÉŢŢĻÉ ÇÛÞ ~~]"
+
+#: planet/planets/rime/marks/kettle_board.gd:35 planet/planets/rime/marks/kettle_cup.gd:21 data/planets.json:rime.hubs[drill_camp].name
+msgid "Drill Camp"
+msgstr "[Ðŕîļļ Çàmþ ~]"
+
+#: planet/planets/rime/marks/kettle_board.gd:35 planet/planets/rime/marks/kettle_cup.gd:22 data/planets.json:rime.hubs[mess_hall].name
+msgid "Mess Hall"
+msgstr "[Méšš Ĥàļļ ~]"
+
+#: planet/planets/rime/marks/kettle_board.gd:38
+msgid "One kettle to go"
+msgstr "[Ôñé ķéţţļé ţô ĝô ~~~]"
+
+#: planet/planets/rime/marks/kettle_board.gd:40
+msgid "%s   read the house rules"
+msgstr "[%s   ŕéàð ţĥé ĥôûšé ŕûļéš ~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_board.gd:60
+msgid "Eight all. The end."
+msgstr "[Éîĝĥţ àļļ. Ţĥé éñð. ~~~~]"
+
+#: planet/planets/rime/marks/kettle_board.gd:65
+msgid "H O U S E   R U L E S"
+msgstr "[Ĥ Ô Û Š É   Ŕ Û Ļ É Š ~~~~]"
+
+#: planet/planets/rime/marks/kettle_board.gd:65
+msgid "The Kettle Cup"
+msgstr "[Ţĥé Ķéţţļé Çûþ ~~]"
+
+#: planet/planets/rime/marks/kettle_board.gd:65
+msgid ""
+"1. Every base plays with one kettle. Fill it with tea and let it freeze.\n"
+"\n"
+"2. Slide it at the rings. The nearest kettle gets the point.\n"
+"\n"
+"3. Nobody touches a kettle that is still moving. Nobody talks to it either.\n"
+"\n"
+"4. Soup is not tea.\n"
+"\n"
+"5. No ramps.\n"
+"\n"
+"6. The last kettle of the winter is only played when everybody is there."
+msgstr ""
+"[1. Évéŕý bàšé þļàýš ŵîţĥ ôñé ķéţţļé. Fîļļ îţ ŵîţĥ ţéà àñð ļéţ îţ ƒŕééžé.\n"
+"\n"
+"2. Šļîðé îţ àţ ţĥé ŕîñĝš. Ţĥé ñéàŕéšţ ķéţţļé ĝéţš ţĥé þôîñţ.\n"
+"\n"
+"3. Ñôbôðý ţôûçĥéš à ķéţţļé ţĥàţ îš šţîļļ môvîñĝ. Ñôbôðý ţàļķš ţô îţ éîţĥéŕ.\n"
+"\n"
+"4. Šôûþ îš ñôţ ţéà.\n"
+"\n"
+"5. Ñô ŕàmþš.\n"
+"\n"
+"6. Ţĥé ļàšţ ķéţţļé ôƒ ţĥé ŵîñţéŕ îš ôñļý þļàýéð ŵĥéñ évéŕýbôðý îš ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_cup.gd:38
+msgid "%s   polish the cup"
+msgstr "[%s   þôļîšĥ ţĥé çûþ ~~~~]"
+
+#: planet/planets/rime/marks/kettle_cup.gd:52
+msgid "It shines. You can see your own eye in it."
+msgstr "[Îţ šĥîñéš. Ýôû çàñ šéé ýôûŕ ôŵñ éýé îñ îţ. ~~~~~~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_depth.gd:30
+msgid ""
+"1 point\n"
+"for distance"
+msgstr ""
+"[1 þôîñţ\n"
+"ƒôŕ ðîšţàñçé ~~~~]"
+
+#: planet/planets/rime/marks/kettle_depth.gd:35
+msgid "%s   drop a pebble in"
+msgstr "[%s   ðŕôþ à þébbļé îñ ~~~~]"
+
+#: planet/planets/rime/marks/kettle_depth.gd:58
+msgid "Clonk, from very far down. That is the kettle."
+msgstr "[Çļôñķ, ƒŕôm véŕý ƒàŕ ðôŵñ. Ţĥàţ îš ţĥé ķéţţļé. ~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_garden.gd:46
+msgid "%s   turn it to the light"
+msgstr "[%s   ţûŕñ îţ ţô ţĥé ļîĝĥţ ~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_garden.gd:57
+msgid "The flowers will be busy with that for a week."
+msgstr "[Ţĥé ƒļôŵéŕš ŵîļļ bé bûšý ŵîţĥ ţĥàţ ƒôŕ à ŵééķ. ~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_giant.gd:25 planet/planets/rime/marks/kettle_giant.gd:39
+msgid ""
+"MOVED SO FAR:\n"
+"%d mm"
+msgstr ""
+"[MÔVÉÐ ŠÔ FÀŔ:\n"
+"%d mm ~~~~]"
+
+#: planet/planets/rime/marks/kettle_giant.gd:27
+msgid "%s   push the giant kettle"
+msgstr "[%s   þûšĥ ţĥé ĝîàñţ ķéţţļé ~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_giant.gd:43
+msgid "It moved! One whole millimeter."
+msgstr "[Îţ môvéð! Ôñé ŵĥôļé mîļļîméţéŕ. ~~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_hats.gd:62
+msgid "%s   hang the orange hat back"
+msgstr "[%s   ĥàñĝ ţĥé ôŕàñĝé ĥàţ bàçķ ~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_hats.gd:62
+msgid "%s   put the orange hat on the kettle"
+msgstr "[%s   þûţ ţĥé ôŕàñĝé ĥàţ ôñ ţĥé ķéţţļé ~~~~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_hats.gd:68
+msgid "It fits the kettle with the 1. It fits very well."
+msgstr "[Îţ ƒîţš ţĥé ķéţţļé ŵîţĥ ţĥé 1. Îţ ƒîţš véŕý ŵéļļ. ~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_lane.gd:54
+msgid "%s   sweep the ice"
+msgstr "[%s   šŵééþ ţĥé îçé ~~~]"
+
+#: planet/planets/rime/marks/kettle_lane.gd:87
+msgid "Smooth as glass. A kettle would like this."
+msgstr "[Šmôôţĥ àš ĝļàšš. À ķéţţļé ŵôûļð ļîķé ţĥîš. ~~~~~~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_last.gd:75
+msgid "%s   slide the kettle again"
+msgstr "[%s   šļîðé ţĥé ķéţţļé àĝàîñ ~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_last.gd:75
+msgid "%s   slide the last kettle"
+msgstr "[%s   šļîðé ţĥé ļàšţ ķéţţļé ~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_last.gd:96
+msgid "Exactly as near as the other one. Eight all, and nobody has lost."
+msgstr "[Éxàçţļý àš ñéàŕ àš ţĥé ôţĥéŕ ôñé. Éîĝĥţ àļļ, àñð ñôbôðý ĥàš ļôšţ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_lights.gd:31
+msgid "%s   change the lights"
+msgstr "[%s   çĥàñĝé ţĥé ļîĝĥţš ~~~~~]"
+
+#: planet/planets/rime/marks/kettle_lights.gd:53
+msgid "Small rings for the good ones, big rings for the soup team."
+msgstr "[Šmàļļ ŕîñĝš ƒôŕ ţĥé ĝôôð ôñéš, bîĝ ŕîñĝš ƒôŕ ţĥé šôûþ ţéàm. ~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_one.gd:25
+msgid "%s   knock on the kettle"
+msgstr "[%s   ķñôçķ ôñ ţĥé ķéţţļé ~~~~~]"
+
+#: planet/planets/rime/marks/kettle_one.gd:47
+msgid "Clonk. It is full to the lid, and frozen solid."
+msgstr "[Çļôñķ. Îţ îš ƒûļļ ţô ţĥé ļîð, àñð ƒŕôžéñ šôļîð. ~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_radio.gd:15
+msgid "Radio: \"And it slides.\""
+msgstr "[Ŕàðîô: \"Àñð îţ šļîðéš.\" ~~~~~]"
+
+#: planet/planets/rime/marks/kettle_radio.gd:16
+msgid "Radio: \"It is still sliding.\""
+msgstr "[Ŕàðîô: \"Îţ îš šţîļļ šļîðîñĝ.\" ~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_radio.gd:17
+msgid "Radio: \"The brooms are out. Look at them sweep! You cannot, of course. This is radio.\""
+msgstr "[Ŕàðîô: \"Ţĥé bŕôômš àŕé ôûţ. Ļôôķ àţ ţĥém šŵééþ! Ýôû çàññôţ, ôƒ çôûŕšé. Ţĥîš îš ŕàðîô.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_radio.gd:18
+msgid "Radio: \"It is getting slower. So is the Mess Hall.\""
+msgstr "[Ŕàðîô: \"Îţ îš ĝéţţîñĝ šļôŵéŕ. Šô îš ţĥé Méšš Ĥàļļ.\" ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_radio.gd:19
+msgid "Radio: \"It has stopped. Nobody breathes.\""
+msgstr "[Ŕàðîô: \"Îţ ĥàš šţôþþéð. Ñôbôðý bŕéàţĥéš.\" ~~~~~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_radio.gd:20
+msgid "Radio: \"Somebody has sneezed.\""
+msgstr "[Ŕàðîô: \"Šômébôðý ĥàš šñééžéð.\" ~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_radio.gd:21
+msgid "Radio: \"They are measuring. They have dropped the tape measure into the tea.\""
+msgstr "[Ŕàðîô: \"Ţĥéý àŕé méàšûŕîñĝ. Ţĥéý ĥàvé ðŕôþþéð ţĥé ţàþé méàšûŕé îñţô ţĥé ţéà.\" ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_radio.gd:22
+msgid "Radio: \"One point! We will be back after the soup.\""
+msgstr "[Ŕàðîô: \"Ôñé þôîñţ! Ŵé ŵîļļ bé bàçķ àƒţéŕ ţĥé šôûþ.\" ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_radio.gd:51
+msgid "%s   listen to an old match"
+msgstr "[%s   ļîšţéñ ţô àñ ôļð màţçĥ ~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_ramp.gd:43
+msgid "%s   let the kettle go"
+msgstr "[%s   ļéţ ţĥé ķéţţļé ĝô ~~~~~]"
+
+#: planet/planets/rime/marks/kettle_ramp.gd:57
+msgid "Whee! And the winch brings it back up, for the next one."
+msgstr "[Ŵĥéé! Àñð ţĥé ŵîñçĥ bŕîñĝš îţ bàçķ ûþ, ƒôŕ ţĥé ñéxţ ôñé. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_skates.gd:35
+msgid "%s   give it a push"
+msgstr "[%s   ĝîvé îţ à þûšĥ ~~~~]"
+
+#: planet/planets/rime/marks/kettle_skates.gd:52
+msgid "Off it goes. Nobody knows how many points it would get."
+msgstr "[Ôƒƒ îţ ĝôéš. Ñôbôðý ķñôŵš ĥôŵ màñý þôîñţš îţ ŵôûļð ĝéţ. ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_soup.gd:47
+msgid "%s   lift the lid"
+msgstr "[%s   ļîƒţ ţĥé ļîð ~~~]"
+
+#: planet/planets/rime/marks/kettle_soup.gd:59
+msgid "Pea soup, by the smell. It is a very old smell."
+msgstr "[Þéà šôûþ, bý ţĥé šméļļ. Îţ îš à véŕý ôļð šméļļ. ~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_sunk.gd:34
+msgid "%s   pull the kettle up"
+msgstr "[%s   þûļļ ţĥé ķéţţļé ûþ ~~~~~]"
+
+#: planet/planets/rime/marks/kettle_sunk.gd:47
+msgid "Up it comes. The water below is still warm, so it will not stay."
+msgstr "[Ûþ îţ çôméš. Ţĥé ŵàţéŕ béļôŵ îš šţîļļ ŵàŕm, šô îţ ŵîļļ ñôţ šţàý. ~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_vane.gd:45
+msgid "%s   spin the mugs"
+msgstr "[%s   šþîñ ţĥé mûĝš ~~~]"
+
+#: planet/planets/rime/marks/kettle_vane.gd:64
+msgid "Four mugs to catch the wind. One of them still has a tea bag in it."
+msgstr "[Fôûŕ mûĝš ţô çàţçĥ ţĥé ŵîñð. Ôñé ôƒ ţĥém šţîļļ ĥàš à ţéà bàĝ îñ îţ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/marks/kettle_whistle.gd:41
+msgid "%s   blow the whistle"
+msgstr "[%s   bļôŵ ţĥé ŵĥîšţļé ~~~~]"
+
+#: planet/planets/rime/marks/kettle_whistle.gd:54
+msgid "Loud enough for the whole moon."
+msgstr "[Ļôûð éñôûĝĥ ƒôŕ ţĥé ŵĥôļé môôñ. ~~~~~~~~]"
+
 #: planet/planets/rime/tales/hall.gd:132
 msgid "start this board again"
 msgstr "[šţàŕţ ţĥîš bôàŕð àĝàîñ ~~~~~]"
@@ -22832,10 +23070,6 @@ msgstr "[Ļîĝĥţ ţĥé béàçôñ ţĥàţ ĝûîðéð ţĥé ñîĝĥţ �
 msgid "A moon drilled for heat until it froze."
 msgstr "[À môôñ ðŕîļļéð ƒôŕ ĥéàţ ûñţîļ îţ ƒŕôžé. ~~~~~~~~~~~]"
 
-#: data/planets.json:rime.hubs[drill_camp].name
-msgid "Drill Camp"
-msgstr "[Ðŕîļļ Çàmþ ~]"
-
 #: data/planets.json:rime.hubs[drill_camp].landmark.name
 msgid "Camp Mast"
 msgstr "[Çàmþ Màšţ ~]"
@@ -24273,10 +24507,6 @@ msgstr "[Þûţ šôméţĥîñĝ béšîðé ţĥé bôx, àñð šôméţĥî�
 #: data/planets.json:rime.hubs[cold_store].chain[scales].orders[3].lines
 msgid "The cheese is heavier than the tins. By about one small box."
 msgstr "[Ţĥé çĥééšé îš ĥéàvîéŕ ţĥàñ ţĥé ţîñš. Bý àbôûţ ôñé šmàļļ bôx. ~~~~~~~~~~~~~~~~~~]"
-
-#: data/planets.json:rime.hubs[mess_hall].name
-msgid "Mess Hall"
-msgstr "[Méšš Ĥàļļ ~]"
 
 #: data/planets.json:rime.hubs[mess_hall].landmark.name
 msgid "Hall Tank"
@@ -35914,6 +36144,142 @@ msgstr "[Ţô ţĥé ðàý šĥîƒţ, ƒŕôm ţĥé ñîĝĥţ šĥîƒţ: à
 #: data/planets/rime/finds.json:finds[ri_star_present].hint
 msgid "One parcel, still tied. The crew didn't even shake it."
 msgstr "[Ôñé þàŕçéļ, šţîļļ ţîéð. Ţĥé çŕéŵ ðîðñ'ţ évéñ šĥàķé îţ. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_one].juno
+msgid "A kettle, all alone on the ice, with a number painted on it. Who gives a kettle a number?"
+msgstr "[À ķéţţļé, àļļ àļôñé ôñ ţĥé îçé, ŵîţĥ à ñûmbéŕ þàîñţéð ôñ îţ. Ŵĥô ĝîvéš à ķéţţļé à ñûmbéŕ? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_one].call
+msgid "Something round has come up out of the snow at Drill Camp."
+msgstr "[Šôméţĥîñĝ ŕôûñð ĥàš çômé ûþ ôûţ ôƒ ţĥé šñôŵ àţ Ðŕîļļ Çàmþ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_board].juno
+msgid "A score board! They slid kettles at a target, Lumi. Seven all, and one kettle to go."
+msgstr "[À šçôŕé bôàŕð! Ţĥéý šļîð ķéţţļéš àţ à ţàŕĝéţ, Ļûmî. Šévéñ àļļ, àñð ôñé ķéţţļé ţô ĝô. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_board].call
+msgid "The snow has let go of something at Drill Camp. It has writing on it."
+msgstr "[Ţĥé šñôŵ ĥàš ļéţ ĝô ôƒ šôméţĥîñĝ àţ Ðŕîļļ Çàmþ. Îţ ĥàš ŵŕîţîñĝ ôñ îţ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_sunk].wren
+msgid "Thaw Springs filled their kettle with hot tea. It went through the ice and came last. They did this every year."
+msgstr "[Ţĥàŵ Šþŕîñĝš ƒîļļéð ţĥéîŕ ķéţţļé ŵîţĥ ĥôţ ţéà. Îţ ŵéñţ ţĥŕôûĝĥ ţĥé îçé àñð çàmé ļàšţ. Ţĥéý ðîð ţĥîš évéŕý ýéàŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_sunk].call
+msgid "Something is steaming in the snow at Thaw Springs."
+msgstr "[Šôméţĥîñĝ îš šţéàmîñĝ îñ ţĥé šñôŵ àţ Ţĥàŵ Šþŕîñĝš. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_ramp].wren
+msgid "Derrick Nine built a ramp. The rule against ramps is one day younger than the ramp."
+msgstr "[Ðéŕŕîçķ Ñîñé bûîļţ à ŕàmþ. Ţĥé ŕûļé àĝàîñšţ ŕàmþš îš ôñé ðàý ýôûñĝéŕ ţĥàñ ţĥé ŕàmþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_ramp].call
+msgid "Something tall has come out of the snow at Derrick Nine, behind the yard."
+msgstr "[Šôméţĥîñĝ ţàļļ ĥàš çômé ôûţ ôƒ ţĥé šñôŵ àţ Ðéŕŕîçķ Ñîñé, béĥîñð ţĥé ýàŕð. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_giant].wren
+msgid "The Melt Works cast the biggest kettle of all. It has moved four centimeters. They were very proud."
+msgstr "[Ţĥé Méļţ Ŵôŕķš çàšţ ţĥé bîĝĝéšţ ķéţţļé ôƒ àļļ. Îţ ĥàš môvéð ƒôûŕ çéñţîméţéŕš. Ţĥéý ŵéŕé véŕý þŕôûð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_giant].call
+msgid "Something very big has come out of the snow at the Melt Works."
+msgstr "[Šôméţĥîñĝ véŕý bîĝ ĥàš çômé ôûţ ôƒ ţĥé šñôŵ àţ ţĥé Méļţ Ŵôŕķš. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_lights].juno
+msgid "Lantern Lake liked to play at night, Lumi. So they made themselves a target out of light."
+msgstr "[Ļàñţéŕñ Ļàķé ļîķéð ţô þļàý àţ ñîĝĥţ, Ļûmî. Šô ţĥéý màðé ţĥémšéļvéš à ţàŕĝéţ ôûţ ôƒ ļîĝĥţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_lights].call
+msgid "There are new lights in the snow at Lantern Lake."
+msgstr "[Ţĥéŕé àŕé ñéŵ ļîĝĥţš îñ ţĥé šñôŵ àţ Ļàñţéŕñ Ļàķé. ~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_hats].juno
+msgid "Twelve little hats, one for every kettle! Somebody did not want them to be cold."
+msgstr "[Ţŵéļvé ļîţţļé ĥàţš, ôñé ƒôŕ évéŕý ķéţţļé! Šômébôðý ðîð ñôţ ŵàñţ ţĥém ţô bé çôļð. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_hats].call
+msgid "Something made of wool has come out of the snow at Drill Camp."
+msgstr "[Šôméţĥîñĝ màðé ôƒ ŵôôļ ĥàš çômé ôûţ ôƒ ţĥé šñôŵ àţ Ðŕîļļ Çàmþ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_vane].wren
+msgid "The Weather Hut used its kettle as a wind vane. When the spout pointed at the door, they made tea."
+msgstr "[Ţĥé Ŵéàţĥéŕ Ĥûţ ûšéð îţš ķéţţļé àš à ŵîñð vàñé. Ŵĥéñ ţĥé šþôûţ þôîñţéð àţ ţĥé ðôôŕ, ţĥéý màðé ţéà. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_vane].call
+msgid "Something is turning in the wind at the Weather Hut."
+msgstr "[Šôméţĥîñĝ îš ţûŕñîñĝ îñ ţĥé ŵîñð àţ ţĥé Ŵéàţĥéŕ Ĥûţ. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_skates].wren
+msgid "The ferry crew put skates on their kettle. Nobody ever beat it, because it never stopped."
+msgstr "[Ţĥé ƒéŕŕý çŕéŵ þûţ šķàţéš ôñ ţĥéîŕ ķéţţļé. Ñôbôðý évéŕ béàţ îţ, béçàûšé îţ ñévéŕ šţôþþéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_skates].call
+msgid "Something is going round in circles at Ferry Cut."
+msgstr "[Šôméţĥîñĝ îš ĝôîñĝ ŕôûñð îñ çîŕçļéš àţ Féŕŕý Çûţ. ~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_whistle].wren
+msgid "The referee's whistle. Pipe Bend built it, so that nobody could say they had not heard it."
+msgstr "[Ţĥé ŕéƒéŕéé'š ŵĥîšţļé. Þîþé Béñð bûîļţ îţ, šô ţĥàţ ñôbôðý çôûļð šàý ţĥéý ĥàð ñôţ ĥéàŕð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_whistle].call
+msgid "A whistle has come out of the snow at Pipe Bend. A large one."
+msgstr "[À ŵĥîšţļé ĥàš çômé ôûţ ôƒ ţĥé šñôŵ àţ Þîþé Béñð. À ļàŕĝé ôñé. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_garden].juno
+msgid "This team filled its kettle with earth. They lost every match, Lumi, and look what they grew."
+msgstr "[Ţĥîš ţéàm ƒîļļéð îţš ķéţţļé ŵîţĥ éàŕţĥ. Ţĥéý ļôšţ évéŕý màţçĥ, Ļûmî, àñð ļôôķ ŵĥàţ ţĥéý ĝŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_garden].call
+msgid "Something is in flower at Glasshouse Ridge."
+msgstr "[Šôméţĥîñĝ îš îñ ƒļôŵéŕ àţ Ĝļàššĥôûšé Ŕîðĝé. ~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_depth].wren
+msgid "The Borehole's kettle slid past the target, past the fence and down the shaft. They gave it a point for distance."
+msgstr "[Ţĥé Bôŕéĥôļé'š ķéţţļé šļîð þàšţ ţĥé ţàŕĝéţ, þàšţ ţĥé ƒéñçé àñð ðôŵñ ţĥé šĥàƒţ. Ţĥéý ĝàvé îţ à þôîñţ ƒôŕ ðîšţàñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_depth].call
+msgid "There is a new pipe at The Borehole. It goes down very far."
+msgstr "[Ţĥéŕé îš à ñéŵ þîþé àţ Ţĥé Bôŕéĥôļé. Îţ ĝôéš ðôŵñ véŕý ƒàŕ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_radio].wren
+msgid "Relay Ridge sent every match out over the radio. I have all of them. It is mostly sweeping."
+msgstr "[Ŕéļàý Ŕîðĝé šéñţ évéŕý màţçĥ ôûţ ôvéŕ ţĥé ŕàðîô. Î ĥàvé àļļ ôƒ ţĥém. Îţ îš môšţļý šŵééþîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_radio].call
+msgid "An old loudspeaker has come out of the snow at Relay Ridge."
+msgstr "[Àñ ôļð ļôûðšþéàķéŕ ĥàš çômé ôûţ ôƒ ţĥé šñôŵ àţ Ŕéļàý Ŕîðĝé. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_soup].wren
+msgid "The Mess Hall's first kettle was a soup pot. They sawed the spout on the night before the match."
+msgstr "[Ţĥé Méšš Ĥàļļ'š ƒîŕšţ ķéţţļé ŵàš à šôûþ þôţ. Ţĥéý šàŵéð ţĥé šþôûţ ôñ ţĥé ñîĝĥţ béƒôŕé ţĥé màţçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_soup].call
+msgid "The snow at the Mess Hall smells of soup."
+msgstr "[Ţĥé šñôŵ àţ ţĥé Méšš Ĥàļļ šméļļš ôƒ šôûþ. ~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_lane].juno
+msgid "There it is, the lane from the last match! Everything lies just as they left it."
+msgstr "[Ţĥéŕé îţ îš, ţĥé ļàñé ƒŕôm ţĥé ļàšţ màţçĥ! Évéŕýţĥîñĝ ļîéš ĵûšţ àš ţĥéý ļéƒţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_lane].call
+msgid "The snow at Drill Camp has let go of something long."
+msgstr "[Ţĥé šñôŵ àţ Ðŕîļļ Çàmþ ĥàš ļéţ ĝô ôƒ šôméţĥîñĝ ļôñĝ. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_last].juno
+msgid "Every base has sent its flag, Lumi. Now everybody is there. The last kettle is yours."
+msgstr "[Évéŕý bàšé ĥàš šéñţ îţš ƒļàĝ, Ļûmî. Ñôŵ évéŕýbôðý îš ţĥéŕé. Ţĥé ļàšţ ķéţţļé îš ýôûŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_last].call
+msgid "Flags are up at Drill Camp. Twelve of them."
+msgstr "[Fļàĝš àŕé ûþ àţ Ðŕîļļ Çàmþ. Ţŵéļvé ôƒ ţĥém. ~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_cup].juno
+msgid "The Kettle Cup itself! Two names are on it already, and there is room for one more."
+msgstr "[Ţĥé Ķéţţļé Çûþ îţšéļƒ! Ţŵô ñàméš àŕé ôñ îţ àļŕéàðý, àñð ţĥéŕé îš ŕôôm ƒôŕ ôñé môŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/marks.json:marks[kettle_cup].call
+msgid "Something shines in the snow at Drill Camp."
+msgstr "[Šôméţĥîñĝ šĥîñéš îñ ţĥé šñôŵ àţ Ðŕîļļ Çàmþ. ~~~~~~~~~~~~]"
 
 #: data/planets/rime/road_folk.json:folk.ball.prompt
 msgid "E   Take the beach ball along"

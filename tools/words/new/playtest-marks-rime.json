@@ -1,0 +1,674 @@
+{
+ "A kettle, all alone on the ice, with a number painted on it. Who gives a kettle a number?": {
+  "de": "Ein Kessel, ganz allein auf dem Eis, mit einer Nummer darauf. Wer gibt denn einem Kessel eine Nummer?",
+  "es": "Una tetera sola en el hielo, con un número pintado. ¿Quién le pone número a una tetera?",
+  "fr": "Une bouilloire toute seule sur la glace, avec un numéro peint dessus. Qui donne un numéro à une bouilloire ?",
+  "ja": "氷の上に、やかんがひとつだけ。番号が書いてあるよ。やかんに番号をつけるなんて、だれだろう？",
+  "pt_BR": "Uma chaleira sozinha no gelo, com um número pintado. Quem dá número a uma chaleira?",
+  "zh_CN": "冰上孤零零地放着一只水壶，上面还写着号码。谁会给水壶编号呢？"
+ },
+ "Something round has come up out of the snow at Drill Camp.": {
+  "de": "Beim Bohrlager ist etwas Rundes aus dem Schnee gekommen.",
+  "es": "En el Campamento de perforación ha salido algo redondo de la nieve.",
+  "fr": "Quelque chose de rond est sorti de la neige au Camp de forage.",
+  "ja": "ドリルキャンプで、雪の中から丸いものが出てきた。",
+  "pt_BR": "Alguma coisa redonda saiu da neve no Acampamento de perfuração.",
+  "zh_CN": "钻探营地的雪里冒出了一个圆圆的东西。"
+ },
+ "%s   knock on the kettle": {
+  "de": "%s   an den Kessel klopfen",
+  "es": "%s   dar golpecitos en la tetera",
+  "fr": "%s   toquer à la bouilloire",
+  "ja": "%s   やかんをたたく",
+  "pt_BR": "%s   bater na chaleira",
+  "zh_CN": "%s   敲敲水壶"
+ },
+ "Clonk. It is full to the lid, and frozen solid.": {
+  "de": "Klonk. Er ist voll bis zum Deckel und steinhart gefroren.",
+  "es": "Clonc. Está llena hasta la tapa y congelada por completo.",
+  "fr": "Clong. Elle est pleine jusqu'au couvercle, et complètement gelée.",
+  "ja": "コン。ふたのところまでいっぱいで、かちかちに凍っている。",
+  "pt_BR": "Clonc. Está cheia até a tampa e congelada por completo.",
+  "zh_CN": "当。里面满满的，冻得结结实实。"
+ },
+ "A score board! They slid kettles at a target, Lumi. Seven all, and one kettle to go.": {
+  "de": "Eine Punktetafel! Sie haben Kessel auf ein Ziel geschoben, Lumi. Sieben zu sieben, und ein Kessel fehlt noch.",
+  "es": "¡Un marcador! Deslizaban teteras hacia una diana, Lumi. Siete a siete, y falta una tetera.",
+  "fr": "Un tableau des points ! Ils faisaient glisser des bouilloires vers une cible, Lumi. Sept partout, et il en reste une à jouer.",
+  "ja": "得点板だ！やかんを的に向かってすべらせてたんだね、Lumi。7対7で、残りはやかんひとつ。",
+  "pt_BR": "Um placar! Eles deslizavam chaleiras até um alvo, Lumi. Sete a sete, e falta uma chaleira.",
+  "zh_CN": "是记分牌！他们把水壶滑向目标，Lumi。七比七，还剩最后一壶。"
+ },
+ "The snow has let go of something at Drill Camp. It has writing on it.": {
+  "de": "Beim Bohrlager hat der Schnee etwas freigegeben. Es steht etwas darauf.",
+  "es": "La nieve ha soltado algo en el Campamento de perforación. Tiene algo escrito.",
+  "fr": "La neige a laissé sortir quelque chose au Camp de forage. Il y a quelque chose d'écrit dessus.",
+  "ja": "ドリルキャンプで、雪が何かを手放した。字が書いてある。",
+  "pt_BR": "A neve soltou alguma coisa no Acampamento de perfuração. Tem algo escrito nela.",
+  "zh_CN": "钻探营地的雪松开了一样东西，上面有字。"
+ },
+ "THE KETTLE CUP": {
+  "de": "DER KESSELPOKAL",
+  "es": "LA COPA DE LA TETERA",
+  "fr": "LA COUPE DE LA BOUILLOIRE",
+  "ja": "やかんカップ",
+  "pt_BR": "A TAÇA DA CHALEIRA",
+  "zh_CN": "水壶杯"
+ },
+ "The Kettle Cup": {
+  "de": "Der Kesselpokal",
+  "es": "La Copa de la Tetera",
+  "fr": "La Coupe de la Bouilloire",
+  "ja": "やかんカップ",
+  "pt_BR": "A Taça da Chaleira",
+  "zh_CN": "水壶杯"
+ },
+ "One kettle to go": {
+  "de": "Noch ein Kessel",
+  "es": "Falta una tetera",
+  "fr": "Encore une bouilloire",
+  "ja": "残り ひとつ",
+  "pt_BR": "Falta uma chaleira",
+  "zh_CN": "还剩一壶"
+ },
+ "Eight all. The end.": {
+  "de": "Acht zu acht. Ende.",
+  "es": "Ocho a ocho. Fin.",
+  "fr": "Huit partout. Fin.",
+  "ja": "8対8。おしまい。",
+  "pt_BR": "Oito a oito. Fim.",
+  "zh_CN": "八比八。结束。"
+ },
+ "%s   read the house rules": {
+  "de": "%s   die Hausregeln lesen",
+  "es": "%s   leer las reglas de la casa",
+  "fr": "%s   lire les règles de la maison",
+  "ja": "%s   きまりを読む",
+  "pt_BR": "%s   ler as regras da casa",
+  "zh_CN": "%s   读读规则"
+ },
+ "H O U S E   R U L E S": {
+  "de": "H A U S R E G E L N",
+  "es": "R E G L A S   D E   L A   C A S A",
+  "fr": "R È G L E S   D E   L A   M A I S O N",
+  "ja": "き ま り",
+  "pt_BR": "R E G R A S   D A   C A S A",
+  "zh_CN": "规  则"
+ },
+ "Thaw Springs filled their kettle with hot tea. It went through the ice and came last. They did this every year.": {
+  "de": "Die Tauquellen füllten ihren Kessel mit heißem Tee. Er sank durch das Eis und wurde Letzter. Das machten sie jedes Jahr.",
+  "es": "Los Manantiales del Deshielo llenaban su tetera de té caliente. Atravesaba el hielo y quedaba última. Lo hacían todos los años.",
+  "fr": "Les Sources du Dégel remplissaient leur bouilloire de thé brûlant. Elle traversait la glace et finissait dernière. Chaque année.",
+  "ja": "雪解けの泉は、やかんに熱いお茶を入れた。氷をとかして沈み、最下位になった。毎年それをやっていたよ。",
+  "pt_BR": "As Nascentes do Degelo enchiam a chaleira de chá quente. Ela atravessava o gelo e ficava em último. Faziam isso todo ano.",
+  "zh_CN": "融雪泉往水壶里灌了热茶。水壶化穿冰面沉了下去，得了最后一名。他们年年都这么干。"
+ },
+ "Something is steaming in the snow at Thaw Springs.": {
+  "de": "Bei den Tauquellen dampft etwas im Schnee.",
+  "es": "Algo echa vapor en la nieve, en los Manantiales del Deshielo.",
+  "fr": "Quelque chose fume dans la neige aux Sources du Dégel.",
+  "ja": "雪解けの泉で、雪の中から湯気が立っている。",
+  "pt_BR": "Tem algo soltando vapor na neve, nas Nascentes do Degelo.",
+  "zh_CN": "融雪泉的雪地里有东西在冒热气。"
+ },
+ "%s   pull the kettle up": {
+  "de": "%s   den Kessel hochziehen",
+  "es": "%s   sacar la tetera",
+  "fr": "%s   remonter la bouilloire",
+  "ja": "%s   やかんを引き上げる",
+  "pt_BR": "%s   puxar a chaleira",
+  "zh_CN": "%s   把水壶拉上来"
+ },
+ "Up it comes. The water below is still warm, so it will not stay.": {
+  "de": "Da kommt er hoch. Das Wasser darunter ist noch warm, also bleibt er nicht oben.",
+  "es": "Ya sube. El agua de abajo sigue templada, así que no se quedará arriba.",
+  "fr": "La voilà. L'eau en dessous est encore tiède, alors elle ne restera pas.",
+  "ja": "上がってきた。下の水はまだ温かいから、また沈んでしまう。",
+  "pt_BR": "Ela sobe. A água embaixo ainda está morna, então não vai ficar aqui em cima.",
+  "zh_CN": "上来了。下面的水还是温的，所以它待不住。"
+ },
+ "Derrick Nine built a ramp. The rule against ramps is one day younger than the ramp.": {
+  "de": "Bohrturm Neun baute eine Rampe. Die Regel gegen Rampen ist einen Tag jünger als die Rampe.",
+  "es": "La Torre Nueve construyó una rampa. La regla contra las rampas es un día más joven que la rampa.",
+  "fr": "Derrick Neuf a construit une rampe. La règle contre les rampes a un jour de moins que la rampe.",
+  "ja": "第九掘削塔はスロープを作った。スロープ禁止のきまりは、その次の日にできたんだ。",
+  "pt_BR": "A Torre Nove construiu uma rampa. A regra contra rampas é um dia mais nova que a rampa.",
+  "zh_CN": "九号钻塔搭了一条坡道。禁止坡道的规则，比坡道晚一天出现。"
+ },
+ "Something tall has come out of the snow at Derrick Nine, behind the yard.": {
+  "de": "Bei Bohrturm Neun ist hinter dem Hof etwas Hohes aus dem Schnee gekommen.",
+  "es": "En la Torre Nueve, detrás del patio, ha salido algo alto de la nieve.",
+  "fr": "Quelque chose de haut est sorti de la neige à Derrick Neuf, derrière la cour.",
+  "ja": "第九掘削塔の庭の裏で、雪の中から背の高いものが出てきた。",
+  "pt_BR": "Algo alto saiu da neve na Torre Nove, atrás do pátio.",
+  "zh_CN": "九号钻塔院子后面的雪里，冒出了一个高高的东西。"
+ },
+ "%s   let the kettle go": {
+  "de": "%s   den Kessel loslassen",
+  "es": "%s   soltar la tetera",
+  "fr": "%s   lâcher la bouilloire",
+  "ja": "%s   やかんを放す",
+  "pt_BR": "%s   soltar a chaleira",
+  "zh_CN": "%s   放开水壶"
+ },
+ "Whee! And the winch brings it back up, for the next one.": {
+  "de": "Hui! Und die Winde zieht ihn wieder hoch, für das nächste Mal.",
+  "es": "¡Yuju! Y el torno la vuelve a subir, para la próxima.",
+  "fr": "Youpi ! Et le treuil la remonte, pour la prochaine fois.",
+  "ja": "ひゅーん！ウインチが引き上げて、またすべれるようになる。",
+  "pt_BR": "Uhul! E o guincho puxa a chaleira de volta, para a próxima.",
+  "zh_CN": "呼！绞盘会把它拉回去，等着下一次。"
+ },
+ "The Melt Works cast the biggest kettle of all. It has moved four centimeters. They were very proud.": {
+  "de": "Das Schmelzwerk goss den größten Kessel von allen. Er hat sich vier Zentimeter bewegt. Sie waren sehr stolz.",
+  "es": "La Planta de Deshielo fundió la tetera más grande de todas. Se ha movido cuatro centímetros. Estaban muy orgullosos.",
+  "fr": "L'Usine de Fonte a coulé la plus grande bouilloire de toutes. Elle a bougé de quatre centimètres. Ils étaient très fiers.",
+  "ja": "融氷工場は、いちばん大きなやかんを作った。動いたのは4センチ。みんなとても誇らしげだったよ。",
+  "pt_BR": "A Usina de Degelo fundiu a maior chaleira de todas. Ela andou quatro centímetros. Eles tinham muito orgulho.",
+  "zh_CN": "融冰厂铸了一只最大的水壶。它一共挪了四厘米。他们非常自豪。"
+ },
+ "Something very big has come out of the snow at the Melt Works.": {
+  "de": "Beim Schmelzwerk ist etwas sehr Großes aus dem Schnee gekommen.",
+  "es": "En la Planta de Deshielo ha salido algo muy grande de la nieve.",
+  "fr": "Quelque chose de très grand est sorti de la neige à l'Usine de Fonte.",
+  "ja": "融氷工場で、雪の中からとても大きなものが出てきた。",
+  "pt_BR": "Algo muito grande saiu da neve na Usina de Degelo.",
+  "zh_CN": "融冰厂的雪里冒出了一个很大的东西。"
+ },
+ "%s   push the giant kettle": {
+  "de": "%s   den Riesenkessel schieben",
+  "es": "%s   empujar la tetera gigante",
+  "fr": "%s   pousser la bouilloire géante",
+  "ja": "%s   巨大なやかんを押す",
+  "pt_BR": "%s   empurrar a chaleira gigante",
+  "zh_CN": "%s   推推巨型水壶"
+ },
+ "It moved! One whole millimeter.": {
+  "de": "Er hat sich bewegt! Einen ganzen Millimeter.",
+  "es": "¡Se ha movido! Un milímetro entero.",
+  "fr": "Elle a bougé ! D'un millimètre entier.",
+  "ja": "動いた！まるまる1ミリ。",
+  "pt_BR": "Ela andou! Um milímetro inteiro.",
+  "zh_CN": "动了！整整一毫米。"
+ },
+ "MOVED SO FAR:\n%d mm": {
+  "de": "BISHER BEWEGT:\n%d mm",
+  "es": "MOVIDA HASTA HOY:\n%d mm",
+  "fr": "DÉPLACÉE DE :\n%d mm",
+  "ja": "動いた距離：\n%d mm",
+  "pt_BR": "ANDOU ATÉ HOJE:\n%d mm",
+  "zh_CN": "累计移动：\n%d mm"
+ },
+ "Lantern Lake liked to play at night, Lumi. So they made themselves a target out of light.": {
+  "de": "Am Laternensee spielten sie gern nachts, Lumi. Also haben sie sich ein Ziel aus Licht gebaut.",
+  "es": "En el Lago de los Faroles les gustaba jugar de noche, Lumi. Así que se hicieron una diana de luz.",
+  "fr": "Au Lac des Lanternes, ils aimaient jouer la nuit, Lumi. Alors ils se sont fait une cible en lumière.",
+  "ja": "ランタン湖の人たちは、夜に遊ぶのが好きだったんだね、Lumi。だから光で的を作ったんだ。",
+  "pt_BR": "No Lago das Lanternas eles gostavam de jogar à noite, Lumi. Então fizeram um alvo de luz.",
+  "zh_CN": "灯笼湖的人喜欢晚上玩，Lumi。所以他们用灯光做了一个目标。"
+ },
+ "There are new lights in the snow at Lantern Lake.": {
+  "de": "Am Laternensee sind neue Lichter im Schnee.",
+  "es": "Hay luces nuevas en la nieve del Lago de los Faroles.",
+  "fr": "Il y a de nouvelles lumières dans la neige au Lac des Lanternes.",
+  "ja": "ランタン湖の雪の中に、新しい明かりがともっている。",
+  "pt_BR": "Há luzes novas na neve do Lago das Lanternas.",
+  "zh_CN": "灯笼湖的雪地里亮起了新的灯。"
+ },
+ "%s   change the lights": {
+  "de": "%s   die Lichter umschalten",
+  "es": "%s   cambiar las luces",
+  "fr": "%s   changer les lumières",
+  "ja": "%s   明かりを切り替える",
+  "pt_BR": "%s   mudar as luzes",
+  "zh_CN": "%s   切换灯光"
+ },
+ "Small rings for the good ones, big rings for the soup team.": {
+  "de": "Kleine Ringe für die Guten, große Ringe für die Suppenmannschaft.",
+  "es": "Anillos pequeños para los buenos, anillos grandes para el equipo de la sopa.",
+  "fr": "Petits anneaux pour les bons, grands anneaux pour l'équipe de la soupe.",
+  "ja": "小さい輪は上手な人用、大きい輪はスープ組用。",
+  "pt_BR": "Anéis pequenos para os bons, anéis grandes para o time da sopa.",
+  "zh_CN": "小圈给高手，大圈给煮汤的那队。"
+ },
+ "Twelve little hats, one for every kettle! Somebody did not want them to be cold.": {
+  "de": "Zwölf kleine Mützen, eine für jeden Kessel! Jemand wollte nicht, dass sie frieren.",
+  "es": "¡Doce gorritos, uno para cada tetera! Alguien no quería que pasaran frío.",
+  "fr": "Douze petits bonnets, un pour chaque bouilloire ! Quelqu'un ne voulait pas qu'elles aient froid.",
+  "ja": "小さな帽子が12個、やかんひとつにひとつずつ！寒くないようにって、だれかが編んだんだね。",
+  "pt_BR": "Doze gorrinhos, um para cada chaleira! Alguém não queria que elas passassem frio.",
+  "zh_CN": "十二顶小帽子，每只水壶一顶！有人怕它们冷呢。"
+ },
+ "Something made of wool has come out of the snow at Drill Camp.": {
+  "de": "Beim Bohrlager ist etwas aus Wolle aus dem Schnee gekommen.",
+  "es": "En el Campamento de perforación ha salido algo de lana de la nieve.",
+  "fr": "Quelque chose en laine est sorti de la neige au Camp de forage.",
+  "ja": "ドリルキャンプで、雪の中から毛糸のものが出てきた。",
+  "pt_BR": "Algo de lã saiu da neve no Acampamento de perfuração.",
+  "zh_CN": "钻探营地的雪里冒出了毛线做的东西。"
+ },
+ "%s   put the orange hat on the kettle": {
+  "de": "%s   dem Kessel die orange Mütze aufsetzen",
+  "es": "%s   ponerle el gorro naranja a la tetera",
+  "fr": "%s   mettre le bonnet orange à la bouilloire",
+  "ja": "%s   オレンジの帽子をやかんにかぶせる",
+  "pt_BR": "%s   pôr o gorro laranja na chaleira",
+  "zh_CN": "%s   给水壶戴上橙色帽子"
+ },
+ "%s   hang the orange hat back": {
+  "de": "%s   die orange Mütze zurückhängen",
+  "es": "%s   volver a colgar el gorro naranja",
+  "fr": "%s   raccrocher le bonnet orange",
+  "ja": "%s   オレンジの帽子をかけ直す",
+  "pt_BR": "%s   pendurar o gorro laranja de volta",
+  "zh_CN": "%s   把橙色帽子挂回去"
+ },
+ "It fits the kettle with the 1. It fits very well.": {
+  "de": "Sie passt dem Kessel mit der 1. Sie passt sehr gut.",
+  "es": "Le queda bien a la tetera del 1. Le queda muy bien.",
+  "fr": "Il va à la bouilloire numéro 1. Il lui va très bien.",
+  "ja": "1番のやかんにぴったり。とてもよく似合う。",
+  "pt_BR": "Serve na chaleira do 1. Serve muito bem.",
+  "zh_CN": "1号水壶戴着正合适。非常合适。"
+ },
+ "The Weather Hut used its kettle as a wind vane. When the spout pointed at the door, they made tea.": {
+  "de": "Die Wetterhütte nahm ihren Kessel als Wetterfahne. Wenn die Tülle zur Tür zeigte, kochten sie Tee.",
+  "es": "La Caseta del Tiempo usaba su tetera de veleta. Cuando el pico señalaba la puerta, hacían té.",
+  "fr": "L'Abri Météo se servait de sa bouilloire comme girouette. Quand le bec montrait la porte, ils faisaient du thé.",
+  "ja": "気象観測小屋は、やかんで風の向きを見ていた。注ぎ口がドアを向いたら、お茶の時間だ。",
+  "pt_BR": "O Abrigo do Tempo usava a chaleira como cata-vento. Quando o bico apontava para a porta, faziam chá.",
+  "zh_CN": "气象小屋把水壶当风向标用。壶嘴一指向门口，他们就泡茶。"
+ },
+ "Something is turning in the wind at the Weather Hut.": {
+  "de": "Bei der Wetterhütte dreht sich etwas im Wind.",
+  "es": "Algo gira con el viento en la Caseta del Tiempo.",
+  "fr": "Quelque chose tourne dans le vent à l'Abri Météo.",
+  "ja": "気象観測小屋で、何かが風に回っている。",
+  "pt_BR": "Tem algo girando ao vento no Abrigo do Tempo.",
+  "zh_CN": "气象小屋有东西在风里转。"
+ },
+ "%s   spin the mugs": {
+  "de": "%s   die Becher anschubsen",
+  "es": "%s   hacer girar las tazas",
+  "fr": "%s   faire tourner les tasses",
+  "ja": "%s   マグカップを回す",
+  "pt_BR": "%s   girar as canecas",
+  "zh_CN": "%s   转动杯子"
+ },
+ "Four mugs to catch the wind. One of them still has a tea bag in it.": {
+  "de": "Vier Becher, die den Wind fangen. In einem hängt noch ein Teebeutel.",
+  "es": "Cuatro tazas para atrapar el viento. Una todavía tiene una bolsita de té.",
+  "fr": "Quatre tasses pour attraper le vent. Dans l'une, il y a encore un sachet de thé.",
+  "ja": "風を受けるマグカップが四つ。ひとつには、まだティーバッグが入っている。",
+  "pt_BR": "Quatro canecas para pegar o vento. Uma ainda tem um saquinho de chá.",
+  "zh_CN": "四只接风的杯子。其中一只里还有个茶包。"
+ },
+ "The ferry crew put skates on their kettle. Nobody ever beat it, because it never stopped.": {
+  "de": "Die Fährleute schnallten ihrem Kessel Schlittschuhe an. Niemand hat ihn je geschlagen, denn er hielt nie an.",
+  "es": "Los del transbordador le pusieron patines a su tetera. Nadie le ganó nunca, porque nunca se paró.",
+  "fr": "L'équipe du bac a mis des patins à sa bouilloire. Personne ne l'a jamais battue, car elle ne s'arrêtait jamais.",
+  "ja": "渡し船の人たちは、やかんにスケートをはかせた。だれも勝てなかったよ。止まらなかったからね。",
+  "pt_BR": "A equipe da balsa pôs patins na chaleira. Ninguém nunca ganhou dela, porque ela nunca parava.",
+  "zh_CN": "渡船的人给水壶装上了冰刀。从来没人赢过它，因为它从来不停。"
+ },
+ "Something is going round in circles at Ferry Cut.": {
+  "de": "Am Fährkanal dreht etwas seine Runden.",
+  "es": "Algo da vueltas en el Canal del Transbordador.",
+  "fr": "Quelque chose tourne en rond à la Passe du Bac.",
+  "ja": "渡し船の水路で、何かがぐるぐる回っている。",
+  "pt_BR": "Tem algo andando em círculos no Canal da Balsa.",
+  "zh_CN": "渡船水道有东西在转圈圈。"
+ },
+ "%s   give it a push": {
+  "de": "%s   anschieben",
+  "es": "%s   darle un empujón",
+  "fr": "%s   la pousser un peu",
+  "ja": "%s   ひと押しする",
+  "pt_BR": "%s   dar um empurrão",
+  "zh_CN": "%s   推它一下"
+ },
+ "Off it goes. Nobody knows how many points it would get.": {
+  "de": "Los geht's. Niemand weiß, wie viele Punkte er bekäme.",
+  "es": "Allá va. Nadie sabe cuántos puntos le darían.",
+  "fr": "Et c'est parti. Personne ne sait combien de points elle aurait.",
+  "ja": "すべり出した。何点になるのかは、だれにも分からない。",
+  "pt_BR": "Lá vai ela. Ninguém sabe quantos pontos ela ganharia.",
+  "zh_CN": "出发了。谁也不知道它该得几分。"
+ },
+ "The referee's whistle. Pipe Bend built it, so that nobody could say they had not heard it.": {
+  "de": "Die Pfeife vom Schiedsrichter. Der Rohrbogen hat sie gebaut, damit niemand sagen konnte, er habe sie nicht gehört.",
+  "es": "El silbato del árbitro. Lo hicieron en el Codo de la Tubería, para que nadie dijera que no lo había oído.",
+  "fr": "Le sifflet de l'arbitre. Le Coude du Tuyau l'a construit pour que personne ne dise qu'il ne l'avait pas entendu.",
+  "ja": "審判の笛だ。「聞こえなかった」と言わせないために、配管の曲がり角の人たちが作った。",
+  "pt_BR": "O apito do juiz. A Curva da Tubulação fez assim para ninguém dizer que não tinha ouvido.",
+  "zh_CN": "这是比赛用的哨子。管道弯头的人造的，这样谁也不能说自己没听见。"
+ },
+ "A whistle has come out of the snow at Pipe Bend. A large one.": {
+  "de": "Am Rohrbogen ist eine Pfeife aus dem Schnee gekommen. Eine große.",
+  "es": "En el Codo de la Tubería ha salido un silbato de la nieve. Uno grande.",
+  "fr": "Un sifflet est sorti de la neige au Coude du Tuyau. Un grand.",
+  "ja": "配管の曲がり角で、雪の中から笛が出てきた。大きな笛だ。",
+  "pt_BR": "Um apito saiu da neve na Curva da Tubulação. Um dos grandes.",
+  "zh_CN": "管道弯头的雪里冒出了一只哨子，很大的一只。"
+ },
+ "%s   blow the whistle": {
+  "de": "%s   pfeifen",
+  "es": "%s   tocar el silbato",
+  "fr": "%s   siffler",
+  "ja": "%s   笛を鳴らす",
+  "pt_BR": "%s   soprar o apito",
+  "zh_CN": "%s   吹哨子"
+ },
+ "Loud enough for the whole moon.": {
+  "de": "Laut genug für den ganzen Mond.",
+  "es": "Se oye en toda la luna.",
+  "fr": "Assez fort pour toute la lune.",
+  "ja": "月じゅうに聞こえる大きさだ。",
+  "pt_BR": "Alto o bastante para a lua inteira.",
+  "zh_CN": "响得整颗卫星都能听见。"
+ },
+ "This team filled its kettle with earth. They lost every match, Lumi, and look what they grew.": {
+  "de": "Diese Mannschaft hat ihren Kessel mit Erde gefüllt. Sie haben jedes Spiel verloren, Lumi, und sieh mal, was daraus gewachsen ist.",
+  "es": "Este equipo llenó su tetera de tierra. Perdieron todos los partidos, Lumi, y mira lo que cultivaron.",
+  "fr": "Cette équipe a rempli sa bouilloire de terre. Ils ont perdu tous les matchs, Lumi, et regarde ce qu'ils ont fait pousser.",
+  "ja": "このチームは、やかんに土を入れたの。試合は全部負けたけど、Lumi、見て、こんなに育ってる。",
+  "pt_BR": "Este time encheu a chaleira de terra. Perderam todas as partidas, Lumi, e olhe o que fizeram crescer.",
+  "zh_CN": "这个队往水壶里装了土。每场都输，可是Lumi，你看他们种出了什么。"
+ },
+ "Something is in flower at Glasshouse Ridge.": {
+  "de": "Am Gewächshauskamm blüht etwas.",
+  "es": "Algo ha florecido en la Loma de los Invernaderos.",
+  "fr": "Quelque chose est en fleur à la Crête des Serres.",
+  "ja": "温室の尾根で、何かが花を咲かせている。",
+  "pt_BR": "Tem algo florido na Serra das Estufas.",
+  "zh_CN": "温室山脊有东西开花了。"
+ },
+ "%s   turn it to the light": {
+  "de": "%s   zum Licht drehen",
+  "es": "%s   girarla hacia la luz",
+  "fr": "%s   la tourner vers la lumière",
+  "ja": "%s   光のほうへ向ける",
+  "pt_BR": "%s   virar para a luz",
+  "zh_CN": "%s   把它转向阳光"
+ },
+ "The flowers will be busy with that for a week.": {
+  "de": "Damit sind die Blumen jetzt eine Woche beschäftigt.",
+  "es": "Las flores ya tienen trabajo para una semana.",
+  "fr": "Voilà les fleurs occupées pour une semaine.",
+  "ja": "これで花たちは、一週間はいそがしい。",
+  "pt_BR": "As flores vão ter o que fazer por uma semana.",
+  "zh_CN": "这下花儿们得忙上一个星期了。"
+ },
+ "The Borehole's kettle slid past the target, past the fence and down the shaft. They gave it a point for distance.": {
+  "de": "Der Kessel vom Bohrloch rutschte am Ziel vorbei, am Zaun vorbei und in den Schacht. Er bekam einen Punkt für die Weite.",
+  "es": "La tetera del Pozo pasó de largo la diana, la valla y cayó por el pozo. Le dieron un punto por la distancia.",
+  "fr": "La bouilloire du Puits a dépassé la cible, puis la clôture, et elle est tombée dans le puits. Elle a eu un point pour la distance.",
+  "ja": "ボーリング坑のやかんは、的を過ぎ、柵を過ぎ、縦穴に落ちた。飛距離で1点もらったよ。",
+  "pt_BR": "A chaleira do Poço passou do alvo, passou da cerca e caiu no poço. Ganhou um ponto pela distância.",
+  "zh_CN": "钻井队的水壶滑过了目标，滑过了围栏，掉进了井里。大家给它记了一分距离分。"
+ },
+ "There is a new pipe at The Borehole. It goes down very far.": {
+  "de": "Am Bohrloch steht ein neues Rohr. Es reicht sehr weit hinunter.",
+  "es": "Hay un tubo nuevo en El Pozo. Baja muy hondo.",
+  "fr": "Il y a un nouveau tuyau au Puits de forage. Il descend très loin.",
+  "ja": "ボーリング坑に新しい管がある。とても深くまで続いている。",
+  "pt_BR": "Há um cano novo no Poço. Ele desce bem fundo.",
+  "zh_CN": "钻井那里多了一根管子，通到很深的地方。"
+ },
+ "%s   drop a pebble in": {
+  "de": "%s   einen Kiesel hineinwerfen",
+  "es": "%s   echar una piedrecita",
+  "fr": "%s   y jeter un caillou",
+  "ja": "%s   小石を落とす",
+  "pt_BR": "%s   jogar uma pedrinha",
+  "zh_CN": "%s   丢颗小石子进去"
+ },
+ "Clonk, from very far down. That is the kettle.": {
+  "de": "Klonk, von ganz weit unten. Das ist der Kessel.",
+  "es": "Clonc, desde muy abajo. Esa es la tetera.",
+  "fr": "Clong, de tout au fond. C'est la bouilloire.",
+  "ja": "ずっと下のほうで、コン。あれがやかんだ。",
+  "pt_BR": "Clonc, lá do fundo. É a chaleira.",
+  "zh_CN": "很深很深的地方传来“当”的一声。那就是水壶。"
+ },
+ "1 point\nfor distance": {
+  "de": "1 Punkt\nfür die Weite",
+  "es": "1 punto\npor distancia",
+  "fr": "1 point\npour la distance",
+  "ja": "飛距離で\n1点",
+  "pt_BR": "1 ponto\npela distância",
+  "zh_CN": "距离分\n1 分"
+ },
+ "Relay Ridge sent every match out over the radio. I have all of them. It is mostly sweeping.": {
+  "de": "Der Funkkamm hat jedes Spiel im Radio übertragen. Ich habe sie alle. Man hört vor allem Besen.",
+  "es": "La Loma del Repetidor emitía todos los partidos por radio. Los tengo todos. Casi todo es barrer.",
+  "fr": "La Crête du Relais passait tous les matchs à la radio. Je les ai tous. On entend surtout balayer.",
+  "ja": "中継所の尾根は、全試合をラジオで流していた。録音は全部ある。ほとんどほうきの音だよ。",
+  "pt_BR": "A Serra do Retransmissor passava todas as partidas pelo rádio. Tenho todas. É quase só vassoura.",
+  "zh_CN": "中继山脊用广播转播每一场比赛。录音我都留着，大部分是扫冰的声音。"
+ },
+ "An old loudspeaker has come out of the snow at Relay Ridge.": {
+  "de": "Am Funkkamm ist ein alter Lautsprecher aus dem Schnee gekommen.",
+  "es": "En la Loma del Repetidor ha salido un viejo altavoz de la nieve.",
+  "fr": "Un vieux haut-parleur est sorti de la neige à la Crête du Relais.",
+  "ja": "中継所の尾根で、雪の中から古いスピーカーが出てきた。",
+  "pt_BR": "Um alto-falante antigo saiu da neve na Serra do Retransmissor.",
+  "zh_CN": "中继山脊的雪里冒出了一只旧喇叭。"
+ },
+ "%s   listen to an old match": {
+  "de": "%s   ein altes Spiel anhören",
+  "es": "%s   escuchar un partido antiguo",
+  "fr": "%s   écouter un vieux match",
+  "ja": "%s   昔の試合を聞く",
+  "pt_BR": "%s   ouvir uma partida antiga",
+  "zh_CN": "%s   听一场老比赛"
+ },
+ "Radio: \"And it slides.\"": {
+  "de": "Radio: „Und er rutscht.“",
+  "es": "Radio: «Y se desliza».",
+  "fr": "Radio : « Et elle glisse. »",
+  "ja": "ラジオ「すべり出しました」",
+  "pt_BR": "Rádio: \"E ela desliza.\"",
+  "zh_CN": "广播：“滑出去了。”"
+ },
+ "Radio: \"It is still sliding.\"": {
+  "de": "Radio: „Er rutscht immer noch.“",
+  "es": "Radio: «Sigue deslizándose».",
+  "fr": "Radio : « Elle glisse toujours. »",
+  "ja": "ラジオ「まだすべっています」",
+  "pt_BR": "Rádio: \"Ela continua deslizando.\"",
+  "zh_CN": "广播：“还在滑。”"
+ },
+ "Radio: \"The brooms are out. Look at them sweep! You cannot, of course. This is radio.\"": {
+  "de": "Radio: „Die Besen sind draußen. Seht nur, wie sie fegen! Das geht natürlich nicht. Das hier ist Radio.“",
+  "es": "Radio: «Salen las escobas. ¡Mirad cómo barren! No podéis, claro. Esto es la radio».",
+  "fr": "Radio : « Les balais sont sortis. Regardez-les balayer ! Vous ne pouvez pas, bien sûr. C'est la radio. »",
+  "ja": "ラジオ「ほうきが出ました。見てください、この掃きっぷり！見えませんね。ラジオですから」",
+  "pt_BR": "Rádio: \"As vassouras entraram. Vejam como varrem! Não dá, claro. Isto é rádio.\"",
+  "zh_CN": "广播：“扫帚出动了。快看他们扫得多起劲！当然，你们看不见，这是广播。”"
+ },
+ "Radio: \"It is getting slower. So is the Mess Hall.\"": {
+  "de": "Radio: „Er wird langsamer. Die Kantine auch.“",
+  "es": "Radio: «Va más despacio. El Comedor también».",
+  "fr": "Radio : « Elle ralentit. Le Réfectoire aussi. »",
+  "ja": "ラジオ「だんだん遅くなってきました。食堂チームもです」",
+  "pt_BR": "Rádio: \"Ela está mais devagar. O Refeitório também.\"",
+  "zh_CN": "广播：“越来越慢了。食堂队也是。”"
+ },
+ "Radio: \"It has stopped. Nobody breathes.\"": {
+  "de": "Radio: „Er steht. Niemand atmet.“",
+  "es": "Radio: «Se ha parado. Nadie respira».",
+  "fr": "Radio : « Elle s'est arrêtée. Personne ne respire. »",
+  "ja": "ラジオ「止まりました。だれも息をしていません」",
+  "pt_BR": "Rádio: \"Ela parou. Ninguém respira.\"",
+  "zh_CN": "广播：“停了。所有人都屏住了呼吸。”"
+ },
+ "Radio: \"Somebody has sneezed.\"": {
+  "de": "Radio: „Jemand hat geniest.“",
+  "es": "Radio: «Alguien ha estornudado».",
+  "fr": "Radio : « Quelqu'un a éternué. »",
+  "ja": "ラジオ「だれかがくしゃみをしました」",
+  "pt_BR": "Rádio: \"Alguém espirrou.\"",
+  "zh_CN": "广播：“有人打了个喷嚏。”"
+ },
+ "Radio: \"They are measuring. They have dropped the tape measure into the tea.\"": {
+  "de": "Radio: „Sie messen nach. Sie haben das Maßband in den Tee fallen lassen.“",
+  "es": "Radio: «Están midiendo. Se les ha caído la cinta métrica en el té».",
+  "fr": "Radio : « Ils mesurent. Ils ont fait tomber le mètre dans le thé. »",
+  "ja": "ラジオ「距離を測っています。巻き尺をお茶に落としました」",
+  "pt_BR": "Rádio: \"Estão medindo. Deixaram a trena cair no chá.\"",
+  "zh_CN": "广播：“他们正在量距离。他们把卷尺掉进茶里了。”"
+ },
+ "Radio: \"One point! We will be back after the soup.\"": {
+  "de": "Radio: „Ein Punkt! Nach der Suppe sind wir wieder da.“",
+  "es": "Radio: «¡Un punto! Volvemos después de la sopa».",
+  "fr": "Radio : « Un point ! On se retrouve après la soupe. »",
+  "ja": "ラジオ「1点！続きはスープのあとで」",
+  "pt_BR": "Rádio: \"Um ponto! Voltamos depois da sopa.\"",
+  "zh_CN": "广播：“得一分！喝完汤我们再回来。”"
+ },
+ "The Mess Hall's first kettle was a soup pot. They sawed the spout on the night before the match.": {
+  "de": "Der erste Kessel der Kantine war ein Suppentopf. Die Tülle haben sie in der Nacht vor dem Spiel angebaut.",
+  "es": "La primera tetera del Comedor era una olla de sopa. Le pusieron el pico la noche antes del partido.",
+  "fr": "La première bouilloire du Réfectoire était une marmite à soupe. Ils lui ont mis un bec la veille du match.",
+  "ja": "食堂の最初のやかんは、スープ鍋だった。注ぎ口は試合の前の晩につけたんだ。",
+  "pt_BR": "A primeira chaleira do Refeitório era uma panela de sopa. Puseram o bico na noite antes da partida.",
+  "zh_CN": "食堂队的第一只水壶是口汤锅。壶嘴是比赛前一晚才装上去的。"
+ },
+ "The snow at the Mess Hall smells of soup.": {
+  "de": "Bei der Kantine riecht der Schnee nach Suppe.",
+  "es": "En el Comedor, la nieve huele a sopa.",
+  "fr": "Au Réfectoire, la neige sent la soupe.",
+  "ja": "食堂の雪から、スープのにおいがする。",
+  "pt_BR": "No Refeitório, a neve cheira a sopa.",
+  "zh_CN": "食堂那边的雪闻起来有汤味。"
+ },
+ "%s   lift the lid": {
+  "de": "%s   den Deckel heben",
+  "es": "%s   levantar la tapa",
+  "fr": "%s   soulever le couvercle",
+  "ja": "%s   ふたを開ける",
+  "pt_BR": "%s   levantar a tampa",
+  "zh_CN": "%s   揭开盖子"
+ },
+ "Pea soup, by the smell. It is a very old smell.": {
+  "de": "Erbsensuppe, dem Geruch nach. Es ist ein sehr alter Geruch.",
+  "es": "Sopa de guisantes, por el olor. Es un olor muy viejo.",
+  "fr": "De la soupe aux pois, à l'odeur. C'est une très vieille odeur.",
+  "ja": "においからすると、豆のスープ。とても古いにおいだ。",
+  "pt_BR": "Sopa de ervilha, pelo cheiro. É um cheiro muito antigo.",
+  "zh_CN": "闻着像豆子汤。是很久很久以前的味道了。"
+ },
+ "There it is, the lane from the last match! Everything lies just as they left it.": {
+  "de": "Da ist sie, die Bahn vom letzten Spiel! Alles liegt noch so da, wie sie es verlassen haben.",
+  "es": "¡Ahí está, la pista del último partido! Todo sigue tal como lo dejaron.",
+  "fr": "La voilà, la piste du dernier match ! Tout est resté comme ils l'ont laissé.",
+  "ja": "あった、最後の試合のレーンだ！何もかも、あのときのままだね。",
+  "pt_BR": "Aí está, a pista da última partida! Está tudo como eles deixaram.",
+  "zh_CN": "找到了，最后一场比赛的冰道！一切都还是他们离开时的样子。"
+ },
+ "The snow at Drill Camp has let go of something long.": {
+  "de": "Beim Bohrlager hat der Schnee etwas Langes freigegeben.",
+  "es": "En el Campamento de perforación la nieve ha soltado algo largo.",
+  "fr": "Au Camp de forage, la neige a laissé sortir quelque chose de long.",
+  "ja": "ドリルキャンプの雪が、長いものを手放した。",
+  "pt_BR": "A neve soltou algo comprido no Acampamento de perfuração.",
+  "zh_CN": "钻探营地的雪松开了一样长长的东西。"
+ },
+ "%s   sweep the ice": {
+  "de": "%s   das Eis fegen",
+  "es": "%s   barrer el hielo",
+  "fr": "%s   balayer la glace",
+  "ja": "%s   氷を掃く",
+  "pt_BR": "%s   varrer o gelo",
+  "zh_CN": "%s   扫扫冰面"
+ },
+ "Smooth as glass. A kettle would like this.": {
+  "de": "Glatt wie Glas. Das würde einem Kessel gefallen.",
+  "es": "Liso como el cristal. A una tetera le gustaría.",
+  "fr": "Lisse comme du verre. Une bouilloire aimerait ça.",
+  "ja": "ガラスみたいにつるつる。やかんもよろこびそうだ。",
+  "pt_BR": "Liso como vidro. Uma chaleira ia gostar.",
+  "zh_CN": "像玻璃一样光滑。水壶一定喜欢。"
+ },
+ "Every base has sent its flag, Lumi. Now everybody is there. The last kettle is yours.": {
+  "de": "Jede Basis hat ihre Fahne geschickt, Lumi. Jetzt sind alle da. Der letzte Kessel gehört dir.",
+  "es": "Cada base ha enviado su bandera, Lumi. Ahora están todos. La última tetera es tuya.",
+  "fr": "Chaque base a envoyé son drapeau, Lumi. Maintenant, tout le monde est là. La dernière bouilloire est à toi.",
+  "ja": "どの基地からも旗が届いたよ、Lumi。これでみんなそろった。最後のやかんは、あなたの番。",
+  "pt_BR": "Cada base mandou a sua bandeira, Lumi. Agora está todo mundo aqui. A última chaleira é sua.",
+  "zh_CN": "每个基地都送来了旗子，Lumi。现在大家都到齐了。最后一壶归你。"
+ },
+ "Flags are up at Drill Camp. Twelve of them.": {
+  "de": "Beim Bohrlager wehen Fahnen. Zwölf Stück.",
+  "es": "Hay banderas en el Campamento de perforación. Doce.",
+  "fr": "Des drapeaux flottent au Camp de forage. Il y en a douze.",
+  "ja": "ドリルキャンプに旗が立った。12本もある。",
+  "pt_BR": "Há bandeiras no Acampamento de perfuração. Doze delas.",
+  "zh_CN": "钻探营地升起了旗子，一共十二面。"
+ },
+ "%s   slide the last kettle": {
+  "de": "%s   den letzten Kessel schieben",
+  "es": "%s   deslizar la última tetera",
+  "fr": "%s   faire glisser la dernière bouilloire",
+  "ja": "%s   最後のやかんをすべらせる",
+  "pt_BR": "%s   deslizar a última chaleira",
+  "zh_CN": "%s   滑出最后一壶"
+ },
+ "%s   slide the kettle again": {
+  "de": "%s   den Kessel noch einmal schieben",
+  "es": "%s   deslizar la tetera otra vez",
+  "fr": "%s   refaire glisser la bouilloire",
+  "ja": "%s   もう一度すべらせる",
+  "pt_BR": "%s   deslizar a chaleira de novo",
+  "zh_CN": "%s   再滑一次"
+ },
+ "Exactly as near as the other one. Eight all, and nobody has lost.": {
+  "de": "Genau so nah wie der andere. Acht zu acht, und niemand hat verloren.",
+  "es": "Justo tan cerca como la otra. Ocho a ocho, y nadie ha perdido.",
+  "fr": "Exactement aussi près que l'autre. Huit partout, et personne n'a perdu.",
+  "ja": "もうひとつのやかんと、ぴったり同じ近さ。8対8、だれも負けなかった。",
+  "pt_BR": "Exatamente tão perto quanto a outra. Oito a oito, e ninguém perdeu.",
+  "zh_CN": "和另一只离得一样近。八比八，谁也没输。"
+ },
+ "The Kettle Cup itself! Two names are on it already, and there is room for one more.": {
+  "de": "Der Kesselpokal höchstpersönlich! Zwei Namen stehen schon darauf, und für einen ist noch Platz.",
+  "es": "¡La mismísima Copa de la Tetera! Ya tiene dos nombres, y queda sitio para uno más.",
+  "fr": "La Coupe de la Bouilloire en personne ! Deux noms y sont déjà, et il reste de la place pour un autre.",
+  "ja": "これが本物のやかんカップ！もう名前がふたつ入っていて、あとひとつ書けるよ。",
+  "pt_BR": "A própria Taça da Chaleira! Já tem dois nomes, e ainda cabe mais um.",
+  "zh_CN": "这就是水壶杯！上面已经有两个名字，还能再写一个。"
+ },
+ "Something shines in the snow at Drill Camp.": {
+  "de": "Beim Bohrlager glänzt etwas im Schnee.",
+  "es": "Algo brilla en la nieve del Campamento de perforación.",
+  "fr": "Quelque chose brille dans la neige au Camp de forage.",
+  "ja": "ドリルキャンプの雪の中で、何かが光っている。",
+  "pt_BR": "Algo brilha na neve do Acampamento de perfuração.",
+  "zh_CN": "钻探营地的雪里有东西在发光。"
+ },
+ "%s   polish the cup": {
+  "de": "%s   den Pokal polieren",
+  "es": "%s   sacarle brillo a la copa",
+  "fr": "%s   faire briller la coupe",
+  "ja": "%s   カップをみがく",
+  "pt_BR": "%s   polir a taça",
+  "zh_CN": "%s   擦亮奖杯"
+ },
+ "It shines. You can see your own eye in it.": {
+  "de": "Er glänzt. Du kannst dein eigenes Auge darin sehen.",
+  "es": "Brilla. Puedes ver tu propio ojo en ella.",
+  "fr": "Elle brille. Tu peux y voir ton propre œil.",
+  "ja": "ぴかぴかだ。自分の目が映っている。",
+  "pt_BR": "Ela brilha. Dá para ver o seu próprio olho nela.",
+  "zh_CN": "亮闪闪的，能照见你自己的眼睛。"
+ },
+ "1. Every base plays with one kettle. Fill it with tea and let it freeze.\n\n2. Slide it at the rings. The nearest kettle gets the point.\n\n3. Nobody touches a kettle that is still moving. Nobody talks to it either.\n\n4. Soup is not tea.\n\n5. No ramps.\n\n6. The last kettle of the winter is only played when everybody is there.": {
+  "de": "1. Jede Basis spielt mit einem Kessel. Mit Tee füllen und einfrieren lassen.\n\n2. Schiebt ihn auf die Ringe. Der nächste Kessel bekommt den Punkt.\n\n3. Niemand fasst einen Kessel an, der noch rutscht. Es redet auch niemand mit ihm.\n\n4. Suppe ist kein Tee.\n\n5. Keine Rampen.\n\n6. Der letzte Kessel des Winters wird erst gespielt, wenn alle da sind.",
+  "es": "1. Cada base juega con una tetera. Se llena de té y se deja congelar.\n\n2. Se desliza hacia los anillos. La tetera más cercana gana el punto.\n\n3. Nadie toca una tetera que aún se mueve. Tampoco se le habla.\n\n4. La sopa no es té.\n\n5. Nada de rampas.\n\n6. La última tetera del invierno solo se juega cuando están todos.",
+  "fr": "1. Chaque base joue avec une bouilloire. On la remplit de thé et on la laisse geler.\n\n2. On la fait glisser vers les anneaux. La plus proche gagne le point.\n\n3. Personne ne touche une bouilloire qui glisse encore. Personne ne lui parle non plus.\n\n4. La soupe n'est pas du thé.\n\n5. Pas de rampe.\n\n6. La dernière bouilloire de l'hiver ne se joue que quand tout le monde est là.",
+  "ja": "1. どの基地も、やかんはひとつ。お茶を入れて凍らせること。\n\n2. 輪に向かってすべらせる。いちばん近いやかんに1点。\n\n3. 動いているやかんにはさわらない。話しかけるのもだめ。\n\n4. スープはお茶ではない。\n\n5. スロープは禁止。\n\n6. 冬の最後のやかんは、みんながそろってからすべらせる。",
+  "pt_BR": "1. Cada base joga com uma chaleira. Encha de chá e deixe congelar.\n\n2. Deslize até os anéis. A chaleira mais perto ganha o ponto.\n\n3. Ninguém toca numa chaleira que ainda está andando. Ninguém fala com ela também.\n\n4. Sopa não é chá.\n\n5. Nada de rampas.\n\n6. A última chaleira do inverno só é jogada quando todo mundo está lá.",
+  "zh_CN": "1. 每个基地用一只水壶。装满茶，冻起来。\n\n2. 把它滑向圆环。离得最近的水壶得一分。\n\n3. 还在滑的水壶谁也不许碰，也不许跟它说话。\n\n4. 汤不算茶。\n\n5. 不许用坡道。\n\n6. 冬天的最后一壶，要等大家都到齐了才滑。"
+ }
+}

@@ -2473,6 +2473,244 @@ msgstr "%s in den Topf geben"
 msgid "Stir first, says the board. The bench by the stove has room."
 msgstr "Erst umrühren, sagt die Tafel. Auf der Bank am Ofen ist Platz."
 
+#: planet/planets/rime/marks/kettle_board.gd:32
+msgid "THE KETTLE CUP"
+msgstr "DER KESSELPOKAL"
+
+#: planet/planets/rime/marks/kettle_board.gd:35 planet/planets/rime/marks/kettle_cup.gd:21 data/planets.json:rime.hubs[drill_camp].name
+msgid "Drill Camp"
+msgstr "Bohrlager"
+
+#: planet/planets/rime/marks/kettle_board.gd:35 planet/planets/rime/marks/kettle_cup.gd:22 data/planets.json:rime.hubs[mess_hall].name
+msgid "Mess Hall"
+msgstr "Kantine"
+
+#: planet/planets/rime/marks/kettle_board.gd:38
+msgid "One kettle to go"
+msgstr "Noch ein Kessel"
+
+#: planet/planets/rime/marks/kettle_board.gd:40
+msgid "%s   read the house rules"
+msgstr "%s   die Hausregeln lesen"
+
+#: planet/planets/rime/marks/kettle_board.gd:60
+msgid "Eight all. The end."
+msgstr "Acht zu acht. Ende."
+
+#: planet/planets/rime/marks/kettle_board.gd:65
+msgid "H O U S E   R U L E S"
+msgstr "H A U S R E G E L N"
+
+#: planet/planets/rime/marks/kettle_board.gd:65
+msgid "The Kettle Cup"
+msgstr "Der Kesselpokal"
+
+#: planet/planets/rime/marks/kettle_board.gd:65
+msgid ""
+"1. Every base plays with one kettle. Fill it with tea and let it freeze.\n"
+"\n"
+"2. Slide it at the rings. The nearest kettle gets the point.\n"
+"\n"
+"3. Nobody touches a kettle that is still moving. Nobody talks to it either.\n"
+"\n"
+"4. Soup is not tea.\n"
+"\n"
+"5. No ramps.\n"
+"\n"
+"6. The last kettle of the winter is only played when everybody is there."
+msgstr ""
+"1. Jede Basis spielt mit einem Kessel. Mit Tee füllen und einfrieren lassen.\n"
+"\n"
+"2. Schiebt ihn auf die Ringe. Der nächste Kessel bekommt den Punkt.\n"
+"\n"
+"3. Niemand fasst einen Kessel an, der noch rutscht. Es redet auch niemand mit ihm.\n"
+"\n"
+"4. Suppe ist kein Tee.\n"
+"\n"
+"5. Keine Rampen.\n"
+"\n"
+"6. Der letzte Kessel des Winters wird erst gespielt, wenn alle da sind."
+
+#: planet/planets/rime/marks/kettle_cup.gd:38
+msgid "%s   polish the cup"
+msgstr "%s   den Pokal polieren"
+
+#: planet/planets/rime/marks/kettle_cup.gd:52
+msgid "It shines. You can see your own eye in it."
+msgstr "Er glänzt. Du kannst dein eigenes Auge darin sehen."
+
+#: planet/planets/rime/marks/kettle_depth.gd:30
+msgid ""
+"1 point\n"
+"for distance"
+msgstr ""
+"1 Punkt\n"
+"für die Weite"
+
+#: planet/planets/rime/marks/kettle_depth.gd:35
+msgid "%s   drop a pebble in"
+msgstr "%s   einen Kiesel hineinwerfen"
+
+#: planet/planets/rime/marks/kettle_depth.gd:58
+msgid "Clonk, from very far down. That is the kettle."
+msgstr "Klonk, von ganz weit unten. Das ist der Kessel."
+
+#: planet/planets/rime/marks/kettle_garden.gd:46
+msgid "%s   turn it to the light"
+msgstr "%s   zum Licht drehen"
+
+#: planet/planets/rime/marks/kettle_garden.gd:57
+msgid "The flowers will be busy with that for a week."
+msgstr "Damit sind die Blumen jetzt eine Woche beschäftigt."
+
+#: planet/planets/rime/marks/kettle_giant.gd:25 planet/planets/rime/marks/kettle_giant.gd:39
+msgid ""
+"MOVED SO FAR:\n"
+"%d mm"
+msgstr ""
+"BISHER BEWEGT:\n"
+"%d mm"
+
+#: planet/planets/rime/marks/kettle_giant.gd:27
+msgid "%s   push the giant kettle"
+msgstr "%s   den Riesenkessel schieben"
+
+#: planet/planets/rime/marks/kettle_giant.gd:43
+msgid "It moved! One whole millimeter."
+msgstr "Er hat sich bewegt! Einen ganzen Millimeter."
+
+#: planet/planets/rime/marks/kettle_hats.gd:62
+msgid "%s   hang the orange hat back"
+msgstr "%s   die orange Mütze zurückhängen"
+
+#: planet/planets/rime/marks/kettle_hats.gd:62
+msgid "%s   put the orange hat on the kettle"
+msgstr "%s   dem Kessel die orange Mütze aufsetzen"
+
+#: planet/planets/rime/marks/kettle_hats.gd:68
+msgid "It fits the kettle with the 1. It fits very well."
+msgstr "Sie passt dem Kessel mit der 1. Sie passt sehr gut."
+
+#: planet/planets/rime/marks/kettle_lane.gd:54
+msgid "%s   sweep the ice"
+msgstr "%s   das Eis fegen"
+
+#: planet/planets/rime/marks/kettle_lane.gd:87
+msgid "Smooth as glass. A kettle would like this."
+msgstr "Glatt wie Glas. Das würde einem Kessel gefallen."
+
+#: planet/planets/rime/marks/kettle_last.gd:75
+msgid "%s   slide the kettle again"
+msgstr "%s   den Kessel noch einmal schieben"
+
+#: planet/planets/rime/marks/kettle_last.gd:75
+msgid "%s   slide the last kettle"
+msgstr "%s   den letzten Kessel schieben"
+
+#: planet/planets/rime/marks/kettle_last.gd:96
+msgid "Exactly as near as the other one. Eight all, and nobody has lost."
+msgstr "Genau so nah wie der andere. Acht zu acht, und niemand hat verloren."
+
+#: planet/planets/rime/marks/kettle_lights.gd:31
+msgid "%s   change the lights"
+msgstr "%s   die Lichter umschalten"
+
+#: planet/planets/rime/marks/kettle_lights.gd:53
+msgid "Small rings for the good ones, big rings for the soup team."
+msgstr "Kleine Ringe für die Guten, große Ringe für die Suppenmannschaft."
+
+#: planet/planets/rime/marks/kettle_one.gd:25
+msgid "%s   knock on the kettle"
+msgstr "%s   an den Kessel klopfen"
+
+#: planet/planets/rime/marks/kettle_one.gd:47
+msgid "Clonk. It is full to the lid, and frozen solid."
+msgstr "Klonk. Er ist voll bis zum Deckel und steinhart gefroren."
+
+#: planet/planets/rime/marks/kettle_radio.gd:15
+msgid "Radio: \"And it slides.\""
+msgstr "Radio: „Und er rutscht.“"
+
+#: planet/planets/rime/marks/kettle_radio.gd:16
+msgid "Radio: \"It is still sliding.\""
+msgstr "Radio: „Er rutscht immer noch.“"
+
+#: planet/planets/rime/marks/kettle_radio.gd:17
+msgid "Radio: \"The brooms are out. Look at them sweep! You cannot, of course. This is radio.\""
+msgstr "Radio: „Die Besen sind draußen. Seht nur, wie sie fegen! Das geht natürlich nicht. Das hier ist Radio.“"
+
+#: planet/planets/rime/marks/kettle_radio.gd:18
+msgid "Radio: \"It is getting slower. So is the Mess Hall.\""
+msgstr "Radio: „Er wird langsamer. Die Kantine auch.“"
+
+#: planet/planets/rime/marks/kettle_radio.gd:19
+msgid "Radio: \"It has stopped. Nobody breathes.\""
+msgstr "Radio: „Er steht. Niemand atmet.“"
+
+#: planet/planets/rime/marks/kettle_radio.gd:20
+msgid "Radio: \"Somebody has sneezed.\""
+msgstr "Radio: „Jemand hat geniest.“"
+
+#: planet/planets/rime/marks/kettle_radio.gd:21
+msgid "Radio: \"They are measuring. They have dropped the tape measure into the tea.\""
+msgstr "Radio: „Sie messen nach. Sie haben das Maßband in den Tee fallen lassen.“"
+
+#: planet/planets/rime/marks/kettle_radio.gd:22
+msgid "Radio: \"One point! We will be back after the soup.\""
+msgstr "Radio: „Ein Punkt! Nach der Suppe sind wir wieder da.“"
+
+#: planet/planets/rime/marks/kettle_radio.gd:51
+msgid "%s   listen to an old match"
+msgstr "%s   ein altes Spiel anhören"
+
+#: planet/planets/rime/marks/kettle_ramp.gd:43
+msgid "%s   let the kettle go"
+msgstr "%s   den Kessel loslassen"
+
+#: planet/planets/rime/marks/kettle_ramp.gd:57
+msgid "Whee! And the winch brings it back up, for the next one."
+msgstr "Hui! Und die Winde zieht ihn wieder hoch, für das nächste Mal."
+
+#: planet/planets/rime/marks/kettle_skates.gd:35
+msgid "%s   give it a push"
+msgstr "%s   anschieben"
+
+#: planet/planets/rime/marks/kettle_skates.gd:52
+msgid "Off it goes. Nobody knows how many points it would get."
+msgstr "Los geht's. Niemand weiß, wie viele Punkte er bekäme."
+
+#: planet/planets/rime/marks/kettle_soup.gd:47
+msgid "%s   lift the lid"
+msgstr "%s   den Deckel heben"
+
+#: planet/planets/rime/marks/kettle_soup.gd:59
+msgid "Pea soup, by the smell. It is a very old smell."
+msgstr "Erbsensuppe, dem Geruch nach. Es ist ein sehr alter Geruch."
+
+#: planet/planets/rime/marks/kettle_sunk.gd:34
+msgid "%s   pull the kettle up"
+msgstr "%s   den Kessel hochziehen"
+
+#: planet/planets/rime/marks/kettle_sunk.gd:47
+msgid "Up it comes. The water below is still warm, so it will not stay."
+msgstr "Da kommt er hoch. Das Wasser darunter ist noch warm, also bleibt er nicht oben."
+
+#: planet/planets/rime/marks/kettle_vane.gd:45
+msgid "%s   spin the mugs"
+msgstr "%s   die Becher anschubsen"
+
+#: planet/planets/rime/marks/kettle_vane.gd:64
+msgid "Four mugs to catch the wind. One of them still has a tea bag in it."
+msgstr "Vier Becher, die den Wind fangen. In einem hängt noch ein Teebeutel."
+
+#: planet/planets/rime/marks/kettle_whistle.gd:41
+msgid "%s   blow the whistle"
+msgstr "%s   pfeifen"
+
+#: planet/planets/rime/marks/kettle_whistle.gd:54
+msgid "Loud enough for the whole moon."
+msgstr "Laut genug für den ganzen Mond."
+
 #: planet/planets/rime/tales/hall.gd:132
 msgid "start this board again"
 msgstr "dieses Eisfeld neu beginnen"
@@ -22835,10 +23073,6 @@ msgstr "Entzünde das Leuchtfeuer, das den Nachtfähren den Weg wies."
 msgid "A moon drilled for heat until it froze."
 msgstr "Ein Mond, aus dem man die Wärme bohrte, bis er gefror."
 
-#: data/planets.json:rime.hubs[drill_camp].name
-msgid "Drill Camp"
-msgstr "Bohrlager"
-
 #: data/planets.json:rime.hubs[drill_camp].landmark.name
 msgid "Camp Mast"
 msgstr "Lagermast"
@@ -24276,10 +24510,6 @@ msgstr "Stell etwas neben die Schachtel und etwas ein wenig Schwereres gegenübe
 #: data/planets.json:rime.hubs[cold_store].chain[scales].orders[3].lines
 msgid "The cheese is heavier than the tins. By about one small box."
 msgstr "Der Käse ist schwerer als die Dosen. Um etwa eine kleine Schachtel."
-
-#: data/planets.json:rime.hubs[mess_hall].name
-msgid "Mess Hall"
-msgstr "Kantine"
 
 #: data/planets.json:rime.hubs[mess_hall].landmark.name
 msgid "Hall Tank"
@@ -35917,6 +36147,142 @@ msgstr "An die Tagschicht, von der Nachtschicht: eine Lampe voll winziger Löche
 #: data/planets/rime/finds.json:finds[ri_star_present].hint
 msgid "One parcel, still tied. The crew didn't even shake it."
 msgstr "Ein Päckchen, noch verschnürt. Das Team hat es nicht mal geschüttelt."
+
+#: data/planets/rime/marks.json:marks[kettle_one].juno
+msgid "A kettle, all alone on the ice, with a number painted on it. Who gives a kettle a number?"
+msgstr "Ein Kessel, ganz allein auf dem Eis, mit einer Nummer darauf. Wer gibt denn einem Kessel eine Nummer?"
+
+#: data/planets/rime/marks.json:marks[kettle_one].call
+msgid "Something round has come up out of the snow at Drill Camp."
+msgstr "Beim Bohrlager ist etwas Rundes aus dem Schnee gekommen."
+
+#: data/planets/rime/marks.json:marks[kettle_board].juno
+msgid "A score board! They slid kettles at a target, Lumi. Seven all, and one kettle to go."
+msgstr "Eine Punktetafel! Sie haben Kessel auf ein Ziel geschoben, Lumi. Sieben zu sieben, und ein Kessel fehlt noch."
+
+#: data/planets/rime/marks.json:marks[kettle_board].call
+msgid "The snow has let go of something at Drill Camp. It has writing on it."
+msgstr "Beim Bohrlager hat der Schnee etwas freigegeben. Es steht etwas darauf."
+
+#: data/planets/rime/marks.json:marks[kettle_sunk].wren
+msgid "Thaw Springs filled their kettle with hot tea. It went through the ice and came last. They did this every year."
+msgstr "Die Tauquellen füllten ihren Kessel mit heißem Tee. Er sank durch das Eis und wurde Letzter. Das machten sie jedes Jahr."
+
+#: data/planets/rime/marks.json:marks[kettle_sunk].call
+msgid "Something is steaming in the snow at Thaw Springs."
+msgstr "Bei den Tauquellen dampft etwas im Schnee."
+
+#: data/planets/rime/marks.json:marks[kettle_ramp].wren
+msgid "Derrick Nine built a ramp. The rule against ramps is one day younger than the ramp."
+msgstr "Bohrturm Neun baute eine Rampe. Die Regel gegen Rampen ist einen Tag jünger als die Rampe."
+
+#: data/planets/rime/marks.json:marks[kettle_ramp].call
+msgid "Something tall has come out of the snow at Derrick Nine, behind the yard."
+msgstr "Bei Bohrturm Neun ist hinter dem Hof etwas Hohes aus dem Schnee gekommen."
+
+#: data/planets/rime/marks.json:marks[kettle_giant].wren
+msgid "The Melt Works cast the biggest kettle of all. It has moved four centimeters. They were very proud."
+msgstr "Das Schmelzwerk goss den größten Kessel von allen. Er hat sich vier Zentimeter bewegt. Sie waren sehr stolz."
+
+#: data/planets/rime/marks.json:marks[kettle_giant].call
+msgid "Something very big has come out of the snow at the Melt Works."
+msgstr "Beim Schmelzwerk ist etwas sehr Großes aus dem Schnee gekommen."
+
+#: data/planets/rime/marks.json:marks[kettle_lights].juno
+msgid "Lantern Lake liked to play at night, Lumi. So they made themselves a target out of light."
+msgstr "Am Laternensee spielten sie gern nachts, Lumi. Also haben sie sich ein Ziel aus Licht gebaut."
+
+#: data/planets/rime/marks.json:marks[kettle_lights].call
+msgid "There are new lights in the snow at Lantern Lake."
+msgstr "Am Laternensee sind neue Lichter im Schnee."
+
+#: data/planets/rime/marks.json:marks[kettle_hats].juno
+msgid "Twelve little hats, one for every kettle! Somebody did not want them to be cold."
+msgstr "Zwölf kleine Mützen, eine für jeden Kessel! Jemand wollte nicht, dass sie frieren."
+
+#: data/planets/rime/marks.json:marks[kettle_hats].call
+msgid "Something made of wool has come out of the snow at Drill Camp."
+msgstr "Beim Bohrlager ist etwas aus Wolle aus dem Schnee gekommen."
+
+#: data/planets/rime/marks.json:marks[kettle_vane].wren
+msgid "The Weather Hut used its kettle as a wind vane. When the spout pointed at the door, they made tea."
+msgstr "Die Wetterhütte nahm ihren Kessel als Wetterfahne. Wenn die Tülle zur Tür zeigte, kochten sie Tee."
+
+#: data/planets/rime/marks.json:marks[kettle_vane].call
+msgid "Something is turning in the wind at the Weather Hut."
+msgstr "Bei der Wetterhütte dreht sich etwas im Wind."
+
+#: data/planets/rime/marks.json:marks[kettle_skates].wren
+msgid "The ferry crew put skates on their kettle. Nobody ever beat it, because it never stopped."
+msgstr "Die Fährleute schnallten ihrem Kessel Schlittschuhe an. Niemand hat ihn je geschlagen, denn er hielt nie an."
+
+#: data/planets/rime/marks.json:marks[kettle_skates].call
+msgid "Something is going round in circles at Ferry Cut."
+msgstr "Am Fährkanal dreht etwas seine Runden."
+
+#: data/planets/rime/marks.json:marks[kettle_whistle].wren
+msgid "The referee's whistle. Pipe Bend built it, so that nobody could say they had not heard it."
+msgstr "Die Pfeife vom Schiedsrichter. Der Rohrbogen hat sie gebaut, damit niemand sagen konnte, er habe sie nicht gehört."
+
+#: data/planets/rime/marks.json:marks[kettle_whistle].call
+msgid "A whistle has come out of the snow at Pipe Bend. A large one."
+msgstr "Am Rohrbogen ist eine Pfeife aus dem Schnee gekommen. Eine große."
+
+#: data/planets/rime/marks.json:marks[kettle_garden].juno
+msgid "This team filled its kettle with earth. They lost every match, Lumi, and look what they grew."
+msgstr "Diese Mannschaft hat ihren Kessel mit Erde gefüllt. Sie haben jedes Spiel verloren, Lumi, und sieh mal, was daraus gewachsen ist."
+
+#: data/planets/rime/marks.json:marks[kettle_garden].call
+msgid "Something is in flower at Glasshouse Ridge."
+msgstr "Am Gewächshauskamm blüht etwas."
+
+#: data/planets/rime/marks.json:marks[kettle_depth].wren
+msgid "The Borehole's kettle slid past the target, past the fence and down the shaft. They gave it a point for distance."
+msgstr "Der Kessel vom Bohrloch rutschte am Ziel vorbei, am Zaun vorbei und in den Schacht. Er bekam einen Punkt für die Weite."
+
+#: data/planets/rime/marks.json:marks[kettle_depth].call
+msgid "There is a new pipe at The Borehole. It goes down very far."
+msgstr "Am Bohrloch steht ein neues Rohr. Es reicht sehr weit hinunter."
+
+#: data/planets/rime/marks.json:marks[kettle_radio].wren
+msgid "Relay Ridge sent every match out over the radio. I have all of them. It is mostly sweeping."
+msgstr "Der Funkkamm hat jedes Spiel im Radio übertragen. Ich habe sie alle. Man hört vor allem Besen."
+
+#: data/planets/rime/marks.json:marks[kettle_radio].call
+msgid "An old loudspeaker has come out of the snow at Relay Ridge."
+msgstr "Am Funkkamm ist ein alter Lautsprecher aus dem Schnee gekommen."
+
+#: data/planets/rime/marks.json:marks[kettle_soup].wren
+msgid "The Mess Hall's first kettle was a soup pot. They sawed the spout on the night before the match."
+msgstr "Der erste Kessel der Kantine war ein Suppentopf. Die Tülle haben sie in der Nacht vor dem Spiel angebaut."
+
+#: data/planets/rime/marks.json:marks[kettle_soup].call
+msgid "The snow at the Mess Hall smells of soup."
+msgstr "Bei der Kantine riecht der Schnee nach Suppe."
+
+#: data/planets/rime/marks.json:marks[kettle_lane].juno
+msgid "There it is, the lane from the last match! Everything lies just as they left it."
+msgstr "Da ist sie, die Bahn vom letzten Spiel! Alles liegt noch so da, wie sie es verlassen haben."
+
+#: data/planets/rime/marks.json:marks[kettle_lane].call
+msgid "The snow at Drill Camp has let go of something long."
+msgstr "Beim Bohrlager hat der Schnee etwas Langes freigegeben."
+
+#: data/planets/rime/marks.json:marks[kettle_last].juno
+msgid "Every base has sent its flag, Lumi. Now everybody is there. The last kettle is yours."
+msgstr "Jede Basis hat ihre Fahne geschickt, Lumi. Jetzt sind alle da. Der letzte Kessel gehört dir."
+
+#: data/planets/rime/marks.json:marks[kettle_last].call
+msgid "Flags are up at Drill Camp. Twelve of them."
+msgstr "Beim Bohrlager wehen Fahnen. Zwölf Stück."
+
+#: data/planets/rime/marks.json:marks[kettle_cup].juno
+msgid "The Kettle Cup itself! Two names are on it already, and there is room for one more."
+msgstr "Der Kesselpokal höchstpersönlich! Zwei Namen stehen schon darauf, und für einen ist noch Platz."
+
+#: data/planets/rime/marks.json:marks[kettle_cup].call
+msgid "Something shines in the snow at Drill Camp."
+msgstr "Beim Bohrlager glänzt etwas im Schnee."
 
 #: data/planets/rime/road_folk.json:folk.ball.prompt
 msgid "E   Take the beach ball along"
