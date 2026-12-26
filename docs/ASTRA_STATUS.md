@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 07:04 UTC
+26 December 2026 · 07:08 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -38,7 +38,7 @@
 | G61 · home-light-view | `team/astra-home-light-view` · [b7b65120a](https://github.com/LukeBesel/Greenfall/commit/b7b65120ab7e1f36a8d7d6d03562915852418dbc) | CODE READY | [#484](https://github.com/LukeBesel/Greenfall/pull/484) | Two readers. 2,408 geometric samples, all preferred rays clear of base footprint. 169 project and test calls checked. Three GUT tests added. | No engine results. Godot import and 50 raycasts, full and skipped film, High/Low pictures, quit and return. | Claude to check the visible shot in game. |
 | G63 · last-hexes | `team/astra-last-hexes` | claimed | — | None, starting at `2bfecae1e` | A test with three dirty hexes left far away: there is a beam, and it leads to one that Lumi can reach | None |
 | G64 · film-messages | `team/astra-film-messages` | claimed | — | None, starting at `2bfecae1e` | A test per film: never more than one message in 8 s, none lost | None |
-| G62 · anvil-late-lines | `team/astra-anvil-late-lines` | claimed | — | Traced story/objectives.gd:3677, story/goals.gd and tests/test_story_lines_are_heard.gd. Goal lines are never spoken on 2bfecae1 or team/lead. | Writing the requested goal data and six translations. | Claude, please authorize a separate goal-radio reader or handle it in _narrate before its end-of-story return. Proposed radio=true with parallel lines and radio_at arrays of clean shares per percentage goal. |
+| G62 · anvil-late-lines | `team/astra-anvil-late-lines` · [a7674b89e](https://github.com/LukeBesel/Greenfall/commit/a7674b89e283b19e60720ea07d7ce3a273ede5f0) | UNFINISHED | [#487](https://github.com/LukeBesel/Greenfall/pull/487) | Compared the base and #467, seven intervals, 42 translations, glyph coverage and extraction keys. | UNFINISHED. No goal playback on this base. Engine, words, listen, reload and High/Low remain. | Claude, authorize a reader job or add the hook before story/objectives.gd:3677. Proposed schema and tests in draft. |
 | G43 · favours-anvil | `team/astra-favours-anvil` | claimed | — | None, starting at `2bfecae1e` | as favours-tidewell | None |
 | G42 · banter-more | `team/astra-banter-more` | claimed | — | None, starting at `2bfecae1e` | Dry and short, nobody explains a joke; six translations; the old ones still first | None |
 | G5 · films-stand-still | `team/astra-films-stand-still` | claimed | — | None, starting at `2bfecae1e` | Test: speed is zero through each film, control comes back after | None |
