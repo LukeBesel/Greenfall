@@ -42,6 +42,7 @@ const SOURCES: Dictionary = {
 	# [o099] Trail achievements (all live writers on the round world):
 	"cat_friend": "core", "cat_styled": "core", "cat_metres": "core",  # fauna/trail_cat.gd select / _process
 	"races_all_here": "node:Races",
+	"throw_far_m": "node:YardGames", "throw_bin_m": "node:YardGames",  # planet/games/free_throw.gd
 	"cds_found": "core",  # systems/tunes.gd grant
 	"glim_scans": "core",  # systems/glim/glim_director.gd do_scan
 	"lumi_levels": "core",  # systems/lumi_level.gd add

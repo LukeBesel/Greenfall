@@ -1102,6 +1102,8 @@
     {"id": "rime_bases", "planet": "rime", "steam": false, "name": "Warm Windows", "desc": "Wake every base on Rime.", "icon": "bot", "cond": {"type": "bases", "target": 16, "key": "rime"}},
     {"id": "anvil_nine", "planet": "anvil", "steam": false, "name": "The Ninth Engine", "desc": "Drive the garden train on Anvil and read the driver's book.", "icon": "gear", "cond": {"type": "stat", "target": 1, "key": "anvil_nine_book"}},
     {"id": "anvil_home_light", "planet": "anvil", "steam": false, "name": "The Way Home", "desc": "Cast the five rings on Anvil and light the home light.", "icon": "star", "cond": {"type": "stat", "target": 1, "key": "anvil_light_lit"}},
-    {"id": "anvil_bases", "planet": "anvil", "steam": false, "name": "The Whole Works", "desc": "Wake every base on Anvil.", "icon": "bot", "cond": {"type": "bases", "target": 20, "key": "anvil"}}
+    {"id": "anvil_bases", "planet": "anvil", "steam": false, "name": "The Whole Works", "desc": "Wake every base on Anvil.", "icon": "bot", "cond": {"type": "bases", "target": 20, "key": "anvil"}},
+    {"id": "throw_far", "hidden": true, "steam": false, "name": "Out of Here", "desc": "Throw a piece of trash 35 m.", "icon": "star", "cond": {"type": "stat", "target": 35, "key": "throw_far_m"}},
+    {"id": "throw_bin", "hidden": true, "steam": false, "name": "Nothing but Bin", "desc": "Throw a piece of trash into a trash bin from 20 m away.", "icon": "star", "cond": {"type": "stat", "target": 20, "key": "throw_bin_m"}}
  ]
 }

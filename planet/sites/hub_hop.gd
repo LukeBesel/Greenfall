@@ -511,6 +511,7 @@ func _board(at: Transform3D, lumi: Patch, cam: SphereCam, skip_ready: bool = tru
 	_focus = SphereCam.ChaseFocus.new()
 	_focus.name = "HopFocus"
 	add_child(_focus)
+	YardGames.leave(get_parent())  # a small game gives his view back first
 	_saved_cam = Vector3(cam.distance, cam.max_distance, cam.pitch)
 	cam.pitch = clampf(cam.pitch, -0.5, LAUNCH_PITCH)
 	_focus.global_position = at.origin + at.origin.normalized() * 2.0

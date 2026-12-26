@@ -133,8 +133,8 @@ func test_what_a_planet_shows_later_is_made_in_play() -> void:
 	for id: String in ["ochre", "tidewell", "rime", "anvil"]:
 		var own: Dictionary = PlanetFiles.read(id, "preload.json")
 		var later: Array = own.get("later_shaders", [])
-		for f: String in later:
-			assert_true(ResourceLoader.exists(f), f)
+		for f: Variant in later:  # a shader's file, or a plain material's settings
+			assert_true(f is Dictionary or ResourceLoader.exists(f), str(f))
 			assert_does_not_have(own.get("shaders", []) as Array, f, "not behind the loading screen as well")
 		for key: String in own.get("later_layouts", {}):
 			assert_has(later, key)

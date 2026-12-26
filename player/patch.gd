@@ -54,6 +54,7 @@ var idle_life := LumiIdle.new()
 ## [v9intro] A cinematic is acting with Lumi (story/intro.gd): no idle fidgets, no dozing off, and
 ## the model's eyes and gaze are left to the film (they were overridden every frame).
 var cine_hold: bool = false
+var hands_busy: bool = false  # he aims a throw (planet/games/throw_arm.gd): the scoop waits
 var _stack_root: Node3D
 var _stack_sway := Vector2.ZERO
 var _stack_sway_v := Vector2.ZERO
@@ -1083,7 +1084,7 @@ func forward() -> Vector3:
 
 ## The front scoop is free as soon as the bale clears the rear hatch.
 func _scoop_ready() -> bool:
-	return not cine_hold and _ram_released()
+	return not cine_hold and not hands_busy and _ram_released()
 
 
 func _handle_scoop(delta: float) -> void:

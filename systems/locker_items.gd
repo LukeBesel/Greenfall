@@ -5,7 +5,7 @@ extends RefCounted
 ## purchases, but cannot replace newer choices or resurrect deleted outfits.
 
 const OWNED := ["pet_friends", "skins_unlocked", "style_bought", "style_earned", "ship_fittings", "treasures",
-	"trinkets", "shards_found", "museum_eggs", "codex", "visions_found"]
+	"trinkets", "shards_found", "museum_eggs", "codex", "visions_found", "games_won"]
 const CHOICES := ["patch_skin", "lumi_style", "lumi_looks", "designs_looks_only"]
 const SECRETS := ["jukebox_encore", "egg_lost_cat", "race_oc_chase", "race_tw_grand"]
 
@@ -103,6 +103,7 @@ static func _merge(shared: Dictionary, local: Dictionary, world: String) -> Dict
 			if source.get(key) is String:
 				out[key] = source[key]
 	out["design_best"] = _best(shared, local, "design_best")
+	out["throw_best"] = _best(shared, local, "throw_best")  # planet/games/free_throw.gd
 	out["achievements"] = _achievements(shared, local)
 	var uniforms := {}
 	for src: Dictionary in ([shared, local] if recent else [local, shared]):

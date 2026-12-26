@@ -843,7 +843,7 @@ msgstr "一起绽放"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:324 planet/sites/orbit_sites.gd:515 robots/sphere/command_overlay.gd:292
+#: planet/orbit_layers.gd:324 planet/sites/orbit_sites.gd:516 robots/sphere/command_overlay.gd:292
 #: robots/sphere/command_overlay.gd:373 story/treasures.gd:263 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -932,6 +932,82 @@ msgstr "E   修好 Wend 桥（%s）"
 #: planet/bellford/bellford.gd:606
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Wend 桥已通行。你的队伍可以过桥了。"
+
+#: planet/games/free_throw.gd:139
+msgid "%.1f m"
+msgstr "%.1f 米"
+
+#: planet/games/free_throw.gd:141
+msgid "%.1f m, your longest!"
+msgstr "%.1f 米，你的最远纪录！"
+
+#: planet/games/throw_game.gd:35
+msgid "Hold {drop}, look where it should go, let go"
+msgstr "按住 {drop}，看向目标，然后松开"
+
+#: planet/games/throw_game.gd:45
+msgid "Throws left: %d"
+msgstr "剩余投掷：%d"
+
+#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:269
+msgid "Master: %d points"
+msgstr "大师：%d 分"
+
+#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:265
+msgid "To win: %d points"
+msgstr "获胜需要：%d 分"
+
+#: planet/games/yard_games.gd:255
+msgid "The Scoopies have set up a game: %s. Look for its board."
+msgstr "Scoopie 们搭好了一个游戏：%s。去找它的牌子吧。"
+
+#: planet/games/yard_games.gd:268
+msgid "Your best: %d points"
+msgstr "你的最佳：%d 分"
+
+#: planet/games/yard_games.gd:274
+msgid "Put the bale down to play"
+msgstr "放下垃圾包才能玩"
+
+#: planet/games/yard_games.gd:275
+msgid "%s   play %s"
+msgstr "%s   玩 %s"
+
+#: planet/games/yard_games.gd:321
+msgid "Game left"
+msgstr "已离开游戏"
+
+#: planet/games/yard_games.gd:322 planet/races/races.gd:576
+msgid "Come back to the board to try again"
+msgstr "回到告示牌可以再试一次"
+
+#: planet/games/yard_games.gd:347
+msgid "Unlocked: %s"
+msgstr "已解锁：%s"
+
+#: planet/games/yard_games.gd:349
+msgid "Master score!"
+msgstr "大师级得分！"
+
+#: planet/games/yard_games.gd:351
+msgid "Well played!"
+msgstr "玩得漂亮！"
+
+#: planet/games/yard_games.gd:353
+msgid "%d points to win. One more try?"
+msgstr "获胜需要 %d 分。再试一次？"
+
+#: planet/games/yard_games.gd:354
+msgid "Your best score"
+msgstr "你的最佳成绩"
+
+#: planet/games/yard_games.gd:382 planet/races/races.gd:828
+msgid "You won: %s"
+msgstr "你赢得了：%s"
+
+#: planet/games/yard_hud.gd:18
+msgid "%d points"
+msgstr "%d 分"
 
 #: planet/late/anvil/long_wire_root.gd:120
 msgid "E   Take the lift and ride the wire"
@@ -2547,7 +2623,7 @@ msgstr "也是午饭"
 msgid "START"
 msgstr "上工"
 
-#: planet/planets/ochre/marks/two_lunches.gd:142 planet/sites/orbit_sites.gd:438
+#: planet/planets/ochre/marks/two_lunches.gd:142 planet/sites/orbit_sites.gd:439
 msgid "HOME"
 msgstr "家"
 
@@ -6136,105 +6212,97 @@ msgstr "落后 %.1f 秒（%s）"
 msgid "Flags %d / %d"
 msgstr "旗子 %d / %d"
 
-#: planet/races/races.gd:261
+#: planet/races/races.gd:265
 msgid "The course is still under trash. Hexes to clean: %d"
 msgstr "赛道还埋在垃圾下。待清理的格子：%d"
 
-#: planet/races/races.gd:263
+#: planet/races/races.gd:267
 msgid "Come with the mail boat to race here"
 msgstr "开邮船来这里参加比赛"
 
-#: planet/races/races.gd:265
+#: planet/races/races.gd:269
 msgid "%s   race against the clock"
 msgstr "%s   计时赛"
 
-#: planet/races/races.gd:266
+#: planet/races/races.gd:270
 msgid "%s   race %s"
 msgstr "%s   与 %s 比赛"
 
-#: planet/races/races.gd:289
+#: planet/races/races.gd:293
 msgid "CD: %s"
 msgstr "CD：%s"
 
-#: planet/races/races.gd:291 planet/races/races.gd:824 planet/sites/hub_plan.gd:493
+#: planet/races/races.gd:295 planet/races/races.gd:828 planet/sites/hub_plan.gd:493
 msgid "+%d Parts"
 msgstr "+%d 零件"
 
-#: planet/races/races.gd:380
+#: planet/races/races.gd:384
 msgid "Flags in any order"
 msgstr "旗子顺序不限"
 
-#: planet/races/races.gd:380
+#: planet/races/races.gd:384
 msgid "Against %s"
 msgstr "对手：%s"
 
-#: planet/races/races.gd:381
+#: planet/races/races.gd:385
 msgid "Time to beat: %s"
 msgstr "目标时间：%s"
 
-#: planet/races/races.gd:382
+#: planet/races/races.gd:386
 msgid "Your best: %s"
 msgstr "你的最佳：%s"
 
-#: planet/races/races.gd:382
+#: planet/races/races.gd:386
 msgid "To win: %s"
 msgstr "奖品：%s"
 
-#: planet/races/races.gd:460
+#: planet/races/races.gd:464
 msgid "%s sets off %d seconds after you. Stay ahead!"
 msgstr "%s 会在你出发 %d 秒后起步。别被追上！"
 
-#: planet/races/races.gd:462
+#: planet/races/races.gd:466
 msgid "Fetch all flags in any order, then back to the line"
 msgstr "以任意顺序取得所有旗子，然后回到起点线"
 
-#: planet/races/races.gd:518
+#: planet/races/races.gd:522
 msgid "Go!"
 msgstr "出发！"
 
-#: planet/races/races.gd:566
+#: planet/races/races.gd:570
 msgid "Back to the course"
 msgstr "回到赛道"
 
-#: planet/races/races.gd:571
+#: planet/races/races.gd:575
 msgid "Race left"
 msgstr "已退出比赛"
 
-#: planet/races/races.gd:572
-msgid "Come back to the board to try again"
-msgstr "回到告示牌可以再试一次"
-
-#: planet/races/races.gd:654
+#: planet/races/races.gd:658
 msgid "Missed the gate"
 msgstr "错过了门"
 
-#: planet/races/races.gd:705
+#: planet/races/races.gd:709
 msgid "All flags with %.1f s to spare!"
 msgstr "集齐所有旗子，还剩 %.1f 秒！"
 
-#: planet/races/races.gd:707
+#: planet/races/races.gd:711
 msgid "You won! %.1f s ahead of %s"
 msgstr "你赢了！领先 %.1f 秒（%s）"
 
-#: planet/races/races.gd:707
+#: planet/races/races.gd:711
 msgid "%s was %.1f s faster"
 msgstr "%s 快了 %.1f 秒"
 
-#: planet/races/races.gd:708
+#: planet/races/races.gd:712
 msgid "Your best time"
 msgstr "你的最佳成绩"
 
-#: planet/races/races.gd:740
+#: planet/races/races.gd:744
 msgid "The time is up. One more try?"
 msgstr "时间到了。再试一次？"
 
-#: planet/races/races.gd:740
+#: planet/races/races.gd:744
 msgid "%s is home. One more try?"
 msgstr "%s 已到终点。再试一次？"
-
-#: planet/races/races.gd:824
-msgid "You won: %s"
-msgstr "你赢得了：%s"
 
 #: planet/sites/far_yard.gd:169
 msgid "Trash bin"
@@ -6291,7 +6359,7 @@ msgstr "建好了：%s。它属于这座基地。"
 msgid "Building it needs %s."
 msgstr "建造它需要 %s。"
 
-#: planet/sites/hub_hop.gd:1144
+#: planet/sites/hub_hop.gd:1145
 msgid "Losing height. Set down at Gantry Works."
 msgstr "高度在掉。就降在龙门工厂吧。"
 
@@ -6476,35 +6544,35 @@ msgstr "%s · 基地周边 · 已清理 %s%%"
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:254
+#: planet/sites/orbit_sites.gd:255
 msgid "The rocket is in flight."
 msgstr "火箭正在飞行。"
 
-#: planet/sites/orbit_sites.gd:286 tools/walk_opening_garden.gd:830
+#: planet/sites/orbit_sites.gd:287 tools/walk_opening_garden.gd:830
 msgid "Bases awake: %d of %d"
 msgstr "已醒来的基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:289
+#: planet/sites/orbit_sites.gd:290
 msgid "You can fly even if you can't pay the full price."
 msgstr "付不起全价也可以起飞。"
 
-#: planet/sites/orbit_sites.gd:345
+#: planet/sites/orbit_sites.gd:346
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr "火箭：已损毁。唤醒%s来修好它。"
 
-#: planet/sites/orbit_sites.gd:350
+#: planet/sites/orbit_sites.gd:351
 msgid "E   Rocket: choose where to fly"
 msgstr "E   火箭：选择飞往哪里"
 
-#: planet/sites/orbit_sites.gd:438 planet/sites/orbit_sites.gd:494 story/survey_route.gd:226
+#: planet/sites/orbit_sites.gd:439 planet/sites/orbit_sites.gd:495 story/survey_route.gd:226
 msgid "NEXT STOP"
 msgstr "下一站"
 
-#: planet/sites/orbit_sites.gd:440 story/objectives.gd:1807
+#: planet/sites/orbit_sites.gd:441 story/objectives.gd:1807
 msgid "Upgrade the rocket first"
 msgstr "先升级火箭"
 
-#: planet/sites/orbit_sites.gd:514 ui/globe_view.gd:620 ui/rockets_panel.gd:136
+#: planet/sites/orbit_sites.gd:515 ui/globe_view.gd:620 ui/rockets_panel.gd:136
 msgid "%s site"
 msgstr "%s地点"
 
@@ -6642,75 +6710,75 @@ msgstr "+1 种子"
 msgid "A dry old seed, still sealed in its husk. Trash hides some of these."
 msgstr "一颗干燥的老种子，还好好地封在壳里。垃圾里藏着一些这样的种子。"
 
-#: player/patch.gd:536
+#: player/patch.gd:537
 msgid "Lumi is back in the yard."
 msgstr "Lumi 回到了院子里。"
 
-#: player/patch.gd:759
+#: player/patch.gd:760
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi 不会游泳。在工作台装上悬浮喷口，他就能飘过湖面。"
 
-#: player/patch.gd:985
+#: player/patch.gd:986
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "先去拿种子罐：跟着光束走到温室。"
 
-#: player/patch.gd:986
+#: player/patch.gd:987
 msgid "No seeds yet. Keep cleaning."
 msgstr "还没有种子。继续清理吧。"
 
-#: player/patch.gd:1033 player/patch.gd:1061
+#: player/patch.gd:1034 player/patch.gd:1062
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "种子用完了。开花的植物会掉落更多。"
 
-#: player/patch.gd:1040
+#: player/patch.gd:1041
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "先播种：按  {tool_plant}  拿出种子"
 
-#: player/patch.gd:1044
+#: player/patch.gd:1045
 msgid "Watering can is empty. Refill at the base."
 msgstr "洒水壶空了。回基地加水。"
 
-#: player/patch.gd:1063
+#: player/patch.gd:1064
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "先把这个六角格清理干净。种子需要干净的土地。"
 
-#: player/patch.gd:1065
+#: player/patch.gd:1066
 msgid "Something is growing here already. Try a free spot."
 msgstr "这里已经长着东西了。换个空位试试。"
 
-#: player/patch.gd:1066
+#: player/patch.gd:1067
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "种子要种在泥土里，不能种在路上或平台上。试试温室的苗床。"
 
-#: player/patch.gd:1067
+#: player/patch.gd:1068
 msgid "Seeds need soil, not road or the pad."
 msgstr "种子要种在泥土里，不能种在路上或平台上。"
 
-#: player/patch.gd:1446
+#: player/patch.gd:1447
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "你的胸舱是空的。先去捡些垃圾。"
 
-#: player/patch.gd:1509 ui/objective_card.gd:874
+#: player/patch.gd:1510 ui/objective_card.gd:874
 msgid "PERFECT BALE  %s"
 msgstr "完美捆包  %s"
 
-#: player/patch.gd:1511
+#: player/patch.gd:1512
 msgid "OVERSTUFFED  %s"
 msgstr "塞爆了  %s"
 
-#: player/patch.gd:1513
+#: player/patch.gd:1514
 msgid "PURE  %s"
 msgstr "纯净  %s"
 
-#: player/patch.gd:1517 ui/event_hud.gd:246 ui/event_hud.gd:423
+#: player/patch.gd:1518 ui/event_hud.gd:246 ui/event_hud.gd:423
 msgid "STREAK"
 msgstr "连击"
 
-#: player/patch.gd:1518 ui/lens_overlay.gd:72
+#: player/patch.gd:1519 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "捆包就绪"
 
-#: player/patch.gd:1757
+#: player/patch.gd:1758
 msgid "Found: %s"
 msgstr "找到：%s"
 
@@ -7690,7 +7758,7 @@ msgstr "你的基地已经成长到试玩版的极限。"
 msgid "In the full game Lumi builds the base up to level 5, turns whole districts green, and flies rockets to the other bases across the planet. Your demo progress carries over."
 msgstr "在完整版里，Lumi 会把基地升到 5 级，让一片片区域重新变绿，再乘火箭飞往星球各地的其他基地。你的试玩进度会保留。"
 
-#: steam/demo_end_screen.gd:60 story/finish/look_back.gd:19 ui/codex_screen.gd:1162
+#: steam/demo_end_screen.gd:60 story/finish/look_back.gd:19 ui/codex_screen.gd:1165
 msgid "Hexes cleaned"
 msgstr "已清理六角格"
 
@@ -7699,11 +7767,11 @@ msgid "Bales made"
 msgstr "已压出捆包"
 
 #: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:349 tools/audit_fabricator.gd:482
-#: ui/bench_bots.gd:502 ui/codex_screen.gd:1178 ui/ending_stats.gd:46
+#: ui/bench_bots.gd:502 ui/codex_screen.gd:1181 ui/ending_stats.gd:46
 msgid "Robots built"
 msgstr "已建造机器人"
 
-#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1187 ui/ending_stats.gd:41
+#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1190 ui/ending_stats.gd:41
 msgid "Time played"
 msgstr "游戏时长"
 
@@ -7719,7 +7787,7 @@ msgstr "标题画面"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "继续游戏：第一个区域仍然开放，基地等级 %d。"
 
-#: steam/demo_end_screen.gd:126 ui/codex_screen.gd:1268 ui/main_menu.gd:765
+#: steam/demo_end_screen.gd:126 ui/codex_screen.gd:1271 ui/main_menu.gd:765
 msgid "%dh %02dm"
 msgstr "%d 小时 %02d 分"
 
@@ -8318,7 +8386,7 @@ msgstr "去机器人舱试试“%s”吧。所有 Scoopie 都会提速。"
 
 #: story/launch_jobs.gd:221 systems/research.gd:424 ui/bench_bots.gd:356
 #: ui/bench_bots.gd:365 ui/bench_bots.gd:373 ui/bench_bots.gd:718
-#: ui/bench_lists.gd:374 ui/codex_screen.gd:1272 ui/fabricator_panel.gd:143
+#: ui/bench_lists.gd:374 ui/codex_screen.gd:1275 ui/fabricator_panel.gd:143
 msgid "%ds"
 msgstr "%d 秒"
 
@@ -9044,7 +9112,7 @@ msgstr "在这里工作的机器人"
 msgid "Things found here"
 msgstr "在这里发现的物品"
 
-#: story/finish/look_back.gd:23 ui/codex_screen.gd:1173 ui/ending_stats.gd:47
+#: story/finish/look_back.gd:23 ui/codex_screen.gd:1176 ui/ending_stats.gd:47
 msgid "Plants grown"
 msgstr "长出的植物"
 
@@ -9093,19 +9161,19 @@ msgstr "你坠落的那一晚，这条河上只有一盏灯。"
 msgid "Tonight I tried to count them, Lumi. I lost count."
 msgstr "今晚我想数一数有多少盏灯，Lumi。数着数着就乱了。"
 
-#: systems/achievements.gd:313
+#: systems/achievements.gd:318
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
 msgstr "已解锁 %d 个成就。在图鉴（{open_juno}）里查看。"
 
-#: systems/achievements.gd:320 ui/subtitles.gd:900
+#: systems/achievements.gd:325 ui/subtitles.gd:900
 msgid "Achievement: %s. %s"
 msgstr "成就：%s。%s"
 
-#: systems/achievements.gd:327
+#: systems/achievements.gd:332
 msgid "Codex: %d new entries."
 msgstr "图鉴：%d 条新条目。"
 
-#: systems/achievements.gd:330
+#: systems/achievements.gd:335
 msgid "Codex entry: %s"
 msgstr "图鉴条目：%s"
 
@@ -11205,7 +11273,7 @@ msgid "Voices"
 msgstr "语音"
 
 #: ui/access_rows.gd:33 ui/bench_bots.gd:456 ui/bench_bots.gd:733
-#: ui/codex_screen.gd:1177 ui/juno_hub.gd:20 ui/locker_panel.gd:310
+#: ui/codex_screen.gd:1180 ui/juno_hub.gd:20 ui/locker_panel.gd:310
 #: ui/upgrades_screen.gd:14 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "机器人"
@@ -12076,7 +12144,7 @@ msgstr "你的 CD（%d / %d）：%s"
 msgid "Codex"
 msgstr "图鉴"
 
-#: ui/codex_screen.gd:21 ui/codex_screen.gd:1195
+#: ui/codex_screen.gd:21 ui/codex_screen.gd:1198
 msgid "Achievements"
 msgstr "成就"
 
@@ -12215,7 +12283,7 @@ msgstr "提示：不停地铲，直到连击条满。"
 msgid "Hint: turns up during %s."
 msgstr "提示：在%s期间出现。"
 
-#: ui/codex_screen.gd:1036 ui/codex_screen.gd:1090 ui/cosmetics_panel.gd:145
+#: ui/codex_screen.gd:1036 ui/codex_screen.gd:1091 ui/cosmetics_panel.gd:145
 msgid "Unlocked"
 msgstr "已解锁"
 
@@ -12223,129 +12291,137 @@ msgstr "已解锁"
 msgid "Still to do"
 msgstr "尚未完成"
 
-#: ui/codex_screen.gd:1090
+#: ui/codex_screen.gd:1080
+msgid "Secret achievement"
+msgstr "秘密成就"
+
+#: ui/codex_screen.gd:1084
+msgid "You will know it when you do it."
+msgstr "做到了你自然会知道。"
+
+#: ui/codex_screen.gd:1091
 msgid "Unlocked  ·  %s"
 msgstr "已解锁  ·  %s"
 
-#: ui/codex_screen.gd:1159
+#: ui/codex_screen.gd:1162
 msgid "Total"
 msgstr "总计"
 
-#: ui/codex_screen.gd:1160
+#: ui/codex_screen.gd:1163
 msgid "Trash removed"
 msgstr "清除的垃圾"
 
-#: ui/codex_screen.gd:1161 data/research.json:branches[cleaning].name
+#: ui/codex_screen.gd:1164 data/research.json:branches[cleaning].name
 msgid "Cleaning"
 msgstr "清理"
 
-#: ui/codex_screen.gd:1163 ui/ending_stats.gd:43
+#: ui/codex_screen.gd:1166 ui/ending_stats.gd:43
 msgid "Hexes restored"
 msgstr "恢复的六角格"
 
-#: ui/codex_screen.gd:1164
+#: ui/codex_screen.gd:1167
 msgid "Bales pressed"
 msgstr "压出的捆包"
 
-#: ui/codex_screen.gd:1165
+#: ui/codex_screen.gd:1168
 msgid "Pure bales"
 msgstr "纯净捆包"
 
-#: ui/codex_screen.gd:1166
+#: ui/codex_screen.gd:1169
 msgid "Perfect bales"
 msgstr "完美捆包"
 
-#: ui/codex_screen.gd:1167
+#: ui/codex_screen.gd:1170
 msgid "Lumpy bales"
 msgstr "不平整捆包"
 
-#: ui/codex_screen.gd:1168
+#: ui/codex_screen.gd:1171
 msgid "Bales burned"
 msgstr "烧掉的捆包"
 
 #. a stat line; {money} is the planet's money by name (Cubes, Glass, Salt, Ice, Ingots).
-#: ui/codex_screen.gd:1170
+#: ui/codex_screen.gd:1173
 msgid "{money} earned"
 msgstr "赚到的{money}"
 
-#: ui/codex_screen.gd:1172
+#: ui/codex_screen.gd:1175
 msgctxt "stats heading"
 msgid "Growing"
 msgstr "种植"
 
-#: ui/codex_screen.gd:1173
+#: ui/codex_screen.gd:1176
 msgid "Seeds planted"
 msgstr "播下的种子"
 
-#: ui/codex_screen.gd:1174
+#: ui/codex_screen.gd:1177
 msgid "Plants bloomed"
 msgstr "开花的植物"
 
-#: ui/codex_screen.gd:1175
+#: ui/codex_screen.gd:1178
 msgid "Air filtered"
 msgstr "过滤的空气"
 
-#: ui/codex_screen.gd:1179
+#: ui/codex_screen.gd:1182
 msgid "Bales by robots"
 msgstr "机器人压的捆包"
 
-#: ui/codex_screen.gd:1180
+#: ui/codex_screen.gd:1183
 msgid "Parts found"
 msgstr "找到的零件"
 
-#: ui/codex_screen.gd:1183
+#: ui/codex_screen.gd:1186
 msgid "Exploring"
 msgstr "探索"
 
-#: ui/codex_screen.gd:1184
+#: ui/codex_screen.gd:1187
 msgid "Distance covered"
 msgstr "走过的路程"
 
-#: ui/codex_screen.gd:1185
+#: ui/codex_screen.gd:1188
 msgid "Memory shards read"
 msgstr "读过的记忆碎片"
 
-#: ui/codex_screen.gd:1186
+#: ui/codex_screen.gd:1189
 msgid "Codex entries"
 msgstr "图鉴条目"
 
-#: ui/codex_screen.gd:1190
+#: ui/codex_screen.gd:1193
 msgid "Progress"
 msgstr "进度"
 
-#: ui/codex_screen.gd:1191
+#: ui/codex_screen.gd:1194
 msgid "Upgrades bought"
 msgstr "购买的升级"
 
-#: ui/codex_screen.gd:1192
+#: ui/codex_screen.gd:1195
 msgid "Field notes logged"
 msgstr "已记录的野外笔记"
 
-#: ui/codex_screen.gd:1193
+#: ui/codex_screen.gd:1196
 msgid "Projects known"
 msgstr "已掌握的项目"
 
-#: ui/codex_screen.gd:1194
+#: ui/codex_screen.gd:1197
 msgid "Paid projects finished"
 msgstr "完成的付费项目"
 
-#: ui/codex_screen.gd:1196
+#: ui/codex_screen.gd:1199
 msgid "Best base level"
 msgstr "最高基地等级"
 
-#: ui/codex_screen.gd:1256
+#: ui/codex_screen.gd:1259
 msgid "%s kg"
 msgstr "%s 千克"
 
-#: ui/codex_screen.gd:1257
+#: ui/codex_screen.gd:1260
 msgid "%.1f kg"
 msgstr "%.1f 千克"
 
-#: ui/codex_screen.gd:1261
+#: ui/codex_screen.gd:1264
 msgid "%.2f km"
 msgstr "%.2f 公里"
 
-#: ui/codex_screen.gd:1271
+#: ui/codex_screen.gd:1274
 msgid "%dm %02ds"
 msgstr "%d 分 %02d 秒"
 
@@ -16898,6 +16974,22 @@ msgstr "全厂开工"
 #: data/achievements.json:achievements[anvil_bases].desc
 msgid "Wake every base on Anvil."
 msgstr "唤醒 Anvil 上的所有基地。"
+
+#: data/achievements.json:achievements[throw_far].name
+msgid "Out of Here"
+msgstr "飞走吧"
+
+#: data/achievements.json:achievements[throw_far].desc
+msgid "Throw a piece of trash 35 m."
+msgstr "把一件垃圾扔出 35 米。"
+
+#: data/achievements.json:achievements[throw_bin].name
+msgid "Nothing but Bin"
+msgstr "正中垃圾桶"
+
+#: data/achievements.json:achievements[throw_bin].desc
+msgid "Throw a piece of trash into a trash bin from 20 m away."
+msgstr "从 20 米外把一件垃圾扔进垃圾桶。"
 
 #: data/banter.json:moments[nine_lefts].beats[0].lumi
 msgid "Nine boots so far. All left."
@@ -31318,6 +31410,14 @@ msgstr "在 Rime 赢得一场比赛"
 msgid "Win a race on Anvil"
 msgstr "在 Anvil 赢得一场比赛"
 
+#: data/style_parts.json:options.head[bucket].name
+msgid "Bucket"
+msgstr "水桶"
+
+#: data/style_parts.json:options.head[bucket].unlock.text
+msgid "Get the master score in Trash Toss"
+msgstr "在“扔垃圾”中拿到大师分"
+
 #: data/style_parts.json:options.chest[recycle].name
 msgid "Recycle"
 msgstr "回收"
@@ -33538,6 +33638,22 @@ msgstr "资金耗尽时，那座龙门吊把采矿船队拆成了废铁。方舟
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "一个锈蚀的世界，绿了。老吊车脚下开着花。账本合上了，{name}。这笔账，我们平了。"
+
+#: data/yard_games.json:games[toss].name
+msgid "Trash Toss"
+msgstr "扔垃圾"
+
+#: data/yard_games.json:games[toss].how
+msgid "Hit the moving Scoopies"
+msgstr "击中移动的 Scoopie"
+
+#: data/yard_games.json:games[toss].unlock
+msgid "Throwing trash anywhere"
+msgstr "随处扔垃圾"
+
+#: data/yard_games.json:games[toss].told
+msgid "Unlocked: hold {drop} to aim and throw trash from your chest, wherever you are. The trash bin takes it too."
+msgstr "已解锁：按住 {drop} 瞄准，随处都能扔出胸舱里的垃圾。垃圾桶也照收。"
 
 #: data/planets/anvil/base_lines.json:1.bin
 msgid "They rolled their steel up like cinnamon buns. Trash bin first."

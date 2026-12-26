@@ -843,7 +843,7 @@ msgstr "ENSEMBLE, ON FLEURIT"
 msgid "LIGHT  WATER  LIFE"
 msgstr "LUMIÈRE  EAU  VIE"
 
-#: planet/orbit_layers.gd:324 planet/sites/orbit_sites.gd:515 robots/sphere/command_overlay.gd:292
+#: planet/orbit_layers.gd:324 planet/sites/orbit_sites.gd:516 robots/sphere/command_overlay.gd:292
 #: robots/sphere/command_overlay.gd:373 story/treasures.gd:263 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -932,6 +932,82 @@ msgstr "E   Réparer le pont du Wend  (%s)"
 #: planet/bellford/bellford.gd:606
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Pont du Wend ouvert. Ton équipe peut traverser."
+
+#: planet/games/free_throw.gd:139
+msgid "%.1f m"
+msgstr "%.1f m"
+
+#: planet/games/free_throw.gd:141
+msgid "%.1f m, your longest!"
+msgstr "%.1f m, ton record !"
+
+#: planet/games/throw_game.gd:35
+msgid "Hold {drop}, look where it should go, let go"
+msgstr "Maintiens {drop}, regarde où ça doit aller, relâche"
+
+#: planet/games/throw_game.gd:45
+msgid "Throws left: %d"
+msgstr "Lancers restants : %d"
+
+#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:269
+msgid "Master: %d points"
+msgstr "Maître : %d points"
+
+#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:265
+msgid "To win: %d points"
+msgstr "Pour gagner : %d points"
+
+#: planet/games/yard_games.gd:255
+msgid "The Scoopies have set up a game: %s. Look for its board."
+msgstr "Les Scoopies ont monté un jeu : %s. Cherche son panneau."
+
+#: planet/games/yard_games.gd:268
+msgid "Your best: %d points"
+msgstr "Ton record : %d points"
+
+#: planet/games/yard_games.gd:274
+msgid "Put the bale down to play"
+msgstr "Pose la balle pour jouer"
+
+#: planet/games/yard_games.gd:275
+msgid "%s   play %s"
+msgstr "%s   jouer à %s"
+
+#: planet/games/yard_games.gd:321
+msgid "Game left"
+msgstr "Jeu quitté"
+
+#: planet/games/yard_games.gd:322 planet/races/races.gd:576
+msgid "Come back to the board to try again"
+msgstr "Reviens au panneau pour réessayer"
+
+#: planet/games/yard_games.gd:347
+msgid "Unlocked: %s"
+msgstr "Débloqué : %s"
+
+#: planet/games/yard_games.gd:349
+msgid "Master score!"
+msgstr "Score de maître !"
+
+#: planet/games/yard_games.gd:351
+msgid "Well played!"
+msgstr "Bien joué !"
+
+#: planet/games/yard_games.gd:353
+msgid "%d points to win. One more try?"
+msgstr "%d points pour gagner. Encore un essai ?"
+
+#: planet/games/yard_games.gd:354
+msgid "Your best score"
+msgstr "Ton meilleur score"
+
+#: planet/games/yard_games.gd:382 planet/races/races.gd:828
+msgid "You won: %s"
+msgstr "Tu as gagné : %s"
+
+#: planet/games/yard_hud.gd:18
+msgid "%d points"
+msgstr "%d points"
 
 #: planet/late/anvil/long_wire_root.gd:120
 msgid "E   Take the lift and ride the wire"
@@ -2547,7 +2623,7 @@ msgstr "déjeuner aussi"
 msgid "START"
 msgstr "DÉBUT"
 
-#: planet/planets/ochre/marks/two_lunches.gd:142 planet/sites/orbit_sites.gd:438
+#: planet/planets/ochre/marks/two_lunches.gd:142 planet/sites/orbit_sites.gd:439
 msgid "HOME"
 msgstr "MAISON"
 
@@ -6136,105 +6212,97 @@ msgstr "%.1f s derrière %s"
 msgid "Flags %d / %d"
 msgstr "Drapeaux %d / %d"
 
-#: planet/races/races.gd:261
+#: planet/races/races.gd:265
 msgid "The course is still under trash. Hexes to clean: %d"
 msgstr "Le parcours est encore sous les déchets. Cases à nettoyer : %d"
 
-#: planet/races/races.gd:263
+#: planet/races/races.gd:267
 msgid "Come with the mail boat to race here"
 msgstr "Viens avec le bateau postal pour faire la course ici"
 
-#: planet/races/races.gd:265
+#: planet/races/races.gd:269
 msgid "%s   race against the clock"
 msgstr "%s   course contre la montre"
 
-#: planet/races/races.gd:266
+#: planet/races/races.gd:270
 msgid "%s   race %s"
 msgstr "%s   course contre %s"
 
-#: planet/races/races.gd:289
+#: planet/races/races.gd:293
 msgid "CD: %s"
 msgstr "CD : %s"
 
-#: planet/races/races.gd:291 planet/races/races.gd:824 planet/sites/hub_plan.gd:493
+#: planet/races/races.gd:295 planet/races/races.gd:828 planet/sites/hub_plan.gd:493
 msgid "+%d Parts"
 msgstr "+%d pièces"
 
-#: planet/races/races.gd:380
+#: planet/races/races.gd:384
 msgid "Flags in any order"
 msgstr "Drapeaux dans n’importe quel ordre"
 
-#: planet/races/races.gd:380
+#: planet/races/races.gd:384
 msgid "Against %s"
 msgstr "Contre %s"
 
-#: planet/races/races.gd:381
+#: planet/races/races.gd:385
 msgid "Time to beat: %s"
 msgstr "Temps à battre : %s"
 
-#: planet/races/races.gd:382
+#: planet/races/races.gd:386
 msgid "Your best: %s"
 msgstr "Ton record : %s"
 
-#: planet/races/races.gd:382
+#: planet/races/races.gd:386
 msgid "To win: %s"
 msgstr "À gagner : %s"
 
-#: planet/races/races.gd:460
+#: planet/races/races.gd:464
 msgid "%s sets off %d seconds after you. Stay ahead!"
 msgstr "%s part %d secondes après toi. Reste devant !"
 
-#: planet/races/races.gd:462
+#: planet/races/races.gd:466
 msgid "Fetch all flags in any order, then back to the line"
 msgstr "Prends tous les drapeaux dans n’importe quel ordre, puis reviens à la ligne"
 
-#: planet/races/races.gd:518
+#: planet/races/races.gd:522
 msgid "Go!"
 msgstr "Partez !"
 
-#: planet/races/races.gd:566
+#: planet/races/races.gd:570
 msgid "Back to the course"
 msgstr "Reviens sur le parcours"
 
-#: planet/races/races.gd:571
+#: planet/races/races.gd:575
 msgid "Race left"
 msgstr "Course abandonnée"
 
-#: planet/races/races.gd:572
-msgid "Come back to the board to try again"
-msgstr "Reviens au panneau pour réessayer"
-
-#: planet/races/races.gd:654
+#: planet/races/races.gd:658
 msgid "Missed the gate"
 msgstr "Porte manquée"
 
-#: planet/races/races.gd:705
+#: planet/races/races.gd:709
 msgid "All flags with %.1f s to spare!"
 msgstr "Tous les drapeaux, avec %.1f s d’avance !"
 
-#: planet/races/races.gd:707
+#: planet/races/races.gd:711
 msgid "You won! %.1f s ahead of %s"
 msgstr "Gagné ! %.1f s devant %s"
 
-#: planet/races/races.gd:707
+#: planet/races/races.gd:711
 msgid "%s was %.1f s faster"
 msgstr "%s a été plus rapide de %.1f s"
 
-#: planet/races/races.gd:708
+#: planet/races/races.gd:712
 msgid "Your best time"
 msgstr "Ton meilleur temps"
 
-#: planet/races/races.gd:740
+#: planet/races/races.gd:744
 msgid "The time is up. One more try?"
 msgstr "Le temps est écoulé. Encore un essai ?"
 
-#: planet/races/races.gd:740
+#: planet/races/races.gd:744
 msgid "%s is home. One more try?"
 msgstr "%s est arrivé. Encore un essai ?"
-
-#: planet/races/races.gd:824
-msgid "You won: %s"
-msgstr "Tu as gagné : %s"
 
 #: planet/sites/far_yard.gd:169
 msgid "Trash bin"
@@ -6291,7 +6359,7 @@ msgstr "Construction terminée : %s, au service de cette base."
 msgid "Building it needs %s."
 msgstr "Pour le construire, il faut %s."
 
-#: planet/sites/hub_hop.gd:1144
+#: planet/sites/hub_hop.gd:1145
 msgid "Losing height. Set down at Gantry Works."
 msgstr "Tu perds de l'altitude. Pose-toi au Chantier du Portique."
 
@@ -6478,35 +6546,35 @@ msgstr "%s · Zones des bases · propres à %s %%"
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:254
+#: planet/sites/orbit_sites.gd:255
 msgid "The rocket is in flight."
 msgstr "La fusée est en vol."
 
-#: planet/sites/orbit_sites.gd:286 tools/walk_opening_garden.gd:830
+#: planet/sites/orbit_sites.gd:287 tools/walk_opening_garden.gd:830
 msgid "Bases awake: %d of %d"
 msgstr "Bases réveillées : %d sur %d"
 
-#: planet/sites/orbit_sites.gd:289
+#: planet/sites/orbit_sites.gd:290
 msgid "You can fly even if you can't pay the full price."
 msgstr "Tu peux voler même si tu ne peux pas payer le prix complet."
 
-#: planet/sites/orbit_sites.gd:345
+#: planet/sites/orbit_sites.gd:346
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr "Fusée : hors service. Pour la réparer, réveille : %s"
 
-#: planet/sites/orbit_sites.gd:350
+#: planet/sites/orbit_sites.gd:351
 msgid "E   Rocket: choose where to fly"
 msgstr "E   Fusée : choisir où voler"
 
-#: planet/sites/orbit_sites.gd:438 planet/sites/orbit_sites.gd:494 story/survey_route.gd:226
+#: planet/sites/orbit_sites.gd:439 planet/sites/orbit_sites.gd:495 story/survey_route.gd:226
 msgid "NEXT STOP"
 msgstr "PROCHAIN ARRÊT"
 
-#: planet/sites/orbit_sites.gd:440 story/objectives.gd:1807
+#: planet/sites/orbit_sites.gd:441 story/objectives.gd:1807
 msgid "Upgrade the rocket first"
 msgstr "Améliore d'abord la fusée"
 
-#: planet/sites/orbit_sites.gd:514 ui/globe_view.gd:620 ui/rockets_panel.gd:136
+#: planet/sites/orbit_sites.gd:515 ui/globe_view.gd:620 ui/rockets_panel.gd:136
 msgid "%s site"
 msgstr "Site : %s"
 
@@ -6644,75 +6712,75 @@ msgstr "+1 GRAINE"
 msgid "A dry old seed, still sealed in its husk. Trash hides some of these."
 msgstr "Une vieille graine toute sèche, encore scellée dans son enveloppe. Les déchets en cachent d'autres."
 
-#: player/patch.gd:536
+#: player/patch.gd:537
 msgid "Lumi is back in the yard."
 msgstr "Lumi est de retour dans la cour."
 
-#: player/patch.gd:759
+#: player/patch.gd:760
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi ne sait pas nager. Avec les Jets de vol de l'établi, il flotte au-dessus des lacs."
 
-#: player/patch.gd:985
+#: player/patch.gd:986
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "Prends d'abord la boîte de graines : suis le rayon jusqu'à la serre."
 
-#: player/patch.gd:986
+#: player/patch.gd:987
 msgid "No seeds yet. Keep cleaning."
 msgstr "Pas encore de graines. Continue de nettoyer."
 
-#: player/patch.gd:1033 player/patch.gd:1061
+#: player/patch.gd:1034 player/patch.gd:1062
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "Plus de graines. Les plantes en fleur en donnent d'autres."
 
-#: player/patch.gd:1040
+#: player/patch.gd:1041
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "Plante d'abord : appuie sur  {tool_plant}  pour la graine"
 
-#: player/patch.gd:1044
+#: player/patch.gd:1045
 msgid "Watering can is empty. Refill at the base."
 msgstr "Arrosoir vide. Remplis-le à la base."
 
-#: player/patch.gd:1063
+#: player/patch.gd:1064
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "Nettoie d'abord cet hexagone. Les graines ont besoin d'un sol propre."
 
-#: player/patch.gd:1065
+#: player/patch.gd:1066
 msgid "Something is growing here already. Try a free spot."
 msgstr "Quelque chose pousse déjà ici. Essaie une place libre."
 
-#: player/patch.gd:1066
+#: player/patch.gd:1067
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "Les graines ont besoin de terre, pas de route ni d'aire d'atterrissage. Essaie les bacs de la serre."
 
-#: player/patch.gd:1067
+#: player/patch.gd:1068
 msgid "Seeds need soil, not road or the pad."
 msgstr "Les graines ont besoin de terre, pas de route ni d'aire d'atterrissage."
 
-#: player/patch.gd:1446
+#: player/patch.gd:1447
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Ton coffre est vide. Ramasse d'abord des déchets."
 
-#: player/patch.gd:1509 ui/objective_card.gd:874
+#: player/patch.gd:1510 ui/objective_card.gd:874
 msgid "PERFECT BALE  %s"
 msgstr "BALLE PARFAITE  %s"
 
-#: player/patch.gd:1511
+#: player/patch.gd:1512
 msgid "OVERSTUFFED  %s"
 msgstr "TROP PLEINE  %s"
 
-#: player/patch.gd:1513
+#: player/patch.gd:1514
 msgid "PURE  %s"
 msgstr "PURE  %s"
 
-#: player/patch.gd:1517 ui/event_hud.gd:246 ui/event_hud.gd:423
+#: player/patch.gd:1518 ui/event_hud.gd:246 ui/event_hud.gd:423
 msgid "STREAK"
 msgstr "SÉRIE"
 
-#: player/patch.gd:1518 ui/lens_overlay.gd:72
+#: player/patch.gd:1519 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "BALLE PRÊTE"
 
-#: player/patch.gd:1757
+#: player/patch.gd:1758
 msgid "Found: %s"
 msgstr "Trouvé : %s"
 
@@ -7699,7 +7767,7 @@ msgstr "Ta base a atteint la limite de la démo."
 msgid "In the full game Lumi builds the base up to level 5, turns whole districts green, and flies rockets to the other bases across the planet. Your demo progress carries over."
 msgstr "Dans le jeu complet, Lumi agrandit la base jusqu'au niveau 5, reverdit des quartiers entiers et rejoint en fusée les autres bases de la planète. Ta progression de la démo est conservée."
 
-#: steam/demo_end_screen.gd:60 story/finish/look_back.gd:19 ui/codex_screen.gd:1162
+#: steam/demo_end_screen.gd:60 story/finish/look_back.gd:19 ui/codex_screen.gd:1165
 msgid "Hexes cleaned"
 msgstr "Hexagones nettoyés"
 
@@ -7708,11 +7776,11 @@ msgid "Bales made"
 msgstr "Balles pressées"
 
 #: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:349 tools/audit_fabricator.gd:482
-#: ui/bench_bots.gd:502 ui/codex_screen.gd:1178 ui/ending_stats.gd:46
+#: ui/bench_bots.gd:502 ui/codex_screen.gd:1181 ui/ending_stats.gd:46
 msgid "Robots built"
 msgstr "Robots construits"
 
-#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1187 ui/ending_stats.gd:41
+#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1190 ui/ending_stats.gd:41
 msgid "Time played"
 msgstr "Temps de jeu"
 
@@ -7728,7 +7796,7 @@ msgstr "Écran titre"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "Continuer : le premier quartier reste ouvert, base au niveau %d."
 
-#: steam/demo_end_screen.gd:126 ui/codex_screen.gd:1268 ui/main_menu.gd:765
+#: steam/demo_end_screen.gd:126 ui/codex_screen.gd:1271 ui/main_menu.gd:765
 msgid "%dh %02dm"
 msgstr "%d h %02d min"
 
@@ -8327,7 +8395,7 @@ msgstr "Essaie « %s » à la baie à robots. Tous les Scoopies iront plus vit
 
 #: story/launch_jobs.gd:221 systems/research.gd:424 ui/bench_bots.gd:356
 #: ui/bench_bots.gd:365 ui/bench_bots.gd:373 ui/bench_bots.gd:718
-#: ui/bench_lists.gd:374 ui/codex_screen.gd:1272 ui/fabricator_panel.gd:143
+#: ui/bench_lists.gd:374 ui/codex_screen.gd:1275 ui/fabricator_panel.gd:143
 msgid "%ds"
 msgstr "%d s"
 
@@ -9053,7 +9121,7 @@ msgstr "Robots au travail ici"
 msgid "Things found here"
 msgstr "Trouvailles ici"
 
-#: story/finish/look_back.gd:23 ui/codex_screen.gd:1173 ui/ending_stats.gd:47
+#: story/finish/look_back.gd:23 ui/codex_screen.gd:1176 ui/ending_stats.gd:47
 msgid "Plants grown"
 msgstr "Plantes cultivées"
 
@@ -9102,19 +9170,19 @@ msgstr "La nuit de ta chute, il y avait une seule lumière sur cette rivière."
 msgid "Tonight I tried to count them, Lumi. I lost count."
 msgstr "Ce soir, j'ai essayé de les compter, Lumi. J'ai perdu le compte."
 
-#: systems/achievements.gd:313
+#: systems/achievements.gd:318
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
 msgstr "%d succès débloqués. Retrouve-les dans le Codex ({open_juno})."
 
-#: systems/achievements.gd:320 ui/subtitles.gd:900
+#: systems/achievements.gd:325 ui/subtitles.gd:900
 msgid "Achievement: %s. %s"
 msgstr "Succès : %s. %s"
 
-#: systems/achievements.gd:327
+#: systems/achievements.gd:332
 msgid "Codex: %d new entries."
 msgstr "Codex : %d nouvelles entrées."
 
-#: systems/achievements.gd:330
+#: systems/achievements.gd:335
 msgid "Codex entry: %s"
 msgstr "Entrée du Codex : %s"
 
@@ -11231,7 +11299,7 @@ msgid "Voices"
 msgstr "Voix"
 
 #: ui/access_rows.gd:33 ui/bench_bots.gd:456 ui/bench_bots.gd:733
-#: ui/codex_screen.gd:1177 ui/juno_hub.gd:20 ui/locker_panel.gd:310
+#: ui/codex_screen.gd:1180 ui/juno_hub.gd:20 ui/locker_panel.gd:310
 #: ui/upgrades_screen.gd:14 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "Robots"
@@ -12104,7 +12172,7 @@ msgstr "Tes CD (%d / %d) : %s"
 msgid "Codex"
 msgstr "Codex"
 
-#: ui/codex_screen.gd:21 ui/codex_screen.gd:1195
+#: ui/codex_screen.gd:21 ui/codex_screen.gd:1198
 msgid "Achievements"
 msgstr "Succès"
 
@@ -12243,7 +12311,7 @@ msgstr "Indice : continue de ramasser sans t'arrêter jusqu'à remplir la jauge
 msgid "Hint: turns up during %s."
 msgstr "Indice : apparaît pendant : %s."
 
-#: ui/codex_screen.gd:1036 ui/codex_screen.gd:1090 ui/cosmetics_panel.gd:145
+#: ui/codex_screen.gd:1036 ui/codex_screen.gd:1091 ui/cosmetics_panel.gd:145
 msgid "Unlocked"
 msgstr "Débloqué"
 
@@ -12251,129 +12319,137 @@ msgstr "Débloqué"
 msgid "Still to do"
 msgstr "À faire"
 
-#: ui/codex_screen.gd:1090
+#: ui/codex_screen.gd:1080
+msgid "Secret achievement"
+msgstr "Succès secret"
+
+#: ui/codex_screen.gd:1084
+msgid "You will know it when you do it."
+msgstr "Tu le sauras en le faisant."
+
+#: ui/codex_screen.gd:1091
 msgid "Unlocked  ·  %s"
 msgstr "Débloqué  ·  %s"
 
-#: ui/codex_screen.gd:1159
+#: ui/codex_screen.gd:1162
 msgid "Total"
 msgstr "Total"
 
-#: ui/codex_screen.gd:1160
+#: ui/codex_screen.gd:1163
 msgid "Trash removed"
 msgstr "Déchets enlevés"
 
-#: ui/codex_screen.gd:1161 data/research.json:branches[cleaning].name
+#: ui/codex_screen.gd:1164 data/research.json:branches[cleaning].name
 msgid "Cleaning"
 msgstr "Nettoyage"
 
-#: ui/codex_screen.gd:1163 ui/ending_stats.gd:43
+#: ui/codex_screen.gd:1166 ui/ending_stats.gd:43
 msgid "Hexes restored"
 msgstr "Hexagones restaurés"
 
-#: ui/codex_screen.gd:1164
+#: ui/codex_screen.gd:1167
 msgid "Bales pressed"
 msgstr "Balles pressées"
 
-#: ui/codex_screen.gd:1165
+#: ui/codex_screen.gd:1168
 msgid "Pure bales"
 msgstr "Balles pures"
 
-#: ui/codex_screen.gd:1166
+#: ui/codex_screen.gd:1169
 msgid "Perfect bales"
 msgstr "Balles parfaites"
 
-#: ui/codex_screen.gd:1167
+#: ui/codex_screen.gd:1170
 msgid "Lumpy bales"
 msgstr "Balles bosselées"
 
-#: ui/codex_screen.gd:1168
+#: ui/codex_screen.gd:1171
 msgid "Bales burned"
 msgstr "Balles brûlées"
 
 #. a stat line; {money} is the planet's money by name (Cubes, Glass, Salt, Ice, Ingots).
-#: ui/codex_screen.gd:1170
+#: ui/codex_screen.gd:1173
 msgid "{money} earned"
 msgstr "Gains en {money}"
 
-#: ui/codex_screen.gd:1172
+#: ui/codex_screen.gd:1175
 msgctxt "stats heading"
 msgid "Growing"
 msgstr "Croissance"
 
-#: ui/codex_screen.gd:1173
+#: ui/codex_screen.gd:1176
 msgid "Seeds planted"
 msgstr "Graines plantées"
 
-#: ui/codex_screen.gd:1174
+#: ui/codex_screen.gd:1177
 msgid "Plants bloomed"
 msgstr "Plantes fleuries"
 
-#: ui/codex_screen.gd:1175
+#: ui/codex_screen.gd:1178
 msgid "Air filtered"
 msgstr "Air filtré"
 
-#: ui/codex_screen.gd:1179
+#: ui/codex_screen.gd:1182
 msgid "Bales by robots"
 msgstr "Balles par les robots"
 
-#: ui/codex_screen.gd:1180
+#: ui/codex_screen.gd:1183
 msgid "Parts found"
 msgstr "Pièces trouvées"
 
-#: ui/codex_screen.gd:1183
+#: ui/codex_screen.gd:1186
 msgid "Exploring"
 msgstr "Exploration"
 
-#: ui/codex_screen.gd:1184
+#: ui/codex_screen.gd:1187
 msgid "Distance covered"
 msgstr "Distance parcourue"
 
-#: ui/codex_screen.gd:1185
+#: ui/codex_screen.gd:1188
 msgid "Memory shards read"
 msgstr "Éclats de mémoire lus"
 
-#: ui/codex_screen.gd:1186
+#: ui/codex_screen.gd:1189
 msgid "Codex entries"
 msgstr "Entrées du Codex"
 
-#: ui/codex_screen.gd:1190
+#: ui/codex_screen.gd:1193
 msgid "Progress"
 msgstr "Progression"
 
-#: ui/codex_screen.gd:1191
+#: ui/codex_screen.gd:1194
 msgid "Upgrades bought"
 msgstr "Améliorations achetées"
 
-#: ui/codex_screen.gd:1192
+#: ui/codex_screen.gd:1195
 msgid "Field notes logged"
 msgstr "Notes de terrain consignées"
 
-#: ui/codex_screen.gd:1193
+#: ui/codex_screen.gd:1196
 msgid "Projects known"
 msgstr "Projets connus"
 
-#: ui/codex_screen.gd:1194
+#: ui/codex_screen.gd:1197
 msgid "Paid projects finished"
 msgstr "Projets payants terminés"
 
-#: ui/codex_screen.gd:1196
+#: ui/codex_screen.gd:1199
 msgid "Best base level"
 msgstr "Meilleur niveau de base"
 
-#: ui/codex_screen.gd:1256
+#: ui/codex_screen.gd:1259
 msgid "%s kg"
 msgstr "%s kg"
 
-#: ui/codex_screen.gd:1257
+#: ui/codex_screen.gd:1260
 msgid "%.1f kg"
 msgstr "%.1f kg"
 
-#: ui/codex_screen.gd:1261
+#: ui/codex_screen.gd:1264
 msgid "%.2f km"
 msgstr "%.2f km"
 
-#: ui/codex_screen.gd:1271
+#: ui/codex_screen.gd:1274
 msgid "%dm %02ds"
 msgstr "%d min %02d s"
 
@@ -16932,6 +17008,22 @@ msgstr "L'usine au complet"
 #: data/achievements.json:achievements[anvil_bases].desc
 msgid "Wake every base on Anvil."
 msgstr "Réveille toutes les bases d'Anvil."
+
+#: data/achievements.json:achievements[throw_far].name
+msgid "Out of Here"
+msgstr "Hors d’ici"
+
+#: data/achievements.json:achievements[throw_far].desc
+msgid "Throw a piece of trash 35 m."
+msgstr "Lance un déchet à 35 m."
+
+#: data/achievements.json:achievements[throw_bin].name
+msgid "Nothing but Bin"
+msgstr "En plein dans la poubelle"
+
+#: data/achievements.json:achievements[throw_bin].desc
+msgid "Throw a piece of trash into a trash bin from 20 m away."
+msgstr "Lance un déchet dans une poubelle à 20 m de distance."
 
 #: data/banter.json:moments[nine_lefts].beats[0].lumi
 msgid "Nine boots so far. All left."
@@ -31352,6 +31444,14 @@ msgstr "Gagne une course sur Rime"
 msgid "Win a race on Anvil"
 msgstr "Gagne une course sur Anvil"
 
+#: data/style_parts.json:options.head[bucket].name
+msgid "Bucket"
+msgstr "Seau"
+
+#: data/style_parts.json:options.head[bucket].unlock.text
+msgid "Get the master score in Trash Toss"
+msgstr "Atteins le score de maître au Lancer de déchets"
+
 #: data/style_parts.json:options.chest[recycle].name
 msgid "Recycle"
 msgstr "Recyclage"
@@ -33572,6 +33672,22 @@ msgstr "Ce portique a mis à la casse la flotte minière quand l'argent a manqu�
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Un monde de rouille, vert. Les vieilles grues ont des fleurs à leurs pieds. Les comptes sont clos, {name}. Nous les avons équilibrés."
+
+#: data/yard_games.json:games[toss].name
+msgid "Trash Toss"
+msgstr "Lancer de déchets"
+
+#: data/yard_games.json:games[toss].how
+msgid "Hit the moving Scoopies"
+msgstr "Touche les Scoopies en mouvement"
+
+#: data/yard_games.json:games[toss].unlock
+msgid "Throwing trash anywhere"
+msgstr "Lancer des déchets partout"
+
+#: data/yard_games.json:games[toss].told
+msgid "Unlocked: hold {drop} to aim and throw trash from your chest, wherever you are. The trash bin takes it too."
+msgstr "Débloqué : maintiens {drop} pour viser et lancer des déchets de ton coffre, où que tu sois. La poubelle les prend aussi."
 
 #: data/planets/anvil/base_lines.json:1.bin
 msgid "They rolled their steel up like cinnamon buns. Trash bin first."

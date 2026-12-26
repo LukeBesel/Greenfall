@@ -1488,6 +1488,26 @@ var _cv_acc := Vector3.ZERO
 var _cv_moving: bool = false
 
 
+var _throw_up: bool = false   # he holds a piece ready to throw
+var _throw_k: float = 0.0
+var _throw_t: float = 9.0
+
+
+## He draws his arm back with a piece in his claw, or puts it down again.
+func throw_ready(on: bool) -> void:
+	_throw_up = on
+	if on:
+		_body_v.x -= 0.5
+
+
+## And lets it go.
+func throw_now() -> void:
+	_throw_up = false
+	_throw_t = 0.0
+	_body_v.x += 1.5
+	_bob_v -= 0.5
+
+
 ## [scoop] Patch took a piece (Patch._take_piece): one grab. `weight` 0 (a light scrap) .. 1 (a heavy
 ## bite of a heap or a whole big piece). `dur` is the pickup's flight time (PickupFx.launch), so the
 ## claw shuts as the piece reaches it and the body takes it as it drops into the hopper. Pieces taken
@@ -1759,6 +1779,16 @@ func _update_arms(delta: float) -> float:
 		_arm_r.rotation.z = lerpf(_arm_r.rotation.z, -0.12 + stroke * 0.05, pet_e)
 		_arm_l.rotation.x = lerpf(_arm_l.rotation.x, -0.25, pet_e * 0.6)
 		elbow_r.rotation.x = lerpf(elbow_r.rotation.x, 0.35 + stroke * 0.08, pet_e)
+	_throw_k = move_toward(_throw_k, 1.0 if _throw_up else 0.0, delta * (7.0 if _throw_up else 3.2))
+	_throw_t += delta
+	if _throw_k > 0.0:
+		# A throw (planet/games/throw_arm.gd): the arm drawn back over the shoulder, then swung over and down.
+		var te: float = _throw_k * _throw_k * (3.0 - 2.0 * _throw_k)
+		var swing: float = 0.0 if _throw_up else smoothstep(0.0, 0.13, _throw_t)
+		_arm_r.rotation.x = lerpf(_arm_r.rotation.x, lerpf(-3.45, -0.75, swing), te)
+		_arm_r.rotation.z = lerpf(_arm_r.rotation.z, lerpf(0.42, 0.05, swing), te)
+		elbow_r.rotation.x = lerpf(elbow_r.rotation.x, lerpf(-0.75, 0.1, swing), te)
+		_arm_l.rotation.x = lerpf(_arm_l.rotation.x, lerpf(-1.15, 0.35, swing), te)
 	if absf(_air_arm) > 0.01 and _carry < 0.5:
 		# [a1] In a hop: arms pressed down and back while he rises, floating up and out as he falls.
 		var aa: float = _air_arm * (1.0 - _scoop_amt)
@@ -1775,6 +1805,8 @@ func _update_arms(delta: float) -> float:
 		open = lerpf(open, 0.95, _unload * (1.0 - _scoop_amt))
 		open = lerpf(open, 0.9, _hold)
 		open = lerpf(open, 0.55 + 0.15 * sin(_t * 5.5), pet_e)
+		if float(f.get_meta("side", 1.0)) > 0.0:
+			open = lerpf(open, 0.3 if _throw_up else 1.0, _throw_k)
 		f.rotation = Vector3(-dir.y, dir.x, 0) * open * 0.6
 	return pet_e
 

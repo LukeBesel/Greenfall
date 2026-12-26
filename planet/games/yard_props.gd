@@ -1,0 +1,85 @@
+extends RefCounted
+## What the yard games are played with (planet/games/): the crew built it from what lay around.
+
+const Reg := preload("res://planet/planets/tidewell/fun_regatta_props.gd")
+const RIM_HIGH: float = 1.76     # the basket's rim over the ground, on a Scoopie's head
+const RIM_R: float = 0.68
+const BASKET_FOOT: float = 1.13
+const CLOTH: Array = ["pad:#2f8f9d", "pad:#e8743b", "pad:#8a5a9e"]
+
+
+static func _builder(seed_: int) -> KitMesh.Builder:
+	return KitMesh.Builder.new(seed_, {}, "restored")
+
+
+static func _done(root: Node3D, b: KitMesh.Builder, far_m: float = 160.0) -> Node3D:
+	var mesh: MeshInstance3D = KitMesh.instance(b, b.state, true)
+	mesh.visibility_range_end = far_m
+	mesh.set_meta("no_collide", true)
+	root.add_child(mesh)
+	return root
+
+
+## A woven basket to wear, with its points on a tag to every side.
+static func basket(points: int) -> Node3D:
+	var root := Node3D.new()
+	var b := _builder(6400 + points)
+	var high: float = RIM_HIGH - BASKET_FOOT
+	var cloth: String = CLOTH[(points - 1) % CLOTH.size()]
+	b.cyl("wood:#7f6350", 0.4, 0.05, KitMesh.xf(Vector3(0, 0.02, 0)), 0.01, 18)
+	for i: int in 18:  # the staves lean outward
+		var a: float = TAU * i / 18.0
+		b.rod(["wood:#a27a55", "wood:#8f6a47"][i % 2], Vector3(cos(a) * 0.4, 0.0, sin(a) * 0.4), Vector3(cos(a) * RIM_R, high, sin(a) * RIM_R), 0.034, 6)
+	for k: int in 3:  # and bands of cloth hold them
+		var t: float = [0.16, 0.52, 1.0][k]
+		var r: float = lerpf(0.4, RIM_R, t) + 0.025
+		var ring := PackedVector3Array()
+		for i: int in 29:
+			ring.append(Vector3(cos(TAU * i / 28.0) * r, high * t, sin(TAU * i / 28.0) * r))
+		b.tube(cloth if k != 1 else "pad:#f1ead8", ring, 0.045 if k == 2 else 0.034, 7)
+	_done(root, b)
+	for s: int in 2:  # the points, read from the line and from behind
+		var l: Label3D = Reg.words(str(points), Vector3(0, high * 0.5, 0), 0.62, 0.7, Color("#f6ead0"))
+		l.position = Vector3((RIM_R + 0.06) * (1.0 if s == 0 else -1.0), high * 0.56, 0)
+		l.rotation.y = PI * 0.5 * (1.0 if s == 0 else -1.0)
+		l.outline_size = 3
+		l.outline_modulate = Color("#27424d")
+		root.add_child(l)
+	return root
+
+
+## The line to stand behind: a plank painted in stripes, held by a tyre at each end.
+static func mark(half: float) -> Node3D:
+	var root := Node3D.new()
+	var b := _builder(6410)
+	var n: int = 9
+	for i: int in n:
+		b.box("pad:#f1ead8" if i % 2 else "pad:#2f8f9d", Vector3(half * 2.0 / n - 0.01, 0.07, 0.2), KitMesh.xf(Vector3(lerpf(-half, half, (i + 0.5) / n), 0.07, 0)), 0.012)
+	for s: float in [-1.0, 1.0]:
+		b.cyl("rubber", 0.3, 0.2, KitMesh.xf(Vector3(s * (half + 0.28), 0, 0)), 0.06, 18)
+		b.cyl("pad:#e8743b", 0.15, 0.22, KitMesh.xf(Vector3(s * (half + 0.28), 0.0, 0)), 0.02, 14)
+	return _done(root, b)
+
+
+## Nothing to see: it keeps Lumi behind the line.
+static func fence(wide: float) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	body.collision_layer = PhysLayers.PROP
+	body.collision_mask = 0
+	var c := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(wide, 2.4, 0.2)
+	c.shape = box
+	c.position.y = 1.2
+	body.add_child(c)
+	return body
+
+
+## A wide old pipe out of the ground: solid, its mouth at PIPE_HIGH and dark inside.
+const PIPE_R: float = 0.62
+const PIPE_HIGH: float = 0.34
+
+const BALE := Vector3(1.5, 0.8, 1.1)
+
+## The trolley with its hook, the bale hangs HOOK_M under it.
+const HOOK_M: float = 1.3

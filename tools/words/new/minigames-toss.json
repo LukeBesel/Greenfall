@@ -1,0 +1,234 @@
+{
+ "%.1f m": {
+  "de": "%.1f m",
+  "es": "%.1f m",
+  "fr": "%.1f m",
+  "ja": "%.1f m",
+  "pt_BR": "%.1f m",
+  "zh_CN": "%.1f 米"
+ },
+ "%.1f m, your longest!": {
+  "de": "%.1f m, dein weitester Wurf!",
+  "es": "¡%.1f m, tu récord!",
+  "fr": "%.1f m, ton record !",
+  "ja": "%.1f m、自己最長！",
+  "pt_BR": "%.1f m, seu recorde!",
+  "zh_CN": "%.1f 米，你的最远纪录！"
+ },
+ "Hold {drop}, look where it should go, let go": {
+  "de": "Halte {drop}, schau zum Ziel, lass los",
+  "es": "Mantén {drop}, mira adónde debe ir y suelta",
+  "fr": "Maintiens {drop}, regarde où ça doit aller, relâche",
+  "ja": "{drop}を押したまま、ねらう所を見て、はなす",
+  "pt_BR": "Segure {drop}, olhe para onde deve ir e solte",
+  "zh_CN": "按住 {drop}，看向目标，然后松开"
+ },
+ "Throws left: %d": {
+  "de": "Würfe übrig: %d",
+  "es": "Tiros restantes: %d",
+  "fr": "Lancers restants : %d",
+  "ja": "残り%d投",
+  "pt_BR": "Arremessos restantes: %d",
+  "zh_CN": "剩余投掷：%d"
+ },
+ "To win: %d points": {
+  "de": "Zum Gewinnen: %d Punkte",
+  "es": "Para ganar: %d puntos",
+  "fr": "Pour gagner : %d points",
+  "ja": "勝つには：%d点",
+  "pt_BR": "Para ganhar: %d pontos",
+  "zh_CN": "获胜需要：%d 分"
+ },
+ "Master: %d points": {
+  "de": "Meister: %d Punkte",
+  "es": "Maestro: %d puntos",
+  "fr": "Maître : %d points",
+  "ja": "達人：%d点",
+  "pt_BR": "Mestre: %d pontos",
+  "zh_CN": "大师：%d 分"
+ },
+ "The Scoopies have set up a game: %s. Look for its board.": {
+  "de": "Die Scoopies haben ein Spiel aufgebaut: %s. Such die Tafel.",
+  "es": "Los Scoopies han montado un juego: %s. Busca su cartel.",
+  "fr": "Les Scoopies ont monté un jeu : %s. Cherche son panneau.",
+  "ja": "Scoopieたちがゲームを作った：%s。看板をさがそう。",
+  "pt_BR": "Os Scoopies montaram um jogo: %s. Procure a placa.",
+  "zh_CN": "Scoopie 们搭好了一个游戏：%s。去找它的牌子吧。"
+ },
+ "Your best: %d points": {
+  "de": "Dein Rekord: %d Punkte",
+  "es": "Tu récord: %d puntos",
+  "fr": "Ton record : %d points",
+  "ja": "自己ベスト：%d点",
+  "pt_BR": "Seu recorde: %d pontos",
+  "zh_CN": "你的最佳：%d 分"
+ },
+ "Put the bale down to play": {
+  "de": "Leg den Ballen ab, um zu spielen",
+  "es": "Deja la bala en el suelo para jugar",
+  "fr": "Pose la balle pour jouer",
+  "ja": "ベールを置くと遊べる",
+  "pt_BR": "Ponha o fardo no chão para jogar",
+  "zh_CN": "放下垃圾包才能玩"
+ },
+ "%s   play %s": {
+  "de": "%s   %s spielen",
+  "es": "%s   jugar a %s",
+  "fr": "%s   jouer à %s",
+  "ja": "%s   %sで遊ぶ",
+  "pt_BR": "%s   jogar %s",
+  "zh_CN": "%s   玩 %s"
+ },
+ "Game left": {
+  "de": "Spiel verlassen",
+  "es": "Juego abandonado",
+  "fr": "Jeu quitté",
+  "ja": "ゲームをやめた",
+  "pt_BR": "Jogo abandonado",
+  "zh_CN": "已离开游戏"
+ },
+ "Unlocked: %s": {
+  "de": "Freigeschaltet: %s",
+  "es": "Desbloqueado: %s",
+  "fr": "Débloqué : %s",
+  "ja": "解放：%s",
+  "pt_BR": "Desbloqueado: %s",
+  "zh_CN": "已解锁：%s"
+ },
+ "Master score!": {
+  "de": "Meisterleistung!",
+  "es": "¡Puntuación de maestro!",
+  "fr": "Score de maître !",
+  "ja": "達人の点数！",
+  "pt_BR": "Pontuação de mestre!",
+  "zh_CN": "大师级得分！"
+ },
+ "Well played!": {
+  "de": "Gut gespielt!",
+  "es": "¡Bien jugado!",
+  "fr": "Bien joué !",
+  "ja": "お見事！",
+  "pt_BR": "Muito bem!",
+  "zh_CN": "玩得漂亮！"
+ },
+ "%d points to win. One more try?": {
+  "de": "%d Punkte zum Gewinnen. Noch ein Versuch?",
+  "es": "%d puntos para ganar. ¿Otro intento?",
+  "fr": "%d points pour gagner. Encore un essai ?",
+  "ja": "%d点で勝ち。もう一回？",
+  "pt_BR": "%d pontos para ganhar. Mais uma vez?",
+  "zh_CN": "获胜需要 %d 分。再试一次？"
+ },
+ "Your best score": {
+  "de": "Dein bestes Ergebnis",
+  "es": "Tu mejor puntuación",
+  "fr": "Ton meilleur score",
+  "ja": "自己ベスト",
+  "pt_BR": "Sua melhor pontuação",
+  "zh_CN": "你的最佳成绩"
+ },
+ "%d points": {
+  "de": "%d Punkte",
+  "es": "%d puntos",
+  "fr": "%d points",
+  "ja": "%d点",
+  "pt_BR": "%d pontos",
+  "zh_CN": "%d 分"
+ },
+ "Secret achievement": {
+  "de": "Geheimer Erfolg",
+  "es": "Logro secreto",
+  "fr": "Succès secret",
+  "ja": "ひみつの実績",
+  "pt_BR": "Conquista secreta",
+  "zh_CN": "秘密成就"
+ },
+ "You will know it when you do it.": {
+  "de": "Du merkst es, wenn du es schaffst.",
+  "es": "Lo sabrás cuando lo hagas.",
+  "fr": "Tu le sauras en le faisant.",
+  "ja": "やってみればわかる。",
+  "pt_BR": "Você vai saber quando fizer.",
+  "zh_CN": "做到了你自然会知道。"
+ },
+ "Out of Here": {
+  "de": "Weg damit",
+  "es": "Fuera de aquí",
+  "fr": "Hors d’ici",
+  "ja": "飛んでいけ",
+  "pt_BR": "Fora daqui",
+  "zh_CN": "飞走吧"
+ },
+ "Throw a piece of trash 35 m.": {
+  "de": "Wirf ein Stück Müll 35 m weit.",
+  "es": "Lanza un trozo de basura a 35 m.",
+  "fr": "Lance un déchet à 35 m.",
+  "ja": "ごみを35 m投げる。",
+  "pt_BR": "Arremesse um pedaço de lixo a 35 m.",
+  "zh_CN": "把一件垃圾扔出 35 米。"
+ },
+ "Nothing but Bin": {
+  "de": "Glatt in die Tonne",
+  "es": "Directo al contenedor",
+  "fr": "En plein dans la poubelle",
+  "ja": "ゴミ箱へ一直線",
+  "pt_BR": "Direto na lixeira",
+  "zh_CN": "正中垃圾桶"
+ },
+ "Throw a piece of trash into a trash bin from 20 m away.": {
+  "de": "Wirf ein Stück Müll aus 20 m Entfernung in eine Mülltonne.",
+  "es": "Mete un trozo de basura en un contenedor desde 20 m.",
+  "fr": "Lance un déchet dans une poubelle à 20 m de distance.",
+  "ja": "20 m離れたところからごみをゴミ箱に投げ入れる。",
+  "pt_BR": "Acerte um pedaço de lixo numa lixeira a 20 m de distância.",
+  "zh_CN": "从 20 米外把一件垃圾扔进垃圾桶。"
+ },
+ "Bucket": {
+  "de": "Eimer",
+  "es": "Cubo",
+  "fr": "Seau",
+  "ja": "バケツ",
+  "pt_BR": "Balde",
+  "zh_CN": "水桶"
+ },
+ "Get the master score in Trash Toss": {
+  "de": "Erreiche die Meisterpunktzahl im Müllwerfen",
+  "es": "Consigue la puntuación de maestro en Tiro de basura",
+  "fr": "Atteins le score de maître au Lancer de déchets",
+  "ja": "ごみ投げで達人の点数をとる",
+  "pt_BR": "Consiga a pontuação de mestre no Arremesso de Lixo",
+  "zh_CN": "在“扔垃圾”中拿到大师分"
+ },
+ "Trash Toss": {
+  "de": "Müllwerfen",
+  "es": "Tiro de basura",
+  "fr": "Lancer de déchets",
+  "ja": "ごみ投げ",
+  "pt_BR": "Arremesso de Lixo",
+  "zh_CN": "扔垃圾"
+ },
+ "Hit the moving Scoopies": {
+  "de": "Triff die fahrenden Scoopies",
+  "es": "Dale a los Scoopies en marcha",
+  "fr": "Touche les Scoopies en mouvement",
+  "ja": "動くScoopieに当てよう",
+  "pt_BR": "Acerte os Scoopies em movimento",
+  "zh_CN": "击中移动的 Scoopie"
+ },
+ "Throwing trash anywhere": {
+  "de": "Müll überall werfen",
+  "es": "Lanzar basura en cualquier sitio",
+  "fr": "Lancer des déchets partout",
+  "ja": "どこでもごみ投げ",
+  "pt_BR": "Arremessar lixo em qualquer lugar",
+  "zh_CN": "随处扔垃圾"
+ },
+ "Unlocked: hold {drop} to aim and throw trash from your chest, wherever you are. The trash bin takes it too.": {
+  "de": "Freigeschaltet: Halte {drop}, um überall zu zielen und Müll aus deinem Brustfach zu werfen. Auch die Mülltonne nimmt ihn an.",
+  "es": "Desbloqueado: mantén {drop} para apuntar y lanzar basura de tu cofre, estés donde estés. El contenedor también la acepta.",
+  "fr": "Débloqué : maintiens {drop} pour viser et lancer des déchets de ton coffre, où que tu sois. La poubelle les prend aussi.",
+  "ja": "解放：{drop}を押したままねらって、収納のごみをどこでも投げられる。ゴミ箱にも入る。",
+  "pt_BR": "Desbloqueado: segure {drop} para mirar e arremessar lixo do seu baú, onde você estiver. A lixeira também aceita.",
+  "zh_CN": "已解锁：按住 {drop} 瞄准，随处都能扔出胸舱里的垃圾。垃圾桶也照收。"
+ }
+}
