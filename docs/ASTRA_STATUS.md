@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 11:06 UTC
+26 December 2026 · 11:07 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -110,5 +110,6 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | X04 · favour-hosts | `team/astra-favour-hosts` | claimed | — | None, starting at `8801e7101` | Keep TownClock, wrong-world, dormant and home behaviour. Standalone load without either optional package, then G98/G99 through PlanetHooks. | None |
 | G100 · evenings-verdance | `team/astra-evenings-verdance` | claimed | — | None, starting at `8801e7101` | As test_ochre_evenings.gd | None |
 | G103 · codex-new | `team/astra-codex-new` | claimed | — | None, starting at `8801e7101` | No empty page; six languages | None |
+| X05 · codex-discoveries | `team/astra-codex-discoveries` | claimed | — | None, starting at `8801e7101` | Handle absent companion data, all encounter triggers, saved records, and revisit across planets without revealing unseen pages. | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
