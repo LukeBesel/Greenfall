@@ -30,7 +30,7 @@ const IDLE_LINE: Dictionary = {
 	"nothing to water": "Nothing to water yet.",
 	"no water": "No water nearby to fill my tank.",
 	"no lake junk": "No trash on the lakes here.",
-	"bank full": "The shore is full. A Haul Bug must clear it.",
+	"bank full": "Shore full. Take a bale to the scale.",
 	"no path": "I can't find a way there. Trying another spot.",
 }
 const HELP_CLEAN: Dictionary = {"plant": "Nothing to plant yet. I am helping clean up.", "water": "Nothing to water yet. I am helping clean up."}
@@ -71,14 +71,32 @@ static func pile_line(crew: SphereCrew, hub: int) -> String:
 			drivers += 1
 	var fleet := crew.world.get("fleet") as Fleet if is_instance_valid(crew.world) else null
 	if fleet and drivers >= fleet.crew_cap():
-		return "%s · %s" % [TranslationServer.translate("Haulers"), TranslationServer.translate("Full")]
+		return TranslationServer.translate("Hauler crew full. Take bales to the scale.")
+	# A planet can fill up while the local yard still has empty slots.
+	# Its current unwoken base can still hire a robot needed to open it.
+	if fleet is SphereFleet:
+		var live := fleet as SphereFleet
+		var cap := live.planet_cap()
+		if cap > 0 and live.robot_total() >= cap and (hub != live.here_hub() or not live.base_wants("haulbug")):
+			return TranslationServer.translate("Robot limit reached. Take bales to the scale.")
 	if drivers > 0:
 		return TranslationServer.translate("Bales are piling up. One more Haul Bug would help.")
 	return TranslationServer.translate("Bales are piling up. Build a Haul Bug.")
 
 
+## The home crew checks its cell before it takes any work. Read that cached
+## cell here, without running another route search for every dot on the map.
+static func _bridge_wait(crew: SphereCrew, u: Dictionary) -> bool:
+	if not crew or not crew.crossing or u.mode != "idle" or u.idle != "no path":
+		return false
+	if u.role == "skim" or int(u.hub) != crew.hub_cell:
+		return false
+	var rec: Dictionary = u.get("rec", {})
+	return crew.crossing.cut_off(int(rec.get("cell", -1)))
+
+
 static func state(crew: SphereCrew, u: Dictionary) -> int:
-	if crew and is_same(u, crew.rescue):
+	if crew and crew.waits(u):
 		return HELP
 	match str(u["mode"]):
 		"hello":
@@ -89,7 +107,7 @@ static func state(crew: SphereCrew, u: Dictionary) -> int:
 			return CARRY
 		"go", "to_bale", "to_refill":
 			return MOVE
-	if str(u["idle"]) in HELP_REASONS:
+	if str(u["idle"]) in HELP_REASONS or _bridge_wait(crew, u):
 		return HELP
 	return IDLE
 
@@ -108,10 +126,23 @@ static func working_line(working: int, idle: int) -> String:
 	return TranslationServer.translate("%d working, %d waiting") % [working, idle]
 
 
+## A hold that prevents both a transfer and a change of job.
+static func reassign_block(crew: SphereCrew, u: Dictionary) -> String:
+	if crew and crew.waits(u):
+		return line(crew, u)
+	if u.mode == "passenger":
+		return TranslationServer.translate("Busy. Try again in a moment.")
+	if not (u.get("carry", []) as Array).is_empty():
+		return line(crew, u) if _bridge_wait(crew, u) else TranslationServer.translate("Let me unload first.")
+	return ""
+
+
 ## One short line: what this robot is doing, or why it can't work.
 static func line(crew: SphereCrew, u: Dictionary) -> String:
 	if crew and is_same(u, crew.rescue):
 		return TranslationServer.translate("Stuck! Walk up to free me.")
+	if crew and is_same(u, crew.hiccup):
+		return Tutorial.glyphs(TranslationServer.translate("Hiccups! Come close and press {interact}."))
 	var role: String = str(u["role"])
 	if SphereCrew.task(u) != role and str(u["mode"]) in ["go", "work"]:
 		return TranslationServer.translate(str(HELP_CLEAN.get(role, WORK_LINE["clean"])))
@@ -141,6 +172,10 @@ static func line(crew: SphereCrew, u: Dictionary) -> String:
 		"to_refill", "refill":
 			return TranslationServer.translate("Filling my water tank.")
 	var why: String = str(u["idle"])
+	if _bridge_wait(crew, u):
+		return TranslationServer.translate("Repair the Wend Bridge")
+	if role == "find" and why == "idle" and u.mode == "idle":
+		return TranslationServer.translate("No new trash to search here.")
 	if IDLE_LINE.has(why):
 		return TranslationServer.translate(str(IDLE_LINE[why]))
 	return TranslationServer.translate("Looking for work.")

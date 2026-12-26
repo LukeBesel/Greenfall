@@ -884,7 +884,7 @@ msgstr ""
 msgid "Halfway to the bridge! The crew found a Settler toolbox: %s."
 msgstr ""
 
-#: planet/bellford/bellford.gd:340
+#: planet/bellford/bellford.gd:340 robots/sphere/crew_talk.gd:176
 msgid "Repair the Wend Bridge"
 msgstr ""
 
@@ -7735,7 +7735,7 @@ msgstr ""
 msgid "Crew shuttle"
 msgstr ""
 
-#: robots/fabricator/bot_fabricator.gd:603 robots/sphere/crew_talk.gd:124 robots/sphere/sphere_command.gd:793
+#: robots/fabricator/bot_fabricator.gd:603 robots/sphere/crew_talk.gd:155 robots/sphere/sphere_command.gd:801
 #: tools/ui_audit_run.gd:874
 msgid "On my way to work."
 msgstr ""
@@ -7774,9 +7774,9 @@ msgstr ""
 msgid "PAUSED"
 msgstr ""
 
-#: robots/fabricator/bot_fabricator.gd:1125 robots/fabricator/bot_fabricator.gd:1136 robots/sphere/crew_talk.gd:74
-#: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:500 ui/ark_bridge.gd:351
-#: ui/bench_bots.gd:437 ui/bench_bots.gd:734 ui/bench_bots.gd:768
+#: robots/fabricator/bot_fabricator.gd:1125 robots/fabricator/bot_fabricator.gd:1136 tools/audit_fabricator.gd:335
+#: tools/audit_fabricator.gd:500 ui/ark_bridge.gd:351 ui/bench_bots.gd:437
+#: ui/bench_bots.gd:734 ui/bench_bots.gd:768
 msgid "Full"
 msgstr ""
 
@@ -7810,9 +7810,9 @@ msgstr ""
 msgid "Cleaners"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:18 robots/sphere/command_overlay.gd:376 robots/sphere/crew_talk.gd:74
-#: ui/bench_bots.gd:410 ui/bench_bots.gd:781 ui/coin_flight.gd:171
-#: ui/crew_board.gd:11 ui/currency_cluster.gd:354
+#: robots/sphere/command_overlay.gd:18 robots/sphere/command_overlay.gd:376 ui/bench_bots.gd:410
+#: ui/bench_bots.gd:781 ui/coin_flight.gd:171 ui/crew_board.gd:11
+#: ui/currency_cluster.gd:354
 msgid "Haulers"
 msgstr ""
 
@@ -7917,7 +7917,7 @@ msgstr ""
 msgid "OTHER BASES"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:381 robots/sphere/crew_talk.gd:105
+#: robots/sphere/command_overlay.gd:381 robots/sphere/crew_talk.gd:123
 msgid "%d working"
 msgstr ""
 
@@ -7929,7 +7929,7 @@ msgstr ""
 msgid "Release here to work the selection, or drag to a hex."
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:403 robots/sphere/command_overlay.gd:829
+#: robots/sphere/command_overlay.gd:403 robots/sphere/command_overlay.gd:831
 msgid "Drag to a hex with work."
 msgstr ""
 
@@ -7937,82 +7937,82 @@ msgstr ""
 msgid "Release to mark my spot. Walk up to free me."
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:407 robots/sphere/sphere_command.gd:767 robots/sphere/sphere_command.gd:785
+#: robots/sphere/command_overlay.gd:409 robots/sphere/sphere_command.gd:772 robots/sphere/sphere_command.gd:793
 msgid "This robot is busy."
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:415
+#: robots/sphere/command_overlay.gd:417
 msgid "Hold %s to paint   Hold %s to erase   %s to go back"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:418
+#: robots/sphere/command_overlay.gd:420
 msgid "Click to select   ·   Right-click to undo   ·   Drag to pan   ·   %s to go back"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:423
+#: robots/sphere/command_overlay.gd:425
 msgid "Drag a robot to a hex to send it there"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:427
+#: robots/sphere/command_overlay.gd:429
 msgid "Click %s to send the nearest robot"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:429
+#: robots/sphere/command_overlay.gd:431
 msgid "%s · Send nearest robot"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:433
+#: robots/sphere/command_overlay.gd:435
 msgid "%s · Next job"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:511 ui/globe_view.gd:880 ui/globe_view.gd:891
+#: robots/sphere/command_overlay.gd:513 ui/globe_view.gd:880 ui/globe_view.gd:891
 #: ui/globe_view.gd:901 ui/goals_page.gd:554 ui/system_map.gd:735
 #: ui/version_choice.gd:39
 msgid "%s%% clean"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:512 ui/globe_view.gd:892
+#: robots/sphere/command_overlay.gd:514 ui/globe_view.gd:892
 msgid "%s of %s hexes"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:525
+#: robots/sphere/command_overlay.gd:527
 msgid "%s · Goal %d%% clean"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:716 robots/sphere/command_overlay.gd:747
+#: robots/sphere/command_overlay.gd:718 robots/sphere/command_overlay.gd:749
 msgid "Goal area"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:718 ui/globe_view.gd:907 ui/goals_page.gd:269
+#: robots/sphere/command_overlay.gd:720 ui/globe_view.gd:907 ui/goals_page.gd:269
 msgid "Base areas"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:744 ui/globe_view.gd:301
+#: robots/sphere/command_overlay.gd:746 ui/globe_view.gd:301
 msgid "Dirty"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:745 ui/globe_view.gd:291 ui/hud.gd:827
+#: robots/sphere/command_overlay.gd:747 ui/globe_view.gd:291 ui/hud.gd:827
 #: ui/settings_panel.gd:1375 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:833
+#: robots/sphere/command_overlay.gd:835
 msgid "Click to change its job."
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:835
+#: robots/sphere/command_overlay.gd:837
 msgid "%s to change its job."
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:880
+#: robots/sphere/command_overlay.gd:882
 msgid "Help"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:1150
+#: robots/sphere/command_overlay.gd:1152
 msgid "%s  ·  Set waypoint"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:1152
+#: robots/sphere/command_overlay.gd:1154
 msgid "%s  ·  Move waypoint or mark it again to clear"
 msgstr ""
 
@@ -8085,7 +8085,7 @@ msgid "No trash on the lakes here."
 msgstr ""
 
 #: robots/sphere/crew_talk.gd:33
-msgid "The shore is full. A Haul Bug must clear it."
+msgid "Shore full. Take a bale to the scale."
 msgstr ""
 
 #: robots/sphere/crew_talk.gd:34
@@ -8106,96 +8106,120 @@ msgid_plural "%d bales waiting"
 msgstr[0] ""
 msgstr[1] ""
 
-#: robots/sphere/crew_talk.gd:76
+#: robots/sphere/crew_talk.gd:74
+msgid "Hauler crew full. Take bales to the scale."
+msgstr ""
+
+#: robots/sphere/crew_talk.gd:81
+msgid "Robot limit reached. Take bales to the scale."
+msgstr ""
+
+#: robots/sphere/crew_talk.gd:83
 msgid "Bales are piling up. One more Haul Bug would help."
 msgstr ""
 
-#: robots/sphere/crew_talk.gd:77
+#: robots/sphere/crew_talk.gd:84
 msgid "Bales are piling up. Build a Haul Bug."
 msgstr ""
 
-#: robots/sphere/crew_talk.gd:107
+#: robots/sphere/crew_talk.gd:125
 msgid "%d waiting"
 msgstr ""
 
-#: robots/sphere/crew_talk.gd:108
+#: robots/sphere/crew_talk.gd:126
 msgid "%d working, %d waiting"
 msgstr ""
 
-#: robots/sphere/crew_talk.gd:114
+#: robots/sphere/crew_talk.gd:134 ui/crew_board.gd:117 ui/stations_panel.gd:132
+msgid "Busy. Try again in a moment."
+msgstr ""
+
+#: robots/sphere/crew_talk.gd:136
+msgid "Let me unload first."
+msgstr ""
+
+#: robots/sphere/crew_talk.gd:143
 msgid "Stuck! Walk up to free me."
 msgstr ""
 
-#: robots/sphere/crew_talk.gd:120
+#: robots/sphere/crew_talk.gd:145
+msgid "Hiccups! Come close and press {interact}."
+msgstr ""
+
+#: robots/sphere/crew_talk.gd:151
 msgid "Just built. Looking around."
 msgstr ""
 
-#: robots/sphere/crew_talk.gd:132
+#: robots/sphere/crew_talk.gd:163
 msgid "Fetching a bale."
 msgstr ""
 
-#: robots/sphere/crew_talk.gd:133
+#: robots/sphere/crew_talk.gd:164
 msgid "Carrying bales home."
 msgstr ""
 
-#: robots/sphere/crew_talk.gd:140
+#: robots/sphere/crew_talk.gd:171
 msgid "Tipping trash into the baler."
 msgstr ""
 
-#: robots/sphere/crew_talk.gd:142
+#: robots/sphere/crew_talk.gd:173
 msgid "Filling my water tank."
 msgstr ""
 
-#: robots/sphere/crew_talk.gd:146
+#: robots/sphere/crew_talk.gd:178
+msgid "No new trash to search here."
+msgstr ""
+
+#: robots/sphere/crew_talk.gd:181
 msgid "Looking for work."
 msgstr ""
 
 #. a robot kind and its Mk tier, e.g. "Scoopie (Mk II)".
-#: robots/sphere/crew_talk.gd:154
+#: robots/sphere/crew_talk.gd:189
 msgid "%s (%s)"
 msgstr ""
 
-#: robots/sphere/crew_talk.gd:155
+#: robots/sphere/crew_talk.gd:190
 msgid "%s the %s: %s"
 msgstr ""
 
-#: robots/sphere/crew_talk.gd:191
+#: robots/sphere/crew_talk.gd:226
 msgid "No robots here yet"
 msgstr ""
 
-#: robots/sphere/crew_talk.gd:196
+#: robots/sphere/crew_talk.gd:231
 msgid "%d robot working here"
 msgid_plural "%d robots working here"
 msgstr[0] ""
 msgstr[1] ""
 
-#: robots/sphere/crew_talk.gd:205
+#: robots/sphere/crew_talk.gd:240
 msgid "%d bale · no Haul Bug"
 msgid_plural "%d bales · no Haul Bug"
 msgstr[0] ""
 msgstr[1] ""
 
-#: robots/sphere/crew_talk.gd:213
+#: robots/sphere/crew_talk.gd:248
 msgid "%s, about %d hexes an hour"
 msgstr ""
 
-#: robots/sphere/crew_talk.gd:227
+#: robots/sphere/crew_talk.gd:262
 msgid "%d cleared"
 msgstr ""
 
-#: robots/sphere/crew_talk.gd:242
+#: robots/sphere/crew_talk.gd:277
 msgid "Your robots here cleaned %d hex."
 msgid_plural "Your robots here cleaned %d hexes."
 msgstr[0] ""
 msgstr[1] ""
 
 #. %s is an amount of the planet's money with its word ("320 cubes", "320 glass").
-#: robots/sphere/crew_talk.gd:245
+#: robots/sphere/crew_talk.gd:280
 msgid "Your robots here earned %s."
 msgstr ""
 
 #. %d is a number of hexes; %s an amount of the planet's money with its word ("320 cubes").
-#: robots/sphere/crew_talk.gd:247
+#: robots/sphere/crew_talk.gd:282
 msgid "Your robots here cleaned %d hex and earned %s."
 msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] ""
@@ -8241,35 +8265,35 @@ msgstr ""
 msgid "Follow the cyan pin on your compass."
 msgstr ""
 
-#: robots/sphere/sphere_command.gd:763
+#: robots/sphere/sphere_command.gd:768
 msgid "The other crews here are full."
 msgstr ""
 
-#: robots/sphere/sphere_command.gd:765
+#: robots/sphere/sphere_command.gd:770
 msgid "%s has one job. A Multibot can change jobs."
 msgstr ""
 
-#: robots/sphere/sphere_command.gd:797
+#: robots/sphere/sphere_command.gd:805
 msgid "Already assigned."
 msgstr ""
 
-#: robots/sphere/sphere_command.gd:799
+#: robots/sphere/sphere_command.gd:807
 msgid "Pick a hex with work for this robot."
 msgstr ""
 
-#: robots/sphere/sphere_command.gd:801
+#: robots/sphere/sphere_command.gd:809
 msgid "No available robot can reach this hex."
 msgstr ""
 
-#: robots/sphere/sphere_command.gd:826
+#: robots/sphere/sphere_command.gd:834
 msgid "Select some ground first, or drag this row to a hex."
 msgstr ""
 
-#: robots/sphere/sphere_command.gd:844
+#: robots/sphere/sphere_command.gd:852
 msgid "No free robot can reach that work. Try a closer hex."
 msgstr ""
 
-#: robots/sphere/sphere_command.gd:846
+#: robots/sphere/sphere_command.gd:854
 msgid "Robots heading there or working: %d"
 msgstr ""
 
@@ -13234,51 +13258,47 @@ msgstr ""
 msgid "Esc  Skip"
 msgstr ""
 
-#: ui/crew_board.gd:75 ui/crew_board.gd:113 ui/stations_panel.gd:132
-msgid "Busy. Try again in a moment."
-msgstr ""
-
-#: ui/crew_board.gd:77
+#: ui/crew_board.gd:78
 msgid "No room for this job at that base."
 msgstr ""
 
-#: ui/crew_board.gd:113
+#: ui/crew_board.gd:117
 msgid "Every other job is full at this base."
 msgstr ""
 
-#: ui/crew_board.gd:119
+#: ui/crew_board.gd:123
 msgid "Hauls"
 msgstr ""
 
-#: ui/crew_board.gd:121
+#: ui/crew_board.gd:125
 msgid "Plants seeds"
 msgstr ""
 
-#: ui/crew_board.gd:123
+#: ui/crew_board.gd:127
 msgid "Waters plants"
 msgstr ""
 
-#: ui/crew_board.gd:125
+#: ui/crew_board.gd:129
 msgid "Skims water"
 msgstr ""
 
-#: ui/crew_board.gd:127
+#: ui/crew_board.gd:131
 msgid "Finds Parts"
 msgstr ""
 
-#: ui/crew_board.gd:128
+#: ui/crew_board.gd:132
 msgid "Cleans"
 msgstr ""
 
-#: ui/crew_board.gd:184
-msgid "Send to"
-msgstr ""
-
-#: ui/crew_board.gd:224
+#: ui/crew_board.gd:169
 msgid "Press to change its job."
 msgstr ""
 
-#: ui/crew_board.gd:235
+#: ui/crew_board.gd:193
+msgid "Send to"
+msgstr ""
+
+#: ui/crew_board.gd:243
 msgid "Send"
 msgstr ""
 

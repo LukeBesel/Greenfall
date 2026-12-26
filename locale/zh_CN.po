@@ -885,7 +885,7 @@ msgstr "两岸的火箭零件都找到了。"
 msgid "Halfway to the bridge! The crew found a Settler toolbox: %s."
 msgstr "去大桥的路走完一半了！队伍找到了一个定居者工具箱：%s。"
 
-#: planet/bellford/bellford.gd:340
+#: planet/bellford/bellford.gd:340 robots/sphere/crew_talk.gd:176
 msgid "Repair the Wend Bridge"
 msgstr "修好 Wend 桥"
 
@@ -8150,7 +8150,7 @@ msgstr "还不行。"
 msgid "Crew shuttle"
 msgstr "班车"
 
-#: robots/fabricator/bot_fabricator.gd:603 robots/sphere/crew_talk.gd:124 robots/sphere/sphere_command.gd:793
+#: robots/fabricator/bot_fabricator.gd:603 robots/sphere/crew_talk.gd:155 robots/sphere/sphere_command.gd:801
 #: tools/ui_audit_run.gd:874
 msgid "On my way to work."
 msgstr "正在去干活的路上。"
@@ -8189,9 +8189,9 @@ msgstr "机器人 %d / %d"
 msgid "PAUSED"
 msgstr "已暂停"
 
-#: robots/fabricator/bot_fabricator.gd:1125 robots/fabricator/bot_fabricator.gd:1136 robots/sphere/crew_talk.gd:74
-#: tools/audit_fabricator.gd:335 tools/audit_fabricator.gd:500 ui/ark_bridge.gd:351
-#: ui/bench_bots.gd:437 ui/bench_bots.gd:734 ui/bench_bots.gd:768
+#: robots/fabricator/bot_fabricator.gd:1125 robots/fabricator/bot_fabricator.gd:1136 tools/audit_fabricator.gd:335
+#: tools/audit_fabricator.gd:500 ui/ark_bridge.gd:351 ui/bench_bots.gd:437
+#: ui/bench_bots.gd:734 ui/bench_bots.gd:768
 msgid "Full"
 msgstr "已满"
 
@@ -8225,9 +8225,9 @@ msgstr "下一个"
 msgid "Cleaners"
 msgstr "清洁队"
 
-#: robots/sphere/command_overlay.gd:18 robots/sphere/command_overlay.gd:376 robots/sphere/crew_talk.gd:74
-#: ui/bench_bots.gd:410 ui/bench_bots.gd:781 ui/coin_flight.gd:171
-#: ui/crew_board.gd:11 ui/currency_cluster.gd:354
+#: robots/sphere/command_overlay.gd:18 robots/sphere/command_overlay.gd:376 ui/bench_bots.gd:410
+#: ui/bench_bots.gd:781 ui/coin_flight.gd:171 ui/crew_board.gd:11
+#: ui/currency_cluster.gd:354
 msgid "Haulers"
 msgstr "搬运队"
 
@@ -8331,7 +8331,7 @@ msgstr "点击 - 或 + 选择来几个"
 msgid "OTHER BASES"
 msgstr "其他基地"
 
-#: robots/sphere/command_overlay.gd:381 robots/sphere/crew_talk.gd:105
+#: robots/sphere/command_overlay.gd:381 robots/sphere/crew_talk.gd:123
 msgid "%d working"
 msgstr "%d 台在工作"
 
@@ -8343,7 +8343,7 @@ msgstr "你的机器人会先在这里干活。"
 msgid "Release here to work the selection, or drag to a hex."
 msgstr "在这里松开，就去选区干活；也可以拖到某个六角格。"
 
-#: robots/sphere/command_overlay.gd:403 robots/sphere/command_overlay.gd:829
+#: robots/sphere/command_overlay.gd:403 robots/sphere/command_overlay.gd:831
 msgid "Drag to a hex with work."
 msgstr "拖到有活可干的六角格上。"
 
@@ -8351,82 +8351,82 @@ msgstr "拖到有活可干的六角格上。"
 msgid "Release to mark my spot. Walk up to free me."
 msgstr "松开就能标记我的位置。走到我身边帮我脱困。"
 
-#: robots/sphere/command_overlay.gd:407 robots/sphere/sphere_command.gd:767 robots/sphere/sphere_command.gd:785
+#: robots/sphere/command_overlay.gd:409 robots/sphere/sphere_command.gd:772 robots/sphere/sphere_command.gd:793
 msgid "This robot is busy."
 msgstr "这台机器人正忙。"
 
-#: robots/sphere/command_overlay.gd:415
+#: robots/sphere/command_overlay.gd:417
 msgid "Hold %s to paint   Hold %s to erase   %s to go back"
 msgstr "按住 %s 涂抹   按住 %s 擦除   按 %s 返回"
 
-#: robots/sphere/command_overlay.gd:418
+#: robots/sphere/command_overlay.gd:420
 msgid "Click to select   ·   Right-click to undo   ·   Drag to pan   ·   %s to go back"
 msgstr "点击选择   ·   右键撤销   ·   拖动平移   ·   按 %s 返回"
 
-#: robots/sphere/command_overlay.gd:423
+#: robots/sphere/command_overlay.gd:425
 msgid "Drag a robot to a hex to send it there"
 msgstr "把机器人拖到六角格上，就能派它过去"
 
-#: robots/sphere/command_overlay.gd:427
+#: robots/sphere/command_overlay.gd:429
 msgid "Click %s to send the nearest robot"
 msgstr "按下 %s 派出最近的机器人"
 
-#: robots/sphere/command_overlay.gd:429
+#: robots/sphere/command_overlay.gd:431
 msgid "%s · Send nearest robot"
 msgstr "%s · 派出最近的机器人"
 
-#: robots/sphere/command_overlay.gd:433
+#: robots/sphere/command_overlay.gd:435
 msgid "%s · Next job"
 msgstr "%s · 下一项任务"
 
-#: robots/sphere/command_overlay.gd:511 ui/globe_view.gd:880 ui/globe_view.gd:891
+#: robots/sphere/command_overlay.gd:513 ui/globe_view.gd:880 ui/globe_view.gd:891
 #: ui/globe_view.gd:901 ui/goals_page.gd:554 ui/system_map.gd:735
 #: ui/version_choice.gd:39
 msgid "%s%% clean"
 msgstr "已清理 %s%%"
 
-#: robots/sphere/command_overlay.gd:512 ui/globe_view.gd:892
+#: robots/sphere/command_overlay.gd:514 ui/globe_view.gd:892
 msgid "%s of %s hexes"
 msgstr "%s / %s 个六角格"
 
-#: robots/sphere/command_overlay.gd:525
+#: robots/sphere/command_overlay.gd:527
 msgid "%s · Goal %d%% clean"
 msgstr "%s · 目标：清理 %d%%"
 
-#: robots/sphere/command_overlay.gd:716 robots/sphere/command_overlay.gd:747
+#: robots/sphere/command_overlay.gd:718 robots/sphere/command_overlay.gd:749
 msgid "Goal area"
 msgstr "目标区域"
 
-#: robots/sphere/command_overlay.gd:718 ui/globe_view.gd:907 ui/goals_page.gd:269
+#: robots/sphere/command_overlay.gd:720 ui/globe_view.gd:907 ui/goals_page.gd:269
 msgid "Base areas"
 msgstr "基地周边"
 
-#: robots/sphere/command_overlay.gd:744 ui/globe_view.gd:301
+#: robots/sphere/command_overlay.gd:746 ui/globe_view.gd:301
 msgid "Dirty"
 msgstr "未清理"
 
-#: robots/sphere/command_overlay.gd:745 ui/globe_view.gd:291 ui/hud.gd:827
+#: robots/sphere/command_overlay.gd:747 ui/globe_view.gd:291 ui/hud.gd:827
 #: ui/settings_panel.gd:1375 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "已清理"
 
-#: robots/sphere/command_overlay.gd:833
+#: robots/sphere/command_overlay.gd:835
 msgid "Click to change its job."
 msgstr "点击更换工作。"
 
-#: robots/sphere/command_overlay.gd:835
+#: robots/sphere/command_overlay.gd:837
 msgid "%s to change its job."
 msgstr "%s：更换工作。"
 
-#: robots/sphere/command_overlay.gd:880
+#: robots/sphere/command_overlay.gd:882
 msgid "Help"
 msgstr "救援"
 
-#: robots/sphere/command_overlay.gd:1150
+#: robots/sphere/command_overlay.gd:1152
 msgid "%s  ·  Set waypoint"
 msgstr "%s  ·  设置路标"
 
-#: robots/sphere/command_overlay.gd:1152
+#: robots/sphere/command_overlay.gd:1154
 msgid "%s  ·  Move waypoint or mark it again to clear"
 msgstr "%s  ·  移动路标，在原地再按一次即可清除"
 
@@ -8499,8 +8499,8 @@ msgid "No trash on the lakes here."
 msgstr "这里的湖面上没有垃圾。"
 
 #: robots/sphere/crew_talk.gd:33
-msgid "The shore is full. A Haul Bug must clear it."
-msgstr "岸边已满，需要 Haul Bug 来清运。"
+msgid "Shore full. Take a bale to the scale."
+msgstr "岸边满了，搬一捆到磅秤上吧。"
 
 #: robots/sphere/crew_talk.gd:34
 msgid "I can't find a way there. Trying another spot."
@@ -8519,93 +8519,117 @@ msgid "%d bale waiting"
 msgid_plural "%d bales waiting"
 msgstr[0] "%d 个捆包待运"
 
-#: robots/sphere/crew_talk.gd:76
+#: robots/sphere/crew_talk.gd:74
+msgid "Hauler crew full. Take bales to the scale."
+msgstr "搬运队已满，把捆包搬到磅秤上吧。"
+
+#: robots/sphere/crew_talk.gd:81
+msgid "Robot limit reached. Take bales to the scale."
+msgstr "机器人数量已达上限，把捆包搬到磅秤上吧。"
+
+#: robots/sphere/crew_talk.gd:83
 msgid "Bales are piling up. One more Haul Bug would help."
 msgstr "捆包越堆越多。再来一台 Haul Bug 会有帮助。"
 
-#: robots/sphere/crew_talk.gd:77
+#: robots/sphere/crew_talk.gd:84
 msgid "Bales are piling up. Build a Haul Bug."
 msgstr "捆包越堆越多。建造一台 Haul Bug 吧。"
 
-#: robots/sphere/crew_talk.gd:107
+#: robots/sphere/crew_talk.gd:125
 msgid "%d waiting"
 msgstr "%d 台在等待"
 
-#: robots/sphere/crew_talk.gd:108
+#: robots/sphere/crew_talk.gd:126
 msgid "%d working, %d waiting"
 msgstr "%d 台在工作，%d 台在等待"
 
-#: robots/sphere/crew_talk.gd:114
+#: robots/sphere/crew_talk.gd:134 ui/crew_board.gd:117 ui/stations_panel.gd:132
+msgid "Busy. Try again in a moment."
+msgstr "正忙。请稍后再试。"
+
+#: robots/sphere/crew_talk.gd:136
+msgid "Let me unload first."
+msgstr "等我先卸货。"
+
+#: robots/sphere/crew_talk.gd:143
 msgid "Stuck! Walk up to free me."
 msgstr "我被困住了！走近点帮帮我。"
 
-#: robots/sphere/crew_talk.gd:120
+#: robots/sphere/crew_talk.gd:145
+msgid "Hiccups! Come close and press {interact}."
+msgstr "我在打嗝！靠近我，按 {interact}。"
+
+#: robots/sphere/crew_talk.gd:151
 msgid "Just built. Looking around."
 msgstr "刚造好。四处看看。"
 
-#: robots/sphere/crew_talk.gd:132
+#: robots/sphere/crew_talk.gd:163
 msgid "Fetching a bale."
 msgstr "正在去取捆包。"
 
-#: robots/sphere/crew_talk.gd:133
+#: robots/sphere/crew_talk.gd:164
 msgid "Carrying bales home."
 msgstr "正在把捆包运回去。"
 
-#: robots/sphere/crew_talk.gd:140
+#: robots/sphere/crew_talk.gd:171
 msgid "Tipping trash into the baler."
 msgstr "正在把垃圾倒进打包机。"
 
-#: robots/sphere/crew_talk.gd:142
+#: robots/sphere/crew_talk.gd:173
 msgid "Filling my water tank."
 msgstr "正在加满水箱。"
 
-#: robots/sphere/crew_talk.gd:146
+#: robots/sphere/crew_talk.gd:178
+msgid "No new trash to search here."
+msgstr "这里没有新的垃圾可搜了。"
+
+#: robots/sphere/crew_talk.gd:181
 msgid "Looking for work."
 msgstr "正在找活干。"
 
 #. a robot kind and its Mk tier, e.g. "Scoopie (Mk II)".
-#: robots/sphere/crew_talk.gd:154
+#: robots/sphere/crew_talk.gd:189
 msgid "%s (%s)"
 msgstr "%s（%s）"
 
-#: robots/sphere/crew_talk.gd:155
+#: robots/sphere/crew_talk.gd:190
 msgid "%s the %s: %s"
 msgstr "%s（%s）：%s"
 
-#: robots/sphere/crew_talk.gd:191
+#: robots/sphere/crew_talk.gd:226
 msgid "No robots here yet"
 msgstr "这里还没有机器人"
 
-#: robots/sphere/crew_talk.gd:196
+#: robots/sphere/crew_talk.gd:231
 msgid "%d robot working here"
 msgid_plural "%d robots working here"
 msgstr[0] "%d 台机器人在这里工作"
 
-#: robots/sphere/crew_talk.gd:205
+#: robots/sphere/crew_talk.gd:240
 msgid "%d bale · no Haul Bug"
 msgid_plural "%d bales · no Haul Bug"
 msgstr[0] "%d 个捆包 · 无 Haul Bug"
 
-#: robots/sphere/crew_talk.gd:213
+#: robots/sphere/crew_talk.gd:248
 msgid "%s, about %d hexes an hour"
 msgstr "%s，每小时约 %d 个六角格"
 
-#: robots/sphere/crew_talk.gd:227
+#: robots/sphere/crew_talk.gd:262
 msgid "%d cleared"
 msgstr "已清理 %d 格"
 
-#: robots/sphere/crew_talk.gd:242
+#: robots/sphere/crew_talk.gd:277
 msgid "Your robots here cleaned %d hex."
 msgid_plural "Your robots here cleaned %d hexes."
 msgstr[0] "这里的机器人清理了 %d 个六角格。"
 
 #. %s is an amount of the planet's money with its word ("320 cubes", "320 glass").
-#: robots/sphere/crew_talk.gd:245
+#: robots/sphere/crew_talk.gd:280
 msgid "Your robots here earned %s."
 msgstr "这里的机器人赚了 %s。"
 
 #. %d is a number of hexes; %s an amount of the planet's money with its word ("320 cubes").
-#: robots/sphere/crew_talk.gd:247
+#: robots/sphere/crew_talk.gd:282
 msgid "Your robots here cleaned %d hex and earned %s."
 msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "这里的机器人清理了 %d 个六角格，赚了 %s。"
@@ -8650,35 +8674,35 @@ msgstr "指向一个六角格来设置路标。"
 msgid "Follow the cyan pin on your compass."
 msgstr "跟着指南针上的青色标记走。"
 
-#: robots/sphere/sphere_command.gd:763
+#: robots/sphere/sphere_command.gd:768
 msgid "The other crews here are full."
 msgstr "这里的其他队伍都满了。"
 
-#: robots/sphere/sphere_command.gd:765
+#: robots/sphere/sphere_command.gd:770
 msgid "%s has one job. A Multibot can change jobs."
 msgstr "%s 只有一种工作。Multibot 可以更换工作。"
 
-#: robots/sphere/sphere_command.gd:797
+#: robots/sphere/sphere_command.gd:805
 msgid "Already assigned."
 msgstr "已分配任务。"
 
-#: robots/sphere/sphere_command.gd:799
+#: robots/sphere/sphere_command.gd:807
 msgid "Pick a hex with work for this robot."
 msgstr "为这台机器人选一个有活可干的六角格。"
 
-#: robots/sphere/sphere_command.gd:801
+#: robots/sphere/sphere_command.gd:809
 msgid "No available robot can reach this hex."
 msgstr "没有空闲的机器人能到达这个六角格。"
 
-#: robots/sphere/sphere_command.gd:826
+#: robots/sphere/sphere_command.gd:834
 msgid "Select some ground first, or drag this row to a hex."
 msgstr "先选一片地面，或把这一行拖到六角格上。"
 
-#: robots/sphere/sphere_command.gd:844
+#: robots/sphere/sphere_command.gd:852
 msgid "No free robot can reach that work. Try a closer hex."
 msgstr "没有空闲的机器人能到那里。试试近一点的六角格。"
 
-#: robots/sphere/sphere_command.gd:846
+#: robots/sphere/sphere_command.gd:854
 msgid "Robots heading there or working: %d"
 msgstr "正在前往或已在工作的机器人：%d 台"
 
@@ -13636,51 +13660,47 @@ msgstr "%s  跳过"
 msgid "Esc  Skip"
 msgstr "Esc  跳过"
 
-#: ui/crew_board.gd:75 ui/crew_board.gd:113 ui/stations_panel.gd:132
-msgid "Busy. Try again in a moment."
-msgstr "正忙。请稍后再试。"
-
-#: ui/crew_board.gd:77
+#: ui/crew_board.gd:78
 msgid "No room for this job at that base."
 msgstr "该基地没有这项工作的空位。"
 
-#: ui/crew_board.gd:113
+#: ui/crew_board.gd:117
 msgid "Every other job is full at this base."
 msgstr "该基地的其他工作都已满员。"
 
-#: ui/crew_board.gd:119
+#: ui/crew_board.gd:123
 msgid "Hauls"
 msgstr "搬运"
 
-#: ui/crew_board.gd:121
+#: ui/crew_board.gd:125
 msgid "Plants seeds"
 msgstr "播种"
 
-#: ui/crew_board.gd:123
+#: ui/crew_board.gd:127
 msgid "Waters plants"
 msgstr "给植物浇水"
 
-#: ui/crew_board.gd:125
+#: ui/crew_board.gd:129
 msgid "Skims water"
 msgstr "打捞水面垃圾"
 
-#: ui/crew_board.gd:127
+#: ui/crew_board.gd:131
 msgid "Finds Parts"
 msgstr "寻找零件"
 
-#: ui/crew_board.gd:128
+#: ui/crew_board.gd:132
 msgid "Cleans"
 msgstr "清理"
 
-#: ui/crew_board.gd:184
-msgid "Send to"
-msgstr "派往"
-
-#: ui/crew_board.gd:224
+#: ui/crew_board.gd:169
 msgid "Press to change its job."
 msgstr "按下可更换工作。"
 
-#: ui/crew_board.gd:235
+#: ui/crew_board.gd:193
+msgid "Send to"
+msgstr "派往"
+
+#: ui/crew_board.gd:243
 msgid "Send"
 msgstr "派遣"
 
@@ -49301,6 +49321,9 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "The shore is full. A Haul Bug must clear it."
+#~ msgstr "岸边已满，需要 Haul Bug 来清运。"
 
 #~ msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 #~ msgstr "补给箱的信标超时了，无人机把它拉回了天上。还会再来的。"
