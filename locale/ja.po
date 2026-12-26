@@ -2080,7 +2080,9 @@ msgstr "{interact}  [k]/ Esc  [/k]閉じる"
 msgid "Close"
 msgstr "閉じる"
 
-#: planet/planets/ochre/hubs.gd:373 data/achievements.json:achievements[ochre_load_42].name data/planets/ochre/chapters.json:chapters[load_42].title
+#. "Load 42" is the lizard that lives under the truck, and here the title of a film.
+#: planet/planets/ochre/evenings.gd:505 planet/planets/ochre/hubs.gd:373 data/achievements.json:achievements[ochre_load_42].name
+#: data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
 msgstr "積み荷42"
 
@@ -5903,26 +5905,22 @@ msgstr "%sを起こすには%sが必要。"
 msgid "%s is awake. %s keeps cleaning after you leave."
 msgstr "%sが目を覚ました。旅立ったあとも、%sは掃除を続ける。"
 
-#: planet/sites/hub_purpose.gd:463
+#: planet/sites/hub_purpose.gd:462
 msgid "%s grows: level %d."
 msgstr "%sが成長：レベル%d。"
 
-#: planet/sites/hub_purpose.gd:528
+#: planet/sites/hub_purpose.gd:527
 msgid "Cleans by itself · %.1f hexes/min"
 msgstr "自動で掃除中 · 毎分%.1fヘックス"
 
-#: planet/sites/hub_purpose.gd:531
+#: planet/sites/hub_purpose.gd:530
 msgid "%s · about %.1f hexes/min total"
 msgstr "%s · 合計で毎分約%.1fヘックス"
 
-#: planet/sites/hub_purpose.gd:536
+#: planet/sites/hub_purpose.gd:535
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "ロボット%d台が作業中"
-
-#: planet/sites/hub_purpose.gd:558
-msgid "All clean. The crew is waiting for you."
-msgstr "すっかりきれいに。ロボットたちが待っている。"
 
 #: planet/sites/hub_purpose.gd:560
 msgid "Home: %s%% clean"
@@ -7135,11 +7133,11 @@ msgstr "E   作業台を開く"
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:1332
+#: scenes/slice_orbit.gd:1333
 msgid "The radio is by the workbench now, out of the way."
 msgstr "ラジオを作業台のそばに移した。もう邪魔にならない。"
 
-#: scenes/slice_orbit.gd:1481 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1482 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで%sを押してアップグレードを買おう。"
 
@@ -8277,15 +8275,23 @@ msgid "Fly to %s for more trash to burn."
 msgstr "%sへ飛んで、燃やせるゴミをもっと集めよう。"
 
 #. a hand-painted banner, hung upside down by robots. Short.
-#: story/town_evening_props.gd:285
+#: story/town_evening_props.gd:297
 msgid "WELCOME HOME"
 msgstr "おかえり"
 
-#: story/town_evenings.gd:174
+#: story/town_evenings.gd:118
+msgid "The crew is waiting for you."
+msgstr "ロボットたちが待っている。"
+
+#: story/town_evenings.gd:119
+msgid "All clean. The crew is waiting for you."
+msgstr "すっかりきれいに。ロボットたちが待っている。"
+
+#: story/town_evenings.gd:210
 msgid "%s is finished. The crew is waiting by the %s."
 msgstr "%sの掃除が終わった。ロボットたちが待つ場所：%s。"
 
-#: story/town_evenings.gd:175
+#: story/town_evenings.gd:211
 msgid "%s is finished. The crew is waiting near the pad."
 msgstr "%sの掃除が終わった。ロボットたちが着陸パッドのそばで待っている。"
 
@@ -34963,6 +34969,70 @@ msgstr "今日のOH-7の記録は雨のことだよ、Lumi。何年もほこり�
 #: data/planets/ochre/chapters.json:chapters[last_dust].done
 msgid "Ochre is clean. The spring runs across the pit."
 msgstr "Ochreはきれいになった。泉が採掘場を流れていく。"
+
+#: data/planets/ochre/evenings.json:towns.bench_cut.call
+msgid "The wind never stops at Bench Cut, so the crew made kites. One is for you."
+msgstr "ベンチカットの風は止まらない。だからロボットたちが凧を作った。ひとつはきみの分。"
+
+#: data/planets/ochre/evenings.json:towns.bench_cut.prompt
+msgid "E   Fly your kite"
+msgstr "E   凧をあげる"
+
+#: data/planets/ochre/evenings.json:towns.bench_cut.juno
+msgid "Yours has the longest tail. Don't tell the others."
+msgstr "しっぽがいちばん長いのは、きみの凧だよ。みんなにはないしょ。"
+
+#: data/planets/ochre/evenings.json:towns.bench_cut.caption
+msgid "Bench Cut. One kite stayed up."
+msgstr "ベンチカット。凧がひとつ、空に残った。"
+
+#: data/planets/ochre/evenings.json:towns.mirror_field.call
+msgid "The crew at Mirror Field glued the broken mirrors to a ball. Now they want to dance."
+msgstr "鏡の原のロボットたちが、割れた鏡を玉に貼りつけた。これから踊りたいらしい。"
+
+#: data/planets/ochre/evenings.json:towns.mirror_field.prompt
+msgid "E   Light up the ball"
+msgstr "E   ミラーボールを照らす"
+
+#: data/planets/ochre/evenings.json:towns.mirror_field.juno
+msgid "They say broken mirrors bring bad luck. Nobody told this ball."
+msgstr "割れた鏡は縁起が悪いって言うけど、この玉はだれにも聞いていないみたい。"
+
+#: data/planets/ochre/evenings.json:towns.mirror_field.caption
+msgid "Mirror Field. Nobody stood still."
+msgstr "鏡の原。じっとしている者はいなかった。"
+
+#: data/planets/ochre/evenings.json:towns.truck_stop.call
+msgid "Film night at Truck Stop OH-7. Everybody is here, and you get to start the film."
+msgstr "トラック休憩所OH-7で映画の夜。みんなそろった。映画を始めるのはきみ。"
+
+#: data/planets/ochre/evenings.json:towns.truck_stop.prompt
+msgid "E   Start the film"
+msgstr "E   映画を始める"
+
+#: data/planets/ochre/evenings.json:towns.truck_stop.juno
+msgid "It's about a truck and a lizard. OH-7 has the best seat."
+msgstr "トラックとトカゲのお話だよ。いちばんいい席はOH-7。"
+
+#: data/planets/ochre/evenings.json:towns.truck_stop.caption
+msgid "Truck Stop OH-7. They want to see it again."
+msgstr "トラック休憩所OH-7。もう一回見たいそうだ。"
+
+#: data/planets/ochre/evenings.json:towns.slag_dunes.call
+msgid "There's music at Slag Dunes. The crew plays on slag glass and needs a conductor."
+msgstr "鉱さいの砂丘から音楽が聞こえる。ロボットたちが鉱さいのガラスを鳴らしている。指揮者がほしいらしい。"
+
+#: data/planets/ochre/evenings.json:towns.slag_dunes.prompt
+msgid "E   Conduct the band"
+msgstr "E   指揮をする"
+
+#: data/planets/ochre/evenings.json:towns.slag_dunes.juno
+msgid "They play with their heads. Nothing else on them reaches that high."
+msgstr "みんな頭で演奏するんだよ。ほかに届くところがないから。"
+
+#: data/planets/ochre/evenings.json:towns.slag_dunes.caption
+msgid "Slag Dunes. No glass was broken."
+msgstr "鉱さいの砂丘。ガラスは一枚も割れなかった。"
 
 #: data/planets/ochre/fauna.json:species[jerboa].name
 msgid "Jerboa"

@@ -2080,7 +2080,9 @@ msgstr "{interact}  [k]/ Esc  [/k]关闭"
 msgid "Close"
 msgstr "关闭"
 
-#: planet/planets/ochre/hubs.gd:373 data/achievements.json:achievements[ochre_load_42].name data/planets/ochre/chapters.json:chapters[load_42].title
+#. "Load 42" is the lizard that lives under the truck, and here the title of a film.
+#: planet/planets/ochre/evenings.gd:505 planet/planets/ochre/hubs.gd:373 data/achievements.json:achievements[ochre_load_42].name
+#: data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
 msgstr "第 42 车"
 
@@ -5903,26 +5905,22 @@ msgstr "唤醒%s需要 %s。"
 msgid "%s is awake. %s keeps cleaning after you leave."
 msgstr "%s醒来了。你离开以后，%s会继续清理。"
 
-#: planet/sites/hub_purpose.gd:463
+#: planet/sites/hub_purpose.gd:462
 msgid "%s grows: level %d."
 msgstr "%s升级了：等级 %d。"
 
-#: planet/sites/hub_purpose.gd:528
+#: planet/sites/hub_purpose.gd:527
 msgid "Cleans by itself · %.1f hexes/min"
 msgstr "自动清理 · 每分钟 %.1f 格"
 
-#: planet/sites/hub_purpose.gd:531
+#: planet/sites/hub_purpose.gd:530
 msgid "%s · about %.1f hexes/min total"
 msgstr "%s · 合计每分钟约 %.1f 格"
 
-#: planet/sites/hub_purpose.gd:536
+#: planet/sites/hub_purpose.gd:535
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "%d 台机器人在工作"
-
-#: planet/sites/hub_purpose.gd:558
-msgid "All clean. The crew is waiting for you."
-msgstr "全部清理干净。队伍在等你。"
 
 #: planet/sites/hub_purpose.gd:560
 msgid "Home: %s%% clean"
@@ -7135,11 +7133,11 @@ msgstr "E   打开工作台"
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:1332
+#: scenes/slice_orbit.gd:1333
 msgid "The radio is by the workbench now, out of the way."
 msgstr "收音机现在放在工作台旁边，不再挡路了。"
 
-#: scenes/slice_orbit.gd:1481 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1482 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -8277,15 +8275,23 @@ msgid "Fly to %s for more trash to burn."
 msgstr "飞往%s，那里有更多垃圾可烧。"
 
 #. a hand-painted banner, hung upside down by robots. Short.
-#: story/town_evening_props.gd:285
+#: story/town_evening_props.gd:297
 msgid "WELCOME HOME"
 msgstr "欢迎回家"
 
-#: story/town_evenings.gd:174
+#: story/town_evenings.gd:118
+msgid "The crew is waiting for you."
+msgstr "队伍在等你。"
+
+#: story/town_evenings.gd:119
+msgid "All clean. The crew is waiting for you."
+msgstr "全部清理干净。队伍在等你。"
+
+#: story/town_evenings.gd:210
 msgid "%s is finished. The crew is waiting by the %s."
 msgstr "%s清理完成。队伍在这里等你：%s。"
 
-#: story/town_evenings.gd:175
+#: story/town_evenings.gd:211
 msgid "%s is finished. The crew is waiting near the pad."
 msgstr "%s清理完成。队伍在停机坪旁等你。"
 
@@ -34963,6 +34969,70 @@ msgstr "OH-7 今天的日志写的是雨，Lumi。他身上积了好多年的灰
 #: data/planets/ochre/chapters.json:chapters[last_dust].done
 msgid "Ochre is clean. The spring runs across the pit."
 msgstr "Ochre 干净了。泉水流过整座矿坑。"
+
+#: data/planets/ochre/evenings.json:towns.bench_cut.call
+msgid "The wind never stops at Bench Cut, so the crew made kites. One is for you."
+msgstr "台阶采面的风从不停歇，于是队伍做了风筝。有一只是给你的。"
+
+#: data/planets/ochre/evenings.json:towns.bench_cut.prompt
+msgid "E   Fly your kite"
+msgstr "E   放你的风筝"
+
+#: data/planets/ochre/evenings.json:towns.bench_cut.juno
+msgid "Yours has the longest tail. Don't tell the others."
+msgstr "你那只的尾巴最长。别告诉大家。"
+
+#: data/planets/ochre/evenings.json:towns.bench_cut.caption
+msgid "Bench Cut. One kite stayed up."
+msgstr "台阶采面。有一只风筝留在了天上。"
+
+#: data/planets/ochre/evenings.json:towns.mirror_field.call
+msgid "The crew at Mirror Field glued the broken mirrors to a ball. Now they want to dance."
+msgstr "镜场的队伍把碎镜子粘到了一个球上。现在大家想跳舞。"
+
+#: data/planets/ochre/evenings.json:towns.mirror_field.prompt
+msgid "E   Light up the ball"
+msgstr "E   照亮镜球"
+
+#: data/planets/ochre/evenings.json:towns.mirror_field.juno
+msgid "They say broken mirrors bring bad luck. Nobody told this ball."
+msgstr "都说碎镜子会带来坏运气。可没人告诉过这个球。"
+
+#: data/planets/ochre/evenings.json:towns.mirror_field.caption
+msgid "Mirror Field. Nobody stood still."
+msgstr "镜场。没有谁站着不动。"
+
+#: data/planets/ochre/evenings.json:towns.truck_stop.call
+msgid "Film night at Truck Stop OH-7. Everybody is here, and you get to start the film."
+msgstr "卡车驿站 OH-7 今晚放电影。大家都到了，由你来开始放映。"
+
+#: data/planets/ochre/evenings.json:towns.truck_stop.prompt
+msgid "E   Start the film"
+msgstr "E   开始放映"
+
+#: data/planets/ochre/evenings.json:towns.truck_stop.juno
+msgid "It's about a truck and a lizard. OH-7 has the best seat."
+msgstr "讲的是一辆卡车和一只蜥蜴。OH-7 的位置最好。"
+
+#: data/planets/ochre/evenings.json:towns.truck_stop.caption
+msgid "Truck Stop OH-7. They want to see it again."
+msgstr "卡车驿站 OH-7。大家还想再看一遍。"
+
+#: data/planets/ochre/evenings.json:towns.slag_dunes.call
+msgid "There's music at Slag Dunes. The crew plays on slag glass and needs a conductor."
+msgstr "矿渣沙丘传来音乐。队伍在敲矿渣玻璃，还缺一位指挥。"
+
+#: data/planets/ochre/evenings.json:towns.slag_dunes.prompt
+msgid "E   Conduct the band"
+msgstr "E   指挥乐队"
+
+#: data/planets/ochre/evenings.json:towns.slag_dunes.juno
+msgid "They play with their heads. Nothing else on them reaches that high."
+msgstr "大家是用脑袋敲的。别的地方都够不着。"
+
+#: data/planets/ochre/evenings.json:towns.slag_dunes.caption
+msgid "Slag Dunes. No glass was broken."
+msgstr "矿渣沙丘。一块玻璃也没碎。"
 
 #: data/planets/ochre/fauna.json:species[jerboa].name
 msgid "Jerboa"

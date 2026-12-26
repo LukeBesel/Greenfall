@@ -1,0 +1,36 @@
+{
+  "_doc": "How four of Ochre's bases celebrate once half of their land is clean (docs/EVENINGS.md). Goes over data/town_evenings.json. act: kites | mirrors | film | band, built in planet/planets/ochre/evenings.gd. at: [x, z, yaw in degrees] in the base's own metres, tried in this order; planet/planets/ochre/sites.gd keeps the ground round the first one level and free. call, prompt, juno and caption are shown.",
+  "script": "res://planet/planets/ochre/evenings.gd",
+  "party_at": 0.5,
+  "flags": ["#c8502f", "#e0a43a", "#f0e2c4", "#3f8a86", "#8a4f6d"],
+  "towns": {
+    "bench_cut": {
+      "act": "kites", "layout": "arc", "at": [[5.0, 21.0, 193], [6.0, 21.8, 195], [4.2, 22.0, 191]],
+      "call": "The wind never stops at Bench Cut, so the crew made kites. One is for you.",
+      "prompt": "E   Fly your kite",
+      "juno": "Yours has the longest tail. Don't tell the others.",
+      "caption": "Bench Cut. One kite stayed up."
+    },
+    "mirror_field": {
+      "act": "mirrors", "layout": "ring", "at": [[3.0, 21.0, 188], [2.0, 21.8, 185], [4.0, 21.8, 190]],
+      "call": "The crew at Mirror Field glued the broken mirrors to a ball. Now they want to dance.",
+      "prompt": "E   Light up the ball",
+      "juno": "They say broken mirrors bring bad luck. Nobody told this ball.",
+      "caption": "Mirror Field. Nobody stood still."
+    },
+    "truck_stop": {
+      "act": "film", "at": [[18.0, 13.0, -130], [18.6, 13.8, -130], [17.4, 13.8, -132]],
+      "call": "Film night at Truck Stop OH-7. Everybody is here, and you get to start the film.",
+      "prompt": "E   Start the film",
+      "juno": "It's about a truck and a lizard. OH-7 has the best seat.",
+      "caption": "Truck Stop OH-7. They want to see it again."
+    },
+    "slag_dunes": {
+      "act": "band", "at": [[-2.0, 21.0, 175], [-1.0, 21.8, 177], [-3.0, 21.8, 172]],
+      "call": "There's music at Slag Dunes. The crew plays on slag glass and needs a conductor.",
+      "prompt": "E   Conduct the band",
+      "juno": "They play with their heads. Nothing else on them reaches that high.",
+      "caption": "Slag Dunes. No glass was broken."
+    }
+  }
+}

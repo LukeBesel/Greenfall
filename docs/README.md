@@ -22,6 +22,7 @@ Everything in this folder is current unless a note says otherwise. Older plans, 
 | How is the start city built? | [BELLFORD.md](BELLFORD.md) |
 | How do I put something new in the world at a "Clean N%" step? | [CLEAN_MARKS.md](CLEAN_MARKS.md) |
 | How do I add a planet or its robots? | [NEW_PLANET.md](NEW_PLANET.md), [ROBOTS_LATER_PLANETS.md](ROBOTS_LATER_PLANETS.md) |
+| How does a base celebrate, and how do I add an evening? | [EVENINGS.md](EVENINGS.md) |
 | How do I give robots habits, traits, found things? | [ROBOT_CHARACTER.md](ROBOT_CHARACTER.md) |
 | Sound, music, languages | [AUDIO.md](AUDIO.md), [music/](music/), [LOCALIZATION.md](LOCALIZATION.md) |
 | How do people play a test build? | [PLAYTEST.md](PLAYTEST.md) |

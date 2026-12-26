@@ -2080,7 +2080,9 @@ msgstr "{interact}  [k]/ Échap  [/k]fermer"
 msgid "Close"
 msgstr "Fermer"
 
-#: planet/planets/ochre/hubs.gd:373 data/achievements.json:achievements[ochre_load_42].name data/planets/ochre/chapters.json:chapters[load_42].title
+#. "Load 42" is the lizard that lives under the truck, and here the title of a film.
+#: planet/planets/ochre/evenings.gd:505 planet/planets/ochre/hubs.gd:373 data/achievements.json:achievements[ochre_load_42].name
+#: data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
 msgstr "Chargement 42"
 
@@ -5904,27 +5906,23 @@ msgstr "%s : pour le réveil, il faut %s."
 msgid "%s is awake. %s keeps cleaning after you leave."
 msgstr "%s : base réveillée. %s continue de nettoyer quand tu repars."
 
-#: planet/sites/hub_purpose.gd:463
+#: planet/sites/hub_purpose.gd:462
 msgid "%s grows: level %d."
 msgstr "%s grandit : niveau %d."
 
-#: planet/sites/hub_purpose.gd:528
+#: planet/sites/hub_purpose.gd:527
 msgid "Cleans by itself · %.1f hexes/min"
 msgstr "Se nettoie toute seule · %.1f hexagones/min"
 
-#: planet/sites/hub_purpose.gd:531
+#: planet/sites/hub_purpose.gd:530
 msgid "%s · about %.1f hexes/min total"
 msgstr "%s · environ %.1f hexagones/min au total"
 
-#: planet/sites/hub_purpose.gd:536
+#: planet/sites/hub_purpose.gd:535
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "%d robot au travail"
 msgstr[1] "%d robots au travail"
-
-#: planet/sites/hub_purpose.gd:558
-msgid "All clean. The crew is waiting for you."
-msgstr "Tout est propre. Les robots t'attendent."
 
 #: planet/sites/hub_purpose.gd:560
 msgid "Home: %s%% clean"
@@ -7144,11 +7142,11 @@ msgstr "E   Ouvrir l'établi"
 msgid "E   Fix the workbench"
 msgstr "E   Réparer l'établi"
 
-#: scenes/slice_orbit.gd:1332
+#: scenes/slice_orbit.gd:1333
 msgid "The radio is by the workbench now, out of the way."
 msgstr "La radio est maintenant près de l'établi, elle ne gêne plus."
 
-#: scenes/slice_orbit.gd:1481 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1482 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Établi réparé ! Appuie sur %s devant lui pour acheter des améliorations."
 
@@ -8286,15 +8284,23 @@ msgid "Fly to %s for more trash to burn."
 msgstr "Vole vers %s pour trouver plus de déchets à brûler."
 
 #. a hand-painted banner, hung upside down by robots. Short.
-#: story/town_evening_props.gd:285
+#: story/town_evening_props.gd:297
 msgid "WELCOME HOME"
 msgstr "BIENVENUE CHEZ TOI"
 
-#: story/town_evenings.gd:174
+#: story/town_evenings.gd:118
+msgid "The crew is waiting for you."
+msgstr "Les robots t'attendent."
+
+#: story/town_evenings.gd:119
+msgid "All clean. The crew is waiting for you."
+msgstr "Tout est propre. Les robots t'attendent."
+
+#: story/town_evenings.gd:210
 msgid "%s is finished. The crew is waiting by the %s."
 msgstr "%s : c'est terminé. Les robots t'attendent ici : %s."
 
-#: story/town_evenings.gd:175
+#: story/town_evenings.gd:211
 msgid "%s is finished. The crew is waiting near the pad."
 msgstr "%s : c'est terminé. Les robots t'attendent près de l'aire d'atterrissage."
 
@@ -34997,6 +35003,70 @@ msgstr "Aujourd'hui, OH-7 écrit sur la pluie, Lumi. Il est couvert de poussièr
 #: data/planets/ochre/chapters.json:chapters[last_dust].done
 msgid "Ochre is clean. The spring runs across the pit."
 msgstr "Ochre est propre. La source traverse toute la mine."
+
+#: data/planets/ochre/evenings.json:towns.bench_cut.call
+msgid "The wind never stops at Bench Cut, so the crew made kites. One is for you."
+msgstr "À La Taille en gradins, le vent ne s'arrête jamais, alors les robots ont fait des cerfs-volants. Il y en a un pour toi."
+
+#: data/planets/ochre/evenings.json:towns.bench_cut.prompt
+msgid "E   Fly your kite"
+msgstr "E   Faire voler ton cerf-volant"
+
+#: data/planets/ochre/evenings.json:towns.bench_cut.juno
+msgid "Yours has the longest tail. Don't tell the others."
+msgstr "C'est ton cerf-volant qui a la plus longue traîne. Ne le dis pas aux autres."
+
+#: data/planets/ochre/evenings.json:towns.bench_cut.caption
+msgid "Bench Cut. One kite stayed up."
+msgstr "La Taille en gradins. Un cerf-volant est resté en l'air."
+
+#: data/planets/ochre/evenings.json:towns.mirror_field.call
+msgid "The crew at Mirror Field glued the broken mirrors to a ball. Now they want to dance."
+msgstr "Au Champ des Miroirs, les robots ont collé les miroirs cassés sur une boule. Maintenant, ils veulent danser."
+
+#: data/planets/ochre/evenings.json:towns.mirror_field.prompt
+msgid "E   Light up the ball"
+msgstr "E   Éclairer la boule"
+
+#: data/planets/ochre/evenings.json:towns.mirror_field.juno
+msgid "They say broken mirrors bring bad luck. Nobody told this ball."
+msgstr "On dit que les miroirs cassés portent malheur. Personne ne l'a dit à cette boule."
+
+#: data/planets/ochre/evenings.json:towns.mirror_field.caption
+msgid "Mirror Field. Nobody stood still."
+msgstr "Champ des Miroirs. Personne n'est resté immobile."
+
+#: data/planets/ochre/evenings.json:towns.truck_stop.call
+msgid "Film night at Truck Stop OH-7. Everybody is here, and you get to start the film."
+msgstr "Soirée cinéma au Relais Routier OH-7. Tout le monde est là, et c'est toi qui lances le film."
+
+#: data/planets/ochre/evenings.json:towns.truck_stop.prompt
+msgid "E   Start the film"
+msgstr "E   Lancer le film"
+
+#: data/planets/ochre/evenings.json:towns.truck_stop.juno
+msgid "It's about a truck and a lizard. OH-7 has the best seat."
+msgstr "Ça parle d'un camion et d'un lézard. OH-7 a la meilleure place."
+
+#: data/planets/ochre/evenings.json:towns.truck_stop.caption
+msgid "Truck Stop OH-7. They want to see it again."
+msgstr "Relais Routier OH-7. Ils veulent le revoir."
+
+#: data/planets/ochre/evenings.json:towns.slag_dunes.call
+msgid "There's music at Slag Dunes. The crew plays on slag glass and needs a conductor."
+msgstr "Il y a de la musique aux Dunes de Scories. Les robots jouent sur du verre de scories et il leur faut un chef."
+
+#: data/planets/ochre/evenings.json:towns.slag_dunes.prompt
+msgid "E   Conduct the band"
+msgstr "E   Diriger l'orchestre"
+
+#: data/planets/ochre/evenings.json:towns.slag_dunes.juno
+msgid "They play with their heads. Nothing else on them reaches that high."
+msgstr "Ils jouent avec la tête. Rien d'autre chez eux ne monte aussi haut."
+
+#: data/planets/ochre/evenings.json:towns.slag_dunes.caption
+msgid "Slag Dunes. No glass was broken."
+msgstr "Dunes de Scories. Pas un verre cassé."
 
 #: data/planets/ochre/fauna.json:species[jerboa].name
 msgid "Jerboa"
