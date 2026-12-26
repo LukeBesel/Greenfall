@@ -345,6 +345,7 @@ var _card_label: Label
 var _card_playing := false
 var _card_layer: CanvasLayer  # the card on screen, and its fade in, wait and fade out
 var _card_tween: Tween
+var _card_bubble: ThoughtBubble
 
 
 ## This card has its own layer. The subtitle bar can look empty while the
@@ -356,16 +357,43 @@ static func reading_first_card(slice: Node) -> bool:
 
 
 func _show_card(text: String) -> void:
+	if is_instance_valid(_waiting_card) or is_instance_valid(_card_layer):
+		return
 	_restore()  # CDs lying in old saves wait until the first one has joined the collection.
 	first_card_text = text
-	Tunes.st()["card_due"] = true  # saved until _reveal_card shows it: a save while it waits brings it back on Continue
+	Tunes.st()["card_due"] = true  # Continue can still owe it until the fade-in finishes.
 	var layer := CanvasLayer.new()
 	layer.name = "FirstCdCard"
 	layer.layer = 24
 	layer.hide()
 	add_child(layer)
 	_waiting_card = layer
+	# The CD can arrive first in the very same frame. Stop its tween
+	# as soon as a bubble opens, before either layer can be drawn.
+	var talk := world.get_node_or_null("Banter") as Banter if world else null
+	if talk and is_instance_valid(talk.bubble):
+		_card_bubble = talk.bubble
+		_card_bubble.visibility_changed.connect(_yield_card)
+		layer.tree_exiting.connect(_unwatch_bubble)
 	_reveal_card()
+
+
+func _unwatch_bubble() -> void:
+	if is_instance_valid(_card_bubble):
+		_card_bubble.visibility_changed.disconnect(_yield_card)
+	_card_bubble = null
+
+
+func _card_blocked() -> bool:
+	# Banter.at_once leaves chat_up false. The layer itself stays
+	# visible until the very end of the last line's fade.
+	if is_instance_valid(_card_bubble) and _card_bubble.visible:
+		return true
+	var bar := Subtitles.current
+	if Subtitles.scene_up() or (is_instance_valid(bar) and bar.is_busy()):
+		return true
+	# Finds and goal notices use this same corner on small screens.
+	return is_instance_valid(bar) and is_instance_valid(bar.pill()) and bar.pill().is_visible_in_tree()
 
 
 ## A scene can start while the card is up: it would lie over the faces in the shot. The card steps
@@ -373,7 +401,7 @@ func _show_card(text: String) -> void:
 func _yield_card() -> void:
 	if not is_instance_valid(_card_layer) or _card_tween == null or not _card_tween.is_valid():
 		return
-	var away := Subtitles.scene_up()
+	var away := _card_blocked()
 	if _card_layer.visible == not away:
 		return
 	_card_layer.visible = not away
@@ -384,13 +412,12 @@ func _yield_card() -> void:
 
 
 func _reveal_card() -> void:
-	# Let speech already on the bar finish. WREN's next line waits for
-	# the visible card, so never wait for her own queue here.
-	if Subtitles.scene_up() or (is_instance_valid(Subtitles.current) and Subtitles.current.is_busy()):
+	# The visible card holds new speech. Never wait on WREN's own queue.
+	if _card_blocked():
 		return
 	var layer := _waiting_card
 	_waiting_card = null
-	Tunes.st().erase("card_due")
+	var songs := Tunes.st()
 	layer.show()
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -432,6 +459,7 @@ func _reveal_card() -> void:
 	_card_layer = layer
 	_card_tween = tw
 	tw.tween_property(root, "modulate:a", 1.0, 0.3)
+	tw.tween_callback(func() -> void: songs.erase("card_due"))
 	tw.tween_interval(8.0)
 	tw.tween_property(root, "modulate:a", 0.0, 0.8)
 	tw.tween_callback(layer.queue_free)

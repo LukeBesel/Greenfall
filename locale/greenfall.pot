@@ -738,15 +738,15 @@ msgstr ""
 msgid "Red fox"
 msgstr ""
 
-#: planet/cd_finds.gd:500
+#: planet/cd_finds.gd:528
 msgid "A scratched CD lay under the trash."
 msgstr ""
 
-#: planet/cd_finds.gd:500
+#: planet/cd_finds.gd:528
 msgid "An old CD lay under the trash."
 msgstr ""
 
-#: planet/cd_finds.gd:609
+#: planet/cd_finds.gd:637
 msgid "Your CD case is full."
 msgstr ""
 

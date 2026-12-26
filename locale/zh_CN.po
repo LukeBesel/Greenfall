@@ -739,15 +739,15 @@ msgstr "兔子"
 msgid "Red fox"
 msgstr "赤狐"
 
-#: planet/cd_finds.gd:500
+#: planet/cd_finds.gd:528
 msgid "A scratched CD lay under the trash."
 msgstr "垃圾下面有一张刮花的 CD。"
 
-#: planet/cd_finds.gd:500
+#: planet/cd_finds.gd:528
 msgid "An old CD lay under the trash."
 msgstr "垃圾下面有一张旧 CD。"
 
-#: planet/cd_finds.gd:609
+#: planet/cd_finds.gd:637
 msgid "Your CD case is full."
 msgstr "你的 CD 盒满了。"
 
