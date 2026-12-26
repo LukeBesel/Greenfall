@@ -211,7 +211,7 @@ msgstr "Juno öffnen"
 msgid "Goals"
 msgstr "Ziele"
 
-#: autoload/Settings.gd:24 ui/globe_view.gd:232 ui/juno_hub.gd:21
+#: autoload/Settings.gd:24 ui/globe_view.gd:239 ui/juno_hub.gd:21
 #: ui/mouse_bar.gd:13
 msgid "Map"
 msgstr "Karte"
@@ -843,13 +843,13 @@ msgstr "ZUSAMMEN BLÜHEN WIR AUF"
 msgid "LIGHT  WATER  LIFE"
 msgstr "LICHT  WASSER  LEBEN"
 
-#: planet/orbit_layers.gd:320 planet/sites/orbit_sites.gd:515 robots/sphere/command_overlay.gd:292
+#: planet/orbit_layers.gd:324 planet/sites/orbit_sites.gd:515 robots/sphere/command_overlay.gd:292
 #: robots/sphere/command_overlay.gd:373 story/treasures.gd:263 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
 msgstr "Basis %d"
 
-#: planet/orbit_layers.gd:362
+#: planet/orbit_layers.gd:366
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "Drück  {open_globe}  und sieh, wie viel vom Planeten sauber ist"
 
@@ -2065,7 +2065,7 @@ msgstr ""
 msgid "Move to aim, step back for power"
 msgstr "Beweg dich zum Zielen, geh zurück für mehr Schwung"
 
-#: planet/planets/anvil/fun/bowling_lane.gd:785 ui/bench_lists.gd:19 ui/juno_hub.gd:534
+#: planet/planets/anvil/fun/bowling_lane.gd:785 ui/bench_lists.gd:19 ui/juno_hub.gd:559
 #: ui/key_hints.gd:128 ui/photo_mode.gd:370 ui/photo_mode.gd:416
 #: ui/settings_panel.gd:1356 ui/upgrades_panel.gd:32
 msgid "Lumi"
@@ -2077,8 +2077,8 @@ msgstr "{interact}  [k]/ Esc  [/k]schließen"
 
 #: planet/planets/anvil/fun/clock_card.gd:105 story/star_peek.gd:84 story/tv_broadcast.gd:142
 #: tools/ui_audit_run.gd:496 ui/close_button.gd:40 ui/document_view.gd:58
-#: ui/document_view.gd:135 ui/globe_view.gd:378 ui/juno_hub.gd:542
-#: ui/juno_hub.gd:543 ui/mouse_bar.gd:14 ui/photo_panel.gd:101
+#: ui/document_view.gd:135 ui/globe_view.gd:385 ui/juno_hub.gd:567
+#: ui/juno_hub.gd:568 ui/mouse_bar.gd:14 ui/photo_panel.gd:101
 #: ui/profile_picker.gd:430 ui/rocket_picker.gd:104 ui/telescope_view.gd:393
 #: ui/tunes_picker.gd:352 ui/version_choice.gd:22
 msgid "Close"
@@ -6061,7 +6061,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr "Schläft: %d von %d Hexfeldern sauber"
 
 #: planet/sites/hub_purpose.gd:595 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
-#: ui/globe_view.gd:896 ui/goals_page.gd:485 ui/system_map.gd:943
+#: ui/globe_view.gd:903 ui/goals_page.gd:485 ui/system_map.gd:943
 msgid "%d of %d bases clean"
 msgstr "%d von %d Basen sauber"
 
@@ -6125,7 +6125,7 @@ msgstr "NÄCHSTER HALT"
 msgid "Upgrade the rocket first"
 msgstr "Erst die Rakete aufrüsten"
 
-#: planet/sites/orbit_sites.gd:514 ui/globe_view.gd:613 ui/rockets_panel.gd:136
+#: planet/sites/orbit_sites.gd:514 ui/globe_view.gd:620 ui/rockets_panel.gd:136
 msgid "%s site"
 msgstr "Ort: %s"
 
@@ -6510,7 +6510,7 @@ msgstr "Nicht genug Teile"
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: robots/fleet.gd:167 robots/fleet.gd:254 robots/water_net.gd:149
 #: systems/research.gd:261 systems/robot_builder.gd:365 systems/robot_builder.gd:417
-#: ui/bench_bots.gd:406 ui/globe_view.gd:771
+#: ui/bench_bots.gd:406 ui/globe_view.gd:778
 msgid "Not enough %s"
 msgstr "Nicht genug %s"
 
@@ -6913,13 +6913,13 @@ msgstr "%s · Nächsten Roboter schicken"
 msgid "%s · Next job"
 msgstr "%s · Nächste Aufgabe"
 
-#: robots/sphere/command_overlay.gd:511 ui/globe_view.gd:868 ui/globe_view.gd:879
-#: ui/globe_view.gd:889 ui/goals_page.gd:509 ui/system_map.gd:733
+#: robots/sphere/command_overlay.gd:511 ui/globe_view.gd:875 ui/globe_view.gd:886
+#: ui/globe_view.gd:896 ui/goals_page.gd:509 ui/system_map.gd:733
 #: ui/version_choice.gd:39
 msgid "%s%% clean"
 msgstr "%s %% sauber"
 
-#: robots/sphere/command_overlay.gd:512 ui/globe_view.gd:880
+#: robots/sphere/command_overlay.gd:512 ui/globe_view.gd:887
 msgid "%s of %s hexes"
 msgstr "%s von %s Hexfeldern"
 
@@ -6931,15 +6931,15 @@ msgstr "%s · Ziel: %d %% sauber"
 msgid "Goal area"
 msgstr "Zielgebiet"
 
-#: robots/sphere/command_overlay.gd:714 ui/globe_view.gd:895 ui/goals_page.gd:256
+#: robots/sphere/command_overlay.gd:714 ui/globe_view.gd:902 ui/goals_page.gd:256
 msgid "Base areas"
 msgstr "Basisgebiete"
 
-#: robots/sphere/command_overlay.gd:740 ui/globe_view.gd:292
+#: robots/sphere/command_overlay.gd:740 ui/globe_view.gd:299
 msgid "Dirty"
 msgstr "Schmutzig"
 
-#: robots/sphere/command_overlay.gd:741 ui/globe_view.gd:282 ui/hud.gd:827
+#: robots/sphere/command_overlay.gd:741 ui/globe_view.gd:289 ui/hud.gd:827
 #: ui/settings_panel.gd:1356 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "Sauber"
@@ -6952,15 +6952,15 @@ msgstr "Klicken, um die Aufgabe zu wechseln."
 msgid "%s to change its job."
 msgstr "%s: Aufgabe wechseln."
 
-#: robots/sphere/command_overlay.gd:865
+#: robots/sphere/command_overlay.gd:873
 msgid "Help"
 msgstr "Hilfe"
 
-#: robots/sphere/command_overlay.gd:1089
+#: robots/sphere/command_overlay.gd:1097
 msgid "%s  ·  Set waypoint"
 msgstr "%s  ·  Wegpunkt setzen"
 
-#: robots/sphere/command_overlay.gd:1091
+#: robots/sphere/command_overlay.gd:1099
 msgid "%s  ·  Move waypoint or mark it again to clear"
 msgstr "%s  ·  Wegpunkt verschieben oder erneut markieren, um ihn zu entfernen"
 
@@ -7351,7 +7351,7 @@ msgstr "Weiterspielen: Der erste Bezirk bleibt offen, auf Basisstufe %d."
 msgid "%dh %02dm"
 msgstr "%dh %02dm"
 
-#: steam/demo_end_screen.gd:126 ui/fabricator_panel.gd:143 ui/globe_view.gd:1117
+#: steam/demo_end_screen.gd:126 ui/fabricator_panel.gd:143 ui/globe_view.gd:1125
 #: ui/upgrade_card.gd:263
 msgid "%d min"
 msgstr "%d Min."
@@ -7968,7 +7968,7 @@ msgid "Fly to %s"
 msgstr "Flieg nach %s"
 
 #: story/objectives.gd:473 story/objectives.gd:830 story/objectives.gd:1745
-#: story/world_parcels.gd:171 ui/bench_lists.gd:19 ui/globe_view.gd:335
+#: story/world_parcels.gd:171 ui/bench_lists.gd:19 ui/globe_view.gd:342
 #: ui/locker_editors.gd:334 ui/locker_panel.gd:311 ui/upgrades_panel.gd:49
 #: data/camp.json:builds.shuttle.name
 msgid "Rocket"
@@ -8757,7 +8757,7 @@ msgstr "Saatarche-Welle %d gepflanzt. Wenn genug Blumen blühen, schickt die Cra
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
 msgstr "Saatarche-Welle %d auf ganz Verdance gepflanzt. Die Cradle wirft ein Geschenk ab. Nächste Welle: %d Blüten."
 
-#: systems/bloom.gd:337 ui/bench_bots.gd:538 ui/globe_view.gd:232
+#: systems/bloom.gd:337 ui/bench_bots.gd:538 ui/globe_view.gd:239
 #: data/homeward.json:planets[verdance].name data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
 msgid "Verdance"
 msgstr "Verdance"
@@ -10318,7 +10318,7 @@ msgid "Scan %d times with Juno"
 msgstr "Scanne %d Mal mit Juno"
 
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:19 ui/glim_bench.gd:13
-#: ui/juno_hub.gd:534 ui/key_hints.gd:19 ui/key_hints.gd:22
+#: ui/juno_hub.gd:559 ui/key_hints.gd:19 ui/key_hints.gd:22
 #: ui/key_hints.gd:31 ui/locker_panel.gd:305 ui/mouse_bar.gd:13
 #: data/glim.json:name
 msgid "Juno"
@@ -11141,7 +11141,7 @@ msgstr "Besäe eine neue Welt"
 msgid "The Cradle has to come home first."
 msgstr "Zuerst muss die Cradle heimkehren."
 
-#: ui/ark_bridge.gd:290 ui/frontier_rockets.gd:42 ui/globe_view.gd:626
+#: ui/ark_bridge.gd:290 ui/frontier_rockets.gd:42 ui/globe_view.gd:633
 #: ui/rockets_panel.gd:152 ui/system_map.gd:880
 msgid "Launch"
 msgstr "Starten"
@@ -11347,7 +11347,7 @@ msgstr "Restzeit für %s"
 msgid "You’ll need %s to refill the reserve."
 msgstr "Nach dem Ausbau fehlen der Reserve %s."
 
-#: ui/bench_bots.gd:779 ui/globe_view.gd:885 ui/goals_page.gd:255
+#: ui/bench_bots.gd:779 ui/globe_view.gd:892 ui/goals_page.gd:255
 msgid "This base"
 msgstr "Diese Basis"
 
@@ -12310,7 +12310,7 @@ msgstr "Gärtnerei"
 msgid "KEEPSAKES"
 msgstr "ANDENKEN"
 
-#: ui/extras_panel.gd:306 ui/globe_view.gd:301
+#: ui/extras_panel.gd:306 ui/globe_view.gd:308
 msgid "Bases"
 msgstr "Basen"
 
@@ -12633,130 +12633,130 @@ msgstr "Aufsatz"
 msgid "Match Lumi"
 msgstr "Wie Lumi"
 
-#: ui/globe_view.gd:282 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
+#: ui/globe_view.gd:289 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
 #: data/hex_levels.json:levels[0].name
 msgid "Trash"
 msgstr "Müll"
 
-#: ui/globe_view.gd:282
+#: ui/globe_view.gd:289
 msgid "Green"
 msgstr "Grün"
 
-#: ui/globe_view.gd:292
+#: ui/globe_view.gd:299
 msgid "In progress"
 msgstr "In Arbeit"
 
-#: ui/globe_view.gd:292 ui/globe_view.gd:300 ui/system_map.gd:826
+#: ui/globe_view.gd:299 ui/globe_view.gd:307 ui/system_map.gd:826
 #: data/parts.json:rarities[restored].name
 msgid "Restored"
 msgstr "Wiederhergestellt"
 
-#: ui/globe_view.gd:298
+#: ui/globe_view.gd:305
 msgid "Not cleaned yet"
 msgstr "Noch nicht geräumt"
 
-#: ui/globe_view.gd:298
+#: ui/globe_view.gd:305
 msgid "Cleaned"
 msgstr "Geräumt"
 
-#: ui/globe_view.gd:299
+#: ui/globe_view.gd:306
 msgid "Greening"
 msgstr "Wird grün"
 
-#: ui/globe_view.gd:299 data/hex_levels.json:levels[2].name
+#: ui/globe_view.gd:306 data/hex_levels.json:levels[2].name
 msgid "Planted"
 msgstr "Bepflanzt"
 
-#: ui/globe_view.gd:299 data/hex_levels.json:levels[3].name
+#: ui/globe_view.gd:306 data/hex_levels.json:levels[3].name
 msgid "Growing"
 msgstr "Wächst"
 
-#: ui/globe_view.gd:300
+#: ui/globe_view.gd:307
 msgid "Cities"
 msgstr "Städte"
 
-#: ui/globe_view.gd:320 ui/late_menu.gd:21
+#: ui/globe_view.gd:327 ui/late_menu.gd:21
 msgid "Solar system"
 msgstr "Systemkarte"
 
-#: ui/globe_view.gd:335
+#: ui/globe_view.gd:342
 msgid "Travel between bases"
 msgstr "Zwischen Basen reisen"
 
-#: ui/globe_view.gd:360
+#: ui/globe_view.gd:367
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]Ziehen zum Drehen   ·   Scrollen zum Zoomen   ·   [/k][p]{@look}  drehen     {zoom_out}{zoom_in}  Zoom     {@dpad}  Startliste     [/p]{open_globe}  schließen"
 
-#: ui/globe_view.gd:372 ui/globe_view.gd:1461
+#: ui/globe_view.gd:379 ui/globe_view.gd:1495
 msgid "Find Lumi"
 msgstr "Lumi finden"
 
-#: ui/globe_view.gd:623
+#: ui/globe_view.gd:630
 msgid "%d sectors away"
 msgstr "%d Sektoren entfernt"
 
-#: ui/globe_view.gd:805
+#: ui/globe_view.gd:812
 msgid "%s HEXES CLEAN"
 msgstr "%s HEXFELDER SAUBER"
 
-#: ui/globe_view.gd:807
+#: ui/globe_view.gd:814
 msgid "Map made %s ago%s"
 msgstr "Karte erstellt vor %s%s"
 
-#: ui/globe_view.gd:807
+#: ui/globe_view.gd:814
 msgid "   ·   OUTDATED"
 msgstr "   ·   VERALTET"
 
-#: ui/globe_view.gd:808
+#: ui/globe_view.gd:815
 msgid "New map      %s"
 msgstr "Neue Karte      %s"
 
-#: ui/globe_view.gd:830
+#: ui/globe_view.gd:837
 msgid "Land %d%% clean  ·  %s %d%% restored"
 msgstr "Land %d %% sauber  ·  %s %d %% erholt"
 
-#: ui/globe_view.gd:869 ui/globe_view.gd:1984
+#: ui/globe_view.gd:876 ui/globe_view.gd:2071
 msgid "%s hex left"
 msgid_plural "%s hexes left"
 msgstr[0] "Noch %s Hexfeld"
 msgstr[1] "Noch %s Hexfelder"
 
-#: ui/globe_view.gd:870 ui/globe_view.gd:890 ui/system_map.gd:951
+#: ui/globe_view.gd:877 ui/globe_view.gd:897 ui/system_map.gd:951
 msgid "%s of %s hexes around the bases"
 msgstr "%s von %s Hexfeldern rund um die Basen"
 
-#: ui/globe_view.gd:921
+#: ui/globe_view.gd:928
 msgid "%s   %d%% CLEAN"
 msgstr "%s   %d %% SAUBER"
 
-#: ui/globe_view.gd:1059
+#: ui/globe_view.gd:1067
 msgid "%d more base to find"
 msgid_plural "%d more bases to find"
 msgstr[0] "Noch %d Basis zu finden"
 msgstr[1] "Noch %d Basen zu finden"
 
-#: ui/globe_view.gd:1097
+#: ui/globe_view.gd:1105
 msgid "of the ground around your bases is clean"
 msgstr "des Bodens rund um deine Basen sind sauber"
 
-#: ui/globe_view.gd:1099
+#: ui/globe_view.gd:1107
 msgid "of the planet is clean  ·  %s of %s land hexes"
 msgstr "des Planeten sind sauber  ·  %s von %s Land-Hexfeldern"
 
-#: ui/globe_view.gd:1448
+#: ui/globe_view.gd:1482
 msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
 msgstr "{@look}  Planet drehen     {zoom_out}{zoom_in}  Zoom"
 
-#: ui/globe_view.gd:1449
+#: ui/globe_view.gd:1483
 msgid "Drag to turn the planet. Scroll to zoom."
 msgstr "Zieh, um den Planeten zu drehen. Scroll zum Zoomen."
 
-#: ui/globe_view.gd:1454 ui/lens_overlay.gd:35 ui/lens_overlay.gd:65
+#: ui/globe_view.gd:1488 ui/lens_overlay.gd:35 ui/lens_overlay.gd:65
 #: ui/tunes_picker.gd:393
 msgid "%s  close"
 msgstr "%s  schließen"
 
-#: ui/globe_view.gd:1460
+#: ui/globe_view.gd:1494
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]Ziehen zum Drehen   ·   Scrollen zum Zoomen   ·   [/k][p]{@look}  drehen     {zoom_out}{zoom_in}  Zoom     [/p]{open_globe}  schließen"
 
@@ -12967,7 +12967,7 @@ msgstr "Garten"
 msgid "Show me the way"
 msgstr "Zeig mir den Weg"
 
-#: ui/juno_hub.gd:23 ui/juno_hub.gd:389
+#: ui/juno_hub.gd:23 ui/juno_hub.gd:409
 msgid "Finish this for me"
 msgstr "Erledige das für mich"
 
@@ -12979,29 +12979,29 @@ msgstr "Der Weg"
 msgid "Finish"
 msgstr "Erledigen"
 
-#: ui/juno_hub.gd:109 ui/juno_hub.gd:541 ui/rocket_picker.gd:291
+#: ui/juno_hub.gd:109 ui/juno_hub.gd:566 ui/rocket_picker.gd:291
 #: ui/system_map.gd:928
 msgid "{ui_accept}  confirm"
 msgstr "{ui_accept}  bestätigen"
 
-#: ui/juno_hub.gd:369
+#: ui/juno_hub.gd:389
 msgid "Juno called the hover-sled."
 msgstr "Juno hat den Schwebeschlitten gerufen."
 
-#: ui/juno_hub.gd:389
+#: ui/juno_hub.gd:409
 msgid "It counts as done, and you keep every reward."
 msgstr "Es zählt als erledigt, und du behältst jede Belohnung."
 
-#: ui/juno_hub.gd:390 data/parcels/anvil_ice.json:no data/parcels/ochre_trees.json:no
+#: ui/juno_hub.gd:410 data/parcels/anvil_ice.json:no data/parcels/ochre_trees.json:no
 #: data/parcels/rime_moss.json:no data/parcels/tidewell_lens.json:no
 msgid "Not now"
 msgstr "Nicht jetzt"
 
-#: ui/juno_hub.gd:390
+#: ui/juno_hub.gd:410
 msgid "Finish it"
 msgstr "Erledigen"
 
-#: ui/juno_hub.gd:404
+#: ui/juno_hub.gd:424
 msgid "There, that one is done. On to the next."
 msgstr "So, das ist erledigt. Weiter zum Nächsten."
 
