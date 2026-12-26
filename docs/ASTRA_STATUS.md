@@ -146,5 +146,10 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G96 · yard-guide-words | `team/astra-yard-guide-words` | claimed | — | None, starting at `a90c1c7b6` | A list of corrections in the PR text | None |
 | G116 · race-lines | `team/astra-race-lines` | claimed | — | None, starting at `a90c1c7b6` | 36 lines, none longer than 70 characters | None |
 | G37 · controller | `team/astra-controller` | claimed | — | None, starting at `a90c1c7b6` | A table of all screens; a test for each repair | None |
+| G144 · usb-clue | `team/astra-usb-clue` | claimed | — | None, starting at `a90c1c7b6` | Test: read a drive with and without an own map pin, save, load: the line is still there | None |
+| G147 · favour-last-look | `team/astra-favour-last-look` | claimed | — | None, starting at `a90c1c7b6` | Test: finished, saved, loaded: the note answers; the last change is there and was not there one step before | None |
+| G150 · after-await-two | `team/astra-after-await-two` | claimed | — | None, starting at `a90c1c7b6` | Test per repair: free the thing during the wait | None |
+| G153 · upgrade-truth | `team/astra-upgrade-truth` | claimed | — | None, starting at `a90c1c7b6` | A table: name, what it says, where it acts | None |
+| G145 · race-prize-words | `team/astra-race-prize-words` | claimed | — | None, starting at `a90c1c7b6` | Test: every prize in the data has its line in the result; longest line in German at the largest text size | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
