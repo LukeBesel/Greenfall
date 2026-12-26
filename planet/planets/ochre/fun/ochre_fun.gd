@@ -136,6 +136,12 @@ func take_small(id: String, seconds: float) -> bool:
 	return true
 
 
+## The one whose turn it is needs this many seconds more.
+func hold(id: String, seconds: float) -> void:
+	if holder == id:
+		_turn_left = maxf(_turn_left, seconds)
+
+
 func end_turn(id: String, gap: float = GAP_S) -> void:
 	if holder != id or id == "":
 		return

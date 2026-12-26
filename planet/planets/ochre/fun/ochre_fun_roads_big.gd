@@ -61,6 +61,7 @@ class Vending extends Thing:
 		_busy = true
 		var n: int = got() + 1
 		keep(n)
+		begin(4.0)
 		found()
 		var slot := Vector3(0.43, 1.25, 0.47)
 		var t: Tween = create_tween()
@@ -87,7 +88,6 @@ class Vending extends Thing:
 	func _after(n: int) -> void:
 		_busy = false
 		if n == 1:
-			gift(20.0)
 			talk("vend1", [{"juno": tr("It kept the light on for you.")}, {"lumi": tr("I don't even drink.")}])
 		if n >= CANS:
 			drop_uses()
@@ -196,6 +196,7 @@ class Game extends Thing:
 			return
 		_helped = true
 		drop_uses()
+		begin(0.8)
 		found()
 		var m: Node3D = _men[HELP]
 		var to: Vector3 = m.position + Vector3(-B.SQ, 0, -B.SQ)
@@ -264,7 +265,6 @@ class Scales extends Thing:
 			keep(got() + 1)
 			sound("oc_scale_bell", "ding", 0.8, -8.0, B.DIAL)
 			if n == 0:
-				gift(20.0)
 				talk("scales0", [{"juno": tr("Forty-one tonnes.")}, {"lumi": tr("I had a big lunch hex.")}])
 			elif n == 4:
 				talk("scales4", [{"juno": tr("I float.")}])
@@ -297,6 +297,7 @@ class Door extends Thing:
 		if _busy:
 			return
 		_busy = true
+		begin(3.6)
 		var t: Tween = create_tween()
 		if _open:
 			_swing(t, 0.0)
@@ -312,7 +313,6 @@ class Door extends Thing:
 			_knock(t, [0.0, 0.3, 0.15, 0.15, 0.3], 1.0)
 			t.tween_interval(0.62)
 			_knock(t, [0.0, 0.3], 0.72)
-			t.tween_callback(gift.bind(20.0))
 			t.tween_callback(func() -> void: keep(got() + 1))
 		else:
 			_swing(t, -1.9)
@@ -355,7 +355,7 @@ class Horn extends Thing:
 			found()
 		# After a few calls he does not wait for the next one: once, as Lumi comes by again.
 		_t += dt
-		if got() == 3 and at.length() < 16.0 and _t > 12.0 and not _busy:
+		if got() == 3 and at.length() < 16.0 and _t > 12.0 and not _busy and begin(3.0):
 			keep(4)
 			_answer(1)
 			talk("horn3", [{"lumi": tr("I didn't touch it.")}])
@@ -364,6 +364,7 @@ class Horn extends Thing:
 		if _busy:
 			return
 		_busy = true
+		begin(7.0)
 		var n: int = got()
 		keep(n + 1 if n < 3 else n)
 		_t = 0.0
@@ -389,7 +390,6 @@ class Horn extends Thing:
 	func _after(n: int) -> void:
 		match n:
 			0:
-				gift(20.0)
 				talk("horn0", [{"juno": tr("Someone answered.")}, {"lumi": tr("He knows that horn.")}])
 			1: talk("horn1", [{"juno": tr("Two. He wants coffee.")}])
 			2: talk("horn2", [{"juno": tr("Three isn't on the sign.")}, {"lumi": tr("I think that one's hello.")}])
@@ -429,7 +429,6 @@ class Skittles extends Thing:
 			if _late > 1.5:
 				_fall(_down.find(0), Vector3(0.4, 0, -1))
 				sound("oc_pin", "thunk", 1.0, -5.0, Vector3(0, 0.3, -2.0))
-				gift(25.0)
 		elif n > 0 and d > 22.0 and not seen:  # and somebody sets them up again
 			_down.fill(0)
 			for k: int in PINS:

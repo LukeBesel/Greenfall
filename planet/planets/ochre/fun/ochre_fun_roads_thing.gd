@@ -24,6 +24,18 @@ func near(_dt: float, _at: Vector3) -> void:
 	pass
 
 
+## Lumi is farther off than that: nothing of it runs each frame.
+func rest() -> void:
+	if is_processing():
+		set_process(false)
+
+
+## It is about to do something for `secs`. True: nothing else is on, and the other surprises wait for it. What it does
+## by itself it does only then; what the player asked for with a key press happens anyway.
+func begin(secs: float) -> bool:
+	return part == null or bool(part.call("begins", get_instance_id(), secs))
+
+
 ## The key press for the test run: whether there is one now.
 func has_use() -> bool:
 	return not _uses.is_empty()
@@ -106,7 +118,3 @@ func found() -> void:
 	if part != null:
 		part.call("found", _key())
 
-
-func gift(secs: float) -> void:
-	if part != null:
-		part.call("gift", _key(), secs)

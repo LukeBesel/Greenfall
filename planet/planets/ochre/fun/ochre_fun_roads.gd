@@ -11,8 +11,11 @@ extends OchreFunPart
 ##   the mirrors > OH-7     blank signs for Lumi to paint, and one Sam did write
 ## and most have a bigger thing on the way (ochre_fun_roads_big.gd). Where: ochre_fun_roads_plan.gd.
 ##
-## They don't care about the lamps: on a road lit long ago they simply stand there. Nothing is announced.
-## Saved in state(): "<kind><i>" what was done there, "found", "said", "gifts".
+## They don't care about the lamps: on a road lit long ago they simply stand there. Nothing is announced and
+## nothing pays. What stands there and looks round at Lumi, or rings under his wheels, always does. What begins
+## something by itself (a glove waves, an umbrella opens) asks begins() first, so there is one at a time.
+## Beyond NEAR_M nothing of them runs, beyond FREE_M they are not there.
+## Saved in state(): "<kind><i>" what was done there, "found", "said", "helped".
 ## Dev: --ochre-fun=roads[:where]
 
 const Plan := preload("res://planet/planets/ochre/fun/ochre_fun_roads_plan.gd")
@@ -26,10 +29,14 @@ const NEAR_M: float = 60.0
 ## Metres past the lamp, tried in this order until the ground there is free.
 const PAST_M: Array[float] = [9.0, 13.0, 17.0, 21.0, 6.5, 25.0]
 const BAR_GAP_M: float = 1.7
+const SAY_S: float = 12.0
 
 var spots: Array[Dictionary] = []  # {kind, i, last, road, lamp, xf, dir, [bars], ahead, node}
 var _later: Array = []      # what waits to be said: [key, beats]
 var _later_s: float = 0.0
+var _who: int = 0           # the thing whose scene is on (its instance id), and for how long
+var _scene_s: float = 0.0
+var _talking: bool = false  # one of our lines is being said
 
 
 # --- Where they stand --------------------------------------------------------------------------------
@@ -44,6 +51,13 @@ func plan() -> void:
 			_place(r, road, str(road[2]), int(row[k]), k, k == row.size() - 1)
 		for kind: String in road[4]:
 			_place(r, road, kind, int((road[4] as Dictionary)[kind]), 0, false)
+	# Trash that was laid before this (a load beside a road) moves off.
+	var late := PackedInt32Array()
+	for spot: Dictionary in spots:
+		if (spot["dir"] as Vector3).angle_to(all.land.focus.global_position) * all.land.terrain.R < SEE_M:
+			late.append(all.land.grid.cell_at(spot["dir"]))
+	if not late.is_empty():
+		all.land.keep_out_late.emit(late)
 
 
 func _road(ends: Vector2i) -> int:
@@ -105,7 +119,8 @@ func _bars(line: PackedVector3Array, from: float, n: int) -> Array:
 	return out
 
 
-## Dry and fairly level, off every road, clear of the camps and machines and of what stands here already.
+## Dry and fairly level, off every road, clear of the camps and machines, of ground somebody else has taken (signs,
+## side moments, yards) and of what stands here already.
 func _free(xf: Transform3D, size: Vector2) -> bool:
 	var land: OchreHinter = all.land
 	var c: int = land.grid.cell_at(xf.origin)
@@ -122,6 +137,16 @@ func _free(xf: Transform3D, size: Vector2) -> bool:
 	for spot: Dictionary in spots:
 		if (spot["xf"] as Transform3D).origin.distance_to(xf.origin) < 9.0:
 			return false
+	var nx: int = ceili(size.x / 1.5)
+	var nz: int = ceili(size.y / 1.5)
+	for x: int in nx + 1:
+		for z: int in nz + 1:
+			if land.keep_out.blocks((xf * Vector3(size.x * (float(x) / nx - 0.5), 0, size.y * (float(z) / nz - 0.5))).normalized()):
+				return false
+	for at: Vector3 in _lifts():
+		var q: Vector3 = xf.affine_inverse() * (at * xf.origin.length())
+		if absf(q.x) < size.x * 0.5 + 0.9 and absf(q.z) < size.y * 0.5 + 0.9:  # it keeps 1 m off ours
+			return false
 	for o: int in land.grid.cells_around(c, 1):
 		for p: Vector3 in land._pts_by_cell.get(o, PackedVector3Array()):
 			var w: Vector3 = xf.affine_inverse() * (p * xf.origin.length())
@@ -131,6 +156,17 @@ func _free(xf: Transform3D, size: Vector2) -> bool:
 			if Hinterland.rect_gap(xf, size, (thing[1] as Transform3D).orthonormalized(), thing[2]) < 1.2:
 				return false
 	return true
+
+
+## Where the old things that want a lift wait in this save (planet/sites/road_folk_lifts.gd): directions.
+static func _lifts() -> PackedVector3Array:
+	var out := PackedVector3Array()
+	var all_: Variant = GameState.flags.get("road_lifts")
+	for one: Variant in (all_ as Dictionary).values() if all_ is Dictionary else []:
+		var at: Variant = (one as Dictionary).get("at") if one is Dictionary else null
+		if at is Array and (at as Array).size() == 3:
+			out.append(Vector3(at[0], at[1], at[2]).normalized())
+	return out
 
 
 # --- While Lumi is about --------------------------------------------------------------------------------
@@ -151,6 +187,8 @@ func tick(dt: float, lumi: Vector3, _free_play: bool) -> void:
 			spot["node"] = null
 		elif d < NEAR_M:
 			node.near(dt, node.to_local(lumi))
+		else:
+			node.rest()
 	if not next.is_empty():  # one at a time: the first of a kind takes a few milliseconds
 		show_spot(next)
 
@@ -165,7 +203,20 @@ func show_spot(spot: Dictionary) -> Thing:
 	t.global_transform = ground_xf(spot["dir"], (spot["xf"] as Transform3D).basis.z)
 	t.make()
 	spot["node"] = t
+	_keep_wrecks_off(t.global_position, maxf((Plan.SIZE[spot["kind"]][0] as Vector2).length() * 0.5, 1.5))
 	return t
+
+
+## The big wrecks of the trash have a list of their own (as at the miners' signs).
+func _keep_wrecks_off(at: Vector3, r: float) -> void:
+	var s: OrbitSites = all.sites()
+	var field: SphereField = s.so.globe.get("field") as SphereField if s != null and s.so != null and s.so.globe != null else null
+	if field == null:
+		return
+	var view: Object = all.world.get("view")
+	for cell: int in field.clear_piles_near(at, r):
+		if view != null and view.has_method("piles_changed"):
+			view.call("piles_changed", cell)
 
 
 static func new_thing(kind: String) -> Thing:
@@ -195,20 +246,30 @@ func talk(key: String, beats: Array) -> void:
 
 ## A line may wait a few seconds for its turn; after that the moment is over.
 func _try_talk() -> void:
-	if _later.is_empty() or not fun.take_turn(id, 12.0, true):
+	var ours: bool = fun.has_turn(id)
+	if _later.is_empty() or not (ours or fun.take_turn(id, SAY_S, true)):
 		return
 	if chat(_later[1]):
 		_list("said").append(_later[0])
 		_later = []
-	else:
-		fun.end_turn(id)
+		_talking = true
+		fun.hold(id, SAY_S)
+	elif not ours:
+		fun.end_turn(id, 0.0)
 
 
+## The turn is given back when the scene is over and its line is said.
 func _tend_talk(dt: float) -> void:
 	if fun.has_turn(id):
+		_scene_s -= dt
 		var b: Banter = all.world.get_node_or_null("Banter") as Banter
-		if b == null or b.playing.is_empty():
-			fun.end_turn(id)
+		_talking = _talking and b != null and not b.playing.is_empty()
+		if _scene_s <= 0.0 and not _talking:
+			_who = 0
+			fun.end_turn(id, OchreFun.SMALL_GAP_S)
+	else:
+		_who = 0
+		_talking = false
 	if not _later.is_empty():
 		_later_s -= dt
 		_try_talk()
@@ -216,18 +277,34 @@ func _tend_talk(dt: float) -> void:
 			_later = []
 
 
+## A thing is about to do something for `secs`. False: another one or another surprise is on. It asks again later.
+func begins(who: int, secs: float) -> bool:
+	if fun.has_turn(id):
+		if _who != who:
+			return false
+		_scene_s = maxf(_scene_s, secs)
+		fun.hold(id, secs + SAY_S)
+		return true
+	if not fun.take_small(id, secs + SAY_S):
+		return false
+	_who = who
+	_scene_s = secs
+	return true
+
+
+## A race: nothing more is said. What still moves (a waving glove) stops by itself in a moment.
+func cut() -> void:
+	_later = []
+	_talking = false
+	_who = 0
+	_scene_s = 0.0
+
+
 func found(key: String) -> void:
 	if not _list("found").has(key):
 		_list("found").append(key)
 		tally("roads")
 
-
-## A little something, once a thing.
-func gift(key: String, secs: float) -> void:
-	if _list("gifts").has(key):
-		return
-	_list("gifts").append(key)
-	GameState.award_scaled_cubes(WorldEvents.progress_cubes(secs))
 
 
 # --- To look at (tools/ochre_fun_bench.gd, tools/ochre_fun_preview.gd) ---------------------------------------

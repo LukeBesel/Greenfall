@@ -34,6 +34,7 @@ class Counter extends Thing:
 				var a: float = TAU * d / 10.0
 				var l: Label3D = P.text(w, str(d), Transform3D(Basis(Vector3.RIGHT, -a), Basis(Vector3.RIGHT, -a) * Vector3(0, 0, 0.134)), 0.1, P.INK)
 				l.visibility_range_end = 40.0
+				l.set_meta("turn", a)
 			_wheels.append(w)
 		_show(float(Plan.COUNTS[i % Plan.COUNTS.size()] + (1 if last and got() > 0 else 0)))
 		_arm = add("feeler", P.feeler, P.X(Vector3(0.42, 1.72, 0.05), Vector3(0, -40, 0)))
@@ -46,12 +47,15 @@ class Counter extends Thing:
 		var at: float = n
 		for k: int in [2, 1, 0]:
 			_wheels[k].rotation.x = TAU * fposmod(at, 10.0) / 10.0
+			for l: Node in _wheels[k].get_children():  # those at the back are not drawn
+				if l is Label3D:
+					(l as Label3D).visible = cos(_wheels[k].rotation.x - float(l.get_meta("turn"))) > 0.3
 			at = floorf(at / 10.0)
 
 	func near(_dt: float, at: Vector3) -> void:
 		if at.length() > 13.0:
 			_ready_again = true
-		elif at.length() < 9.0 and _ready_again:  # wherever on the road he drives
+		elif at.length() < 9.0 and _ready_again and begin(3.4 if last and got() == 0 else 1.4):  # wherever on the road he drives
 			_ready_again = false
 			_tick()
 
@@ -75,7 +79,6 @@ class Counter extends Thing:
 		t.tween_interval(0.5)
 		t.tween_property(_flag, "rotation:x", 0.0, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		t.parallel().tween_callback(sound.bind("oc_flag_up", "ding", 0.9, -8.0, Vector3(0, 2.2, 0)))
-		t.tween_callback(gift.bind(30.0))
 		t.tween_interval(0.8)
 		t.tween_callback(talk.bind("count7", [{"juno": tr("Only by a few years.")}]))
 
@@ -156,14 +159,17 @@ class Strip extends Thing:
 			u.tween_interval(1.5)
 			u.tween_callback(_home)
 
-	## The note the song has been waiting for, from the truck stop.
-	func _home() -> void:
+	## The note the song has been waiting for, from the truck stop. While something else is on it waits a little more.
+	func _home(tries: int = 8) -> void:
+		if not begin(4.0):
+			if tries > 0:
+				create_tween().tween_callback(_home.bind(tries - 1)).set_delay(2.0)
+			return
 		var stop: Vector3 = part.all.land.terrain.ground(part.all.land.hub_dirs[5])
 		var own: bool = Audio.has_sound("oc_horn_far")
 		Audio.play_at("oc_horn_far" if own else "groan", global_position.lerp(stop, 0.15), 1.0 if own else 0.75, -5.0)
 		if got() == 0:
 			keep(1)
-			gift(35.0)
 			talk("strip8", [{"juno": tr("He knew the last note.")}, {"lumi": tr("He's been holding it for years.")}])
 
 
@@ -250,7 +256,7 @@ class Rain extends Thing:
 
 	func near(_dt: float, at: Vector3) -> void:
 		var d: float = at.length()
-		if d < 12.0 and not _open:
+		if d < 12.0 and not _open and begin(3.0 if i == 7 else 1.0):
 			_open = true
 			found()
 			var t: Tween = create_tween()
@@ -271,6 +277,7 @@ class Rain extends Thing:
 		if _busy:
 			return
 		_busy = true
+		begin(6.5)
 		sound("oc_chain", "click", 0.7, -6.0)
 		_drops.gravity = Vector3(0, -9.0, 0)
 		var t: Tween = create_tween()
@@ -283,7 +290,6 @@ class Rain extends Thing:
 		t.tween_callback(set.bind("_busy", false))
 		if got() == 0:
 			keep(1)
-			t.tween_callback(gift.bind(35.0))
 			t.tween_callback(talk.bind("rain8", [{"lumi": tr("Four millimetres. At least.")}]))
 
 
@@ -336,7 +342,6 @@ class Blank extends Thing:
 				t.tween_callback(sound.bind("oc_brush", "thunk", 1.3 + 0.05 * k, -13.0))
 				t.tween_property(m, "scale", Vector3.ONE, 0.32).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		if slow:
-			t.tween_callback(gift.bind(10.0))
 			match i:
 				1: t.tween_callback(talk.bind("blank1", [{"juno": tr("Is that a map?")}, {"lumi": tr("It's a boot.")}, {"juno": tr("It's a very good boot.")}]))
 				5: t.tween_callback(talk.bind("blank5", [{"juno": tr("I'm bigger than that.")}, {"lumi": tr("It's to scale.")}]))
@@ -346,6 +351,7 @@ class Blank extends Thing:
 			return
 		keep(1)
 		drop_uses()
+		begin(3.5)
 		get_node("Pencil").queue_free()
 		_paint(true)
 
@@ -354,6 +360,7 @@ class Blank extends Thing:
 			return
 		keep(1)
 		drop_uses()
+		begin(3.0)
 		found()
 		sound("oc_sheet", "whoosh", 0.8, -7.0)
 		var t: Tween = create_tween()
@@ -362,5 +369,4 @@ class Blank extends Thing:
 		t.tween_property(_sheet, "position", Vector3(0.6, 0.1, 1.0), 0.45).set_ease(Tween.EASE_IN)
 		t.parallel().tween_property(_sheet, "scale", Vector3(1, 0.12, 1.6), 0.45)
 		t.tween_interval(1.4)
-		t.tween_callback(gift.bind(45.0))
 		t.tween_callback(talk.bind("blank6", [{"juno": tr("He knew somebody would.")}]))

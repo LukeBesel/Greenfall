@@ -18,6 +18,7 @@ const TEAL := Color(0.12, 0.42, 0.42)
 const WEAR: float = 0.3
 
 static var _made: Dictionary = {}
+static var _water: StandardMaterial3D
 
 
 static func X(pos: Vector3, rot: Vector3 = Vector3.ZERO) -> Transform3D:
@@ -33,8 +34,18 @@ static func part(key: String, make: Callable) -> MeshInstance3D:
 		_made[key] = H._bake(b, "repaired")
 	var mi := MeshInstance3D.new()
 	mi.mesh = _made[key]
-	mi.visibility_range_end = 220.0
+	# A bottle or a bolt is not to be seen from the lamp before: neither it nor its shadow is drawn there.
+	var big: float = (mi.mesh as Mesh).get_aabb().size.length()
+	mi.visibility_range_end = clampf(big * 90.0, 45.0, 220.0)
+	if big < 0.6:
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return mi
+
+
+## The same for a small mesh that was not made here.
+static func slight(mi: MeshInstance3D) -> void:
+	mi.visibility_range_end = 45.0
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 ## The kit chips paint on every edge, sized for buildings: on a mug or a glove nothing else would be left.
@@ -65,8 +76,12 @@ static func text(parent: Node3D, words: String, xf: Transform3D, high: float, co
 	return l
 
 
+## One for all of them: nobody changes it.
 static func water() -> StandardMaterial3D:
+	if _water != null:
+		return _water
 	var m := StandardMaterial3D.new()
+	_water = m
 	m.albedo_color = Color(0.36, 0.68, 0.72, 0.85)
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.roughness = 0.1

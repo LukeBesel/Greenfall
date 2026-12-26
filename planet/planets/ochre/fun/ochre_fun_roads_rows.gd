@@ -42,11 +42,11 @@ class Sign extends Thing:
 			return
 		keep(1)
 		drop_uses()
+		begin(1.0)
 		var m: MeshInstance3D = _print()
 		m.scale = Vector3(1, 0.05, 1)
 		create_tween().tween_property(m, "scale", Vector3.ONE, 0.5).set_trans(Tween.TRANS_SINE)
 		sound("oc_brush", "thunk", 1.2, -8.0)
-		gift(30.0)
 		talk("signed", [{"juno": tr("That's your signature?")}, {"lumi": tr("I stayed inside the lines.")}])
 
 	func near(_dt: float, at: Vector3) -> void:
@@ -75,23 +75,25 @@ class Tap extends Thing:
 		c.rings = 1
 		(_stream as MeshInstance3D).mesh = c
 		(_stream as MeshInstance3D).material_override = P.water()
+		P.slight(_stream as MeshInstance3D)
 		add_child(_stream)
 		_flow(1.0 if got() > 0 and i >= 5 else 0.0)
 		if last:
 			var s: MeshInstance3D = add("shelf", P.shelf, P.X(Vector3(1.75, 0, -0.1), Vector3(0, -12, 0)))
+			var f := CylinderMesh.new()
+			f.top_radius = 0.05
+			f.bottom_radius = 0.047
+			f.height = 0.16
+			f.radial_segments = 10
+			f.rings = 1
 			for k: int in 12:
 				@warning_ignore("integer_division")
 				var up: int = k / 6
 				add("bottle", P.bottle, P.X(Vector3(-0.8 + 0.32 * (k % 6), 0.475 + 0.5 * up, 0.04)), s)
 				var fill := MeshInstance3D.new()
-				var f := CylinderMesh.new()
-				f.top_radius = 0.05
-				f.bottom_radius = 0.047
-				f.height = 0.16
-				f.radial_segments = 10
-				f.rings = 1
 				fill.mesh = f
 				fill.material_override = P.water()
+				P.slight(fill)
 				fill.position = Vector3(-0.8 + 0.32 * (k % 6), 0.56 + 0.5 * up, 0.04)
 				fill.visible = got() > 0
 				s.add_child(fill)
@@ -112,6 +114,7 @@ class Tap extends Thing:
 			return
 		_busy = true
 		drop_uses()
+		begin(6.0 if last else 4.5)
 		keep(1)
 		found()
 		sound("oc_tap_turn", "servo", 0.8, -8.0)
@@ -149,7 +152,6 @@ class Tap extends Thing:
 				for k: int in _bottles.size():
 					t.tween_callback(_fill.bind(k))
 					t.tween_interval(0.26)
-				t.tween_callback(gift.bind(30.0))
 				t.tween_callback(talk.bind("tap6", [{"lumi": tr("Every bottle, Sam.")}]))
 
 	func _shake(t: Tween) -> void:
@@ -233,7 +235,7 @@ class Hat extends Thing:
 			found()
 			if i == 0:
 				talk("hat0", [{"juno": tr("They turn with the wind.")}, {"lumi": tr("There's no wind.")}])
-			if last and got() > 0 and not _bowed:
+			if last and got() > 0 and not _bowed and begin(3.0):
 				_nod()
 
 	## Whom each hat looks at: Lumi mostly. One of three watches his neighbour, and the last three see
@@ -262,6 +264,7 @@ class Hat extends Thing:
 			return
 		keep(1)
 		drop_uses()
+		begin(5.0)
 		var from: Vector3 = to_local(spare.global_position)
 		spare.queue_free()
 		_hat(0, 8)
@@ -274,7 +277,6 @@ class Hat extends Thing:
 		t.tween_callback(sound.bind("oc_hat_on", "thunk", 1.1, -7.0, to))
 		t.tween_interval(0.7)
 		t.tween_callback(_nod)
-		t.tween_callback(gift.bind(30.0))
 		t.tween_interval(1.8)
 		t.tween_callback(talk.bind("hat7", [{"juno": tr("B shift. All of them.")}, {"lumi": tr("One of them is a saucepan.")}]))
 
@@ -293,6 +295,7 @@ class Glove extends Thing:
 		[0.0, 1.0, 1.0, 1.0, 1.0], [0.2, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0]]
 	const COLS: Array[String] = ["paint:#c8a05a", "paint:#a9764a", "paint:#7d8a4a", "paint:#c8743a", "paint:#5f7f8a", "paint:#c8a05a"]
 	const HIGH: float = 1.35
+	const SECS: Array[float] = [4.6, 0.8, 2.2, 0.8, 4.6, 0.0, 9.4]  # how long each is busy when Lumi comes
 	var _hands: Array[Node3D] = []
 	var _on: bool = false
 	var _seen: bool = false
@@ -337,7 +340,7 @@ class Glove extends Thing:
 		var d: float = at.length()
 		if d < 9.0:
 			found()
-		if d < (13.0 if i != 4 else 10.0) and not _on:
+		if d < (13.0 if i != 4 else 10.0) and not _on and (i == 5 or begin(SECS[i])):
 			_on = true
 			_t = 0.0
 			_beat = 0
@@ -363,6 +366,7 @@ class Glove extends Thing:
 		_t += delta
 		if not last:
 			_hands[0].rotation.z = sin(_t * 5.0) * 0.34 * clampf(4.5 - _t, 0.0, 1.0)
+			set_process(_t < SECS[0])
 			return
 		# Applause: three pairs, none of them together, dying away one pair after the other.
 		for pair: int in 3:
@@ -376,13 +380,14 @@ class Glove extends Thing:
 			_beat = int(_t * 5.4 / PI)
 			sound("oc_glove_clap", "thud", 1.7 + 0.1 * (_beat % 3), -17.0 - _t)
 			if _beat == 4:
-				gift(25.0)
 				talk("glove6", [{"lumi": tr("I only drove here.")}])
+		set_process(_t < SECS[6])
 
 	func _five() -> void:
 		if _knocked > 0.0:
 			return
 		_knocked = 1.0
+		begin(1.5)
 		found()
 		sound("oc_glove_clap", "thud", 1.5, -6.0, Vector3(0, HIGH, 0))
 		var h: Node3D = _hands[0]
