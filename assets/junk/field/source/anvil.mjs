@@ -158,10 +158,73 @@ function liftChain(m) {
   });
 }
 
+function slagCake(m) {
+  // Slag freezes against the curved pot. The smooth bands belong on the
+  // underside. Cooling has peeled and split the upper skin into rafts.
+  const matte="m65513f",scale="m374346",glass="g30585b",milk="r998065";
+  const n=m.choose(8,9,11,14);
+  const rows=m.far?[[0,161],[97,256],[162,242]]:m.low?
+    [[0,153],[72,241],[118,259],[152,251],[164,209]]:
+    [[0,149],[31,193],[76,235],[121,252],[132,271],
+      [153,255],[154,229],[163,193]];
+  m.loft(rows.map(([y,r],j)=>ring(n,(c,s,i)=>{
+    const u=1+.056*Math.sin(7*i)+.086*c*s-.19*Math.max(c,0);
+    const raise=y===0||j===rows.length-1?0:(y*.046*Math.sin(i*2.4));
+    return [r*u*c+raise*.8,y+raise,r*u*(.89*s+.04*c)+raise];
+  })),m.far?[iron,burn]:m.low?[slag,oxide,iron,burn]:
+    [iron,slag,scale,oxide,burn,scale,matte],dark);
+  // The ragged pour follows the runner past the side of the pot.
+  if(!m.far) {
+    m.beam([68,146,-108],[197,185,-155],56,55,stain);
+    m.beam([196,184,-154],[327,163,-132],42,48,iron);
+    m.beam([291,164,-138],[309,239,-84],39,34,hot);
+    if(m.mid) {
+      m.beam([126,167,-138],[235,199,-146],22,18,rust);
+      m.beam([230,196,-148],[311,176,-126],18,13,brass);
+    }
+  }
+  if(m.far){
+    m.drum([43,164,27],145,80,6,scale,[],slag);
+    m.box([239,161,-116],[176,88,85],iron);
+    return;
+  }
+  // A fractured shell exposes black glass and a little copper prill.
+  const chips=[
+    [[-201,-18],[-96,-177],[-28,-159],[-46,-21],[-92,61],[-172,49]],
+    [[-14,-167],[112,-129],[76,-59],[23,1],[-29,-21]],
+    [[129,-112],[193,-34],[171,56],[84,106],[56,48],[79,-16]],
+    [[-72,86],[-43,35],[-7,4],[40,27],[56,139],[31,169],[-74,134]]
+  ];
+  for (const [i,shape] of chips.entries()) {
+    const base=shape.map(([x,z])=>[x*1.08,139,z*1.06]);
+    const crown=shape.map(([x,z])=>[x*.96+6*i-8,177+6*i+z*(i%2?.19:-.25)+x*(i>1?-.19:.018),z*.88]);
+    m.loft([base,crown],i%2?oxide:iron,[scale,stain,glass,iron][i]);
+  }
+  if(m.low)return;
+  for(const [x,z,u,v] of [[-123,140,-37,18],[-37,18,-18,-179],[-37,18,42,8],
+    [42,8,120,-123],[42,8,77,158],[74,-54,135,-48]]){
+    m.beam([x,165,z],[u,163,v],6,9,bronz);
+  }
+  for(const [x,z,r,y] of [[-125,-55,53,176],[-169,-32,24,169],[18,96,32,202]].slice(0,m.near?3:2)){
+    m.turn([x,y,z],[[0,r*.78],[17,r],[21,r*.56],[15,r*.42]],6,
+      [scale,burn,iron],[x<0?13:-11,0,-5],black);
+  }
+  if(!m.near)return;
+  m.beam([304,171,-130],[341,156,-109],31,24,steel);
+  m.beam([108,175,70],[157,150,121],42,37,stain);
+  m.beam([134,154,103],[106,188,190],27,33,scale);
+  m.plate([-208,126,86],[[-55,-16],[71,-32],[77,21],[15,45],[-41,30]],
+    27,rust,[0,-52,11]);
+  for(const [x,z,r] of [[-83,103,26],[-109,86,22],[-123,76,14]]){
+    m.turn([x,151,z],[[0,r],[34,r*.81],[41,r*.34]],5,x<0?glass:burn,[0,x,x*.05],x>0?brass:milk);
+  }
+}
+
 const parts={
   anvil_crucible: crucible,
   anvil_flask: castingFlask,
-  anvil_lift_chain: liftChain
+  anvil_lift_chain: liftChain,
+  anvil_slag_cake: slagCake
 };
 
 const pack = models(parts);

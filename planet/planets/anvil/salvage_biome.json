@@ -3,6 +3,10 @@
     {
       "field_model": "anvil_crucible",
       "field_lie": 0
+    },
+    {
+      "field_model": "anvil_slag_cake",
+      "field_lie": 0
     }
   ],
   "wooden_crate_02": [
