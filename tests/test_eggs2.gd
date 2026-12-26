@@ -102,8 +102,18 @@ func test_gnome_bed_shows_collected_and_salutes() -> void:
 	EggCollect.add("gnomes", 1)
 	d.pop_in(1)
 	assert_true(d.figures[1].visible)
-	d.salute(d.global_position + Vector3(0, 0, 3))
-	assert_true(true, "salute runs without errors")
+	var target := Vector3(2, 0, 3)
+	var hidden := d.figures[2].rotation
+	var before := get_tree().get_processed_tweens()
+	d.salute(d.to_global(target))
+	for tw: Tween in get_tree().get_processed_tweens():
+		if tw not in before:
+			tw.custom_step(2.0)  # Finish the staggered turns without waiting in real time.
+	for i: int in [0, 1, 4]:
+		var figure := d.figures[i]
+		var to := target - figure.position
+		assert_almost_eq(figure.rotation.y, atan2(to.x, to.z), 0.001, "figure %d faces Lumi" % i)
+	assert_eq(d.figures[2].rotation, hidden, "an empty slot does not salute")
 
 
 func test_no_base_display_for_collectibles() -> void:

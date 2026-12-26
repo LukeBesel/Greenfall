@@ -89,8 +89,14 @@ func test_library_matches_the_prompt_list() -> void:
 	for id: String in ["greenfall_main", "fall_of_lm1", "clean_sweep", "morning_shift", "sunbaked", "dune_caravan", "strip_mine_shuffle"]:
 		assert_true(Tunes.has_file(id), "%s.mp3 is in the build" % id)
 	assert_between(Tunes.artists().size(), 6, 14, "a small recurring roster")
+	_all_files()  # Check the full catalogue independently of which tracks are installed.
 	for a: Dictionary in Tunes.artists():
-		assert_gt(Tunes.songs_by(str(a["id"])).size() + int(not Tunes.songs_by(str(a["id"])).is_empty()), -1)
+		var expected: Array[String] = []
+		for song: Dictionary in Tunes.songs():
+			if song["artist"] == a["id"]:
+				expected.append(song["id"])
+		assert_false(expected.is_empty(), "%s has a song" % a["id"])
+		assert_eq(Tunes.songs_by(str(a["id"])), expected, "%s's credits" % a["id"])
 		assert_ne(str(a.get("bio", "")), "", "%s has a bio" % a["id"])
 		assert_false(str(a["bio"]).to_lower().contains("suno"), "no Suno in the game")
 

@@ -235,10 +235,14 @@ func test_a_landing_or_a_night_in_the_middle_only_holds_it() -> void:
 
 
 func test_the_rain_is_never_picked_like_other_weather() -> void:
+	var checked: Array[String] = []
 	for s: Dictionary in w.cfg["spells"]:
 		if s["id"] in ["first_rain", "rain_scent"]:
+			checked.append(s["id"])
 			for k: float in [0.0, 0.5, 1.0]:
 				assert_eq(PlanetWeather.weight_of(s, k), 0.0)
+	assert_has(checked, "first_rain")
+	assert_has(checked, "rain_scent")
 
 
 func test_the_healed_planet_has_weather_of_its_own() -> void:

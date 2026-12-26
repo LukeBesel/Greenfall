@@ -40,8 +40,12 @@ func test_the_last_shift_find_waits_for_the_other_nine() -> void:
 	for d: Dictionary in Finds.finds():
 		if int(d.get("shift", 0)) == 10:
 			last = d
-		elif d.has("shift"):
-			assert_false(Finds.due(last, 1.0) if not last.is_empty() else false)
+	if last.is_empty():
+		fail_test("the tenth shift find is missing")
+		return
+	for d: Dictionary in Finds.finds():
+		if d.has("shift") and d != last:
+			assert_false(Finds.due(last, 1.0), "still waiting for %s" % d["id"])
 			Finds.got().append(d["id"])
 	assert_eq(Finds.shifts_found(), 9)
 	assert_true(Finds.due(last, 0.0))

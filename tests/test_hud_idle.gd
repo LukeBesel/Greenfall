@@ -23,7 +23,13 @@ func test_the_hotbar_is_drawn_again_when_it_changes() -> void:
 	before = bar._draws()
 	bar._shown_level += 1
 	assert_ne(bar._draws(), before, "the level")
-	assert_eq(bar._draws(), bar._draws(), "and nothing else")
+	bar._process(0.0)  # Commit the changes, then check a quiet tick before the periodic redraw.
+	bar._drawn_s = 0.01
+	bar._process(0.0)
+	assert_eq(bar._drawn_s, 0.01, "the same display stays cached")
+	bar.ground_status = "HEX  50% CLEAN"
+	bar._process(0.0)
+	assert_eq(bar._drawn_s, 0.0, "new ground text triggers a redraw")
 
 
 func test_a_guide_strip_that_shows_the_same_is_not_drawn_again() -> void:
