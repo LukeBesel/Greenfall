@@ -1,0 +1,242 @@
+{
+ "Warm water runs from {base} to camp again.": {
+  "de": "Von den {base} fließt wieder warmes Wasser ins Lager.",
+  "es": "Los {base} dan agua caliente al campamento.",
+  "fr": "L'eau chaude des {base} arrive de nouveau au camp.",
+  "ja": "{base}からまたキャンプにお湯が届く。",
+  "pt_BR": "A água quente das {base} voltou ao acampamento.",
+  "zh_CN": "{base}的温水又流到营地了。"
+ },
+ "Who takes a bath in one sock?": {
+  "de": "Wer badet denn mit nur einer Socke?",
+  "es": "¿Quién se baña con un solo calcetín?",
+  "fr": "Qui se baigne avec une chaussette ?",
+  "ja": "くつ下を片方だけはいてお風呂に入るのはだれ？",
+  "pt_BR": "Quem toma banho com uma meia só?",
+  "zh_CN": "谁会穿着一只袜子泡澡呀？"
+ },
+ "The {landmark} can lift ice again.": {
+  "de": "Der {landmark} kann wieder Eis heben.",
+  "es": "La {landmark} vuelve a levantar hielo.",
+  "fr": "La {landmark} peut à nouveau lever la glace.",
+  "ja": "{landmark}がまた氷をつり上げられるようになった。",
+  "pt_BR": "A {landmark} pode erguer gelo de novo.",
+  "zh_CN": "{landmark}又能吊起冰块了。"
+ },
+ "I bet the night shift fought over that armchair.": {
+  "de": "Die Nachtschicht hat sich bestimmt um den Sessel gestritten.",
+  "es": "Seguro que los del turno de noche se peleaban por ese sillón.",
+  "fr": "Je parie que l'équipe de nuit se disputait ce fauteuil.",
+  "ja": "夜勤の人たち、あのひじ掛けいすを取り合ったんだろうな。",
+  "pt_BR": "Aposto que o turno da noite disputava essa poltrona.",
+  "zh_CN": "我敢打赌，值夜班的人肯定抢着坐那把扶手椅。"
+ },
+ "The {landmark} lights the fishing huts again.": {
+  "de": "Der {landmark} beleuchtet wieder die Fischerhütten.",
+  "es": "La {landmark} vuelve a iluminar las cabañas de pesca.",
+  "fr": "La {landmark} éclaire de nouveau les cabanes de pêche.",
+  "ja": "{landmark}がまた釣り小屋を照らす。",
+  "pt_BR": "A {landmark} voltou a iluminar as cabanas de pesca.",
+  "zh_CN": "{landmark}又照亮了钓鱼小屋。"
+ },
+ "I keep expecting someone to wave from a window.": {
+  "de": "Ich warte immer darauf, dass jemand aus dem Fenster winkt.",
+  "es": "Sigo esperando que alguien salude desde una ventana.",
+  "fr": "Je m'attends toujours à ce qu'on me fasse signe à la fenêtre.",
+  "ja": "窓からだれかが手を振ってくれそうで、つい待っちゃうね。",
+  "pt_BR": "Fico esperando alguém acenar de uma janela.",
+  "zh_CN": "我总盼着有人从窗口朝我挥挥手。"
+ },
+ "The shift whistle blows again at {base}.": {
+  "de": "Im {base} pfeift es wieder zum Schichtwechsel.",
+  "es": "Suena la sirena del relevo en la {base}.",
+  "fr": "Le sifflet de la relève résonne à l'{base}.",
+  "ja": "{base}でまた交代の汽笛が鳴る。",
+  "pt_BR": "O apito da troca de turno voltou a soar na {base}.",
+  "zh_CN": "{base}又响起了换班的汽笛声。"
+ },
+ "Even the hills remember the tune.": {
+  "de": "Sogar die Hügel kennen die Melodie noch.",
+  "es": "Hasta las colinas recuerdan la melodía.",
+  "fr": "Même les collines se souviennent de l'air.",
+  "ja": "丘まであのメロディーを覚えてるんだね。",
+  "pt_BR": "Até os morros lembram da melodia.",
+  "zh_CN": "连山丘都记得这段调子。"
+ },
+ "The lamps around the {landmark} come on.": {
+  "de": "Rund ums {landmark} gehen die Lampen an.",
+  "es": "Se encienden las luces alrededor del {landmark}.",
+  "fr": "Les lampes s'allument autour du {landmark}.",
+  "ja": "{landmark}の周りに明かりがともる。",
+  "pt_BR": "As luzes ao redor da {landmark} se acendem.",
+  "zh_CN": "{landmark}周围的灯亮了。"
+ },
+ "Now the little lamp down there has company.": {
+  "de": "Jetzt hat die kleine Lampe da unten Gesellschaft.",
+  "es": "Ahora la lucecita de ahí abajo tiene compañía.",
+  "fr": "La petite lampe en bas a de la compagnie maintenant.",
+  "ja": "下の小さなランプも、もうひとりぼっちじゃないね。",
+  "pt_BR": "Agora a luzinha lá embaixo tem companhia.",
+  "zh_CN": "现在底下那盏小灯也有伴了。"
+ },
+ "The robots plant a garden by the {landmark}.": {
+  "de": "Die Roboter legen am {landmark} einen Garten an.",
+  "es": "Los robots plantan un jardín junto al {landmark}.",
+  "fr": "Les robots font un jardin près du {landmark}.",
+  "ja": "ロボットたちが{landmark}のそばに庭を作る。",
+  "pt_BR": "Os robôs plantam um jardim junto ao {landmark}.",
+  "zh_CN": "机器人在{landmark}旁种了个花园。"
+ },
+ "We'll need a bigger coat this time.": {
+  "de": "Diesmal brauchen wir einen größeren Mantel.",
+  "es": "Esta vez nos hará falta un abrigo más grande.",
+  "fr": "Il nous faut un plus grand manteau cette fois.",
+  "ja": "今度はもっと大きなコートがいるね。",
+  "pt_BR": "Desta vez vamos precisar de um casaco maior.",
+  "zh_CN": "这回得找件更大的外套了。"
+ },
+ "The wind catches the flags on the {landmark}.": {
+  "de": "Die Fahnen am {landmark} flattern im Wind.",
+  "es": "El viento agita las banderas del {landmark}.",
+  "fr": "Le vent fait flotter les drapeaux du {landmark}.",
+  "ja": "{landmark}の旗が風になびく。",
+  "pt_BR": "O vento agita as bandeiras do {landmark}.",
+  "zh_CN": "{landmark}上的旗子迎风飘了起来。"
+ },
+ "I think they want to go with the balloon.": {
+  "de": "Die wollen wohl mit dem Ballon davon.",
+  "es": "Creo que quieren irse con el globo.",
+  "fr": "Je crois qu'ils veulent partir avec le ballon.",
+  "ja": "あの旗も風船と一緒に飛んでいきたいんだね。",
+  "pt_BR": "Acho que elas querem ir junto com o balão.",
+  "zh_CN": "我看它们也想跟着气球飞走。"
+ },
+ "The {landmark} marks the open channel.": {
+  "de": "Die {landmark} weist den Weg durchs offene Wasser.",
+  "es": "El {landmark} señala el canal abierto.",
+  "fr": "La {landmark} indique le passage entre les glaces.",
+  "ja": "{landmark}が氷の間の水路を照らす。",
+  "pt_BR": "A {landmark} indica a passagem pelo gelo.",
+  "zh_CN": "{landmark}照亮了冰间的水道。"
+ },
+ "I'd buy a ticket just to hear the water.": {
+  "de": "Für das Plätschern würde ich eine Fahrkarte kaufen.",
+  "es": "Compraría un billete solo por oír el agua.",
+  "fr": "J'achèterais un billet rien que pour entendre l'eau.",
+  "ja": "水の音が聞けるだけでも、ぼくは切符を買うよ。",
+  "pt_BR": "Eu compraria uma passagem só pra ouvir a água.",
+  "zh_CN": "光是为了听听水声，我都愿意买张船票。"
+ },
+ "Laundry hangs above the warm pipes at {base}.": {
+  "de": "Am {base} hängt Wäsche über den warmen Rohren.",
+  "es": "La ropa se seca al calor de los tubos del {base}.",
+  "fr": "Au {base}, le linge sèche au-dessus des tuyaux chauds.",
+  "ja": "{base}の暖かいパイプの上に洗濯物が干してある。",
+  "pt_BR": "Tem roupa no varal sobre os canos quentes da {base}.",
+  "zh_CN": "{base}的暖气管上方晾起了衣服。"
+ },
+ "That's where I'd hang a wet sock.": {
+  "de": "Da würde ich meine nasse Socke aufhängen.",
+  "es": "Ahí tendería yo un calcetín mojado.",
+  "fr": "J'y étendrais bien une chaussette mouillée.",
+  "ja": "ぼくもぬれたくつ下はあそこに干すよ。",
+  "pt_BR": "É ali que eu penduraria uma meia molhada.",
+  "zh_CN": "换成我，也会把湿袜子晾在那儿。"
+ },
+ "The loudspeakers at {base} are back on.": {
+  "de": "Die Lautsprecher am {base} sind wieder an.",
+  "es": "Los altavoces de la {base} vuelven a funcionar.",
+  "fr": "Les haut-parleurs de la {base} remarchent.",
+  "ja": "{base}のスピーカーからまた音が流れる。",
+  "pt_BR": "Os alto-falantes da {base} estão de volta.",
+  "zh_CN": "{base}的喇叭又响了。"
+ },
+ "To whoever left the tea, thank you.": {
+  "de": "Wer auch immer den Tee dagelassen hat, danke.",
+  "es": "Gracias a quien dejó el té.",
+  "fr": "Merci à la personne qui a laissé le thé.",
+  "ja": "お茶を残してくれた人、ありがとう。",
+  "pt_BR": "Obrigado a quem deixou o chá.",
+  "zh_CN": "谢谢那位留下茶叶的人。"
+ },
+ "The {landmark} starts up on the ramp.": {
+  "de": "Die {landmark} springt auf der Rampe an.",
+  "es": "La {landmark} arranca en la rampa.",
+  "fr": "La {landmark} démarre sur la rampe.",
+  "ja": "整備台の上で{landmark}のエンジンがかかる。",
+  "pt_BR": "O {landmark} dá a partida na rampa.",
+  "zh_CN": "{landmark}在检修台上发动了。"
+ },
+ "I thought it was the door that squeaked.": {
+  "de": "Ich dachte, das Quietschen kommt von der Tür.",
+  "es": "Creía que chirriaba la puerta.",
+  "fr": "Je croyais que c'était la porte qui grinçait.",
+  "ja": "ドアがきしんだ音かと思ったよ。",
+  "pt_BR": "Achei que era a porta que estava rangendo.",
+  "zh_CN": "我还以为是车门在吱吱响呢。"
+ },
+ "The loading bell rings at the {base}.": {
+  "de": "Am {base} läutet die Glocke zum Verladen.",
+  "es": "Suena la campana de carga en la {base}.",
+  "fr": "La cloche sonne à la {base} pour le chargement.",
+  "ja": "{base}で積み込みの鐘が鳴る。",
+  "pt_BR": "O sino de carga toca na {base}.",
+  "zh_CN": "{base}响起了装货的铃声。"
+ },
+ "How many mice ordered all that cheese?": {
+  "de": "Wie viele Mäuse haben all den Käse bestellt?",
+  "es": "¿Cuántos ratones han pedido todo ese queso?",
+  "fr": "Combien de souris ont commandé tout ce fromage ?",
+  "ja": "あのチーズ、何匹のネズミが注文したんだろう？",
+  "pt_BR": "Quantos ratos pediram todo esse queijo?",
+  "zh_CN": "这么多奶酪，得有多少只老鼠下了单呀？"
+ },
+ "The {landmark} sends hot water to the kitchen.": {
+  "de": "Der {landmark} liefert heißes Wasser für die Küche.",
+  "es": "El {landmark} manda agua caliente a la cocina.",
+  "fr": "Le {landmark} envoie l'eau chaude en cuisine.",
+  "ja": "{landmark}から台所にお湯が届く。",
+  "pt_BR": "O {landmark} manda água quente para a cozinha.",
+  "zh_CN": "{landmark}开始给厨房送热水了。"
+ },
+ "Let's hope the gulls like herring soup.": {
+  "de": "Hoffentlich mögen Möwen Heringssuppe.",
+  "es": "Ojalá les guste la sopa de arenque a las gaviotas.",
+  "fr": "J'espère que les goélands aiment la soupe de hareng.",
+  "ja": "カモメもニシンのスープが好きだといいな。",
+  "pt_BR": "Tomara que as gaivotas gostem de sopa de arenque.",
+  "zh_CN": "希望海鸥也喜欢喝鲱鱼汤。"
+ },
+ "The {landmark} is back on duty.": {
+  "de": "Die {landmark} ist wieder im Dienst.",
+  "es": "La {landmark} vuelve al servicio.",
+  "fr": "La {landmark} est de retour.",
+  "ja": "{landmark}が仕事に戻る。",
+  "pt_BR": "O {landmark} voltou à ativa.",
+  "zh_CN": "{landmark}又上岗了。"
+ },
+ "I think those three want a lift to the baths.": {
+  "de": "Die drei wollen bestimmt zu den Bädern mitfahren.",
+  "es": "Creo que esos tres quieren que los llevemos a los baños.",
+  "fr": "Ces trois-là veulent qu'on les dépose aux bains.",
+  "ja": "あの3羽、お風呂まで乗せてほしいみたいだよ。",
+  "pt_BR": "Acho que aqueles três querem carona até os banhos.",
+  "zh_CN": "我看那三只想搭个便车去泡澡。"
+ },
+ "The lights come on for the night shift at {base}.": {
+  "de": "Am {base} geht das Licht für die Nachtschicht an.",
+  "es": "Se encienden las luces del turno de noche en el {base}.",
+  "fr": "Les lumières du {base} s'allument pour l'équipe de nuit.",
+  "ja": "{base}で夜勤のために明かりがともる。",
+  "pt_BR": "As luzes do {base} se acendem para o turno da noite.",
+  "zh_CN": "{base}为值夜班的人亮起了灯。"
+ },
+ "Shall we sit on their bench for a bit?": {
+  "de": "Setzen wir uns kurz auf ihre Bank?",
+  "es": "¿Nos sentamos un rato en su banco?",
+  "fr": "On s'assoit un peu sur leur banc ?",
+  "ja": "あの人たちのベンチで少し休もうか？",
+  "pt_BR": "Vamos sentar um pouco no banco deles?",
+  "zh_CN": "咱们去他们的长凳上坐一会儿吧？"
+ }
+}
