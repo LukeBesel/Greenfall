@@ -527,13 +527,15 @@ func _set_glow(y: Dictionary, k: float) -> void:
 # --- The shelter --------------------------------------------------------------------------------------
 
 func _dress_end(y: Dictionary) -> void:
-	var at: Vector2 = Plan.v2((y["plan"] as Dictionary)["at"])
-	var seen: bool = counted("rime_tracks_shelter") > 0
-	_shelter = _put(y, Props.shelter(seen), at)
-	_case = Props.fiddle_case(seen)
+	_put_shelter(y, counted("rime_tracks_shelter") > 0)
+
+
+func _put_shelter(y: Dictionary, open: bool) -> void:
+	_shelter = _put(y, Props.shelter(open), Plan.v2((y["plan"] as Dictionary)["at"]))
+	_case = Props.fiddle_case(open)
 	_shelter.add_child(_case)
 	_case.position = Vector3(0.0, 0.0, 0.5)
-	_case.visible = seen
+	_case.visible = open
 	var door := Node3D.new()
 	_shelter.add_child(door)
 	door.position.z = 3.2
@@ -594,15 +596,12 @@ func _look_inside() -> void:
 	_note()
 
 
-## The blocks that close it are taken out, and the case in it stands open.
+## The blocks that close it are taken out, and the case in it stands open. It is the whole shelter anew, with
+## its colliders and the place to read her note at: on a hidden one nobody can press E.
 func _open_shelter() -> void:
-	var open: Node3D = Props.shelter(true)
-	_shelter.get_parent().add_child(open)
-	open.transform = _shelter.transform
-	_shelter.visible = false
-	_case.reparent(open, false)
-	_case.visible = true
-	Props.set_case(_case, 1.0)
+	_shelter.hide()
+	_shelter.queue_free()
+	_put_shelter(_yards[END], true)
 
 
 func _set_lumi(f: Field, at: Vector2, look: Vector2) -> void:
@@ -691,7 +690,7 @@ func _stage_at(shot: Dictionary, n: int, blow: bool = false) -> void:
 	for part: String in ["eye", "look"]:
 		var p: Vector3 = shot["plan_" + part]
 		shot[part] = into * f.from_plan(Vector2(p.x, p.z), p.y)
-	if shot.has("open") and _shelter.visible:
+	if shot.has("open") and not _case.visible:
 		_open_shelter()
 	if shot.has("finds"):
 		for i: int in 3:

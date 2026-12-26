@@ -17,10 +17,6 @@ const RAIL_R: float = 2.72
 const RAIL_Y: float = 1.06
 const LENS_Y: float = 1.72
 const BENCH := Vector3(1.02, 0.5, -0.3)
-const CAP := Color(0.05, 0.05, 0.06)
-const HEAD_PART: float = 5.0
-
-static var _birds: Dictionary = {}
 
 
 static func _done(root: Node3D, b: KitMesh.Builder) -> Node3D:
@@ -203,35 +199,9 @@ static func crew() -> Array[RobotVisual]:
 	return out
 
 
-## A tern: the game's gull in flight or at rest, with the black cap and the red bill that gulls lack.
+## A tern in flight or at rest.
 static func tern(flying: bool) -> Mesh:
-	var id: String = "gull_fly" if flying else "gull"
-	if _birds.has(id):
-		return _birds[id]
-	var from: Mesh = FaunaModels.mesh(id)
-	var arrays: Array = from.surface_get_arrays(0)
-	var at: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-	var col: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
-	var rig: PackedFloat32Array = arrays[Mesh.ARRAY_CUSTOM0]
-	var top: float = -INF
-	var low: float = INF
-	for i: int in at.size():
-		if is_equal_approx(rig[i * 4 + 3], HEAD_PART):
-			top = maxf(top, at[i].y)
-			low = minf(low, at[i].y)
-	for i: int in at.size():
-		if not is_equal_approx(rig[i * 4 + 3], HEAD_PART):
-			continue
-		if col[i].r > 0.8 and col[i].b < 0.4:
-			col[i] = Color(0.8, 0.12, 0.06)
-		elif at[i].y > lerpf(low, top, 0.68) and col[i].get_luminance() > 0.5:
-			col[i] = CAP
-	arrays[Mesh.ARRAY_COLOR] = col
-	var made := ArrayMesh.new()
-	made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, (from as ArrayMesh).surface_get_format(0) & ~Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
-	made.surface_set_material(0, from.surface_get_material(0))
-	_birds[id] = made
-	return made
+	return FaunaModels.mesh("tern_fly" if flying else "tern")
 
 
 ## Animals of one kind, moved by the fauna shader's rig (pose()).
@@ -254,6 +224,7 @@ static func herd(mesh: Mesh, count: int, wet: bool = false) -> MultiMeshInstance
 	if wet:
 		mat.set_shader_parameter("fur_rim", 0.12)
 		mat.set_shader_parameter("roughness_base", 0.4)
+	FaunaModels.dress(mat, mesh)
 	out.material_override = mat
 	out.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for i: int in count:

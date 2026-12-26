@@ -1446,6 +1446,12 @@ static func _bend(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 		for k: int in range(1, n + 1):
 			var q: Vector3 = p0.lerp(p1, float(k) / (n + 1))
 			TideProps.pipe(a, Vector3.ZERO, bs, q - dir * 0.05, q + dir * 0.05, rad + 0.035, M("steel"), 16)
+		# Nobody walks into it, but the camera did: it filled the picture from under the run.
+		if absf(dir.y) < 0.1:
+			var run := Node3D.new()
+			s._groups["always"].add_child(run)
+			run.transform = Transform3D(Basis(Vector3.UP.cross(dir), Vector3.UP, dir), p0.lerp(p1, 0.5))
+			YardArt.view_wall(run, Vector3(rad * 2.0, rad * 2.0, ln), Vector3.ZERO)
 		# Snow lying along the top of the level runs.
 		if absf(dir.y) < 0.1 and ln > 3.0:
 			_snow(s, a, p0.lerp(p1, 0.5) + Vector3(0, rad - 0.02, 0), Vector3(ln * 0.42 if absf(dir.x) > 0.5 else 0.5, 0.16, 0.5 if absf(dir.x) > 0.5 else ln * 0.42), i)

@@ -1,0 +1,50 @@
+{
+ "The first roads": {
+  "de": "Die ersten Straßen",
+  "es": "Los primeros caminos",
+  "fr": "Les premières routes",
+  "ja": "最初の道",
+  "pt_BR": "As primeiras estradas",
+  "zh_CN": "最早的路"
+ },
+ "The river was gone, but great snails still crossed its bed in the cool of the morning. Wherever they had been, the ground was wet, and something grew.": {
+  "de": "Der Fluss war fort, doch in der Kühle des Morgens zogen noch große Schnecken durch sein Bett. Wo sie gewesen waren, war der Boden nass, und etwas wuchs.",
+  "es": "El río ya no estaba, pero grandes caracoles seguían cruzando su cauce con el fresco de la mañana. Por donde habían pasado, el suelo quedaba mojado y algo crecía.",
+  "fr": "La rivière avait disparu, mais de grands escargots traversaient encore son lit dans la fraîcheur du matin. Là où ils étaient passés, le sol était mouillé et quelque chose poussait.",
+  "ja": "川はもうなかったけれど、朝の涼しいうちに、大きなカタツムリたちが川の跡を渡っていた。通ったあとの地面はぬれて、そこから何かが育った。",
+  "pt_BR": "O rio tinha sumido, mas grandes caracóis ainda cruzavam seu leito no frescor da manhã. Por onde passavam, o chão ficava molhado, e alguma coisa crescia.",
+  "zh_CN": "河已经没了，但清晨凉爽的时候，巨大的蜗牛仍会穿过河床。它们走过的地方，地面湿润，长出了东西。"
+ },
+ "The first roads on Ochre were wet, {name}. The flowers used them too.": {
+  "de": "Die ersten Straßen auf Ochre waren nass, {name}. Die Blumen haben sie auch benutzt.",
+  "es": "Los primeros caminos de Ochre estaban mojados, {name}. Las flores también los usaban.",
+  "fr": "Les premières routes d'Ochre étaient mouillées, {name}. Les fleurs les prenaient aussi.",
+  "ja": "Ochreの最初の道は、ぬれていたんだね、{name}。花たちもその道を使ってた。",
+  "pt_BR": "As primeiras estradas de Ochre eram molhadas, {name}. As flores também usavam.",
+  "zh_CN": "Ochre 最早的路是湿的，{name}。花儿也走那些路。"
+ },
+ "Tea by sunlight": {
+  "de": "Tee mit Sonnenlicht",
+  "es": "Té con luz del sol",
+  "fr": "Le thé au soleil",
+  "ja": "日の光でいれるお茶",
+  "pt_BR": "Chá com luz do sol",
+  "zh_CN": "用阳光煮茶"
+ },
+ "B shift handed the first sunbeam of the day across the yard, from mirror to mirror, until it reached the tea boiler. Whoever held the last mirror got the first cup.": {
+  "de": "Die B-Schicht reichte den ersten Sonnenstrahl des Tages über den Hof, von Spiegel zu Spiegel, bis zum Teekessel. Wer den letzten Spiegel hielt, bekam die erste Tasse.",
+  "es": "El turno B pasaba el primer rayo de sol del día por el patio, de espejo en espejo, hasta el hervidor de té. Quien sostenía el último espejo recibía la primera taza.",
+  "fr": "L'équipe B faisait passer le premier rayon de soleil du jour à travers la cour, de miroir en miroir, jusqu'à la bouilloire. La première tasse était pour qui tenait le dernier miroir.",
+  "ja": "B班は、その日最初の日の光を、鏡から鏡へと庭の向こうまで渡して、お茶の湯わかしに届けた。最後の鏡を持つ人が、最初の一杯をもらった。",
+  "pt_BR": "O turno B passava o primeiro raio de sol do dia pelo pátio, de espelho em espelho, até a chaleira. Quem segurava o último espelho ganhava a primeira xícara.",
+  "zh_CN": "B 班把当天的第一缕阳光从一面镜子传到另一面镜子，穿过院子，一直送到茶炉。拿着最后一面镜子的人，喝到第一杯茶。"
+ },
+ "First light of the day, and they put the kettle on with it.": {
+  "de": "Das erste Licht des Tages, und sie haben damit Teewasser aufgesetzt.",
+  "es": "La primera luz del día, y la usaban para calentar el té.",
+  "fr": "La première lumière du jour, et ils s'en servaient pour chauffer le thé.",
+  "ja": "その日最初の光で、お湯を沸かしてたんだね。",
+  "pt_BR": "A primeira luz do dia, e eles usavam para esquentar a água do chá.",
+  "zh_CN": "一天的第一缕光，他们拿来烧水泡茶。"
+ }
+}
