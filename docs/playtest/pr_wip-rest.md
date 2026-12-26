@@ -29,25 +29,24 @@ Nothing of the rocket is in the world until the player builds it. Its shaders we
 - `automation/ship_model.gd`: `fetch()` reads the rocket's model file on a thread before that, the way `AssetLib.lite_ahead` does. A rocket that is built meanwhile takes the file over.
 - `data/shader_preheat.json`: what the rocket and its first flight need, in the parts that are made in play. The loading screen has nothing more to wait for.
 - `tools/scene_freezes/find_audit.gd`: the check of finds and cosmetics builds the rocket too (new, crashed, patched, mended, Mk I to VII, the dust and smoke of the first flight), so `tests/test_finds_ready.gd` fails when a later rocket part is not prepared. The test now also says which vertex formats are missing.
+- `systems/camp/yard_builds.gd`: asking whether a build for the whole game stands writes nothing into the save any more (two lines).
 - `docs/qa/scene_freezes.md`: a short note.
 
 ## Tests
 
-**Not ready: the newest code has not been tested yet.** All seven files are asked for on the newest commit (merged with `team/update-one` b394755c1), no result yet: `test_finds_ready`, `test_rocket_ready` (5 tests), `test_robots_ahead` (8 tests), `test_shader_preheat`, `test_ship`, `test_shuttle`, `test_ship_solid`. So is `test_rocket_ready` on the version without this change, to show that it fails there.
-
-An older run, on 24 December, took `f9155f009`, before the repairs below, merged with eleven other helpers' branches. No graphics chip:
+**Not ready: one repair waits for its test.** Run on 25 December on `dc4e775e2`, merged with `team/update-one` 6f32fbec2 and three other helpers' branches. No graphics chip:
 
 | Test | Result |
 | --- | --- |
-| `test_finds_ready` | 5 tests. 4 passed. `test_every_find_and_cosmetic_is_prepared` is marked failed, only for a warning about a texture of `covered_car_1k` that this laptop is known for. Its own check found nothing missing in the list |
-| `test_rocket_ready` | 4 of 4 passed |
-| `test_robots_ahead` | 7 of 7 passed |
-| `test_shader_preheat` | 12 of 12 passed |
+| `test_finds_ready` | 5 tests. 4 passed. One is marked failed only for the texture warnings this laptop is known for |
+| `test_rocket_ready` | 5 tests. 4 passed, **1 failed**: `test_drawing_ahead_leaves_nothing_in_the_save` found an empty `yard_global` record. Repaired since |
+| `test_robots_ahead` | 8 of 8 passed, also the rocket that is built while its file is read |
+| `test_shader_preheat` | 14 of 14 passed |
 | `test_ship` | 11 of 11 passed |
 | `test_shuttle` | 9 of 9 passed |
 | `test_ship_solid` | 2 of 2 passed |
 
-Never run so far: `test_a_rocket_built_while_its_file_is_read_takes_the_file_over`, `test_drawing_ahead_leaves_nothing_in_the_save`, and the audit's rocket with straps.
+Asked for on the newest commit (merged with `team/update-one` f58f42088), no result yet: `test_rocket_ready`, and beside it `test_finds_ready`, `test_shader_preheat` and `test_hub_plan`, because the list was merged again and `yard_builds.gd` changed. `test_rocket_ready` on the version without this change is still in the queue too.
 
 ## Review
 
@@ -58,17 +57,19 @@ Reviewed by a second helper, twice, by reading only. The first review found four
 - The audit's "patched" rocket had no straps. It has them now.
 - The test of the file read ahead compared meshes with themselves.
 
-The second review read these repairs and found nothing to change in them:
+The second review read these repairs and saw no fault in them:
 
 - The one new waiting loop (`ShipModel.fetch`) ends when the thread is done, when the ship is built meanwhile, and when the reading is called off. Quitting waits for the thread and serves the renderer (`FileLine.drop`). Flying, the map and the Locker take the file over the same way.
 - The file is not read twice. The meshes stay in memory from then on (the file is 1.8 MB), as they did before from the first rocket on.
 - The record in the save is made and taken out in one go, so no save can fall between.
 
+The test run then found what both reviews had missed: the question whether the rocket is built (`YardBuilds.built`) made an empty `yard_global` record in the save. Now it only reads, as it already did for the builds of one base.
+
 It is still needed after the newest work on films and shaders in `team/update-one`: nothing there prepares the rocket, and `docs/MERGE_QUEUE.md` still lists its stop as open. The branch no longer merged by itself: `data/shader_preheat.json` had new entries on both sides. It is merged now, and every entry of both sides is in the list once (compared by a script).
 
 ## UNTESTED
 
-- The repairs from the first review and the merge with the newest version (see Tests).
+- The `yard_builds.gd` repair and the newest merge (see Tests).
 - The time saved. The tests run without a graphics chip, so the 11.7 s has not been measured again on a Mac or on Windows. That these shaders are the cause is what the code shows, not a measurement.
 - The drawn game: I did not look at the rocket on screen. Its look is not changed.
 - Some work is still done in the frame that builds the rocket: its nodes, and the shape Lumi bumps into (`HubHop.solid_shape`, which reads the ship's larger meshes back from the graphics chip).
