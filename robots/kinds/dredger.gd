@@ -19,7 +19,7 @@ const CAB_Z: float = 0.44
 const JIB_L: float = 0.64
 ## Both local X axes stay parallel while luffing. Offset the metal, never
 ## the animation frames, so the returning clamshell clears the jib.
-const JIB_SIDE: float = -0.315
+const CYLINDER_X: float = -0.405
 ## Crane slew ring on the deck (x, z); y is the deck top.
 const CRANE_XZ := Vector2(-0.2, -0.46)
 ## Jib hinge in the slew node's space.
@@ -186,9 +186,9 @@ static func _crane(v: RobotVisual, b: Node3D, deck: float, rig: Parts, paints: D
 		rig.put(jib, "trace", Vector3.ZERO, Vector3.ZERO, "glow", v._glow(MINT, 1.4))
 	# Luffing ram: barrel on the turret, rod on the jib.
 	var barrel := v._node(crane, RAM_FOOT)
-	v._mi(barrel, ProcMesh.cyl(0.026, 0.026, 0.2, 10), dark, Vector3(JIB_SIDE, 0.1, 0))
+	v._mi(barrel, ProcMesh.cyl(0.026, 0.026, 0.2, 10), dark, Vector3(CYLINDER_X, 0.1, 0))
 	var rod := v._node(crane, RAM_FOOT)
-	v._mi(rod, ProcMesh.cyl(0.013, 0.013, 0.2, 8), steel, Vector3(JIB_SIDE, 0.1, 0))
+	v._mi(rod, ProcMesh.cyl(0.013, 0.013, 0.2, 8), steel, Vector3(CYLINDER_X, 0.1, 0))
 	# Hang point at the jib tip: cable and grab hang plumb from it and swing.
 	var hang := v._node(crane, Vector3.ZERO)
 	var cable := v._mi(hang, ProcMesh.cyl(0.012, 0.012, 1.0, 6), Mats.rubber(Color(0.07, 0.07, 0.075)), Vector3.ZERO)

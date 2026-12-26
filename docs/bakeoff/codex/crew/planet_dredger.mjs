@@ -148,15 +148,16 @@ function strip(m){
 // A cantilevered lifting beam leaves a corridor down the centre for the
 // swinging bucket. The knuckle, cylinder and hoses stay outboard. Only
 // the two shafts cross back to the motor and the original line of hoist.
-const port=-315;
+const port=-315, cylinder=-405;
 function turret(m){
   m.pad([0,54,-15],[213,112,294],41,19,"paint");
   m.drum([(port+52)*.5,120,-40],39,158-port,m.choose(5,7,11),"slate",axle,"white");
   m.plate([0,48,-36],[[port-53,-40],[-62,-40],[-44,0],[port-9,66],[port-40,63]],117,"paint");
   if(m.far)return;
   m.box([0,105,77],[226,92,104],"pale",m.near?23:0);
-  m.drum([port*.5,40,-150],24,-port,m.near?8:5,"brushed",axle);
+  m.drum([cylinder*.5,40,-150],24,-cylinder,m.near?8:5,"brushed",axle);
   m.box([port,39,-120],[67,59,114],"iron");
+  if(m.near)m.hub([cylinder-1,40,-150],24,7,-1);
   if(!m.near)return;
   m.box([0,102,131],[124,57,15],"vent");
   m.hub([port-53,120,-40],32,8,-1);
@@ -173,6 +174,8 @@ function jib(m){
   m.box([port*.5,0,-636],[202,29,70],"stripe");
   // The end sheave is centred on the tip used by the cable animation.
   m.drum([0,0,-640],44,97,m.near?11:7,"iron",axle,"hub");
+  m.drum([(port+cylinder)*.5,-40,-240],19,port-cylinder+6,m.near?8:5,"brushed",axle);
+  if(m.near)m.hub([cylinder-2,-40,-240],19,7,-1);
   m.at([port,0,0],[],()=>{
     m.box([0,-46,-240],[86,46,72],"brushed");
     m.box([0,12,-491],[83,32,127],"stripe");
