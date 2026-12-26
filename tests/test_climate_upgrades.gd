@@ -82,7 +82,9 @@ func test_workbench_sells_protection_before_the_exposed_trip() -> void:
 func test_both_levels_have_real_local_prices_and_travel_with_lumi() -> void:
 	var previous_slot: Dictionary = GameState.to_dict()
 	_arrive("ochre")
-	assert_eq(_row(AC)["state"], "ready", "the landing kit covers a missed upgrade")
+	assert_eq(_row(AC)["state"], "short", "a landing starts from nothing: a missed one is earned here")
+	GameState.currencies["cubes"] = BigNum.from_float(100000.0)
+	assert_eq(_row(AC)["state"], "ready")
 	assert_eq(Economy.buy_upgrade(AC, 0), 1)
 	assert_eq(Economy.resistance(AC), 0.65)
 	GameState.upgrades["tread_speed"] = 3
@@ -94,12 +96,14 @@ func test_both_levels_have_real_local_prices_and_travel_with_lumi() -> void:
 	assert_true(_row(HEAT).is_empty())
 	Homeward.hud_override = Homeward.leave_pct(2)
 	Ways.told()
+	GameState.currencies["cubes"] = BigNum.from_float(100000.0)
 	assert_eq(_row(HEAT)["state"], "ready")
 	assert_eq(Economy.buy_upgrade(HEAT, 0), 1, "only the first level before the first Rime wake")
 	_arrive("rime")
 	assert_eq(Economy.resistance(HEAT), 0.65)
 	assert_string_contains(_row(HEAT)["requires"], "Rime")
 	assert_eq(Economy.buy_upgrade(HEAT), 0)
+	GameState.currencies["cubes"] = BigNum.from_float(100000.0)
 	HubPlan.wake("rime", int(HubPlan.entries("rime")[1]["site"]))
 	var second: Dictionary = _row(HEAT)
 	assert_eq(second["state"], "ready")
@@ -111,6 +115,7 @@ func test_both_levels_have_real_local_prices_and_travel_with_lumi() -> void:
 	Homeward.hud_override = Homeward.leave_pct(3)
 	assert_eq(_row(AC)["state"], "ready")
 	_arrive("anvil")
+	GameState.currencies["cubes"] = BigNum.from_float(100000.0)
 	assert_true(_row(AC)["act"].call())
 	for id: String in [AC, HEAT]:
 		assert_eq(Economy.resistance(id), 1.0)
