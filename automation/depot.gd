@@ -188,7 +188,8 @@ func _seat_spot() -> void:
 
 func _physics_process(delta: float) -> void:
 	# Continue restores deliveries before the loading screen has faded.
-	if Loader.active or (world and world.get("launching") == true):
+	# StoryPause still gives the scale ticks. Taking a bale pays immediately.
+	if Engine.time_scale <= 0.0 or Loader.active or (world and world.get("launching") == true):
 		return
 	_t += delta
 	_needle_t = maxf(0.0, _needle_t - delta * 0.8)

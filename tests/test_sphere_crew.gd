@@ -697,3 +697,41 @@ func test_scoopie_settles_whole_piece_overhang_once_without_crediting_player_pic
 	crew._left[c] = [0.60, 0.65]
 	crew._settle_pieces(u, c)
 	assert_almost_eq(float(u.hopper), 0.0, 0.0001, "the prepaid 5% goes back")
+
+
+func test_a_paused_film_cannot_collect_a_delivery() -> void:
+	var keep := [GameState.currencies, GameState.stats, GameState._income_log, GameState._crew_sales]
+	GameState.currencies = {}
+	GameState.stats = GameState.stats.duplicate(true)
+	GameState._income_log = []
+	GameState._crew_sales = []
+	var crew: SphereCrew = _world()["crew"]
+	var driver: Dictionary = crew.spawn("haulbug", 0, 100)
+	assert_not_null(driver["bot"], "a near Haul Bug, at the scale")
+	crew._stop(driver)
+	driver["mode"] = "to_depot"
+	driver["carry"].append(17.0)
+	var sales: Array[float] = []
+	crew.bale_cashed.connect(func(value: float) -> void: sales.append(value))
+	var wallet := GameState.get_currency("cubes").to_float()
+	var pause := StoryPause.new()
+	add_child_autofree(pause)
+	pause.set_paused(true)
+	for frame: int in 4:
+		crew._process(0.0)
+	pause.set_paused(false)
+	assert_eq(driver["carry"], [17.0])
+	assert_eq(sales.size(), 0)
+	assert_eq(crew.cashed, 0.0)
+	assert_eq(GameState.get_currency("cubes").to_float(), wallet)
+	crew._process(0.05)
+	crew._process(0.05)
+	assert_true(driver["carry"].is_empty())
+	assert_eq(sales.size(), 1, "one handover when play resumes")
+	assert_gt(crew.cashed, 0.0)
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), wallet + crew.cashed, 0.001)
+	assert_false(GameState._crew_sales.is_empty())
+	GameState.currencies = keep[0]
+	GameState.stats = keep[1]
+	GameState._income_log = keep[2]
+	GameState._crew_sales = keep[3]

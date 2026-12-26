@@ -63,6 +63,7 @@ var _rng := RandomNumberGenerator.new()
 var _save_t: float = 0.0
 var _slow_t: float = 0.0
 var _spells: Dictionary = {}  # id -> its block
+var _has_storm: bool = false
 
 
 static func load_cfg(id: String) -> Dictionary:
@@ -103,6 +104,7 @@ func setup(c: Dictionary) -> void:
 	_rng.randomize()
 	for s: Dictionary in cfg.get("spells", []):
 		_spells[str(s["id"])] = s
+		_has_storm = _has_storm or s.has("storm")
 	for id: String in cfg.get("layers", {}):
 		var l := WeatherLayer.make(id, cfg["layers"][id])
 		layers[id] = l
@@ -239,12 +241,19 @@ func turn(delta: float) -> void:
 	if _held >= 0.0:
 		strength = _held if spell != "" else 0.0
 		return
+	if delta <= 0.0:
+		return  # a paused film still gives us frames
 	if _lent != "":
 		_turn_lent(delta)
 		return
 	var fading: bool = left <= 0.0 and spell != ""
 	if sky.weather_grace > 0.0:  # clear air for the opening, a landing, a repair
 		strength = move_toward(strength, 0.0, delta * 0.25)
+		return
+	# The sign disappears under a film or the map. Wait to draw the next spell
+	# if it could be a storm, and give an announced one all its visible seconds.
+	# Weather already in progress, including a race taking over, goes on as usual.
+	if _has_storm and spell == "" and (coming != "" or left <= delta) and not _racing() and StoryScene.taken(_world):
 		return
 	if not fading:
 		left -= delta

@@ -634,3 +634,33 @@ func test_max_requotes_if_the_wallet_no_longer_covers_the_batch() -> void:
 	assert_eq(GameState.level_of("belt_speed"), 0)
 	assert_almost_eq(GameState.get_currency("cubes").to_float(), 809.0, 0.001)
 	assert_string_contains(card._btnmax.tooltip_text, Currencies.cost_text({"cubes": 300.0}, 1.0, true))
+
+
+func test_a_paused_story_holds_the_hopper_the_press_and_an_overdue_recycler() -> void:
+	var income := GameState._income_log
+	GameState._income_log = []
+	GameState.world["stations"] = {"conveyor": true, "baler": {}, "recycler": true, "held": [
+		{"value": 8, "recycler_queue": true, "recycler_elapsed_s": 100.0}]}
+	var s := _stations()
+	var waiting := _bale()
+	waiting.global_position = s.conveyor.to_global(s.conveyor.hopper_pos() + Vector3.UP * 0.5)
+	s.baler.accept({"metal": s.baler.bale_cap()}, Vector3.ZERO)
+	var pause := StoryPause.new()
+	add_child_autofree(pause)
+	pause.set_paused(true)
+	for machine: Node in [s.baler, s.conveyor, s.recycler]:
+		machine._physics_process(0.0)
+	pause.set_paused(false)
+	assert_false(waiting.claimed)
+	assert_eq(s.baler.phase, "idle")
+	assert_eq(s.recycler.queue.size(), 1)
+	assert_true(GameState.get_currency("cubes").is_zero())
+	assert_true(GameState.get_currency("parts").is_zero())
+	for machine: Node in [s.baler, s.conveyor, s.recycler]:
+		machine._physics_process(0.1)
+		machine._physics_process(0.1)
+	assert_eq(s.conveyor._pending, waiting)
+	assert_eq(s.baler.phase, "press")
+	assert_true(s.recycler.queue.is_empty())
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 2.0, 0.001)
+	GameState._income_log = income

@@ -233,7 +233,12 @@ func _paused() -> bool:
 	var sites := OrbitSites.of(world)
 	if sites and sites.hop and sites.hop.flying:
 		return true
-	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
+	# The survey map, rocket list and goals hide the event too. They leave the
+	# world running for the crew, but not the time Lumi has to reach the event.
+	if world.has_method("any_screen_open"):
+		if bool(world.call("any_screen_open")):
+			return true
+	elif world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
 		return true
 	var intro: Variant = world.get("intro")
 	return intro != null and (intro as Node).has_method("busy") and bool(intro.call("busy"))

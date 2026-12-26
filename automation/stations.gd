@@ -390,8 +390,9 @@ static func on_feeder(c: JunkCube) -> bool:
 
 ## Hold the press, belt and recycler after the pad save and until the
 ## incoming yard is visible. Local shuttles keep the machines running.
+## StoryPause freezes time but a ready load could still be taken or paid.
 func processing_held() -> bool:
-	return Loader.active or (world != null and world.get("launching") == true)
+	return Engine.time_scale <= 0.0 or Loader.active or (world != null and world.get("launching") == true)
 
 
 func patch_node() -> Node3D:
