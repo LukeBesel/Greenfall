@@ -1,0 +1,17 @@
+{
+  "_doc": "Optional while ashore at the named base. Leave Ruth's finds, mail, the island jobs and every chapter alone. A later departure may start on another island. In that case the line needs a return visit.",
+  "leads": [
+    {"site": 0, "lift": "anchor", "steps": ["hub_fly_2"]},
+    {"site": 1, "lift": "helmet", "steps": ["tw_haulbug", "tw_hex25", "tw_base3", "tw_tower2", "hub_fly_3"]},
+    {"site": 2, "chess": true, "steps": ["tw_crew10", "tw_research3", "tw_hex50", "rocket_tier_2", "hub_fly_4"]},
+    {"site": 3, "find": "borrowed_teapot", "steps": ["tw_dredger2", "tw_hex100", "hub_fly_5"]},
+    {"site": 4, "find": "diving_mask", "steps": ["tw_tower3", "tw_pct10", "rocket_tier_3", "hub_fly_6"]},
+    {"site": 5, "find": "bell_cosy", "steps": ["tw_dredger_3", "tw_base4", "hub_fly_7"]},
+    {"site": 6, "find": "growing_stick", "steps": ["tw_crew15", "tw_pct15", "hub_fly_8"]},
+    {"site": 7, "find": "ticket_punch", "steps": ["tw_research8", "tw_pct20", "hub_fly_9"]},
+    {"site": 8, "find": "kelp_forecast", "steps": ["tw_dredger_4", "hub_fly_10"]},
+    {"site": 9, "find": "tern_hat", "steps": ["hub_fly_11"]},
+    {"site": 10, "find": "sea_air_can", "steps": ["hub_fly_12"]},
+    {"site": 11, "find": "bottled_rig", "steps": ["tw_pct25"]}
+  ]
+}

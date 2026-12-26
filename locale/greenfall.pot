@@ -4151,7 +4151,7 @@ msgstr ""
 msgid "That one goes on later."
 msgstr ""
 
-#: planet/planets/tidewell/fun_chess.gd:192
+#: planet/planets/tidewell/fun_chess.gd:192 story/coastal_leads.gd:93
 msgid "open the bottle"
 msgstr ""
 
@@ -8437,29 +8437,29 @@ msgstr ""
 msgid "%d min"
 msgstr ""
 
-#: story/asides.gd:115 story/asides.gd:186 story/asides.gd:238
-#: story/asides.gd:329 story/asides.gd:354
+#: story/asides.gd:116 story/asides.gd:187 story/asides.gd:245
+#: story/asides.gd:336 story/asides.gd:361
 msgid "Optional: %s at %s"
 msgstr ""
 
-#: story/asides.gd:116
+#: story/asides.gd:117
 msgid "Optional: clear the ground for %s at %s. Hexes left: %d"
 msgstr ""
 
-#: story/asides.gd:329 story/asides.gd:500
+#: story/asides.gd:336 story/asides.gd:507
 msgid "A favour for the crew"
 msgstr ""
 
-#: story/asides.gd:353 story/objectives.gd:1889 ui/objective_card.gd:580
+#: story/asides.gd:360 story/objectives.gd:1889 ui/objective_card.gd:580
 #: ui/telescope_panel.gd:46 ui/yard_builds_panel.gd:126
 msgid "Build %s"
 msgstr ""
 
-#: story/asides.gd:435 story/asides.gd:463
+#: story/asides.gd:442 story/asides.gd:470
 msgid "CD “%s”"
 msgstr ""
 
-#: story/asides.gd:462 ui/tunes_picker.gd:808 data/planets/ochre/route.json:goals[ochre_cd_1].short
+#: story/asides.gd:469 ui/tunes_picker.gd:808 data/planets/ochre/route.json:goals[ochre_cd_1].short
 #: data/planets/rime/route.json:objectives[rime_cd].short data/planets/tidewell/route.json:objectives[tw_cd].short
 msgid "Find a CD"
 msgstr ""

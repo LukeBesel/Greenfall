@@ -5,6 +5,7 @@ extends RefCounted
 ## moves on to the next one every TURN_S. After the story a quiet card can briefly
 ## point home to the first drawing or to a distant favour once every ten minutes.
 
+const CoastalLeads := preload("res://story/coastal_leads.gd")
 const OchreRules := preload("res://planet/planets/ochre/favours/favour_rules.gd")
 const PROJECT := -2  # A short turn of its own. Favour sites start at 0, -1 means no active line.
 const FAR_GAP_MS := 600_000
@@ -218,6 +219,12 @@ static func _local_lead(def: Dictionary, world: Node, frame: HubFrame, sites: Or
 		var prompt := _anvil_control(world, here, str(row["machine"]))
 		if prompt != "":
 			titles.append(prompt)
+	elif planet in ["ochre", "tidewell"]:
+		if (sites.sled != null and sites.sled.mounted) or (world.get("patch") as Patch).hands_busy:
+			return ""
+		var title := CoastalLeads.title(row, world, frame, sites)
+		if title != "":
+			titles.append(title)
 	if titles.is_empty() and row.has("find"):
 		var finds := frame.node("Treasures") as Treasures
 		if finds != null and not finds.is_queued_for_deletion() and finds.planet == planet \

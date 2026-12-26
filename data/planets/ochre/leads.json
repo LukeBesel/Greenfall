@@ -1,0 +1,13 @@
+{
+  "_doc": "Show only at the listed base after Sam's finds. The weathervane waits until the cushion is kept. At Bench Cut a ready game can come first. The last sheet of glass waits until the roads and haul are over.",
+  "leads": [
+    {"site": 0, "lift": "boat", "find": "true_weight", "steps": ["hub_fly_2"]},
+    {"site": 1, "find": "seat_cushion", "lift": "vane", "after_find": true, "steps": ["ochre_bay", "ochre_base2", "ochre_sifter", "ochre_hex20", "hub_fly_3"]},
+    {"site": 2, "favour": true, "find": "patched_can", "steps": ["ochre_green", "ochre_base3", "rocket_tier_2", "hub_fly_4"]},
+    {"site": 3, "game": "bop", "favour": true, "find": "peach_windmill", "steps": ["ochre_seed", "hub_fly_5"]},
+    {"site": 4, "favour": true, "find": "mirror_egg", "steps": ["ochre_sifters3", "ochre_power", "rocket_tier_3", "hub_fly_6"]},
+    {"site": 5, "favour": true, "find": "order_bell", "steps": ["ochre_base4", "ochre_charge", "hub_fly_7"]},
+    {"site": 6, "favour": true, "find": "furnace_clogs", "steps": ["ochre_sifters5", "hub_fly_8"]},
+    {"site": 7, "favour": true, "find": "rain_gauge", "steps": ["ochre_exit"]}
+  ]
+}
