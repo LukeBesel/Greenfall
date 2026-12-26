@@ -54,6 +54,7 @@ func setup(p_index: int, p_level: int, p_world: Node) -> void:
 	else:
 		_build_fixed(level, 0)
 		_make_scale()
+		_fit_fixed()  # built from the save (Continue, back at the base): solid as after the repair
 
 
 # --- Queries ---------------------------------------------------------------------------

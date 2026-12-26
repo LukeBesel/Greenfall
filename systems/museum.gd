@@ -466,6 +466,10 @@ func build_from_hub() -> bool:
 		return false
 	GameState.flags["museum_built"] = true
 	GameState.inc_stat("museum_built")
+	var orbit := world.get("orbit") as SliceOrbit if world else null
+	var garden: Decor = orbit.hub_frame.node("Decor") as Decor if orbit and orbit.hub_frame else null
+	if garden and garden.hub_index == 0:  # its ground was free for Garden Mode until now
+		garden.make_room(ground())
 	_build_hall(true)
 	Audio.play("buy", 0.85, -2.0)
 	EventBus.toast.emit(tr("The Museum is built. Everything Lumi found has a place now."), "story")

@@ -79,6 +79,68 @@ func test_home_rocket_pad_and_bot_bay_spot_take_no_decor() -> void:
 		assert_eq(_why(t, bay), _machines(), "%s on the home Bot Bay spot" % t)
 
 
+## Bought after Garden Mode has opened, on spots nothing marks: the machine stood inside the statue.
+func test_home_spots_of_machines_still_to_be_bought_take_no_decor() -> void:
+	var so: SliceOrbit = _so()
+	var yard: Transform3D = so.sites.sm.prefab(0).global_transform
+	var st: Stations = Stations.of(_world)
+	assert_not_null(st, "the home base has its stations")
+	if st == null or _decor() == null:
+		return
+	var spots: Dictionary = {"generator": so.yard_point("generator"), "Bot Fabricator": so.yard_point("fabricator"),
+		"recycler": st.to_global(st.recycler_at)}
+	for i: int in 6:
+		spots["Air Scrubber %d" % (i + 1)] = yard * YardSite.scrubber_xf(i).origin
+	assert_eq(int((_world.get("hub") as Hub).scrubber_def()["max"]), 6)
+	for nm: String in spots:
+		for t: String in SOLID:
+			assert_eq(_why(t, spots[nm]), _machines(), "%s on the %s's spot" % [t, nm])
+	# The yard itself still takes some.
+	var d: Decor = _decor()
+	var free_cells: int = 0
+	for x: int in range(-9, 10):
+		for z: int in range(-9, 10):
+			if not d._near_anchor(Vector3(x + 0.5, 0.0, z + 0.5)):
+				free_cells += 1
+	assert_gt(free_cells, 40, "room is left on the pad (%d cells)" % free_cells)
+
+
+## Cells more than 2.2 m from a machine's middle that its body or its hand plate still covers, and
+## the lamps. One-cell kinds: a statue's other cells reach a refused one anyway.
+func test_home_machines_edges_plate_and_lamps_take_no_decor() -> void:
+	var so: SliceOrbit = _so()
+	var st: Stations = Stations.of(_world)
+	assert_not_null(st, "the home base has its stations")
+	if st == null or _decor() == null:
+		return
+	var fab: Array = so.yard_slot("fabricator", Vector3.ZERO)
+	var fab_xf: Transform3D = (fab[0] as Node3D).global_transform * (fab[1] as Transform3D)
+	var spots: Dictionary = {"recycler's hand plate": st.to_global(st.recycler_at + Recycler.PAD_LOCAL),
+		"Bot Fabricator's back left corner": fab_xf * Vector3(-1.9, 0, -1.8),
+		"Bot Fabricator's back right corner": fab_xf * Vector3(1.9, 0, -1.8)}
+	for nm: String in YardSite.LAMP_ANCHORS:
+		spots["yard lamp %s" % nm] = so.yard_point(nm)
+	for nm: String in spots:
+		for t: String in ["path", "lamp"]:
+			assert_eq(_why(t, spots[nm]), _machines(), "%s on the %s" % [t, nm])
+
+
+## The compost press stands only while the player plants by hand; its ground is free otherwise.
+func test_home_compost_press_takes_no_decor_while_planting_by_hand() -> void:
+	if _decor() == null:
+		fail_test("the home base has no decor")
+		return
+	var beside: Vector3 = _so().sites.sm.prefab(0).global_transform * Vector3(6.5, 0, 5.5)  # 1.8 m from the press
+	var was: int = AutoGrow.force
+	AutoGrow.force = 0
+	var by_hand: String = _why("path", beside)
+	AutoGrow.force = 1
+	var by_itself: String = _why("path", beside)
+	AutoGrow.force = was
+	assert_eq(by_hand, _machines(), "a path beside the compost press")
+	assert_ne(by_itself, _machines(), "no press, no machine there")
+
+
 func test_far_base_build_spots_and_pad_take_no_decor() -> void:
 	var sites: OrbitSites = _so().sites
 	assert_true(await sites.hop_to(FAR), "the hop to base %d" % FAR)

@@ -235,6 +235,21 @@ func test_upgrades_bigger_skip_then_recharge_pad() -> void:
 	assert_eq(int(GameState.stats.get("outpost_pads", 0)), 1)
 
 
+## E pressed again while the parts still drop in: the answer was English in every language.
+func test_a_second_press_during_the_build_answers_in_the_players_language() -> void:
+	var op: Outposts = _world().outposts
+	_rich()
+	op.repair(0, false, true)
+	op.items[0].busy = true
+	var before: String = TranslationServer.get_locale()
+	TranslationServer.set_locale("de")
+	var said: String = op.upgrade_block(0)
+	var want: String = TranslationServer.translate("Building.")
+	TranslationServer.set_locale(before)
+	assert_eq(said, want)
+	assert_ne(said, "Building.", "German has its own word")
+
+
 func test_upgrade_prompt_keeps_the_price_bale_rate_and_action_at_720p() -> void:
 	var w := _world()
 	var posts := w.outposts
