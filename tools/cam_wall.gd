@@ -87,7 +87,8 @@ static func run_dev(so: SliceOrbit) -> void:
 				if not inside.is_empty() or not hit.is_empty():
 					var c: Object = inside[0]["collider"] if not inside.is_empty() else hit["collider"]
 					var nm: String = str((c as Node).get_path()).right(70) if c is Node else "?"
-					faults.append("town (%.0f, %.0f) yaw %d: the camera's eye %s %s (arm %.1f m)" % [lx, lz, int(360.0 * yi / yaws),
+					var own: Vector3 = (c as Node3D).global_transform.affine_inverse() * gp if c is Node3D else Vector3.ZERO
+					faults.append("town (%.0f, %.0f) yaw %d, in its own frame (%.1f, %.1f): the camera's eye %s %s (arm %.1f m)" % [lx, lz, int(360.0 * yi / yaws), own.x, own.z,
 						"stands in" if not inside.is_empty() else "is behind", nm, eye.distance_to(head)])
 	for f: String in faults.slice(0, 40):
 		print("[cam-wall] FAULT %s" % f)
