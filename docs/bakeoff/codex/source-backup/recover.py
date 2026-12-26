@@ -37,12 +37,16 @@ def main():
     head = git("rev-parse", "HEAD").strip().decode("ascii")
     listing = git("ls-tree", "-rlz", head)
     entries = {}
+    executable = set()
     for record in listing.split(b"\0"):
         if record:
             fields, path = record.split(b"\t", 1)
             mode, kind, oid, size = fields.split()
             if kind == b"blob" and mode in (b"100644", b"100755"):
-                entries[path.decode("utf-8")] = (oid.decode("ascii"), int(size))
+                name = path.decode("utf-8")
+                entries[name] = (oid.decode("ascii"), int(size))
+                if mode == b"100755":
+                    executable.add(name)
     raw = git("show", f"{head}:{ARCHIVE}/SOURCES.tsv").decode("utf-8")
     chosen = []
     for item in csv.DictReader(io.StringIO(raw), delimiter="\t"):
@@ -56,7 +60,7 @@ def main():
         data = (item["git_blob"], int(item["bytes"]))
         if entries.get(key) != data:
             raise ValueError(f"Missing or changed file {key}")
-        chosen.append((path, data))
+        chosen.append((path, data, key in executable))
     if not chosen:
         parser.error("No entries for that group and prefix")
     print(f"{len(chosen)} Git paths and sizes match at {head[:12]}")
@@ -65,10 +69,10 @@ def main():
     out = args.out.resolve()
     if out == ROOT or ROOT in out.parents or out.exists():
         parser.error("Choose an unused path outside the checkout")
-    if len({str(p).casefold() for p, _ in chosen}) != len(chosen):
+    if len({str(p).casefold() for p, _, _ in chosen}) != len(chosen):
         parser.error("The selection contains colliding output names")
     out.mkdir(parents=True, exist_ok=False)
-    for path, (oid, size) in chosen:
+    for path, (oid, size), runnable in chosen:
         content = git("cat-file", "blob", oid)
         actual = hashlib.sha1(f"blob {len(content)}\0".encode("ascii") + content).hexdigest()
         if len(content) != size or actual != oid:
@@ -77,6 +81,8 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         with dest.open("xb") as stream:
             stream.write(content)
+        if runnable:
+            dest.chmod(dest.stat().st_mode | 0o100)
     print(f"Recovered and checked {len(chosen)} files")
 
 
