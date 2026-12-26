@@ -7122,7 +7122,11 @@ msgstr "オレンジの旗のそばにメモ"
 msgid "read the repair note"
 msgstr "修理のメモを読む"
 
-#: planet/planets/verdance/marks/seat_garden.gd:82
+#: planet/planets/verdance/marks/seat_garden.gd:139
+msgid "%s   turn the seed ticket over"
+msgstr "%s   種の切符を裏返す"
+
+#: planet/planets/verdance/marks/seat_garden.gd:139
 msgid "%s   read the seed tickets"
 msgstr "%s   種の切符を読む"
 
@@ -46301,6 +46305,10 @@ msgstr "駅のやかんに誰かがヒナギクを植えたんだ。"
 msgid "Landing Yard  ·  Look for flowers on a bench."
 msgstr "着陸ヤード  ·  ベンチの花を探そう。"
 
+#: data/planets/verdance/marks.json:marks[vg_row_tray].ticket_back.text
+msgid "September. Carry the pears home in your hat."
+msgstr "9月。梨は帽子に入れて持って帰って。"
+
 #: data/planets/verdance/marks.json:marks[vg_row_tray].lumi
 msgid "The last crate of pears came back full of flowers."
 msgstr "最後のナシの箱が花でいっぱいになって戻ってきた。"
@@ -46309,6 +46317,10 @@ msgstr "最後のナシの箱が花でいっぱいになって戻ってきた。
 msgid "Garden Row  ·  Look for flowers on a bench."
 msgstr "ガーデン通り  ·  ベンチの花を探そう。"
 
+#: data/planets/verdance/marks.json:marks[vg_gantry_cog].ticket_back.text
+msgid "A poppy stem fits the gap exactly."
+msgstr "欠けたところにヒナゲシの茎がぴったり。"
+
 #: data/planets/verdance/marks.json:marks[vg_gantry_cog].juno
 msgid "Look what took root in that old gear."
 msgstr "見て。古い歯車の中に根を張ってるよ。"
@@ -46316,6 +46328,10 @@ msgstr "見て。古い歯車の中に根を張ってるよ。"
 #: data/planets/verdance/marks.json:marks[vg_gantry_cog].call
 msgid "Gantry Works  ·  Look for flowers on a bench."
 msgstr "ガントリー工場  ·  ベンチの花を探そう。"
+
+#: data/planets/verdance/marks.json:marks[vg_heights_coil].ticket_back.text
+msgid "The other end goes to the asters. A bee answered."
+msgstr "反対の端は花につながってる。ハチが出た。"
 
 #: data/planets/verdance/marks.json:marks[vg_heights_coil].juno
 msgid "The cable ran out. The asters took over."

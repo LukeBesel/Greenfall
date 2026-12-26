@@ -7122,7 +7122,11 @@ msgstr "橙色小旗旁有张字条"
 msgid "read the repair note"
 msgstr "阅读维修字条"
 
-#: planet/planets/verdance/marks/seat_garden.gd:82
+#: planet/planets/verdance/marks/seat_garden.gd:139
+msgid "%s   turn the seed ticket over"
+msgstr "%s   翻看种子票的背面"
+
+#: planet/planets/verdance/marks/seat_garden.gd:139
 msgid "%s   read the seed tickets"
 msgstr "%s   阅读种子票"
 
@@ -46301,6 +46305,10 @@ msgstr "有人在车站的水壶里种了雏菊。"
 msgid "Landing Yard  ·  Look for flowers on a bench."
 msgstr "降落场  ·  找找长椅上的花。"
 
+#: data/planets/verdance/marks.json:marks[vg_row_tray].ticket_back.text
+msgid "September. Carry the pears home in your hat."
+msgstr "九月。把梨装进帽子里带回家。"
+
 #: data/planets/verdance/marks.json:marks[vg_row_tray].lumi
 msgid "The last crate of pears came back full of flowers."
 msgstr "最后一箱梨送出去，回来时装满了花。"
@@ -46309,6 +46317,10 @@ msgstr "最后一箱梨送出去，回来时装满了花。"
 msgid "Garden Row  ·  Look for flowers on a bench."
 msgstr "花园街  ·  找找长椅上的花。"
 
+#: data/planets/verdance/marks.json:marks[vg_gantry_cog].ticket_back.text
+msgid "A poppy stem fits the gap exactly."
+msgstr "缺口正好能插下一根花茎。"
+
 #: data/planets/verdance/marks.json:marks[vg_gantry_cog].juno
 msgid "Look what took root in that old gear."
 msgstr "快看，旧齿轮里长出东西来了。"
@@ -46316,6 +46328,10 @@ msgstr "快看，旧齿轮里长出东西来了。"
 #: data/planets/verdance/marks.json:marks[vg_gantry_cog].call
 msgid "Gantry Works  ·  Look for flowers on a bench."
 msgstr "龙门工厂  ·  找找长椅上的花。"
+
+#: data/planets/verdance/marks.json:marks[vg_heights_coil].ticket_back.text
+msgid "The other end goes to the asters. A bee answered."
+msgstr "另一头通到花丛里。接电话的是只蜜蜂。"
 
 #: data/planets/verdance/marks.json:marks[vg_heights_coil].juno
 msgid "The cable ran out. The asters took over."

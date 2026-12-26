@@ -7122,7 +7122,11 @@ msgstr "Um bilhete junto à bandeira laranja"
 msgid "read the repair note"
 msgstr "ler o bilhete do conserto"
 
-#: planet/planets/verdance/marks/seat_garden.gd:82
+#: planet/planets/verdance/marks/seat_garden.gd:139
+msgid "%s   turn the seed ticket over"
+msgstr "%s   virar o bilhete de sementes"
+
+#: planet/planets/verdance/marks/seat_garden.gd:139
 msgid "%s   read the seed tickets"
 msgstr "%s   ler os bilhetes de sementes"
 
@@ -46335,6 +46339,10 @@ msgstr "Alguém plantou margaridas na chaleira da estação."
 msgid "Landing Yard  ·  Look for flowers on a bench."
 msgstr "Pátio de pouso  ·  Procure flores em um banco."
 
+#: data/planets/verdance/marks.json:marks[vg_row_tray].ticket_back.text
+msgid "September. Carry the pears home in your hat."
+msgstr "Setembro. Leve as peras para casa no chapéu."
+
 #: data/planets/verdance/marks.json:marks[vg_row_tray].lumi
 msgid "The last crate of pears came back full of flowers."
 msgstr "A última caixa de peras voltou cheia de flores."
@@ -46343,6 +46351,10 @@ msgstr "A última caixa de peras voltou cheia de flores."
 msgid "Garden Row  ·  Look for flowers on a bench."
 msgstr "Rua dos Jardins  ·  Procure flores em um banco."
 
+#: data/planets/verdance/marks.json:marks[vg_gantry_cog].ticket_back.text
+msgid "A poppy stem fits the gap exactly."
+msgstr "O talo de uma papoula cabe certinho no vão."
+
 #: data/planets/verdance/marks.json:marks[vg_gantry_cog].juno
 msgid "Look what took root in that old gear."
 msgstr "Olha o que criou raízes naquela engrenagem velha."
@@ -46350,6 +46362,10 @@ msgstr "Olha o que criou raízes naquela engrenagem velha."
 #: data/planets/verdance/marks.json:marks[vg_gantry_cog].call
 msgid "Gantry Works  ·  Look for flowers on a bench."
 msgstr "Estaleiro do Pórtico  ·  Procure flores em um banco."
+
+#: data/planets/verdance/marks.json:marks[vg_heights_coil].ticket_back.text
+msgid "The other end goes to the asters. A bee answered."
+msgstr "A outra ponta vai até as flores. Uma abelha atendeu."
 
 #: data/planets/verdance/marks.json:marks[vg_heights_coil].juno
 msgid "The cable ran out. The asters took over."

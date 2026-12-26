@@ -6708,7 +6708,11 @@ msgstr ""
 msgid "read the repair note"
 msgstr ""
 
-#: planet/planets/verdance/marks/seat_garden.gd:82
+#: planet/planets/verdance/marks/seat_garden.gd:139
+msgid "%s   turn the seed ticket over"
+msgstr ""
+
+#: planet/planets/verdance/marks/seat_garden.gd:139
 msgid "%s   read the seed tickets"
 msgstr ""
 
@@ -45504,6 +45508,10 @@ msgstr ""
 msgid "Landing Yard  ·  Look for flowers on a bench."
 msgstr ""
 
+#: data/planets/verdance/marks.json:marks[vg_row_tray].ticket_back.text
+msgid "September. Carry the pears home in your hat."
+msgstr ""
+
 #: data/planets/verdance/marks.json:marks[vg_row_tray].lumi
 msgid "The last crate of pears came back full of flowers."
 msgstr ""
@@ -45512,12 +45520,20 @@ msgstr ""
 msgid "Garden Row  ·  Look for flowers on a bench."
 msgstr ""
 
+#: data/planets/verdance/marks.json:marks[vg_gantry_cog].ticket_back.text
+msgid "A poppy stem fits the gap exactly."
+msgstr ""
+
 #: data/planets/verdance/marks.json:marks[vg_gantry_cog].juno
 msgid "Look what took root in that old gear."
 msgstr ""
 
 #: data/planets/verdance/marks.json:marks[vg_gantry_cog].call
 msgid "Gantry Works  ·  Look for flowers on a bench."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_heights_coil].ticket_back.text
+msgid "The other end goes to the asters. A bee answered."
 msgstr ""
 
 #: data/planets/verdance/marks.json:marks[vg_heights_coil].juno

@@ -7122,7 +7122,11 @@ msgstr "Un mot près du drapeau orange"
 msgid "read the repair note"
 msgstr "lire la note de réparation"
 
-#: planet/planets/verdance/marks/seat_garden.gd:82
+#: planet/planets/verdance/marks/seat_garden.gd:139
+msgid "%s   turn the seed ticket over"
+msgstr "%s   retourner le ticket de graines"
+
+#: planet/planets/verdance/marks/seat_garden.gd:139
 msgid "%s   read the seed tickets"
 msgstr "%s   lire les tickets de graines"
 
@@ -46335,6 +46339,10 @@ msgstr "Quelqu’un a planté des pâquerettes dans la bouilloire de la gare."
 msgid "Landing Yard  ·  Look for flowers on a bench."
 msgstr "Cour d'atterrissage  ·  Cherche des fleurs sur un banc."
 
+#: data/planets/verdance/marks.json:marks[vg_row_tray].ticket_back.text
+msgid "September. Carry the pears home in your hat."
+msgstr "Septembre. Rapporte les poires dans ton chapeau."
+
 #: data/planets/verdance/marks.json:marks[vg_row_tray].lumi
 msgid "The last crate of pears came back full of flowers."
 msgstr "La dernière cagette de poires est revenue pleine de fleurs."
@@ -46343,6 +46351,10 @@ msgstr "La dernière cagette de poires est revenue pleine de fleurs."
 msgid "Garden Row  ·  Look for flowers on a bench."
 msgstr "Allée des Jardins  ·  Cherche des fleurs sur un banc."
 
+#: data/planets/verdance/marks.json:marks[vg_gantry_cog].ticket_back.text
+msgid "A poppy stem fits the gap exactly."
+msgstr "La tige d’un coquelicot tient pile dans le creux."
+
 #: data/planets/verdance/marks.json:marks[vg_gantry_cog].juno
 msgid "Look what took root in that old gear."
 msgstr "Regarde ce qui a pris racine dans ce vieux pignon."
@@ -46350,6 +46362,10 @@ msgstr "Regarde ce qui a pris racine dans ce vieux pignon."
 #: data/planets/verdance/marks.json:marks[vg_gantry_cog].call
 msgid "Gantry Works  ·  Look for flowers on a bench."
 msgstr "Chantier du Portique  ·  Cherche des fleurs sur un banc."
+
+#: data/planets/verdance/marks.json:marks[vg_heights_coil].ticket_back.text
+msgid "The other end goes to the asters. A bee answered."
+msgstr "L’autre bout va jusqu’aux asters. Une abeille a décroché."
 
 #: data/planets/verdance/marks.json:marks[vg_heights_coil].juno
 msgid "The cable ran out. The asters took over."
