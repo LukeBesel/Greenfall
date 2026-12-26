@@ -7,10 +7,10 @@ import { each, fieldGLB, ink, models, ring, spin } from "./field_kit.mjs";
 const paint="pc38736", sun="pdca23e", yellow="pe6af48", faded="paf7636";
 const teal="p336965", blue="p365263", white="pddd3b3", red="pa2452b";
 const iron="m393d3c", track="m252a2b", steel="m666767", tin="m949189", worn="mb2a786";
-const rust="m85472d", brass="cb7804d", copper="cad5a32", sand="c856346";
+const rust="m85472d", brass="cb7804d", copper="cad5a32", sand="r856346";
 const tire="r242625", pitch="r141b1e", wrap="r543936", rubber="r343534";
-const plank="w9e6739", split="wcb9a61", timber="w66432e", kraft="ab29161";
-const mineral="c51514a", ore="c80503c", oxide="c4f7670", stone="c635549";
+const plank="w9e6739", split="wcb9a61", timber="w66432e", kraft="rb29161";
+const mineral="r51514a", ore="r80503c", oxide="r4f7670", stone="r635549";
 const pair=[-1,1],top=[-90,0,0],down=[90,0,0],axle=[0,0,-90],front=[90,0,0];
 
 function oreSkip(m) {
@@ -67,7 +67,7 @@ function haulReel(m) {
   // One end kinks over the flange and comes to rest in the dust.
   if(m.far) {
     m.turn([0,320,0],[[-217,320],[-164,320],[-164,229],[164,229],[164,320],[217,320]],6,
-      [timber,plank,tire,plank,timber],front,plank);
+      [timber,plank,tire,plank,timber],[90,0,30],plank);
     m.beam([176,421,9],[532,11,357],39,41,tire);
     return;
   }
@@ -76,7 +76,7 @@ function haulReel(m) {
   for(const side of pair){
     m.at([0,320,side*163],[0,side<0?180:0,0],()=>{
       m.turn([0,0,0],m.mid?[[0,312],[12,320],[47,320],[53,298]]:[[0,320],[51,320]],
-        n,m.mid?[timber,iron,worn]:timber,front,plank);
+        n,m.mid?[timber,iron,worn]:timber,[90,0,n===10?18:0],plank);
       const key=side<0?rust:teal;
       m.turn([0,0,0],m.mid?[[48,104],[68,100],[68,47],[57,42]]:[[42,106],[64,106]],hub,
         m.mid?[iron,key,tin]:steel,front,pitch);
@@ -283,13 +283,60 @@ function point(m) {
   m.plate([0,0,4],[[21,35],[249,21],[270,39],[146,85],[33,100]],41,iron);
 }
 
+function sampleSack(m) {
+  // A torn kraft sack of ore samples. Folded paper rolls back from
+  // the split gusset. The bunched mouth lies on the spilled ore.
+  const paper="rbfa678",fold="r957349",band="r315d59",print="r883e28";
+  if(m.far) {
+    m.shell([-46,0,0],[[0,432,286,35],[103,501,299,48],[165,362,192,68]],kraft);
+    m.drum([229,49,0],109,92,6,ore);
+    m.box([-41,151,0],[67,29,214],band,0,[0,2,0]);
+    return;
+  }
+  const profile=m.mid?[
+    [-301,83,19,144,0],[-239,80,73,149,0],[-154,88,85,168,-5],
+    [-120,88,88,168,-5],[-21,87,84,161,1],[18,82,81,147,2],[42,79,79,147,2],
+    [126,65,65,154,-12],[209,55,39,118,-14]]:
+    [[-301,90,28,122],[-215,86,87,162],[-71,88,88,167],[6,86,86,153],[208,53,48,120]];
+  const n=m.choose(4,8,12,16);
+  const rounded=a=>Math.sign(a)*Math.pow(Math.abs(a),.69);
+  const rows=profile.map(([x,y,h,r,z=0],j)=>ring(n,(co,si,i)=>{
+    // The lower face slumps flat, while the tucked corners still lift.
+    const foldIn=m.mid&&j>0&&j<profile.length-1?Math.sin(i*5+j*1.7)*4:0;
+    return [Math.min(0,-y+(h+foldIn)*rounded(co)),x,z+(r+foldIn)*rounded(si)];
+  }));
+  m.at([0,0,0],axle,()=>m.loft(rows,m.mid?
+    [fold,kraft,band,paper,band,print,kraft,fold]:[kraft,paper,band,fold],ore,.09));
+  m.box([-304,82,0],[14,47,286],fold,0,[-3,0,-5]);
+  // A broad, flat fan of fines seals the foot of the spill.
+  m.turn([199,0,-4],[[0,109],[39,108],[83,68]],m.mid?7:5,stone);
+  const chunks=[[187,35,57,54,75,ore],[262,18,-40,48,70,mineral],[231,19,69,52,54,oxide],
+    [294,6,24,48,44,ore],[193,51,-47,54,64,stone],[220,59,7,53,73,mineral]];
+  for(const [i,[x,y,z,r,h,c]] of chunks.slice(0,m.choose(1,2,4,6)).entries()) {
+    m.turn([x,y,z],[[0,r*.8],[h*.5,r],[h,r*.47]],5,c,[i*3-9,36*i,4-i]);
+  }
+  if(!m.mid) return;
+  m.tube([[-305,72,139],[-244,83,152],[-162,93,160],[-43,87,160],[33,81,144],[117,63,140],[211,42,103]],6,3,fold);
+  m.plate([179,98,52],[[-37,-23],[35,-13],[81,41],[-6,16]],62,paper,[4,-5,0]);
+  m.plate([199,88,-51],[[-42,-26],[36,-15],[21,9],[-3,17],[-51,0]],94,kraft,[5,-11,8]);
+  m.box([-66,172,12],[82,18,118],paper,0,[4,3,0]);
+  m.stamp([-66,182,12],69,94,ink.tag,kraft,[-86,3,0]);
+  if(m.near) {
+    m.tube([[-299,82,-134],[-209,104,-144],[-134,95,-171],[35,78,-140],[201,61,-121]],7,4,fold);
+    for(let i=0;i<4;i++) m.box([-310,77,101-i*65],[12,28,11],sand,0,[-3,0,-9]);
+    m.plate([-260,118,-73],[[-47,-17],[28,-14],[92,47],[-38,15]],51,paper,[0,-8,-6]);
+    m.plate([-251,113,68],[[-31,-23],[58,-3],[97,31],[-5,23]],33,kraft,[12,0,4]);
+  }
+}
+
 const parts={
   ochre_ore_skip: oreSkip,
   ochre_haul_reel: haulReel,
   ochre_tricone: tricone,
   ochre_pit_helmet: pitHelmet,
   ochre_broken_axle: brokenAxle,
-  ochre_digging_point: point
+  ochre_digging_point: point,
+  ochre_sample_sack: sampleSack
 };
 
 const pack = models(parts);

@@ -9,16 +9,16 @@
   "hills": [0.9, 0.6, 0.4],
   "models": {
     "metal": [
-      {"id": "ochre_drill_bit", "field_model": "ochre_tricone", "field_lie": 0.54, "vol": 1.2, "w": 2.0, "lie": 0.55},
-      {"id": "ochre_drill_rod", "field_model": "ochre_broken_axle", "field_lie": 0.04, "vol": 1.4, "w": 1.6, "lie": 0.97},
+      {"id": "ochre_drill_bit", "field_model": "ochre_tricone", "field_lie": 0.00, "vol": 1.2, "w": 2.0, "lie": 0.55},
+      {"id": "ochre_drill_rod", "field_model": "ochre_broken_axle", "field_lie": 0.00, "vol": 1.4, "w": 1.6, "lie": 0.97},
       {"id": "ochre_bucket_tooth", "field_model": "ochre_digging_point", "field_lie": 0.12, "vol": 0.9, "w": 1.4, "lie": 0.85},
       {"id": "metal_jerrycan", "vol": 1.8, "w": 0.5, "lie": 0.5},
       {"id": "rusted_spade_01", "vol": 0.7, "w": 0.5, "lie": 0.95}
     ],
     "paper": [
-      {"id": "ochre_crate", "field_model": "ochre_haul_reel", "field_lie": 0.32, "vol": 2.0, "w": 2.0, "lie": 0.1},
-      {"id": "ochre_crate_open", "field_model": "ochre_ore_skip", "field_lie": 0.08, "vol": 1.8, "w": 1.2, "lie": 0.1},
-      {"id": "ochre_ore_sack", "vol": 1.0, "w": 1.8, "lie": 0.3}
+      {"id": "ochre_crate", "field_model": "ochre_haul_reel", "field_lie": 0.00, "vol": 2.0, "w": 2.0, "lie": 0.1},
+      {"id": "ochre_crate_open", "field_model": "ochre_ore_skip", "field_lie": 0.00, "vol": 1.8, "w": 1.2, "lie": 0.1},
+      {"id": "ochre_ore_sack", "field_model": "ochre_sample_sack", "field_lie": 0.00, "vol": 1.0, "w": 1.8, "lie": 0.3}
     ],
     "plastic": [
       {"id": "ochre_tailings", "vol": 1.4, "w": 2.0, "lie": 0.0},
