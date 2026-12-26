@@ -3,6 +3,8 @@ extends RefCounted
 ## [tunes] The Keepsakes "CD player" tab (ui/extras_panel.gd): your CDs with the artist, locked
 ## ones with a lock and where they are found, a Shuffle row on top, and what is playing now.
 
+const UsbClues := preload("res://systems/usb_clues.gd")
+
 
 static func _t(s: String) -> String:
 	return TranslationServer.translate(s)
@@ -44,6 +46,14 @@ static func _where(id: String) -> String:
 	if site >= 0:
 		return _t("Hidden under the trash in %s") % TreasureShelf.base_label(pid, site, "cd:" + id)
 	return _t("Found on %s") % Tunes.planet_name(pid)
+
+
+## Give each name its own line so the row can still fit beside the lock.
+static func _locked_text(id: String) -> String:
+	var site := UsbClues.clue_site(id)
+	if site >= 0:
+		return "%s\n%s" % [_t(Tunes.title(id)), TreasureShelf.base_label("verdance", site, "cd:" + id)]
+	return "? ? ?\n%s" % _where(id)
 
 
 static func _wrap(text: String, size: int, col: Color) -> Label:
@@ -104,7 +114,7 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 		if ok:
 			txt = "%s%s\n%s" % ["▶  " if cur else "", _t(Tunes.title(id)), _t("by %s") % _t(Tunes.artist_name(id))]
 		else:
-			txt = "? ? ?\n%s" % _where(id)
+			txt = _locked_text(id)
 		var b: Button = _row(left, txt, "" if playable else "lock", Color(UITheme.MUTED, 0.7), func() -> void:
 			if not ok:
 				EventBus.toast.emit(_t("Not found yet: %s.") % _where(id), "hint")
