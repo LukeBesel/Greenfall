@@ -6937,6 +6937,18 @@ msgstr "%s   板をノックする"
 msgid "Right, right, right, and so on."
 msgstr "右、右、右、以下同じ。"
 
+#: planet/planets/verdance/favours/favours.gd:138
+msgid "A note by the orange flag"
+msgstr "オレンジの旗のそばにメモ"
+
+#: planet/planets/verdance/favours/favours.gd:241
+msgid "read the repair note"
+msgstr "修理のメモを読む"
+
+#: planet/planets/verdance/favours/favours.gd:248 story/crew_finds.gd:324
+msgid "%d m %s"
+msgstr "%d m、%s"
+
 #: planet/races/race_hud.gd:127
 msgid "Gate %d / %d"
 msgstr "ゲート %d / %d"
@@ -8705,10 +8717,6 @@ msgstr "クルーが何か見つけた。"
 #: story/crew_finds.gd:145
 msgid "Look for the orange flag, %s of you."
 msgstr "オレンジの旗が目印。%sの方向。"
-
-#: story/crew_finds.gd:324
-msgid "%d m %s"
-msgstr "%d m、%s"
 
 #: story/duck_convoy.gd:284
 msgid "E   wake the duck"
@@ -34233,6 +34241,278 @@ msgstr "ヒーター"
 #: data/upgrades.json:upgrades[heater].desc
 msgid "Slows cooling on icy worlds. At level 2, Lumi stays warm."
 msgstr "氷の星で冷えにくくなる。レベル2ではLumiがずっと暖かい。"
+
+#: data/verdance_favours.json:favours.fairground.title
+msgid "The middle key"
+msgstr "真ん中の鍵盤"
+
+#: data/verdance_favours.json:favours.fairground.text
+msgid "The dance hall piano has a stuck key. The woman who played it marked the key in green."
+msgstr "ダンスホールのピアノは、一つだけ鍵盤が戻らない。弾いていた人が緑の印をつけていた。"
+
+#: data/verdance_favours.json:favours.fairground.body
+msgid "The key springs back. Under it was a ticket for two on the Big Wheel."
+msgstr "鍵盤が元に戻るようになった。下には観覧車の二人分の券があった。"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_lid].prompt
+msgid "open the piano lid"
+msgstr "ピアノのふたを開ける"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_hook].prompt
+msgid "take the padded hook"
+msgstr "布を巻いたフックを取る"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_lift].prompt
+msgid "lift the green key"
+msgstr "緑の鍵盤を持ち上げる"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_file].prompt
+msgid "smooth the wooden slot"
+msgstr "木の溝をなめらかにする"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_pad].prompt
+msgid "cut a strip of felt"
+msgstr "フェルトを細く切る"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_fit].prompt
+msgid "fit the new lining"
+msgstr "新しい内張りをつける"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_return].prompt
+msgid "hang the hook back up"
+msgstr "フックを元の場所に掛ける"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_press].prompt
+msgid "press the mended key"
+msgstr "直した鍵盤を押す"
+
+#: data/verdance_favours.json:favours.stack_works.title
+msgid "The first shift"
+msgstr "最初の当番"
+
+#: data/verdance_favours.json:favours.stack_works.text
+msgid "A note inside the clock reads, “Last one out, stop the clock. First one back, wind it.”"
+msgstr "時計の中にメモがある。「最後に出る人は時計を止めること。最初に戻る人はねじを巻くこと」"
+
+#: data/verdance_favours.json:favours.stack_works.body
+msgid "The hands move. The minute scratched on the door was the end of the last shift."
+msgstr "針が動き出した。扉に刻まれた時刻は、最後の仕事が終わった時間だ。"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_door].prompt
+msgid "open the shift clock"
+msgstr "工場の時計を開ける"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_key].prompt
+msgid "find the winding key"
+msgstr "ねじ巻き用の鍵を探す"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_oil].prompt
+msgid "fill the oilcan"
+msgstr "油差しに油を入れる"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_teeth].prompt
+msgid "oil the stiff gear"
+msgstr "固い歯車に油を差す"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_time].prompt
+msgid "check the whistle dial"
+msgstr "汽笛の目盛りを確かめる"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_set].prompt
+msgid "set the clock hands"
+msgstr "時計の針を合わせる"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_return].prompt
+msgid "return the oilcan"
+msgstr "油差しを戻す"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_wind].prompt
+msgid "wind the shift clock"
+msgstr "工場の時計のねじを巻く"
+
+#: data/verdance_favours.json:favours.bus_depot.title
+msgid "The last bus"
+msgstr "最終バス"
+
+#: data/verdance_favours.json:favours.bus_depot.text
+msgid "The rain washed the times off the board. The driver kept a copy of every run."
+msgstr "雨で時刻表の文字が流れてしまった。運転手は全便の記録を残していた。"
+
+#: data/verdance_favours.json:favours.bus_depot.body
+msgid "The last line is in pencil. “Wait for the light in the tower. I walk slowly.”"
+msgstr "最後の一行は鉛筆書きだ。「塔に明かりがつくまで待ってください。歩くのが遅いので」"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_open].prompt
+msgid "unclip the timetable"
+msgstr "時刻表を外す"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_morning].prompt
+msgid "open the driver's case"
+msgstr "運転手のかばんを開ける"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_noon].prompt
+msgid "pull out the noon tickets"
+msgstr "昼の便の切符を取り出す"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_ink].prompt
+msgid "ink the ticket stamp"
+msgstr "切符のはんこにインクをつける"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_pencil].prompt
+msgid "unfold the last ticket"
+msgstr "最後の切符を広げる"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_print].prompt
+msgid "stamp the missing times"
+msgstr "消えた時刻を押し直す"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_put].prompt
+msgid "file the old tickets"
+msgstr "古い切符を整理する"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_clip].prompt
+msgid "clip up the timetable"
+msgstr "時刻表を留める"
+
+#: data/verdance_favours.json:favours.crane_court.title
+msgid "The kite in the branches"
+msgstr "枝に引っかかったたこ"
+
+#: data/verdance_favours.json:favours.crane_court.text
+msgid "A kite is caught above the courtyard. Its string is still tied to a little wooden reel."
+msgstr "中庭の上でたこが引っかかっている。糸はまだ小さな木の糸巻きに結ばれている。"
+
+#: data/verdance_favours.json:favours.crane_court.body
+msgid "The kite clears the roof. There are three names sewn along its tail."
+msgstr "たこが屋根を越えた。しっぽには三人の名前が縫い込まれている。"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_tail].prompt
+msgid "untie the kite tail"
+msgstr "たこのしっぽをほどく"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_slack].prompt
+msgid "let out some line"
+msgstr "糸を少し出す"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_pole].prompt
+msgid "take the forked pole"
+msgstr "先の分かれた棒を取る"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_down].prompt
+msgid "ease the kite off the branch"
+msgstr "たこをそっと枝から外す"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_mend].prompt
+msgid "sew the torn seam"
+msgstr "ほつれた所を縫う"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_back].prompt
+msgid "put back the pole"
+msgstr "棒を戻す"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_reel].prompt
+msgid "wind in the slack"
+msgstr "たるんだ糸を巻き取る"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_fly].prompt
+msgid "let the kite catch the wind"
+msgstr "たこを風に乗せる"
+
+#: data/verdance_favours.json:favours.tank_hill.title
+msgid "The dry tap"
+msgstr "水の出ない蛇口"
+
+#: data/verdance_favours.json:favours.tank_hill.text
+msgid "Each house on this hill used to water one window box. The last one is still here."
+msgstr "この丘の家は、一軒に一つずつ窓辺の花に水をやっていた。最後の一つがまだ残っている。"
+
+#: data/verdance_favours.json:favours.tank_hill.body
+msgid "The tap closes without a drip. A dark line of damp soil spreads under the leaves."
+msgstr "蛇口を閉めても一滴も漏れない。葉の下でぬれた土が黒い筋になって広がる。"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_test].prompt
+msgid "try the garden tap"
+msgstr "庭の蛇口をひねる"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_stop].prompt
+msgid "close the supply valve"
+msgstr "元栓を閉める"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_seat].prompt
+msgid "lift the cracked washer"
+msgstr "割れたパッキンを外す"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_match].prompt
+msgid "match the washer size"
+msgstr "同じ大きさのパッキンを探す"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_seal].prompt
+msgid "fit the new washer"
+msgstr "新しいパッキンをつける"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_fill].prompt
+msgid "open the supply valve"
+msgstr "元栓を開ける"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_tin].prompt
+msgid "take the watering can"
+msgstr "じょうろを取る"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_water].prompt
+msgid "fill the can and close the tap"
+msgstr "水をくんで蛇口を閉める"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_pour].prompt
+msgid "water the window box"
+msgstr "窓辺の花に水をやる"
+
+#: data/verdance_favours.json:favours.lake_light.title
+msgid "The low roof"
+msgstr "低い屋根"
+
+#: data/verdance_favours.json:favours.lake_light.text
+msgid "There is an empty bird box by the ferry landing. The roof came off in a gale."
+msgstr "渡し場のそばに空の巣箱がある。強い風で屋根が飛んでしまった。"
+
+#: data/verdance_favours.json:favours.lake_light.body
+msgid "A feather has caught on the new roof. The entrance faces away from the wind."
+msgstr "新しい屋根に羽が一枚引っかかった。入り口には風が当たらない。"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_inspect].prompt
+msgid "measure the bird box"
+msgstr "巣箱の寸法を測る"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_saw].prompt
+msgid "trim a cedar offcut"
+msgstr "杉の端材を切る"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_nails].prompt
+msgid "sort the short nails"
+msgstr "短いくぎを選ぶ"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_wind].prompt
+msgid "check the wind vane"
+msgstr "風見を確かめる"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_holes].prompt
+msgid "drill two pilot holes"
+msgstr "下穴を二つ開ける"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_hinge].prompt
+msgid "fasten the little hinge"
+msgstr "小さなちょうつがいをつける"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_roof].prompt
+msgid "hang the sloping roof"
+msgstr "傾いた屋根を取りつける"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_latch].prompt
+msgid "take the brass catch"
+msgstr "真ちゅうの留め金を取る"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_fasten].prompt
+msgid "latch the bird box"
+msgstr "巣箱の留め金をかける"
 
 #: data/visions.json:visions[sea].name
 msgid "The warm sea"

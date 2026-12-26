@@ -6937,6 +6937,18 @@ msgstr "%s   bater nas tábuas"
 msgid "Right, right, right, and so on."
 msgstr "Direita, direita, direita, e assim por diante."
 
+#: planet/planets/verdance/favours/favours.gd:138
+msgid "A note by the orange flag"
+msgstr "Um bilhete junto à bandeira laranja"
+
+#: planet/planets/verdance/favours/favours.gd:241
+msgid "read the repair note"
+msgstr "ler o bilhete do conserto"
+
+#: planet/planets/verdance/favours/favours.gd:248 story/crew_finds.gd:324
+msgid "%d m %s"
+msgstr "%d m %s"
+
 #: planet/races/race_hud.gd:127
 msgid "Gate %d / %d"
 msgstr "Portão %d / %d"
@@ -8714,10 +8726,6 @@ msgstr "A equipe achou alguma coisa."
 #: story/crew_finds.gd:145
 msgid "Look for the orange flag, %s of you."
 msgstr "Procure a bandeira laranja, %s de você."
-
-#: story/crew_finds.gd:324
-msgid "%d m %s"
-msgstr "%d m %s"
 
 #: story/duck_convoy.gd:284
 msgid "E   wake the duck"
@@ -34267,6 +34275,278 @@ msgstr "Aquecedor"
 #: data/upgrades.json:upgrades[heater].desc
 msgid "Slows cooling on icy worlds. At level 2, Lumi stays warm."
 msgstr "Retarda o resfriamento em mundos gelados. No nível 2, Lumi se mantém aquecido."
+
+#: data/verdance_favours.json:favours.fairground.title
+msgid "The middle key"
+msgstr "A tecla do meio"
+
+#: data/verdance_favours.json:favours.fairground.text
+msgid "The dance hall piano has a stuck key. The woman who played it marked the key in green."
+msgstr "Uma tecla do piano do salão de baile travou. A pianista marcou a tecla de verde."
+
+#: data/verdance_favours.json:favours.fairground.body
+msgid "The key springs back. Under it was a ticket for two on the Big Wheel."
+msgstr "A tecla volta a subir. Embaixo dela havia um ingresso para duas pessoas na roda-gigante."
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_lid].prompt
+msgid "open the piano lid"
+msgstr "abrir a tampa do piano"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_hook].prompt
+msgid "take the padded hook"
+msgstr "pegar o gancho acolchoado"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_lift].prompt
+msgid "lift the green key"
+msgstr "erguer a tecla verde"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_file].prompt
+msgid "smooth the wooden slot"
+msgstr "alisar o sulco na madeira"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_pad].prompt
+msgid "cut a strip of felt"
+msgstr "cortar uma tira de feltro"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_fit].prompt
+msgid "fit the new lining"
+msgstr "encaixar o forro novo"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_return].prompt
+msgid "hang the hook back up"
+msgstr "pendurar o gancho de volta"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_press].prompt
+msgid "press the mended key"
+msgstr "apertar a tecla consertada"
+
+#: data/verdance_favours.json:favours.stack_works.title
+msgid "The first shift"
+msgstr "O primeiro turno"
+
+#: data/verdance_favours.json:favours.stack_works.text
+msgid "A note inside the clock reads, “Last one out, stop the clock. First one back, wind it.”"
+msgstr "Um bilhete dentro do relógio diz: “O último a sair para o relógio. O primeiro a voltar dá corda.”"
+
+#: data/verdance_favours.json:favours.stack_works.body
+msgid "The hands move. The minute scratched on the door was the end of the last shift."
+msgstr "Os ponteiros se movem. A hora riscada na porta marcava o fim do último turno."
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_door].prompt
+msgid "open the shift clock"
+msgstr "abrir o relógio da fábrica"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_key].prompt
+msgid "find the winding key"
+msgstr "achar a chave de dar corda"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_oil].prompt
+msgid "fill the oilcan"
+msgstr "encher a almotolia"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_teeth].prompt
+msgid "oil the stiff gear"
+msgstr "lubrificar a engrenagem presa"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_time].prompt
+msgid "check the whistle dial"
+msgstr "conferir o mostrador do apito"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_set].prompt
+msgid "set the clock hands"
+msgstr "acertar os ponteiros"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_return].prompt
+msgid "return the oilcan"
+msgstr "guardar a almotolia"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_wind].prompt
+msgid "wind the shift clock"
+msgstr "dar corda no relógio da fábrica"
+
+#: data/verdance_favours.json:favours.bus_depot.title
+msgid "The last bus"
+msgstr "O último ônibus"
+
+#: data/verdance_favours.json:favours.bus_depot.text
+msgid "The rain washed the times off the board. The driver kept a copy of every run."
+msgstr "A chuva apagou os horários do quadro. O motorista guardava uma cópia de cada viagem."
+
+#: data/verdance_favours.json:favours.bus_depot.body
+msgid "The last line is in pencil. “Wait for the light in the tower. I walk slowly.”"
+msgstr "A última linha está a lápis. “Espere a luz da torre acender. Eu ando devagar.”"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_open].prompt
+msgid "unclip the timetable"
+msgstr "soltar a tabela de horários"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_morning].prompt
+msgid "open the driver's case"
+msgstr "abrir a maleta do motorista"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_noon].prompt
+msgid "pull out the noon tickets"
+msgstr "tirar os bilhetes do meio-dia"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_ink].prompt
+msgid "ink the ticket stamp"
+msgstr "pôr tinta no carimbo"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_pencil].prompt
+msgid "unfold the last ticket"
+msgstr "desdobrar o último bilhete"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_print].prompt
+msgid "stamp the missing times"
+msgstr "carimbar os horários que faltam"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_put].prompt
+msgid "file the old tickets"
+msgstr "arquivar os bilhetes antigos"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_clip].prompt
+msgid "clip up the timetable"
+msgstr "prender a tabela de horários"
+
+#: data/verdance_favours.json:favours.crane_court.title
+msgid "The kite in the branches"
+msgstr "A pipa nos galhos"
+
+#: data/verdance_favours.json:favours.crane_court.text
+msgid "A kite is caught above the courtyard. Its string is still tied to a little wooden reel."
+msgstr "Uma pipa ficou presa sobre o pátio. A linha ainda está amarrada a um carretelzinho de madeira."
+
+#: data/verdance_favours.json:favours.crane_court.body
+msgid "The kite clears the roof. There are three names sewn along its tail."
+msgstr "A pipa passa do telhado. Há três nomes bordados ao longo da rabiola."
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_tail].prompt
+msgid "untie the kite tail"
+msgstr "desamarrar a rabiola"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_slack].prompt
+msgid "let out some line"
+msgstr "soltar um pouco de linha"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_pole].prompt
+msgid "take the forked pole"
+msgstr "pegar a vara com forquilha"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_down].prompt
+msgid "ease the kite off the branch"
+msgstr "soltar a pipa do galho"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_mend].prompt
+msgid "sew the torn seam"
+msgstr "refazer a costura rasgada"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_back].prompt
+msgid "put back the pole"
+msgstr "devolver a vara"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_reel].prompt
+msgid "wind in the slack"
+msgstr "recolher a linha frouxa"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_fly].prompt
+msgid "let the kite catch the wind"
+msgstr "deixar a pipa pegar o vento"
+
+#: data/verdance_favours.json:favours.tank_hill.title
+msgid "The dry tap"
+msgstr "A torneira seca"
+
+#: data/verdance_favours.json:favours.tank_hill.text
+msgid "Each house on this hill used to water one window box. The last one is still here."
+msgstr "Em cada casa da colina alguém regava uma floreira na janela. A última ainda está aqui."
+
+#: data/verdance_favours.json:favours.tank_hill.body
+msgid "The tap closes without a drip. A dark line of damp soil spreads under the leaves."
+msgstr "A torneira fecha sem pingar. Um traço escuro de terra úmida se espalha sob as folhas."
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_test].prompt
+msgid "try the garden tap"
+msgstr "testar a torneira do jardim"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_stop].prompt
+msgid "close the supply valve"
+msgstr "fechar o registro"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_seat].prompt
+msgid "lift the cracked washer"
+msgstr "tirar a arruela rachada"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_match].prompt
+msgid "match the washer size"
+msgstr "procurar uma arruela do mesmo tamanho"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_seal].prompt
+msgid "fit the new washer"
+msgstr "encaixar a arruela nova"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_fill].prompt
+msgid "open the supply valve"
+msgstr "abrir o registro"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_tin].prompt
+msgid "take the watering can"
+msgstr "pegar o regador"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_water].prompt
+msgid "fill the can and close the tap"
+msgstr "encher o regador e fechar a torneira"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_pour].prompt
+msgid "water the window box"
+msgstr "regar a floreira"
+
+#: data/verdance_favours.json:favours.lake_light.title
+msgid "The low roof"
+msgstr "O telhado baixo"
+
+#: data/verdance_favours.json:favours.lake_light.text
+msgid "There is an empty bird box by the ferry landing. The roof came off in a gale."
+msgstr "Há uma casinha de passarinho vazia junto à balsa. Um vendaval levou o telhado."
+
+#: data/verdance_favours.json:favours.lake_light.body
+msgid "A feather has caught on the new roof. The entrance faces away from the wind."
+msgstr "Uma pena ficou presa no telhado novo. A entrada fica protegida do vento."
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_inspect].prompt
+msgid "measure the bird box"
+msgstr "medir a casinha"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_saw].prompt
+msgid "trim a cedar offcut"
+msgstr "cortar uma sobra de cedro"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_nails].prompt
+msgid "sort the short nails"
+msgstr "separar os pregos curtos"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_wind].prompt
+msgid "check the wind vane"
+msgstr "conferir o cata-vento"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_holes].prompt
+msgid "drill two pilot holes"
+msgstr "fazer dois furos guia"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_hinge].prompt
+msgid "fasten the little hinge"
+msgstr "prender a dobradiça pequena"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_roof].prompt
+msgid "hang the sloping roof"
+msgstr "pendurar o telhado inclinado"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_latch].prompt
+msgid "take the brass catch"
+msgstr "pegar o fecho de latão"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_fasten].prompt
+msgid "latch the bird box"
+msgstr "trancar a casinha"
 
 #: data/visions.json:visions[sea].name
 msgid "The warm sea"

@@ -6937,6 +6937,18 @@ msgstr "%s   敲敲木板"
 msgid "Right, right, right, and so on."
 msgstr "右，右，右，后面都一样。"
 
+#: planet/planets/verdance/favours/favours.gd:138
+msgid "A note by the orange flag"
+msgstr "橙色小旗旁有张字条"
+
+#: planet/planets/verdance/favours/favours.gd:241
+msgid "read the repair note"
+msgstr "阅读维修字条"
+
+#: planet/planets/verdance/favours/favours.gd:248 story/crew_finds.gd:324
+msgid "%d m %s"
+msgstr "%d 米，%s"
+
 #: planet/races/race_hud.gd:127
 msgid "Gate %d / %d"
 msgstr "门 %d / %d"
@@ -8705,10 +8717,6 @@ msgstr "队伍翻出了点东西。"
 #: story/crew_finds.gd:145
 msgid "Look for the orange flag, %s of you."
 msgstr "去找橙色小旗，在你的%s。"
-
-#: story/crew_finds.gd:324
-msgid "%d m %s"
-msgstr "%d 米，%s"
 
 #: story/duck_convoy.gd:284
 msgid "E   wake the duck"
@@ -34233,6 +34241,278 @@ msgstr "加热器"
 #: data/upgrades.json:upgrades[heater].desc
 msgid "Slows cooling on icy worlds. At level 2, Lumi stays warm."
 msgstr "在冰封的星球上减缓降温。到了 2 级，Lumi 就能一直保暖。"
+
+#: data/verdance_favours.json:favours.fairground.title
+msgid "The middle key"
+msgstr "中间的琴键"
+
+#: data/verdance_favours.json:favours.fairground.text
+msgid "The dance hall piano has a stuck key. The woman who played it marked the key in green."
+msgstr "舞厅的钢琴上有一个键卡住了。以前弹琴的人用绿色做了记号。"
+
+#: data/verdance_favours.json:favours.fairground.body
+msgid "The key springs back. Under it was a ticket for two on the Big Wheel."
+msgstr "琴键弹回来了。底下有一张摩天轮的双人票。"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_lid].prompt
+msgid "open the piano lid"
+msgstr "打开琴盖"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_hook].prompt
+msgid "take the padded hook"
+msgstr "拿起包布的小钩"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_lift].prompt
+msgid "lift the green key"
+msgstr "抬起绿色琴键"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_file].prompt
+msgid "smooth the wooden slot"
+msgstr "磨平木槽"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_pad].prompt
+msgid "cut a strip of felt"
+msgstr "剪一条毛毡"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_fit].prompt
+msgid "fit the new lining"
+msgstr "装好新衬垫"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_return].prompt
+msgid "hang the hook back up"
+msgstr "把钩子挂回去"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_press].prompt
+msgid "press the mended key"
+msgstr "按下修好的琴键"
+
+#: data/verdance_favours.json:favours.stack_works.title
+msgid "The first shift"
+msgstr "第一个班次"
+
+#: data/verdance_favours.json:favours.stack_works.text
+msgid "A note inside the clock reads, “Last one out, stop the clock. First one back, wind it.”"
+msgstr "钟里有张字条：“最后走的人请把钟停下。最先回来的人记得上弦。”"
+
+#: data/verdance_favours.json:favours.stack_works.body
+msgid "The hands move. The minute scratched on the door was the end of the last shift."
+msgstr "指针走了起来。门上刻着的时间正是最后一班收工的时候。"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_door].prompt
+msgid "open the shift clock"
+msgstr "打开工厂的钟"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_key].prompt
+msgid "find the winding key"
+msgstr "寻找上弦的钥匙"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_oil].prompt
+msgid "fill the oilcan"
+msgstr "给油壶加油"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_teeth].prompt
+msgid "oil the stiff gear"
+msgstr "给卡住的齿轮上油"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_time].prompt
+msgid "check the whistle dial"
+msgstr "查看汽笛表盘"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_set].prompt
+msgid "set the clock hands"
+msgstr "拨准指针"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_return].prompt
+msgid "return the oilcan"
+msgstr "放回油壶"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_wind].prompt
+msgid "wind the shift clock"
+msgstr "给工厂的钟上弦"
+
+#: data/verdance_favours.json:favours.bus_depot.title
+msgid "The last bus"
+msgstr "末班车"
+
+#: data/verdance_favours.json:favours.bus_depot.text
+msgid "The rain washed the times off the board. The driver kept a copy of every run."
+msgstr "雨水冲掉了车牌上的时刻。司机给每一班车都留了存根。"
+
+#: data/verdance_favours.json:favours.bus_depot.body
+msgid "The last line is in pencil. “Wait for the light in the tower. I walk slowly.”"
+msgstr "最后一行是用铅笔写的。“请等塔上的灯亮了再走。我走得慢。”"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_open].prompt
+msgid "unclip the timetable"
+msgstr "取下时刻表"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_morning].prompt
+msgid "open the driver's case"
+msgstr "打开司机的手提箱"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_noon].prompt
+msgid "pull out the noon tickets"
+msgstr "抽出中午的车票"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_ink].prompt
+msgid "ink the ticket stamp"
+msgstr "给票章蘸上印油"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_pencil].prompt
+msgid "unfold the last ticket"
+msgstr "展开最后一张票"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_print].prompt
+msgid "stamp the missing times"
+msgstr "盖上缺失的时刻"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_put].prompt
+msgid "file the old tickets"
+msgstr "收好旧车票"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_clip].prompt
+msgid "clip up the timetable"
+msgstr "夹好时刻表"
+
+#: data/verdance_favours.json:favours.crane_court.title
+msgid "The kite in the branches"
+msgstr "树枝上的风筝"
+
+#: data/verdance_favours.json:favours.crane_court.text
+msgid "A kite is caught above the courtyard. Its string is still tied to a little wooden reel."
+msgstr "有只风筝挂在院子上方，线还系在小小的木线轴上。"
+
+#: data/verdance_favours.json:favours.crane_court.body
+msgid "The kite clears the roof. There are three names sewn along its tail."
+msgstr "风筝飞过了屋顶。尾巴上绣着三个人的名字。"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_tail].prompt
+msgid "untie the kite tail"
+msgstr "解开风筝尾巴"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_slack].prompt
+msgid "let out some line"
+msgstr "放一点线"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_pole].prompt
+msgid "take the forked pole"
+msgstr "拿起带叉的长杆"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_down].prompt
+msgid "ease the kite off the branch"
+msgstr "轻轻把风筝从树枝上挑下来"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_mend].prompt
+msgid "sew the torn seam"
+msgstr "缝上裂开的接缝"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_back].prompt
+msgid "put back the pole"
+msgstr "放回长杆"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_reel].prompt
+msgid "wind in the slack"
+msgstr "收紧松开的线"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_fly].prompt
+msgid "let the kite catch the wind"
+msgstr "让风筝乘风飞起"
+
+#: data/verdance_favours.json:favours.tank_hill.title
+msgid "The dry tap"
+msgstr "干涸的水龙头"
+
+#: data/verdance_favours.json:favours.tank_hill.text
+msgid "Each house on this hill used to water one window box. The last one is still here."
+msgstr "山坡上过去家家户户都浇一盆窗台上的花。最后一盆还在这里。"
+
+#: data/verdance_favours.json:favours.tank_hill.body
+msgid "The tap closes without a drip. A dark line of damp soil spreads under the leaves."
+msgstr "关上水龙头，一滴水也没漏。叶子底下，湿土的深色痕迹渐渐铺开。"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_test].prompt
+msgid "try the garden tap"
+msgstr "试试花园的水龙头"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_stop].prompt
+msgid "close the supply valve"
+msgstr "关上进水阀"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_seat].prompt
+msgid "lift the cracked washer"
+msgstr "取下开裂的垫圈"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_match].prompt
+msgid "match the washer size"
+msgstr "找一个同样大小的垫圈"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_seal].prompt
+msgid "fit the new washer"
+msgstr "装上新垫圈"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_fill].prompt
+msgid "open the supply valve"
+msgstr "打开进水阀"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_tin].prompt
+msgid "take the watering can"
+msgstr "拿起浇水壶"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_water].prompt
+msgid "fill the can and close the tap"
+msgstr "装满水，关上水龙头"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_pour].prompt
+msgid "water the window box"
+msgstr "给窗台上的花浇水"
+
+#: data/verdance_favours.json:favours.lake_light.title
+msgid "The low roof"
+msgstr "低低的屋顶"
+
+#: data/verdance_favours.json:favours.lake_light.text
+msgid "There is an empty bird box by the ferry landing. The roof came off in a gale."
+msgstr "渡口旁有个空鸟屋。一场大风掀掉了屋顶。"
+
+#: data/verdance_favours.json:favours.lake_light.body
+msgid "A feather has caught on the new roof. The entrance faces away from the wind."
+msgstr "一根羽毛挂在了新屋顶上。门口正好背风。"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_inspect].prompt
+msgid "measure the bird box"
+msgstr "量一量鸟屋"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_saw].prompt
+msgid "trim a cedar offcut"
+msgstr "修整一块剩下的杉木"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_nails].prompt
+msgid "sort the short nails"
+msgstr "挑出短钉"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_wind].prompt
+msgid "check the wind vane"
+msgstr "查看风向标"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_holes].prompt
+msgid "drill two pilot holes"
+msgstr "钻两个引导孔"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_hinge].prompt
+msgid "fasten the little hinge"
+msgstr "固定小合页"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_roof].prompt
+msgid "hang the sloping roof"
+msgstr "挂上倾斜的屋顶"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_latch].prompt
+msgid "take the brass catch"
+msgstr "拿起黄铜搭扣"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_fasten].prompt
+msgid "latch the bird box"
+msgstr "扣好鸟屋"
 
 #: data/visions.json:visions[sea].name
 msgid "The warm sea"

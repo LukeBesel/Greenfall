@@ -1,0 +1,212 @@
+extends GutTest
+## Every tick of progress is a legal save point. Take every branch in both
+## orders with a fresh dictionary after each press, including the last one.
+
+const Rules := preload("res://planet/planets/verdance/favours/rules.gd")
+const Plot := preload("res://planet/planets/verdance/favours/plot.gd")
+const Objects := preload("res://planet/planets/verdance/favours/keepsakes.gd")
+const Tables := preload("res://planet/planets/verdance/favours/workplaces.gd")
+const WORDS := "res://tools/words/new/astra-favours-verdance.json"
+const LANGS := ["de", "es", "fr", "ja", "pt_BR", "zh_CN"]
+const HOMES := {2: "vf_piano", 4: "vf_clock", 5: "vf_bus", 1: "vf_kite", 3: "vf_tap", 6: "vf_nest"}
+
+
+func test_hubs_stable_ids_and_all_dependencies() -> void:
+	var ids := {}
+	var entries: Dictionary = Economy.read_json(Rules.DATA)["favours"]
+	assert_eq(entries.size(), 6)
+	for site: int in [-1, 0, 7, 8, 9, 10, 99]:
+		assert_true(Rules.for_site(site).is_empty())
+	for site: int in HOMES:
+		var job := Rules.for_site(site)
+		assert_eq(job["id"], HOMES[site])
+		assert_eq(job["stands"].size(), 4)
+		var previous := {}
+		var stations := {}
+		for step: Dictionary in job["steps"]:
+			var id := str(step["id"])
+			assert_false(ids.has(id), id)
+			assert_true(id.begins_with(str(job["id"]) + "_"))
+			assert_between(int(step["at"]), 0, 3)
+			stations[int(step["at"])] = true
+			for need: String in step["needs"]:
+				assert_true(previous.has(need), id)
+			ids[id] = true
+			previous[id] = true
+		assert_eq(stations.size(), 4)
+		var first := Rules.choices(job, {})
+		assert_eq(first.size(), 1)
+		assert_eq(int(first[0]["at"]), 0)
+	assert_eq(ids.size(), 50)
+
+
+func _walk(job: Dictionary, flags: Dictionary, depth: int, states: Dictionary) -> int:
+	var saved := Rules.record(flags, job)
+	var ids: Array = saved.get("steps", []).duplicate()
+	ids.sort()
+	var label := str(job["id"]) + " " + str(ids)
+	states[label] = true
+	assert_eq(ids.size(), depth, label)
+	var before := flags.duplicate(true)
+	var choices := Rules.choices(job, saved)
+	assert_eq(flags, before, "a preview changed the save")
+	if depth == job["steps"].size():
+		assert_true(saved.get("done", false), label)
+		assert_true(choices.is_empty(), label)
+		var first: Dictionary = job["steps"][0]
+		assert_false(Rules.take(flags, job, 0, str(first["id"])))
+		assert_eq(flags, before, label)
+		return 1
+	assert_false(saved.get("done", false), label)
+	assert_false(choices.is_empty(), label)
+	var used := {}
+	var routes := 0
+	for step: Dictionary in choices:
+		var at := int(step["at"])
+		var shown := str(step["id"])
+		assert_false(used.has(at), "two labels at the same flag: " + label)
+		used[at] = true
+		var copy := flags.duplicate(true)
+		assert_false(Rules.take(copy, job, (at + 1) % 4, shown), shown)
+		assert_false(Rules.take(copy, job, at, "old_prompt"), shown)
+		assert_eq(copy, before)
+		assert_true(Rules.take(copy, job, at, shown), label)
+		assert_false(Rules.take(copy, job, at, shown), "double press: " + shown)
+		var reloaded: Dictionary = JSON.parse_string(JSON.stringify(copy))
+		assert_eq(reloaded["other"], "untouched")
+		routes += _walk(job, reloaded, depth + 1, states)
+	return routes
+
+
+func test_all_routes_and_every_save_point_resume_through_to_the_last_press() -> void:
+	var routes := 0
+	var states := {}
+	for site: int in HOMES:
+		routes += _walk(Rules.for_site(site), {"other": "untouched"}, 0, states)
+	assert_eq(routes, 25)
+	assert_eq(states.size(), 72)
+
+
+func test_travel_preserves_all_six_and_a_future_field_and_discards_stray_steps() -> void:
+	var flags := {}
+	var saved: Dictionary
+	for site: int in HOMES:
+		var job := Rules.for_site(site)
+		var step := Rules.next_at(job, {}, 0)
+		assert_true(Rules.take(flags, job, 0, step["id"]))
+		saved = Rules.record(flags, job)
+		saved["spots"] = [site, 1, 2, 3]
+		saved["extra"] = "newer"
+		saved["steps"].append("unknown")
+		saved["steps"].append(job["steps"].back()["id"])
+	var reloaded: Dictionary = JSON.parse_string(JSON.stringify(flags))
+	for site: int in HOMES:
+		var job := Rules.for_site(site)
+		saved = Rules.record(reloaded, job)
+		var next: Dictionary = Rules.choices(job, saved)[0]
+		assert_true(Rules.take(reloaded, job, int(next["at"]), str(next["id"])))
+		saved = Rules.record(reloaded, job)
+		assert_eq(saved["steps"].size(), 2)
+		assert_eq(saved["extra"], "newer")
+		assert_eq(int(saved["spots"][0]), site)
+		assert_false(saved["done"])
+	assert_eq(reloaded[Rules.FLAG].size(), 6)
+
+
+func test_no_work_at_home_or_on_another_planet_and_no_flags_on_a_visit() -> void:
+	var original := GameState.flags.duplicate(true)
+	var frame := Node3D.new()
+	add_child(frame)
+	var ctx := {"planet": "verdance", "hub": 0, "world": frame}
+	assert_null(VerdanceFavours.hook(frame, ctx))
+	ctx["hub"] = 2
+	ctx["planet"] = "ochre"
+	assert_null(VerdanceFavours.hook(frame, ctx))
+	ctx["planet"] = "verdance"
+	var host := VerdanceFavours.hook(frame, ctx) as VerdanceFavours
+	assert_not_null(host)
+	assert_eq(host.aside(), "")
+	assert_false(host.surprise_on())
+	assert_false(host._enabled(0, 0))
+	frame.free()
+	assert_eq(GameState.flags, original)
+
+
+func test_stands_make_real_geometry_and_the_first_street_is_well_spaced() -> void:
+	for site: int in HOMES:
+		var job := Rules.for_site(site)
+		var places: Array[Vector3] = []
+		for k: int in 4:
+			var p := Plot.candidate(site, k, 0)
+			assert_almost_eq(p.length(), 22.0 if k == 0 else 75.0, 0.001)
+			for other: Vector3 in places:
+				assert_gt(p.distance_to(other), 36.0)
+			places.append(p)
+			for trial: int in Plot.TRIES:
+				var q := Plot.candidate(site, k, trial)
+				assert_true(q.is_finite() and q.length() >= 16.99 and q.length() <= 89.01)
+			var kind := str(job["stands"][k])
+			for complete: bool in [false, true]:
+				var prop := Objects.build(kind, {"done": complete}) if k == 0 else Tables.build(kind)
+				assert_true(prop is MeshInstance3D or not prop.find_children("*", "MeshInstance3D", true, false).is_empty(), kind)
+				prop.free()
+
+
+func test_all_words_including_map_and_reminder_in_all_six_languages() -> void:
+	var keys := ["A note by the orange flag", "read the repair note"]
+	for site: int in HOMES:
+		var job := Rules.for_site(site)
+		for field: String in ["title", "text", "body"]:
+			keys.append(job[field])
+		for step: Dictionary in job["steps"]:
+			keys.append(step["prompt"])
+	assert_eq(keys.size(), 70)
+	var bank: Dictionary = Economy.read_json(WORDS) if FileAccess.file_exists(WORDS) else {}
+	for lang: String in LANGS:
+		var po: Translation = load("res://locale/%s.po" % lang)
+		for en: String in keys:
+			var words := str(po.get_message(en))
+			if words.is_empty():
+				words = str((bank.get(en, {}) as Dictionary).get(lang, ""))
+			assert_false(words.strip_edges().is_empty(), lang + " " + en)
+
+
+func test_last_resort_spots_cannot_borrow_the_empty_can_alley() -> void:
+	var found := false
+	for game: Dictionary in YardGames.all():
+		if game["id"] != "cans":
+			continue
+		found = true
+		var lane := Plot.lane(game)
+		for q: Vector3 in [Plot.candidate(1, 0, 160), Plot.candidate(1, 2, 184)]:
+			assert_true(lane.has_point(Vector2(q.x, q.z)), str(q))
+		var plot := Plot.new()
+		plot.kept.append(lane)
+		var placed: Array[Transform3D] = []
+		assert_null(plot.try_at(Plot.candidate(1, 2, 184), placed, true))
+	assert_true(found)
+
+
+class AtTable extends VerdanceFavours:
+	func _enabled(_k: int, _token: int) -> bool:
+		return true
+
+
+func test_an_old_callback_on_the_same_table_cannot_fit_the_new_lining() -> void:
+	var host := AtTable.new()
+	var job := Rules.for_site(2)
+	host._job = job
+	host._owner = {}
+	for station: int in [0, 1, 0, 3]:
+		var step := Rules.next_at(job, host._saved(), station)
+		assert_true(Rules.take(host._owner, job, station, step["id"]))
+	host._refresh()
+	var old := host._press.bind(2, host._visit, host._shown(2))
+	assert_eq(host._shown(2), "vf_piano_file")
+	assert_true(Rules.take(host._owner, job, 2, host._shown(2)))
+	host._refresh()
+	assert_eq(host._shown(2), "vf_piano_fit")
+	old.call()
+	assert_eq(host._shown(2), "vf_piano_fit")
+	assert_eq(host._saved()["steps"].size(), 5)
+	host.free()

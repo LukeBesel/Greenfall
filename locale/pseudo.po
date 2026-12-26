@@ -6934,6 +6934,18 @@ msgstr "[%s   ķñôçķ ôñ ţĥé bôàŕðš ~~~~~]"
 msgid "Right, right, right, and so on."
 msgstr "[Ŕîĝĥţ, ŕîĝĥţ, ŕîĝĥţ, àñð šô ôñ. ~~~~~~~~]"
 
+#: planet/planets/verdance/favours/favours.gd:138
+msgid "A note by the orange flag"
+msgstr "[À ñôţé bý ţĥé ôŕàñĝé ƒļàĝ ~~~~~~]"
+
+#: planet/planets/verdance/favours/favours.gd:241
+msgid "read the repair note"
+msgstr "[ŕéàð ţĥé ŕéþàîŕ ñôţé ~~~~]"
+
+#: planet/planets/verdance/favours/favours.gd:248 story/crew_finds.gd:324
+msgid "%d m %s"
+msgstr "[%d m %s ~]"
+
 #: planet/races/race_hud.gd:127
 msgid "Gate %d / %d"
 msgstr "[Ĝàţé %d / %d ~]"
@@ -8711,10 +8723,6 @@ msgstr "[Ţĥé çŕéŵ ţûŕñéð šôméţĥîñĝ ûþ. ~~~~~~~]"
 #: story/crew_finds.gd:145
 msgid "Look for the orange flag, %s of you."
 msgstr "[Ļôôķ ƒôŕ ţĥé ôŕàñĝé ƒļàĝ, %s ôƒ ýôû. ~~~~~~~~~~]"
-
-#: story/crew_finds.gd:324
-msgid "%d m %s"
-msgstr "[%d m %s ~]"
 
 #: story/duck_convoy.gd:284
 msgid "E   wake the duck"
@@ -34264,6 +34272,278 @@ msgstr "[Ĥéàţéŕ ~]"
 #: data/upgrades.json:upgrades[heater].desc
 msgid "Slows cooling on icy worlds. At level 2, Lumi stays warm."
 msgstr "[Šļôŵš çôôļîñĝ ôñ îçý ŵôŕļðš. Àţ ļévéļ 2, Ļûmî šţàýš ŵàŕm. ~~~~~~~~~~~~~~~~~]"
+
+#: data/verdance_favours.json:favours.fairground.title
+msgid "The middle key"
+msgstr "[Ţĥé mîððļé ķéý ~~]"
+
+#: data/verdance_favours.json:favours.fairground.text
+msgid "The dance hall piano has a stuck key. The woman who played it marked the key in green."
+msgstr "[Ţĥé ðàñçé ĥàļļ þîàñô ĥàš à šţûçķ ķéý. Ţĥé ŵômàñ ŵĥô þļàýéð îţ màŕķéð ţĥé ķéý îñ ĝŕééñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/verdance_favours.json:favours.fairground.body
+msgid "The key springs back. Under it was a ticket for two on the Big Wheel."
+msgstr "[Ţĥé ķéý šþŕîñĝš bàçķ. Ûñðéŕ îţ ŵàš à ţîçķéţ ƒôŕ ţŵô ôñ ţĥé Bîĝ Ŵĥééļ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_lid].prompt
+msgid "open the piano lid"
+msgstr "[ôþéñ ţĥé þîàñô ļîð ~~~]"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_hook].prompt
+msgid "take the padded hook"
+msgstr "[ţàķé ţĥé þàððéð ĥôôķ ~~~~]"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_lift].prompt
+msgid "lift the green key"
+msgstr "[ļîƒţ ţĥé ĝŕééñ ķéý ~~~]"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_file].prompt
+msgid "smooth the wooden slot"
+msgstr "[šmôôţĥ ţĥé ŵôôðéñ šļôţ ~~~~~]"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_pad].prompt
+msgid "cut a strip of felt"
+msgstr "[çûţ à šţŕîþ ôƒ ƒéļţ ~~~~]"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_fit].prompt
+msgid "fit the new lining"
+msgstr "[ƒîţ ţĥé ñéŵ ļîñîñĝ ~~~]"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_return].prompt
+msgid "hang the hook back up"
+msgstr "[ĥàñĝ ţĥé ĥôôķ bàçķ ûþ ~~~~]"
+
+#: data/verdance_favours.json:favours.fairground.steps[vf_piano_press].prompt
+msgid "press the mended key"
+msgstr "[þŕéšš ţĥé méñðéð ķéý ~~~~]"
+
+#: data/verdance_favours.json:favours.stack_works.title
+msgid "The first shift"
+msgstr "[Ţĥé ƒîŕšţ šĥîƒţ ~~]"
+
+#: data/verdance_favours.json:favours.stack_works.text
+msgid "A note inside the clock reads, “Last one out, stop the clock. First one back, wind it.”"
+msgstr "[À ñôţé îñšîðé ţĥé çļôçķ ŕéàðš, “Ļàšţ ôñé ôûţ, šţôþ ţĥé çļôçķ. Fîŕšţ ôñé bàçķ, ŵîñð îţ.” ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/verdance_favours.json:favours.stack_works.body
+msgid "The hands move. The minute scratched on the door was the end of the last shift."
+msgstr "[Ţĥé ĥàñðš môvé. Ţĥé mîñûţé šçŕàţçĥéð ôñ ţĥé ðôôŕ ŵàš ţĥé éñð ôƒ ţĥé ļàšţ šĥîƒţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_door].prompt
+msgid "open the shift clock"
+msgstr "[ôþéñ ţĥé šĥîƒţ çļôçķ ~~~~]"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_key].prompt
+msgid "find the winding key"
+msgstr "[ƒîñð ţĥé ŵîñðîñĝ ķéý ~~~~]"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_oil].prompt
+msgid "fill the oilcan"
+msgstr "[ƒîļļ ţĥé ôîļçàñ ~~]"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_teeth].prompt
+msgid "oil the stiff gear"
+msgstr "[ôîļ ţĥé šţîƒƒ ĝéàŕ ~~~]"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_time].prompt
+msgid "check the whistle dial"
+msgstr "[çĥéçķ ţĥé ŵĥîšţļé ðîàļ ~~~~~]"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_set].prompt
+msgid "set the clock hands"
+msgstr "[šéţ ţĥé çļôçķ ĥàñðš ~~~~]"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_return].prompt
+msgid "return the oilcan"
+msgstr "[ŕéţûŕñ ţĥé ôîļçàñ ~~~]"
+
+#: data/verdance_favours.json:favours.stack_works.steps[vf_clock_wind].prompt
+msgid "wind the shift clock"
+msgstr "[ŵîñð ţĥé šĥîƒţ çļôçķ ~~~~]"
+
+#: data/verdance_favours.json:favours.bus_depot.title
+msgid "The last bus"
+msgstr "[Ţĥé ļàšţ bûš ~]"
+
+#: data/verdance_favours.json:favours.bus_depot.text
+msgid "The rain washed the times off the board. The driver kept a copy of every run."
+msgstr "[Ţĥé ŕàîñ ŵàšĥéð ţĥé ţîméš ôƒƒ ţĥé bôàŕð. Ţĥé ðŕîvéŕ ķéþţ à çôþý ôƒ évéŕý ŕûñ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/verdance_favours.json:favours.bus_depot.body
+msgid "The last line is in pencil. “Wait for the light in the tower. I walk slowly.”"
+msgstr "[Ţĥé ļàšţ ļîñé îš îñ þéñçîļ. “Ŵàîţ ƒôŕ ţĥé ļîĝĥţ îñ ţĥé ţôŵéŕ. Î ŵàļķ šļôŵļý.” ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_open].prompt
+msgid "unclip the timetable"
+msgstr "[ûñçļîþ ţĥé ţîméţàbļé ~~~~]"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_morning].prompt
+msgid "open the driver's case"
+msgstr "[ôþéñ ţĥé ðŕîvéŕ'š çàšé ~~~~~]"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_noon].prompt
+msgid "pull out the noon tickets"
+msgstr "[þûļļ ôûţ ţĥé ñôôñ ţîçķéţš ~~~~~~]"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_ink].prompt
+msgid "ink the ticket stamp"
+msgstr "[îñķ ţĥé ţîçķéţ šţàmþ ~~~~]"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_pencil].prompt
+msgid "unfold the last ticket"
+msgstr "[ûñƒôļð ţĥé ļàšţ ţîçķéţ ~~~~~]"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_print].prompt
+msgid "stamp the missing times"
+msgstr "[šţàmþ ţĥé mîššîñĝ ţîméš ~~~~~]"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_put].prompt
+msgid "file the old tickets"
+msgstr "[ƒîļé ţĥé ôļð ţîçķéţš ~~~~]"
+
+#: data/verdance_favours.json:favours.bus_depot.steps[vf_bus_clip].prompt
+msgid "clip up the timetable"
+msgstr "[çļîþ ûþ ţĥé ţîméţàbļé ~~~~]"
+
+#: data/verdance_favours.json:favours.crane_court.title
+msgid "The kite in the branches"
+msgstr "[Ţĥé ķîţé îñ ţĥé bŕàñçĥéš ~~~~~]"
+
+#: data/verdance_favours.json:favours.crane_court.text
+msgid "A kite is caught above the courtyard. Its string is still tied to a little wooden reel."
+msgstr "[À ķîţé îš çàûĝĥţ àbôvé ţĥé çôûŕţýàŕð. Îţš šţŕîñĝ îš šţîļļ ţîéð ţô à ļîţţļé ŵôôðéñ ŕééļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/verdance_favours.json:favours.crane_court.body
+msgid "The kite clears the roof. There are three names sewn along its tail."
+msgstr "[Ţĥé ķîţé çļéàŕš ţĥé ŕôôƒ. Ţĥéŕé àŕé ţĥŕéé ñàméš šéŵñ àļôñĝ îţš ţàîļ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_tail].prompt
+msgid "untie the kite tail"
+msgstr "[ûñţîé ţĥé ķîţé ţàîļ ~~~~]"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_slack].prompt
+msgid "let out some line"
+msgstr "[ļéţ ôûţ šômé ļîñé ~~~]"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_pole].prompt
+msgid "take the forked pole"
+msgstr "[ţàķé ţĥé ƒôŕķéð þôļé ~~~~]"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_down].prompt
+msgid "ease the kite off the branch"
+msgstr "[éàšé ţĥé ķîţé ôƒƒ ţĥé bŕàñçĥ ~~~~~~~]"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_mend].prompt
+msgid "sew the torn seam"
+msgstr "[šéŵ ţĥé ţôŕñ šéàm ~~~]"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_back].prompt
+msgid "put back the pole"
+msgstr "[þûţ bàçķ ţĥé þôļé ~~~]"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_reel].prompt
+msgid "wind in the slack"
+msgstr "[ŵîñð îñ ţĥé šļàçķ ~~~]"
+
+#: data/verdance_favours.json:favours.crane_court.steps[vf_kite_fly].prompt
+msgid "let the kite catch the wind"
+msgstr "[ļéţ ţĥé ķîţé çàţçĥ ţĥé ŵîñð ~~~~~~]"
+
+#: data/verdance_favours.json:favours.tank_hill.title
+msgid "The dry tap"
+msgstr "[Ţĥé ðŕý ţàþ ~]"
+
+#: data/verdance_favours.json:favours.tank_hill.text
+msgid "Each house on this hill used to water one window box. The last one is still here."
+msgstr "[Éàçĥ ĥôûšé ôñ ţĥîš ĥîļļ ûšéð ţô ŵàţéŕ ôñé ŵîñðôŵ bôx. Ţĥé ļàšţ ôñé îš šţîļļ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/verdance_favours.json:favours.tank_hill.body
+msgid "The tap closes without a drip. A dark line of damp soil spreads under the leaves."
+msgstr "[Ţĥé ţàþ çļôšéš ŵîţĥôûţ à ðŕîþ. À ðàŕķ ļîñé ôƒ ðàmþ šôîļ šþŕéàðš ûñðéŕ ţĥé ļéàvéš. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_test].prompt
+msgid "try the garden tap"
+msgstr "[ţŕý ţĥé ĝàŕðéñ ţàþ ~~~]"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_stop].prompt
+msgid "close the supply valve"
+msgstr "[çļôšé ţĥé šûþþļý vàļvé ~~~~~]"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_seat].prompt
+msgid "lift the cracked washer"
+msgstr "[ļîƒţ ţĥé çŕàçķéð ŵàšĥéŕ ~~~~~]"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_match].prompt
+msgid "match the washer size"
+msgstr "[màţçĥ ţĥé ŵàšĥéŕ šîžé ~~~~]"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_seal].prompt
+msgid "fit the new washer"
+msgstr "[ƒîţ ţĥé ñéŵ ŵàšĥéŕ ~~~]"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_fill].prompt
+msgid "open the supply valve"
+msgstr "[ôþéñ ţĥé šûþþļý vàļvé ~~~~]"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_tin].prompt
+msgid "take the watering can"
+msgstr "[ţàķé ţĥé ŵàţéŕîñĝ çàñ ~~~~]"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_water].prompt
+msgid "fill the can and close the tap"
+msgstr "[ƒîļļ ţĥé çàñ àñð çļôšé ţĥé ţàþ ~~~~~~~]"
+
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_pour].prompt
+msgid "water the window box"
+msgstr "[ŵàţéŕ ţĥé ŵîñðôŵ bôx ~~~~]"
+
+#: data/verdance_favours.json:favours.lake_light.title
+msgid "The low roof"
+msgstr "[Ţĥé ļôŵ ŕôôƒ ~]"
+
+#: data/verdance_favours.json:favours.lake_light.text
+msgid "There is an empty bird box by the ferry landing. The roof came off in a gale."
+msgstr "[Ţĥéŕé îš àñ émþţý bîŕð bôx bý ţĥé ƒéŕŕý ļàñðîñĝ. Ţĥé ŕôôƒ çàmé ôƒƒ îñ à ĝàļé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/verdance_favours.json:favours.lake_light.body
+msgid "A feather has caught on the new roof. The entrance faces away from the wind."
+msgstr "[À ƒéàţĥéŕ ĥàš çàûĝĥţ ôñ ţĥé ñéŵ ŕôôƒ. Ţĥé éñţŕàñçé ƒàçéš àŵàý ƒŕôm ţĥé ŵîñð. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_inspect].prompt
+msgid "measure the bird box"
+msgstr "[méàšûŕé ţĥé bîŕð bôx ~~~~]"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_saw].prompt
+msgid "trim a cedar offcut"
+msgstr "[ţŕîm à çéðàŕ ôƒƒçûţ ~~~~]"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_nails].prompt
+msgid "sort the short nails"
+msgstr "[šôŕţ ţĥé šĥôŕţ ñàîļš ~~~~]"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_wind].prompt
+msgid "check the wind vane"
+msgstr "[çĥéçķ ţĥé ŵîñð vàñé ~~~~]"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_holes].prompt
+msgid "drill two pilot holes"
+msgstr "[ðŕîļļ ţŵô þîļôţ ĥôļéš ~~~~]"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_hinge].prompt
+msgid "fasten the little hinge"
+msgstr "[ƒàšţéñ ţĥé ļîţţļé ĥîñĝé ~~~~~]"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_roof].prompt
+msgid "hang the sloping roof"
+msgstr "[ĥàñĝ ţĥé šļôþîñĝ ŕôôƒ ~~~~]"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_latch].prompt
+msgid "take the brass catch"
+msgstr "[ţàķé ţĥé bŕàšš çàţçĥ ~~~~]"
+
+#: data/verdance_favours.json:favours.lake_light.steps[vf_nest_fasten].prompt
+msgid "latch the bird box"
+msgstr "[ļàţçĥ ţĥé bîŕð bôx ~~~]"
 
 #: data/visions.json:visions[sea].name
 msgid "The warm sea"

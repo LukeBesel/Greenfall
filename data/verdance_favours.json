@@ -1,0 +1,109 @@
+{
+  "_doc": "Keys are stable hub ids, not route numbers. Each step needs every named predecessor. The first press reads the note. Use the same interact action throughout. No time limit, ticket cost or inventory slot.",
+  "favours": {
+    "fairground": {
+      "id": "vf_piano",
+      "title": "The middle key",
+      "text": "The dance hall piano has a stuck key. The woman who played it marked the key in green.",
+      "body": "The key springs back. Under it was a ticket for two on the Big Wheel.",
+      "stands": ["piano", "tools", "bench", "felt"],
+      "steps": [
+        {"id": "vf_piano_lid", "at": 0, "needs": [], "prompt": "open the piano lid"},
+        {"id": "vf_piano_hook", "at": 1, "needs": ["vf_piano_lid"], "prompt": "take the padded hook"},
+        {"id": "vf_piano_lift", "at": 0, "needs": ["vf_piano_hook"], "prompt": "lift the green key"},
+        {"id": "vf_piano_file", "at": 2, "needs": ["vf_piano_lift"], "prompt": "smooth the wooden slot"},
+        {"id": "vf_piano_pad", "at": 3, "needs": ["vf_piano_lift"], "prompt": "cut a strip of felt"},
+        {"id": "vf_piano_fit", "at": 2, "needs": ["vf_piano_pad", "vf_piano_file"], "prompt": "fit the new lining"},
+        {"id": "vf_piano_return", "at": 1, "needs": ["vf_piano_fit"], "prompt": "hang the hook back up"},
+        {"id": "vf_piano_press", "at": 0, "needs": ["vf_piano_return"], "prompt": "press the mended key"}
+      ]
+    },
+    "stack_works": {
+      "id": "vf_clock",
+      "title": "The first shift",
+      "text": "A note inside the clock reads, “Last one out, stop the clock. First one back, wind it.”",
+      "body": "The hands move. The minute scratched on the door was the end of the last shift.",
+      "stands": ["clock", "tools", "oil", "whistle"],
+      "steps": [
+        {"id": "vf_clock_door", "at": 0, "needs": [], "prompt": "open the shift clock"},
+        {"id": "vf_clock_key", "at": 1, "needs": ["vf_clock_door"], "prompt": "find the winding key"},
+        {"id": "vf_clock_oil", "at": 2, "needs": ["vf_clock_door"], "prompt": "fill the oilcan"},
+        {"id": "vf_clock_teeth", "at": 0, "needs": ["vf_clock_oil"], "prompt": "oil the stiff gear"},
+        {"id": "vf_clock_time", "at": 3, "needs": ["vf_clock_key", "vf_clock_teeth"], "prompt": "check the whistle dial"},
+        {"id": "vf_clock_set", "at": 0, "needs": ["vf_clock_time"], "prompt": "set the clock hands"},
+        {"id": "vf_clock_return", "at": 2, "needs": ["vf_clock_set"], "prompt": "return the oilcan"},
+        {"id": "vf_clock_wind", "at": 0, "needs": ["vf_clock_return"], "prompt": "wind the shift clock"}
+      ]
+    },
+    "bus_depot": {
+      "id": "vf_bus",
+      "title": "The last bus",
+      "text": "The rain washed the times off the board. The driver kept a copy of every run.",
+      "body": "The last line is in pencil. “Wait for the light in the tower. I walk slowly.”",
+      "stands": ["board", "case", "drawer", "press"],
+      "steps": [
+        {"id": "vf_bus_open", "at": 0, "needs": [], "prompt": "unclip the timetable"},
+        {"id": "vf_bus_morning", "at": 1, "needs": ["vf_bus_open"], "prompt": "open the driver's case"},
+        {"id": "vf_bus_noon", "at": 2, "needs": ["vf_bus_open"], "prompt": "pull out the noon tickets"},
+        {"id": "vf_bus_ink", "at": 3, "needs": ["vf_bus_morning", "vf_bus_noon"], "prompt": "ink the ticket stamp"},
+        {"id": "vf_bus_pencil", "at": 1, "needs": ["vf_bus_ink"], "prompt": "unfold the last ticket"},
+        {"id": "vf_bus_print", "at": 3, "needs": ["vf_bus_pencil"], "prompt": "stamp the missing times"},
+        {"id": "vf_bus_put", "at": 2, "needs": ["vf_bus_print"], "prompt": "file the old tickets"},
+        {"id": "vf_bus_clip", "at": 0, "needs": ["vf_bus_put"], "prompt": "clip up the timetable"}
+      ]
+    },
+    "crane_court": {
+      "id": "vf_kite",
+      "title": "The kite in the branches",
+      "text": "A kite is caught above the courtyard. Its string is still tied to a little wooden reel.",
+      "body": "The kite clears the roof. There are three names sewn along its tail.",
+      "stands": ["tree", "reel", "felt", "pole"],
+      "steps": [
+        {"id": "vf_kite_tail", "at": 0, "needs": [], "prompt": "untie the kite tail"},
+        {"id": "vf_kite_slack", "at": 1, "needs": ["vf_kite_tail"], "prompt": "let out some line"},
+        {"id": "vf_kite_pole", "at": 3, "needs": ["vf_kite_slack"], "prompt": "take the forked pole"},
+        {"id": "vf_kite_down", "at": 0, "needs": ["vf_kite_pole"], "prompt": "ease the kite off the branch"},
+        {"id": "vf_kite_mend", "at": 2, "needs": ["vf_kite_down"], "prompt": "sew the torn seam"},
+        {"id": "vf_kite_back", "at": 3, "needs": ["vf_kite_down"], "prompt": "put back the pole"},
+        {"id": "vf_kite_reel", "at": 1, "needs": ["vf_kite_back", "vf_kite_mend"], "prompt": "wind in the slack"},
+        {"id": "vf_kite_fly", "at": 0, "needs": ["vf_kite_reel"], "prompt": "let the kite catch the wind"}
+      ]
+    },
+    "tank_hill": {
+      "id": "vf_tap",
+      "title": "The dry tap",
+      "text": "Each house on this hill used to water one window box. The last one is still here.",
+      "body": "The tap closes without a drip. A dark line of damp soil spreads under the leaves.",
+      "stands": ["tap", "valve", "tools", "plants"],
+      "steps": [
+        {"id": "vf_tap_test", "at": 0, "needs": [], "prompt": "try the garden tap"},
+        {"id": "vf_tap_stop", "at": 1, "needs": ["vf_tap_test"], "prompt": "close the supply valve"},
+        {"id": "vf_tap_seat", "at": 0, "needs": ["vf_tap_stop"], "prompt": "lift the cracked washer"},
+        {"id": "vf_tap_match", "at": 2, "needs": ["vf_tap_seat"], "prompt": "match the washer size"},
+        {"id": "vf_tap_seal", "at": 0, "needs": ["vf_tap_match"], "prompt": "fit the new washer"},
+        {"id": "vf_tap_fill", "at": 1, "needs": ["vf_tap_seal"], "prompt": "open the supply valve"},
+        {"id": "vf_tap_tin", "at": 3, "needs": ["vf_tap_test"], "prompt": "take the watering can"},
+        {"id": "vf_tap_water", "at": 0, "needs": ["vf_tap_tin", "vf_tap_fill"], "prompt": "fill the can and close the tap"},
+        {"id": "vf_tap_pour", "at": 3, "needs": ["vf_tap_water"], "prompt": "water the window box"}
+      ]
+    },
+    "lake_light": {
+      "id": "vf_nest",
+      "title": "The low roof",
+      "text": "There is an empty bird box by the ferry landing. The roof came off in a gale.",
+      "body": "A feather has caught on the new roof. The entrance faces away from the wind.",
+      "stands": ["nest", "boards", "tools", "compass"],
+      "steps": [
+        {"id": "vf_nest_inspect", "at": 0, "needs": [], "prompt": "measure the bird box"},
+        {"id": "vf_nest_saw", "at": 1, "needs": ["vf_nest_inspect"], "prompt": "trim a cedar offcut"},
+        {"id": "vf_nest_nails", "at": 2, "needs": ["vf_nest_inspect"], "prompt": "sort the short nails"},
+        {"id": "vf_nest_wind", "at": 3, "needs": ["vf_nest_inspect"], "prompt": "check the wind vane"},
+        {"id": "vf_nest_holes", "at": 1, "needs": ["vf_nest_saw", "vf_nest_nails"], "prompt": "drill two pilot holes"},
+        {"id": "vf_nest_hinge", "at": 2, "needs": ["vf_nest_holes"], "prompt": "fasten the little hinge"},
+        {"id": "vf_nest_roof", "at": 0, "needs": ["vf_nest_wind", "vf_nest_hinge"], "prompt": "hang the sloping roof"},
+        {"id": "vf_nest_latch", "at": 3, "needs": ["vf_nest_roof"], "prompt": "take the brass catch"},
+        {"id": "vf_nest_fasten", "at": 0, "needs": ["vf_nest_latch"], "prompt": "latch the bird box"}
+      ]
+    }
+  }
+}
