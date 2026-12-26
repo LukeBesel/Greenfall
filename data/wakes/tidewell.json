@@ -9,7 +9,7 @@
   "corran_rig": {
     "line": "The {landmark} now lifts silt off the reef.",
     "acts": [{"do": "birds", "when": 1.2, "kind": "gull", "count": 7, "away": 0.25}],
-    "look": {"back": 30, "up": 24, "side": -95, "aim": 0.93, "hold": 6.6},
+    "look": {"back": 30, "up": 29.5, "side": -95, "aim": 0.93, "hold": 6.6},
     "chat": [{"juno": "That last gull nearly slept through it."}]
   },
   "ore_barge": {
@@ -74,7 +74,7 @@
       {"do": "lamps", "when": 0, "run": 2.6},
       {"do": "birds", "when": 3.1, "kind": "gull", "count": 2, "rounds": 0.8, "away": 0}
     ],
-    "look": {"back": 36, "up": 23, "side": 78, "aim": 0.72, "hold": 7.2},
+    "look": {"back": 36, "up": 25, "side": 78, "aim": 0.72, "hold": 7.2},
     "chat": [{"juno": "I want to draw the light beside us."}]
   }
 }
