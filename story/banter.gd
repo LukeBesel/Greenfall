@@ -2,13 +2,13 @@ class_name Banter
 extends Node
 ## Lumi and Juno's small talk: now and then a thought bubble or a short, silly exchange, only for fun
 ## (data/banter.json has every line and the timing). Lumi never speaks, so his half is always a
-## thought; Juno says his out loud. The first comes about ten minutes into a new game, the rest at
-## random and far apart.
+## thought; Juno says his out loud. Random chats start about ten minutes in. A first spell of
+## weather can draw a single observation of its own when play is quiet.
 ##
 ## It has the lowest rank of everything that talks. It starts only while the message bar is idle and
 ## play is free, holds small notices back for the few seconds it lasts (one line on screen at a time),
 ## and stops at once for WREN, a story line, a warning, a screen, a film, a flight or a world event.
-## GameState.flags.banter {t, next, heard, seen} travels with Lumi from planet to planet.
+## GameState.flags.banter {t, next, heard, seen, weather} travels with Lumi from planet to planet.
 ## Dev: --banter=ID skips the lesson and plays that moment as soon as nobody is speaking, then again and again.
 
 const FLAG: String = "banter"
@@ -185,6 +185,8 @@ static func _live(node: Node) -> bool:
 
 ## Only a place chat must keep fitting. A passing event can expire mid-joke.
 func _still_here(m: Dictionary) -> bool:
+	if m.has("weather"):
+		return _weather_here(m)
 	if m.has("when"):
 		for condition: String in m["when"]:
 			if condition.begins_with("near_"):
@@ -290,6 +292,42 @@ func hands_free() -> bool:
 	return not Subtitles.scene_up() and not Surprises.holds(world, _by if is_instance_valid(_by) else null)
 
 
+## Weather belongs to the sky in front of Lumi. Don't queue a line for later,
+## or let it turn up in the ordinary draw after the sky has cleared.
+func _weather_moment() -> Dictionary:
+	var air := PlanetWeather.of(world)
+	if not air or air.spell.is_empty() or air.strength < 0.5:
+		return {}
+	var id := "weather/%s/%s" % [air.planet, air.spell]
+	var heard: Variant = st().get("weather")
+	if heard is Dictionary and heard.has(id):
+		return {}
+	var line: Dictionary = cfg().get("weather", {}).get(air.planet, {}).get(air.spell, {})
+	if line.is_empty():
+		return {}  # includes the sandstorm borrowed by the race
+	return {"id": id, "planet": air.planet, "weather": air.spell, "beats": [line], "aside": true}
+
+
+func _weather_here(m: Dictionary) -> bool:
+	var air := PlanetWeather.of(world)
+	if not air or not _here(m) or air.planet != m["planet"] or air.spell != m["weather"]:
+		return false
+	if air.strength < 0.5 or (air.left <= 0.0 and air._held < 0.0) or not air._lent.is_empty():
+		return false
+	if Subtitles.race_holds or Subtitles.film_holds_toasts or Races.on_screen(world) or StoryScene.taken(world):
+		return false
+	var juno: bool = m["beats"][0].has("juno")
+	if juno and not tag("juno"):
+		return false
+	var speaker: Node3D = _juno() if juno else _lumi()
+	if not _live(speaker) or not speaker.is_visible_in_tree():
+		return false
+	var camera := speaker.get_viewport().get_camera_3d()
+	var height := ThoughtBubble.JUNO_HEAD_M if juno else ThoughtBubble.LUMI_HEAD_M
+	var anchor := speaker.global_position + speaker.global_basis.y.normalized() * height
+	return camera != null and not camera.is_position_behind(anchor)
+
+
 func _process(delta: float) -> void:
 	# Keep the current beat. Advancing or cutting it here could mark it heard.
 	if InputGuard.away:
@@ -318,6 +356,11 @@ func _process(delta: float) -> void:
 		return
 	if _quiet < float(cfg().get("quiet_s", 4.0)):
 		return
+	var weather := _weather_moment()
+	if not weather.is_empty():
+		play(weather)
+		if not playing.is_empty():
+			return
 	var due: bool = float(s["t"]) >= float(s["next"])
 	# Something that just happened does not have to wait out the whole gap.
 	var soon: bool = int(s["heard"]) > 0 and float(s["t"]) >= float(s.get("last", 0.0)) + float(cfg().get("react_gap_s", 360.0))
@@ -456,6 +499,13 @@ func _play(delta: float) -> void:
 	if not _still_here(playing) or not play_free() or not is_instance_valid(bar) or (not _bar_free(0.0) if _aside else bar.needs_bar()):
 		stop()
 		return
+	# A save during the thought already remembers it. An interruption before
+	# HEARD_S leaves another chance while that same weather is visible.
+	if playing.has("weather") and _shown < HEARD_S and _shown + delta >= HEARD_S:
+		var s := st()
+		if not s.get("weather") is Dictionary:
+			s["weather"] = {}
+		s["weather"][playing["id"]] = true
 	_shown += delta
 	_left -= delta
 	if _left > 0.0:
