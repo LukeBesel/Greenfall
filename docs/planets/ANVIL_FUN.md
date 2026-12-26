@@ -1,7 +1,7 @@
 # Anvil: small things between the story steps
 
 Optional surprises that fill the quiet stretches of planet 5. None of it is a route step, and nothing
-needs it. The first half is in the game, the second half is switched off.
+needs it. Most of it is in the game, the rest is switched off.
 
 `planet/planets/anvil/fun/anvil_fun.gd` (AnvilFun) loads each part, knows where Lumi is, finds free
 spots, saves (`GameState.flags["anvil_fun"]`) and lets one thing speak at a time. It speaks through the
@@ -22,6 +22,7 @@ In the game (`AnvilFun.PARTS`):
 | `machines_a`, `machines_b` | Each of the 19 landmarks wakes in its own way, and has a lever, bell or chain to play with afterwards |
 | `counter` | The counting robot's 20 tally sheets with real numbers from the save, and traces of him; he is never seen |
 | `awards` | Robot of the shift: a board with real names and reasons, a paper hat and a medal |
+| `bowling` | From 30% clean: ten drums to bowl over at Switchback Yard, slag pucks to slide onto painted rings at Blackglass Cut. Three throws a round, as often as he likes; the old shifts' scores stand on the board |
 
 Switched off (`AnvilFun.PARKED`), only for `--fun-play=NAME`:
 
@@ -30,7 +31,6 @@ Switched off (`AnvilFun.PARKED`), only for `--fun-play=NAME`:
 | `finds` | 32 odd things under the trash, the story of the Red and the Blue shift, and a rack to put them on |
 | `gardens` | From 20% clean: 20 gardens that aren't on the robot's list, one small kindness each |
 | `life` | Scenes that move into a base at 15, 40, 70 and 95% clean, and have moved on when Lumi returns |
-| `bowling` | Slag bowling at Switchback Yard, glass curling at Blackglass Cut, from 30% clean |
 | `events` | Ten small events, one every 7 to 12 minutes of free play at a base |
 | `spotless` | The works close properly when a base is 100% clean, and a plaque stays |
 
@@ -45,8 +45,9 @@ More switches are in `fun/fun_play.gd`. To test a load, add `--fun-reload=1`, th
 `--planet-start=none` and without `--fresh`. Wake a base before `life` runs (don't use `--fun-woken=0`).
 Models alone: `fun/fun_preview.tscn -- --fun-look=PART --fun-shot=FILE`.
 
-`tests/test_anvil_fun_run.gd` plays the five parts at three bases in the real world, saves, closes the
-world and continues. Each part also has its own `tests/test_anvil_fun_<part>.gd`.
+`tests/test_anvil_fun_run.gd` plays the first five parts at three bases in the real world, saves, closes the
+world and continues. `tests/test_anvil_fun_base.gd` does the same with everything one base has (Switchback Yard,
+three times as fast). Both stand on `tests/fixtures/anvil_fun_world.gd`. Each part also has its own `tests/test_anvil_fun_<part>.gd`.
 
 ## Before the second half can go in
 

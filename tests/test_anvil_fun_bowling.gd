@@ -174,3 +174,26 @@ func test_the_old_scores_can_be_beaten_in_order_and_the_words_are_there() -> voi
 			last = int(old["need"]) + 1
 		for key: String in ["take", "set", "go"]:
 			assert_false(str(cfg[key]["prompt"]).is_empty())
+
+
+func test_a_ball_is_taken_with_free_hands_only_and_its_roll_is_a_surprise_of_its_own() -> void:
+	var one: Lane = await _lane_of("10", {})
+	var him: Patch = autofree(Patch.new())
+	var bale: JunkCube = autofree(JunkCube.new())
+	one.lumi = him
+	him.carried.append(bale)
+	assert_false(one.can_take(), "his arms are full")
+	him.carried.clear()
+	assert_true(one.can_take())
+	var part: FunPart = autofree((load("res://planet/planets/anvil/fun/bowling.gd") as GDScript).new())
+	part.set("lane", one)
+	assert_false(part.showing(), "a lane at rest holds nothing up")
+	one.phase = Lane.Phase.ROLLING
+	assert_true(part.showing())
+	one.phase = Lane.Phase.READY
+	one.lumi = null
+
+
+func test_the_lanes_are_in_the_game() -> void:
+	assert_has(AnvilFun.PARTS, "bowling")
+	assert_does_not_have(AnvilFun.PARKED, "bowling")

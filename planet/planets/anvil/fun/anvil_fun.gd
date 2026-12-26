@@ -13,9 +13,9 @@ extends Node3D
 const FLAG: String = "anvil_fun"
 const DIR: String = "res://planet/planets/anvil/fun/"
 ## In the order they are asked for a word: the first wins when two have something to say.
-const PARTS: Array[String] = ["clock", "machines_a", "machines_b", "counter", "awards"]
+const PARTS: Array[String] = ["clock", "machines_a", "machines_b", "counter", "awards", "bowling"]
 ## Finished but not in the game yet (docs/planets/ANVIL_FUN.md). Only --fun-play=NAME starts one.
-const PARKED: Array[String] = ["finds", "gardens", "life", "bowling", "events", "spotless"]
+const PARKED: Array[String] = ["finds", "gardens", "life", "events", "spotless"]
 const POLL_S: float = 0.4
 const ROOM_M: float = 3.5
 const GAP_M: float = 11.0  # between two of these spots
@@ -238,12 +238,19 @@ func _search(i: int, want: Dictionary) -> Array:
 		var c: int = open[k]
 		open.remove_at(k)
 		var at: Vector3 = land.terrain.ground(land.hex_center(c).normalized())
+		if on_a_course(at):
+			continue
 		await get_tree().process_frame  # a reach test floods the ground round it: one a frame
 		if not is_instance_valid(land) or not is_instance_valid(purpose) or purpose.site != i:
 			return []
 		if reach.reach(at) == "":
 			return [at.x, at.y, at.z, c]
 	return []
+
+
+## Whether a race runs through here (planet/races/): nothing may stand in its way.
+static func on_a_course(at: Vector3, room_m: float = 2.0) -> bool:
+	return TrashPileView.keep_free.is_valid() and bool(TrashPileView.keep_free.call(at, room_m))
 
 
 ## Spots nothing new may stand on: this node's own at the base, those of the base's job, the old TV, and at
@@ -286,9 +293,9 @@ func surprise_on() -> bool:
 	return parts.values().any(func(part: FunPart) -> bool: return part.showing())
 
 
-## Play is free: no screen, film or flight has the player, and no world event is on.
+## Play is free: no screen, film, flight or race has the player, and no world event is on.
 func free_to_play() -> bool:
-	if world == null or Loader.active or purpose == null or StoryScene.busy(world):
+	if world == null or Loader.active or purpose == null or StoryScene.busy(world) or Races.running(world):
 		return false
 	var him: Patch = lumi()
 	if him == null or him.cine_hold or world.get("launching") == true:

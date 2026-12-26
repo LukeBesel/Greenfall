@@ -1,0 +1,338 @@
+{
+ "NIGHT SHIFT LANE": {
+  "de": "NACHTSCHICHTBAHN",
+  "es": "PISTA DEL TURNO DE NOCHE",
+  "fr": "PISTE DE L'ÉQUIPE DE NUIT",
+  "ja": "夜勤レーン",
+  "pt_BR": "PISTA DO TURNO DA NOITE",
+  "zh_CN": "夜班球道"
+ },
+ "THE LONG SLIDE": {
+  "de": "DIE LANGE GLEITBAHN",
+  "es": "EL GRAN DESLIZAMIENTO",
+  "fr": "LA LONGUE GLISSADE",
+  "ja": "ロングスライド",
+  "pt_BR": "A LONGA DESLIZADA",
+  "zh_CN": "长滑道"
+ },
+ "Blue shift": {
+  "de": "Blaue Schicht",
+  "es": "Turno Azul",
+  "fr": "Équipe bleue",
+  "ja": "青シフト",
+  "pt_BR": "Turno Azul",
+  "zh_CN": "蓝班"
+ },
+ "Red shift": {
+  "de": "Rote Schicht",
+  "es": "Turno Rojo",
+  "fr": "Équipe rouge",
+  "ja": "赤シフト",
+  "pt_BR": "Turno Vermelho",
+  "zh_CN": "红班"
+ },
+ "Both shifts": {
+  "de": "Beide Schichten",
+  "es": "Ambos turnos",
+  "fr": "Les deux équipes",
+  "ja": "両シフト",
+  "pt_BR": "Os dois turnos",
+  "zh_CN": "两班一起"
+ },
+ "take a slag ball": {
+  "de": "eine Schlackenkugel nehmen",
+  "es": "tomar una bola de escoria",
+  "fr": "prendre une boule de scorie",
+  "ja": "スラグの球を取る",
+  "pt_BR": "pegar uma bola de escória",
+  "zh_CN": "拿一个矿渣球"
+ },
+ "set the ball on the rail": {
+  "de": "die Kugel auf die Schiene legen",
+  "es": "poner la bola en el raíl",
+  "fr": "poser la boule sur le rail",
+  "ja": "球をレールに置く",
+  "pt_BR": "pôr a bola no trilho",
+  "zh_CN": "把球放上导轨"
+ },
+ "let it roll": {
+  "de": "rollen lassen",
+  "es": "dejarla rodar",
+  "fr": "la laisser rouler",
+  "ja": "転がす",
+  "pt_BR": "deixar rolar",
+  "zh_CN": "让它滚出去"
+ },
+ "take a slag puck": {
+  "de": "einen Schlackenstein nehmen",
+  "es": "tomar un disco de escoria",
+  "fr": "prendre un palet de scorie",
+  "ja": "スラグの円盤を取る",
+  "pt_BR": "pegar um disco de escória",
+  "zh_CN": "拿一个矿渣圆饼"
+ },
+ "set the puck on the rail": {
+  "de": "den Stein auf die Schiene legen",
+  "es": "poner el disco en el raíl",
+  "fr": "poser le palet sur le rail",
+  "ja": "円盤をレールに置く",
+  "pt_BR": "pôr o disco no trilho",
+  "zh_CN": "把圆饼放上导轨"
+ },
+ "let it slide": {
+  "de": "gleiten lassen",
+  "es": "dejarlo deslizarse",
+  "fr": "le laisser glisser",
+  "ja": "すべらせる",
+  "pt_BR": "deixar deslizar",
+  "zh_CN": "让它滑出去"
+ },
+ "Lumi, a lamp has come on out past the signal box. There is a long wooden lane under it.": {
+  "de": "Lumi, draußen hinter dem Stellwerk ist eine Lampe angegangen. Darunter liegt eine lange Holzbahn.",
+  "es": "Lumi, se ha encendido una lámpara más allá de la caseta de señales. Debajo hay una larga pista de madera.",
+  "fr": "Lumi, une lampe s'est allumée derrière le poste d'aiguillage. En dessous, il y a une longue piste en bois.",
+  "ja": "Lumi、信号扱い所の向こうで明かりがひとつついた。その下に、長い木のレーンがある。",
+  "pt_BR": "Lumi, uma lâmpada se acendeu depois da cabine de sinalização. Embaixo dela há uma longa pista de madeira.",
+  "zh_CN": "Lumi，信号楼那边亮起了一盏灯。灯下有一条长长的木球道。"
+ },
+ "Lumi, a lamp has come on across the yard from the signal box. There is a long wooden lane under it.": {
+  "de": "Lumi, auf der anderen Seite des Hofs, gegenüber vom Stellwerk, ist eine Lampe angegangen. Darunter liegt eine lange Holzbahn.",
+  "es": "Lumi, se ha encendido una lámpara al otro lado del patio, frente a la caseta de señales. Debajo hay una larga pista de madera.",
+  "fr": "Lumi, une lampe s'est allumée de l'autre côté de la cour, en face du poste d'aiguillage. En dessous, il y a une longue piste en bois.",
+  "ja": "Lumi、信号扱い所と反対側の構内で明かりがひとつついた。その下に、長い木のレーンがある。",
+  "pt_BR": "Lumi, uma lâmpada se acendeu do outro lado do pátio, em frente à cabine de sinalização. Embaixo dela há uma longa pista de madeira.",
+  "zh_CN": "Lumi，信号楼对面，场院的另一边亮起了一盏灯。灯下有一条长长的木球道。"
+ },
+ "Lumi, a lamp has come on out past the glass face. There is a long strip of black glass under it.": {
+  "de": "Lumi, draußen hinter der Glaswand ist eine Lampe angegangen. Darunter liegt ein langer Streifen aus schwarzem Glas.",
+  "es": "Lumi, se ha encendido una lámpara más allá de la pared de vidrio. Debajo hay una larga franja de vidrio negro.",
+  "fr": "Lumi, une lampe s'est allumée derrière la paroi de verre. En dessous, il y a une longue bande de verre noir.",
+  "ja": "Lumi、ガラスの壁の向こうで明かりがひとつついた。その下に、黒いガラスの長い帯がある。",
+  "pt_BR": "Lumi, uma lâmpada se acendeu depois da parede de vidro. Embaixo dela há uma longa faixa de vidro negro.",
+  "zh_CN": "Lumi，玻璃壁那边亮起了一盏灯。灯下有一长条黑玻璃。"
+ },
+ "Lumi, a lamp has come on across the yard from the glass face. There is a long strip of black glass under it.": {
+  "de": "Lumi, auf der anderen Seite des Hofs, gegenüber der Glaswand, ist eine Lampe angegangen. Darunter liegt ein langer Streifen aus schwarzem Glas.",
+  "es": "Lumi, se ha encendido una lámpara al otro lado del patio, frente a la pared de vidrio. Debajo hay una larga franja de vidrio negro.",
+  "fr": "Lumi, une lampe s'est allumée de l'autre côté de la cour, en face de la paroi de verre. En dessous, il y a une longue bande de verre noir.",
+  "ja": "Lumi、ガラスの壁と反対側の構内で明かりがひとつついた。その下に、黒いガラスの長い帯がある。",
+  "pt_BR": "Lumi, uma lâmpada se acendeu do outro lado do pátio, em frente à parede de vidro. Embaixo dela há uma longa faixa de vidro negro.",
+  "zh_CN": "Lumi，玻璃壁对面，场院的另一边亮起了一盏灯。灯下有一长条黑玻璃。"
+ },
+ "Ten empty drums in a triangle. Somebody planned that.": {
+  "de": "Zehn leere Fässer im Dreieck. Das hat jemand geplant.",
+  "es": "Diez bidones vacíos en triángulo. Alguien lo planeó.",
+  "fr": "Dix fûts vides en triangle. Quelqu'un l'a fait exprès.",
+  "ja": "空のドラム缶が十本、三角形に並んでる。だれかがわざとやったんだね。",
+  "pt_BR": "Dez tambores vazios em triângulo. Alguém planejou isso.",
+  "zh_CN": "十个空油桶摆成三角形。这是有人特意摆的。"
+ },
+ "And a rack of round slag. And a scoreboard. This was not for work.": {
+  "de": "Und ein Gestell voll runder Schlacke. Und eine Punktetafel. Das war nicht für die Arbeit.",
+  "es": "Y un estante de escoria redonda. Y un marcador. Esto no era para trabajar.",
+  "fr": "Et un râtelier de scories bien rondes. Et un tableau des scores. Ce n'était pas pour le travail.",
+  "ja": "丸いスラグの棚。それに得点板。これは仕事用じゃない。",
+  "pt_BR": "E uma prateleira de escória redonda. E um placar. Isto não era para trabalhar.",
+  "zh_CN": "还有一架圆圆的矿渣。还有记分牌。这不是干活用的。"
+ },
+ "All ten in one roll. The arm found %s Parts behind the last drum.": {
+  "de": "Alle zehn mit einem Wurf. Der Greifarm hat hinter dem letzten Fass %s Teile gefunden.",
+  "es": "Los diez de una tirada. El brazo encontró %s Piezas detrás del último bidón.",
+  "fr": "Les dix d'un seul coup. Le bras a trouvé %s Pièces derrière le dernier fût.",
+  "ja": "一投で十本ぜんぶ。アームが最後のドラム缶の後ろでパーツを%s個見つけた。",
+  "pt_BR": "Os dez de uma só vez. O braço achou %s Peças atrás do último tambor.",
+  "zh_CN": "一球全倒。机械臂在最后一个油桶后面找到了 %s 个零件。"
+ },
+ "Right in the middle. The arm set down %s Parts next to it.": {
+  "de": "Genau in der Mitte. Der Greifarm hat %s Teile danebengelegt.",
+  "es": "Justo en el centro. El brazo dejó %s Piezas al lado.",
+  "fr": "En plein milieu. Le bras a posé %s Pièces à côté.",
+  "ja": "ど真ん中。アームがその横にパーツを%s個置いた。",
+  "pt_BR": "Bem no meio. O braço deixou %s Peças ao lado.",
+  "zh_CN": "正中间。机械臂在旁边放下了 %s 个零件。"
+ },
+ "Blue shift's score is beaten. Taped to the back of the board: %s Parts.": {
+  "de": "Das Ergebnis der Blauen Schicht ist geschlagen. Hinten an der Tafel klebten %s Teile.",
+  "es": "Superada la marca del Turno Azul. Pegadas detrás del marcador: %s Piezas.",
+  "fr": "Le score de l'équipe bleue est battu. Collées derrière le tableau : %s Pièces.",
+  "ja": "青シフトの記録を抜いた。得点板の裏にパーツが%s個、テープで貼ってあった。",
+  "pt_BR": "O placar do Turno Azul foi batido. Coladas atrás do quadro: %s Peças.",
+  "zh_CN": "打破了蓝班的纪录。记分牌背面用胶带贴着 %s 个零件。"
+ },
+ "Red shift's score is beaten. They left %s Parts for whoever managed it.": {
+  "de": "Das Ergebnis der Roten Schicht ist geschlagen. Sie hat %s Teile für den hinterlassen, der das schafft.",
+  "es": "Superada la marca del Turno Rojo. Dejaron %s Piezas para quien lo lograra.",
+  "fr": "Le score de l'équipe rouge est battu. Elle avait laissé %s Pièces pour qui y arriverait.",
+  "ja": "赤シフトの記録を抜いた。抜いた人のために、パーツが%s個残してあった。",
+  "pt_BR": "O placar do Turno Vermelho foi batido. Eles deixaram %s Peças para quem conseguisse.",
+  "zh_CN": "打破了红班的纪录。他们给做到的人留了 %s 个零件。"
+ },
+ "Thirty. Nobody can do better than that. There were %s Parts under the chalk box.": {
+  "de": "Dreißig. Besser geht es nicht. Unter der Kreideschachtel lagen %s Teile.",
+  "es": "Treinta. Nadie puede hacerlo mejor. Había %s Piezas bajo la caja de tizas.",
+  "fr": "Trente. Personne ne peut faire mieux. Il y avait %s Pièces sous la boîte de craies.",
+  "ja": "三十点。これ以上はだれにも出せない。チョーク箱の下にパーツが%s個あった。",
+  "pt_BR": "Trinta. Ninguém consegue mais que isso. Havia %s Peças debaixo da caixa de giz.",
+  "zh_CN": "三十分。没有人能比这更高了。粉笔盒下面有 %s 个零件。"
+ },
+ "Fifteen. All three in the middle. There were %s Parts under the chalk box.": {
+  "de": "Fünfzehn. Alle drei in der Mitte. Unter der Kreideschachtel lagen %s Teile.",
+  "es": "Quince. Los tres en el centro. Había %s Piezas bajo la caja de tizas.",
+  "fr": "Quinze. Les trois au milieu. Il y avait %s Pièces sous la boîte de craies.",
+  "ja": "十五点。三つともど真ん中。チョーク箱の下にパーツが%s個あった。",
+  "pt_BR": "Quinze. Os três no meio. Havia %s Peças debaixo da caixa de giz.",
+  "zh_CN": "十五分。三个都在正中间。粉笔盒下面有 %s 个零件。"
+ },
+ "The drums did not notice.": {
+  "de": "Die Fässer haben nichts gemerkt.",
+  "es": "Los bidones ni se enteraron.",
+  "fr": "Les fûts n'ont rien remarqué.",
+  "ja": "ドラム缶は気づいてもいない。",
+  "pt_BR": "Os tambores nem perceberam.",
+  "zh_CN": "油桶们没注意到。"
+ },
+ "The gutter is ten out of ten.": {
+  "de": "Die Rinne bekommt zehn von zehn Punkten.",
+  "es": "El canalón, un diez sobre diez.",
+  "fr": "La rigole : dix sur dix.",
+  "ja": "みぞは十点満点。",
+  "pt_BR": "A canaleta leva nota dez.",
+  "zh_CN": "边沟得十分，满分。"
+ },
+ "Nicely rolled, though.": {
+  "de": "Aber schön gerollt.",
+  "es": "Pero bien rodada.",
+  "fr": "Bien roulé, quand même.",
+  "ja": "でも、きれいに転がったよ。",
+  "pt_BR": "Mas rolou bonito.",
+  "zh_CN": "不过滚得很漂亮。"
+ },
+ "That one was for the wind, I think.": {
+  "de": "Der war wohl für den Wind.",
+  "es": "Creo que esa era para el viento.",
+  "fr": "Celle-là, c'était pour le vent, je crois.",
+  "ja": "今のは、風のための一球かな。",
+  "pt_BR": "Acho que essa foi para o vento.",
+  "zh_CN": "我想，那一球是送给风的。"
+ },
+ "Straight was more to the left. Or right.": {
+  "de": "Geradeaus war weiter links. Oder rechts.",
+  "es": "Recto era más a la izquierda. O a la derecha.",
+  "fr": "Tout droit, c'était plus à gauche. Ou à droite.",
+  "ja": "まっすぐは、もっと左だった。いや、右。",
+  "pt_BR": "Reto era mais para a esquerda. Ou para a direita.",
+  "zh_CN": "正前方要再往左一点。或者往右。"
+ },
+ "Loud. Good.": {
+  "de": "Laut. Gut.",
+  "es": "Ruidoso. Bien.",
+  "fr": "Bruyant. Bien.",
+  "ja": "うるさい。よし。",
+  "pt_BR": "Barulhento. Bom.",
+  "zh_CN": "很响。很好。"
+ },
+ "All of them, Lumi.": {
+  "de": "Alle, Lumi.",
+  "es": "Todos, Lumi.",
+  "fr": "Tous, Lumi.",
+  "ja": "ぜんぶだよ、Lumi。",
+  "pt_BR": "Todos, Lumi.",
+  "zh_CN": "全倒了，Lumi。"
+ },
+ "Ten drums, one ball. That is efficient.": {
+  "de": "Zehn Fässer, eine Kugel. Das ist sparsam.",
+  "es": "Diez bidones, una bola. Eso es eficiente.",
+  "fr": "Dix fûts, une boule. C'est efficace.",
+  "ja": "ドラム缶十本に、球ひとつ。効率がいい。",
+  "pt_BR": "Dez tambores, uma bola. Isso é eficiente.",
+  "zh_CN": "十个油桶，一个球。效率很高。"
+ },
+ "One left. It is looking at me.": {
+  "de": "Eins steht noch. Es sieht mich an.",
+  "es": "Queda uno. Me está mirando.",
+  "fr": "Il en reste un. Il me regarde.",
+  "ja": "残り一本。こっちを見てる。",
+  "pt_BR": "Sobrou um. Ele está olhando para mim.",
+  "zh_CN": "还剩一个。它在看着我。"
+ },
+ "That last one has made up its mind.": {
+  "de": "Das letzte hat sich entschieden.",
+  "es": "Ese último ya lo tiene decidido.",
+  "fr": "Le dernier a pris sa décision.",
+  "ja": "最後の一本は、心を決めたみたい。",
+  "pt_BR": "Esse último já se decidiu.",
+  "zh_CN": "最后那个是铁了心了。"
+ },
+ "I was standing in it. That one does not count.": {
+  "de": "Ich stand im Weg. Das zählt nicht.",
+  "es": "Yo estaba en medio. Esa no cuenta.",
+  "fr": "J'étais au milieu. Ça ne compte pas.",
+  "ja": "ぼくが中に立ってた。今のはなし。",
+  "pt_BR": "Eu estava no meio. Essa não conta.",
+  "zh_CN": "我站在里面。这次不算。"
+ },
+ "That is your best yet. It is on the board.": {
+  "de": "Das ist dein bestes Ergebnis bisher. Es steht an der Tafel.",
+  "es": "Es tu mejor marca hasta ahora. Está en el marcador.",
+  "fr": "C'est ton meilleur score. Il est au tableau.",
+  "ja": "これまでの最高記録だよ。板にのってる。",
+  "pt_BR": "É a sua melhor marca até agora. Está no placar.",
+  "zh_CN": "这是你到现在最好的成绩。记在牌子上了。"
+ },
+ "Rings, painted on the glass. A target?": {
+  "de": "Ringe, auf das Glas gemalt. Ein Ziel?",
+  "es": "Anillos pintados en el vidrio. ¿Una diana?",
+  "fr": "Des anneaux peints sur le verre. Une cible ?",
+  "ja": "ガラスに輪がかいてある。的かな？",
+  "pt_BR": "Anéis pintados no vidro. Um alvo?",
+  "zh_CN": "玻璃上画着圆环。是靶子吗？"
+ },
+ "The glass is swept. Nobody sweeps glass for work.": {
+  "de": "Das Glas ist gefegt. Für die Arbeit fegt niemand Glas.",
+  "es": "El vidrio está barrido. Nadie barre vidrio por trabajo.",
+  "fr": "Le verre est balayé. Personne ne balaie du verre pour le travail.",
+  "ja": "ガラスが掃いてある。仕事でガラスを掃く人はいない。",
+  "pt_BR": "O vidro está varrido. Ninguém varre vidro a trabalho.",
+  "zh_CN": "玻璃扫得干干净净。没有人会为了干活去扫玻璃。"
+ },
+ "It is still going, in spirit.": {
+  "de": "Im Geiste gleitet er noch.",
+  "es": "En espíritu, todavía sigue.",
+  "fr": "En pensée, il glisse encore.",
+  "ja": "気持ちの上では、まだすべってる。",
+  "pt_BR": "Em espírito, ainda está indo.",
+  "zh_CN": "在精神上，它还在滑。"
+ },
+ "Very smooth. Very much elsewhere.": {
+  "de": "Sehr glatt. Und ganz woanders.",
+  "es": "Muy suave. Y muy en otra parte.",
+  "fr": "Très doux. Et très ailleurs.",
+  "ja": "とってもなめらか。とっても別の場所。",
+  "pt_BR": "Muito suave. E bem longe daqui.",
+  "zh_CN": "非常顺滑。也非常偏。"
+ },
+ "The rings did not move. I checked.": {
+  "de": "Die Ringe haben sich nicht bewegt. Ich habe nachgesehen.",
+  "es": "Los anillos no se movieron. Lo comprobé.",
+  "fr": "Les anneaux n'ont pas bougé. J'ai vérifié.",
+  "ja": "輪は動いてない。確かめた。",
+  "pt_BR": "Os anéis não se mexeram. Eu conferi.",
+  "zh_CN": "圆环没有动。我检查过了。"
+ },
+ "Middle.": {
+  "de": "Mitte.",
+  "es": "Centro.",
+  "fr": "Milieu.",
+  "ja": "真ん中。",
+  "pt_BR": "Meio.",
+  "zh_CN": "正中。"
+ },
+ "It stopped as if it lived there.": {
+  "de": "Er blieb liegen, als wäre er dort zu Hause.",
+  "es": "Se paró como si viviera ahí.",
+  "fr": "Il s'est arrêté comme s'il habitait là.",
+  "ja": "そこに住んでるみたいに止まったね。",
+  "pt_BR": "Parou como se morasse ali.",
+  "zh_CN": "它停在那儿，就像住在那里一样。"
+ }
+}

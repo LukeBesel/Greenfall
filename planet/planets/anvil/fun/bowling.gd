@@ -1,7 +1,7 @@
 extends FunPart
 ## Lumi's own foundry games: ten oil drums to bowl over at Switchback Yard, slag pucks to slide onto
-## painted rings at Blackglass Cut. Each opens once its base is awake and a third of its land is
-## clean, and is there for good: a round is three throws, as often as he likes. The old shifts' scores
+## painted rings at Blackglass Cut. Each opens once its base is awake and about a third of its land
+## is clean, and is there for good: a round is three throws, as often as he likes. The old shifts' scores
 ## stand on the board; the first strike and beating each of them pay once, nothing else does.
 ## The lane itself: bowling_lane.gd. Numbers and words: data/planets/anvil/fun/bowling.json.
 ##
@@ -48,8 +48,14 @@ func on_arrive(i: int) -> void:
 func on_leave(_i: int) -> void:
 	if is_instance_valid(lane):
 		lane.put_back()
+	_crew_round(null)
 	lane = null
 	_no_ground = false
+
+
+## A ball under way is his moment. While he only holds one or takes aim, the rest of the world goes on.
+func showing() -> bool:
+	return is_instance_valid(lane) and lane.phase == Lane.Phase.ROLLING
 
 
 func on_share(i: int, _share: float) -> void:
@@ -83,13 +89,13 @@ func tick(_dt: float) -> void:
 		_keep(i)["met"] = true
 
 
-## WREN's word that there is something out there, and on which side of the base.
+## A word that there is something out there, and on which side of the base.
 func _way_there(i: int) -> String:
 	var pad: Vector3 = fun.pad(i)
 	var up: Vector3 = pad.normalized()
 	var mark: Vector3 = (fun.landmark(i)["pos"] as Vector3) - pad
 	var same_side: bool = (lane.global_position - pad).slide(up).normalized().dot(mark.slide(up).normalized()) > 0.3
-	return tr(str(_cfg(i)["told"]["past" if same_side else "across"]["line"])) % tr(str(fun.base(i)["landmark"]["name"]))
+	return tr(str(_cfg(i)["told"]["past" if same_side else "across"]["line"]))
 
 
 ## It opened while he is here: it is built where he isn't looking.
@@ -110,6 +116,11 @@ func _place(i: int, at_once: bool = false) -> void:
 	if _busy or lane != null:
 		return
 	_busy = true
+	while fun.site == i and not standing(i):  # just woken: what is solid there is not known yet
+		await get_tree().create_timer(0.25).timeout
+	if fun.site != i:
+		_busy = false
+		return
 	var mine: Dictionary = _keep(i)
 	if not mine.get("at") is Array:
 		var waited: float = await _job_laid_out(i)
@@ -149,9 +160,13 @@ func _build(i: int) -> void:
 	made.setup(_cfg(i), mine, float(mine.get("deep", 1.0)))
 	made.lumi = fun.lumi()
 	keep(made, xf)
-	if not await made.build() or fun.site != i:
+	made.build()
+	while is_instance_valid(made) and made.sim == null:  # not awaited: when he flies off, it goes and would never answer
+		await get_tree().process_frame
+	if fun.site != i or not is_instance_valid(made):
 		return
 	lane = made
+	_crew_round(made)
 	var cfg: Dictionary = _cfg(i)
 	on_use(made.get_node("Rack") as Node3D, 2.0, tr(str(cfg["take"]["prompt"])), made.take, made.can_take)
 	on_use(made, 2.4, tr(str(cfg["set"]["prompt"])), made.set_down, made.can_set)
@@ -182,6 +197,18 @@ func _clear(i: int, xf: Transform3D) -> void:
 	fun.field().bare = out.bare_ground
 	if orbit.sites:
 		orbit.sites.sweep_ground(mid.origin, long + 1.0)
+
+
+## The working crew drives round the lane, not through it. null: the way is free again.
+func _crew_round(made: Lane) -> void:
+	var crew: SphereCrew = fun.crew()
+	if crew == null:
+		return
+	var round_: Array = []
+	if made != null:
+		for z: float in [-6.0, -2.5, 1.0, 4.5, 8.0, 11.5, 14.0]:
+			round_.append([(made.global_transform * Vector3(0, 0, z)).normalized(), 3.0])
+	crew.set_obstacles("anvil_bowling", round_, false)
 
 
 ## The base's own job lays its spots out in the first seconds of a visit, also at a base that was woken
