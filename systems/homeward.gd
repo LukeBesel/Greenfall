@@ -1007,73 +1007,21 @@ static func cost_text(cost: Dictionary) -> String:
 
 # --- Travel -----------------------------------------------------------------------------------
 
-## [orbC] What Lumi brings to planet k (data/homeward.json planets[k].arrival): the tools and
-## bots of the planets before it, so each bigger planet starts further along and never plays
-## slower than Verdance. No robot is there before the player has built one (Lucas, 26 Dec 2026). Keys (all optional): research_tier (grants every research below that
-## tier), crews (robot types whose upgrades from earlier planets count here), robot_tier {type: Mk index
-## the first one built has}, cubes, parts,
-## seeds (also unlocks seeds).
+## [orbC] What Lumi knows on landing on planet k (data/homeward.json planets[k].arrival). Money, Parts and
+## robots all start from nothing there, robots at their first level too (Lucas, 26 Dec 2026: "start from
+## nothing on every planet"); Lumi's own upgrades and what research has found stay. The one key in use is
+## research_tier (grants every research below that tier); apply_kit takes more, for heirlooms and tests.
 static func arrival_kit(k: int) -> Dictionary:
 	return (planet_def(k).get("arrival", {}) as Dictionary).duplicate(true) if k > 0 else {}
 
 
-## Existing saves contribute their fleet levels the next time Lumi leaves.
-## Keep a snapshot on that planet's record, without reading any other slot.
-static func archive_crew_upgrades(w: Dictionary, upgrades: Dictionary = GameState.upgrades) -> void:
-	if current_planet() < 0:
-		return
-	var types: Array = Economy.robot_cfg.get("arrival_upgrades", {}).get("robots", [])
-	var levels: Dictionary = {}
-	for id: String in upgrades:
-		var def: Dictionary = Economy.upgrade_defs.get(id, {})
-		if def.get("robot", "") in types and int(upgrades[id]) > 0:
-			levels[id] = int(upgrades[id])
-	if not levels.is_empty():
-		w["crew_upgrades"] = levels
-
-
-## Only the destination's "crews" keep their upgrades from earlier planets. Take the best previous level, never a sum across planets.
-static func arrival_upgrades(k: int) -> Dictionary:
-	var cfg_: Dictionary = Economy.robot_cfg.get("arrival_upgrades", {})
-	var cap := int(cfg_.get("levels", {}).get(str(planet_def(k).get("id", "")), 0))
-	var levels: Dictionary = {}
-	if k <= 0 or cap <= 0:
-		return levels
-	var bots: Array = arrival_kit(k).get("crews", [])
-	for earlier: int in k:
-		var wi := world_of(earlier)
-		if wi < 0:
-			continue
-		var saved: Variant = CradleMode.worlds()[wi].get("crew_upgrades")
-		if not (saved is Dictionary):
-			continue
-		for id: String in saved:
-			var def: Dictionary = Economy.upgrade_defs.get(id, {})
-			var bot := str(def.get("robot", ""))
-			if bot not in bots or bot not in cfg_.get("robots", []):
-				continue
-			var limit := Economy.upgrade_max(id)
-			var level := mini(int(saved[id]), mini(cap, limit - 1) if limit > 0 else cap)
-			if level > int(levels.get(id, 0)):
-				levels[id] = level
-	return levels
-
-
+## Once per save slot: the flag guards against a repeated arrival. In saves from before 26 Dec 2026 it also
+## lists the levels a crew brought along, which the workbench still shows.
 static func apply_arrival(k: int) -> Dictionary:
 	var kit := arrival_kit(k)
 	if kit.is_empty() or GameState.flags.has("arrival_crew_levels"):
 		return {}
-	# Applying real Bot Bay levels keeps the local and away work rates in
-	# sync. No purchase events or extra robots. The receipt belongs to this
-	# save slot and guards the whole package against a repeated arrival.
-	var levels := arrival_upgrades(k)
-	var carried: Dictionary = {}
-	for id: String in levels:
-		var gain := int(levels[id]) - GameState.level_of(id)
-		if gain > 0:
-			GameState.upgrades[id] = levels[id]
-			carried[id] = gain
-	GameState.flags["arrival_crew_levels"] = carried
+	GameState.flags["arrival_crew_levels"] = {}
 	return apply_kit(kit)
 
 

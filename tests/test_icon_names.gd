@@ -66,6 +66,8 @@ func test_code_requests_the_right_icon_set() -> void:
 		if not ("Icon" in src or '"icon"' in src or "Glyph" in src):
 			continue
 		for hit: RegExMatch in row.search_all(src):
+			if path == "res://player/patch_model.gd":
+				break  # the picture on Lumi's chest, from his model: another family
 			var family := hit.get_string(2)
 			if family.is_empty():
 				family = "ui" if path == "res://player/vehicle.gd" else "hud"

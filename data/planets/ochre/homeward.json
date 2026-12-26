@@ -1,5 +1,5 @@
 {"id": "ochre", "name": "Ochre", "type": "desert_world", "seed": 51207, "mods": ["tailwinds", "rich_salvage"], "nav": 5, "needs_tech": [["tide_pump", 0.75], ["heat_core", 0.9]],
-  "arrival": {"research_tier": 3, "crews": ["scoopie", "haulbug"], "cubes": 4000, "parts": 400},
+  "arrival": {"research_tier": 3},
   "thriving": 110, "bases": 1, "relic": "ochre_glass",
   "leave": {"pct": 0.25, "story": "ochre_exit", "toast": "Ochre will keep going without us. Tidewell is open."},
   "twist": "The miners' first strip mine: open pits and slag dunes. Rich salvage, steady wind, very little water.",

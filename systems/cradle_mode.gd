@@ -798,7 +798,9 @@ static func prepare_new_world_state(carry: Dictionary) -> void:
 			if int(Research.def(rid).get("tier", 0)) < tier:
 				Research.grant(rid)
 	restore_locker()
-	Homeward.apply_arrival(Homeward.current_planet())  # [orbC] the tools and bots of the planets before this one
+	if Homeward.current_planet() > 0:
+		GameState.flags[CampaignParts.OWN] = true
+	Homeward.apply_arrival(Homeward.current_planet())  # [orbC] what is known from the planets before this one
 	CampaignParts.restore()
 	if Homeward.current_planet() > 0:
 		# [planets] Lumi lands on a later planet knowing the job: Verdance's crash briefing (WREN's
@@ -839,7 +841,6 @@ static func _archive_gear(flags: Dictionary, upgrades: Dictionary) -> void:
 	if Homeward.current_planet() >= 0 and relay > int(_p().get("wren_relay", 0)):
 		_p()["wren_relay"] = relay
 	archive_tools(current_world(), upgrades)
-	Homeward.archive_crew_upgrades(current_world(), upgrades)
 
 
 static func archive_tools(w: Dictionary, upgrades: Dictionary) -> void:

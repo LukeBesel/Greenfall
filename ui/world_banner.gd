@@ -131,7 +131,7 @@ static func kit_text(k: int, compact: bool = false) -> String:
 		bits.append(L10nFmt.amount("cubes", float(a["cubes"]), false, str(Homeward.planet_def(k).get("id", ""))))
 	if float(a.get("parts", 0)) > 0.0:
 		bits.append(L10nFmt.amount("parts", float(a["parts"])))
-	if compact and not bits.is_empty():
+	if compact:
 		return "   ·   ".join(bits)
 	if int(a.get("research_tier", 0)) > 0:
 		bits.append(TranslationServer.translate("research tier %d known") % int(a["research_tier"]))
