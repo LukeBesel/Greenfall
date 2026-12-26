@@ -66,6 +66,17 @@ With camps, glass bells and Sam's pictures between the lamp roads too, the same 
 
 The test player knows the answers of these jobs. The three pay 30 to 50 million Glass, about three to five minutes of income then. The cleaning goals pay 20 to 150 million Glass on Ochre, 1.5 to 12 billion Salt on Tidewell, 5 and 10 million on Rime and 5 to 40 trillion Ingots on Anvil (before: 30,000 to 1 million). That is half a minute to a few minutes of income at that hour. On Rime and Anvil such a goal never pays more than a tenth of all that was earned there (`pay_least` in route.json), because Anvil's income grows ten thousandfold with its last bases. Money stays on its planet. The run was played before the cleaning goals on Ochre were raised; only the one at 20% comes earlier than the opening.
 
+## Lumi's own bales on Tidewell, Rime and Anvil, 26 December 2026
+
+He lands there with every upgrade he has (they stay his), and a bale of his was worth about seventy times what it is worth at the start: each time a Haul Bug sold a few that had lain about, the wallet jumped by ten times the price of the next base. `far_hub.own_bale` in the planet's homeward.json (0.3) multiplies his bales and loose loads there. Robots' bales, goals and base gifts pay as before. Money in hand when the card asks for the next base, as a multiple of its price (test player, landing with nothing):
+
+| | before | with 0.3 |
+| --- | --- | --- |
+| Tidewell, bases 7 to 9 | 6 to 7 | 0 to 2 |
+| Anvil, bases 2 to 8 | 1.4 to 21 | 0 to 3.6 |
+
+`tools/whole_game.gd --whole-game=play --whole-game-empty=1 --own-bale=X` tries another value from a landing save.
+
 ## Parts pile up late: Lumi's scoop finds fewer from 5,000 on, 25 December 2026
 
 Late on a planet Lumi's wide, fast scoop found about 700 Parts a minute with nothing left to buy, and they went along to the next planet, where a drive costs 500. Counted by source: nearly all of it was the scoop (scrap and robot parts), not bases, goals or robots. Since then the scoop finds a quarter as many while the wallet holds 5,000 or more, or the price of the next rocket if that is higher (Mk IV: 10,000). `full_store` in data/parts.json, `RobotParts.scoop_share()`. Nothing is taken from a save; everything else pays in full.

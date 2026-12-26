@@ -1,6 +1,6 @@
 {"id": "rime", "name": "Rime", "type": "ice_moon", "seed": 70883, "mods": ["long_nights", "thin_soil"], "nav": 6, "needs_tech": [["heat_core", 0.8]],
   "arrival": {"research_tier": 4},
-  "far_hub": {"cost_base": {"cubes": 2000, "parts": 30}, "cost_growth": {"cubes": 1.8, "parts": 1.2}, "cost_override": {}, "sell_growth": 2.0,
+  "far_hub": {"own_bale": 0.3, "cost_base": {"cubes": 2000, "parts": 30}, "cost_growth": {"cubes": 1.8, "parts": 1.2}, "cost_override": {}, "sell_growth": 2.0,
     "keep": {"cells_per_min": 0.2, "per_level": 0.1, "per_robot": 0.02, "home": false}},
   "thriving": 160, "bases": 2, "relic": "rime_core",
   "leave": {"pct": 0.10, "story": "rime_exit", "toast": "Rime is warming, slowly. Anvil is open."},

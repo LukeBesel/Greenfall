@@ -320,6 +320,7 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-favour-last-look` f036c6028 (PR 596) | Verdance's thank-you notes can be read again, last changes at Tank Hill and Lake Light |
 | `team/way-back` 46e81b6ad (PR 597) | the lead: the goal card names the nearer way, four first texts, Anvil's home light film only once, Ochre's French sign |
 | `team/astra-after-await-two` 8e3e08b16 (PR 598) | waiting steps stop when their screen, world or save is gone |
+| `team/astra-long-names` 575a59587 (PR 599) | German and French names that fit their shelves |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |
