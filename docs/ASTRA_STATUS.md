@@ -194,5 +194,6 @@ G181 covers both Parts balances on the survey and the flight card in #619. X07 i
 | G207 · return-finds-verdance | `team/astra-return-finds-verdance` | claimed | — | None, starting at `2a07d36d5` | Old saves keep their ids and spots; does not count against 100% of a finished save; reachable at Lumi's height; the Museum has a free place | None |
 | G208 · return-finds-ochre-tidewell | `team/astra-return-finds-ochre-tidewell` | claimed | — | None, starting at `2a07d36d5` | As above | None |
 | G209 · return-finds-rime | `team/astra-return-finds-rime` | claimed | — | None, starting at `2a07d36d5` | As above | None |
+| G202 · rime-leads-late | `team/astra-rime-leads-late` | claimed | — | None, starting at `a760f6878` | As above; Frost Flags only when the course is clear | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
