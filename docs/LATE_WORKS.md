@@ -2,7 +2,7 @@
 
 Every planet after Verdance has three **works**, bought in stages with the planet's own money once all of
 its bases are awake: a giant landmark, a grand base upgrade and a ride for Lumi. They change the world where
-the player sees it. They are never needed for the story, never counted in the 100%, raise no income and have
+the player sees it. They are not needed for the story (but for the first stage of Rime's Ice Run, which its last chapter asks for: `planet/planets/rime/tales/wish.gd`), never counted in the 100%, raise no income and have
 no timer. Prices, places, names and texts are in `data/late_works.json`; the rules are in
 `systems/late/late_works.gd`.
 
@@ -69,4 +69,4 @@ Built like Ochre's, nine works, all in `data/late_works.json`; models in `planet
 - Several of them use Ochre's helpers (`night_sun_geo.gd`, `palm_house_geo.gd`, `palm_house_plants.gd`, `palm_house_leaf.gdshader`): keep those.
 - Bases stand on a flat plateau about 130 m wide, then the globe curves away. A model that reaches further asks `opts.ground` for the real height (see `kite_flight.gd`).
 - Keep free on Tidewell: `Museum.ground("tidewell")`, the Pan Light, the mail boat's landing and lane, the bund of the home yard.
-- Rime's prices count 4M Ice a minute, from three minutes of one play. Look again after a longer one.
+- Rime's prices count 4M Ice a minute, from three minutes of one play. Look again after a longer one. The Ice Run's first stage is 15M, because the last chapter asks for it: a test player has 26 to 49M around the time the last base wakes, but one bought a robot for 39M just before and had 5M left.

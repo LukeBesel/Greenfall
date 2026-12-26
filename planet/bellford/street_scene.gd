@@ -164,6 +164,7 @@ func _animals(model: String, n: int, coat: Color = Color.WHITE) -> MultiMesh:
 	for k: int in 8:
 		pal.append(Vector3(coat.r, coat.g, coat.b))
 	mat.set_shader_parameter("coats", pal)
+	FaunaModels.dress(mat, mm.mesh, model)
 	var mi := MultiMeshInstance3D.new()
 	mi.name = model
 	mi.multimesh = mm

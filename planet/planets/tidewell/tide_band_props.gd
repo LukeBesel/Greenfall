@@ -231,6 +231,7 @@ static func gull(flying: bool) -> MultiMeshInstance3D:
 	var bird := MultiMeshInstance3D.new()
 	bird.multimesh = mm
 	bird.material_override = Shore._feathers()
+	FaunaModels.dress(bird.material_override, mm.mesh)
 	bird.custom_aabb = AABB(Vector3(-1, -1, -1), Vector3(2, 2, 2))
 	bird.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	bird.visibility_range_end = 140.0

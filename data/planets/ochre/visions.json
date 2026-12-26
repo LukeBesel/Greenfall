@@ -3,11 +3,15 @@
 	"slots": [
 		{"site": 2, "minute": 40, "min_m": 30, "max_m": 78, "vision": "ochre_river", "free": [[-89, -36, -35, 37]]},
 		{"site": 3, "minute": 65, "min_m": 30, "max_m": 78, "vision": "ochre_lamps", "free": [[-25, 9, -1, 33], [-12, 42, 12, 66]]},
-		{"site": 5, "minute": 120, "min_m": 30, "max_m": 78, "vision": "ochre_convoy", "free": [[15, -34, 39, -10], [-20, -24, 8, 4]]}
+		{"site": 4, "minute": 95, "min_m": 30, "max_m": 78, "vision": "ochre_tea", "free": [[46, -37, 94, 45], [12, -26, 30, -8]]},
+		{"site": 5, "minute": 120, "min_m": 30, "max_m": 78, "vision": "ochre_convoy", "free": [[15, -34, 39, -10], [-20, -24, 8, 4]]},
+		{"site": 6, "minute": 140, "min_m": 30, "max_m": 78, "vision": "ochre_snails", "free": [[15, -58, 55, -26]]}
 	],
 	"visions": [
 		{"id": "ochre_river", "age": 1, "scene": "ochre_river", "name": "The river", "desc": "Before the pits there was a river here, and grass as far as the suns could reach. A herd came down to drink every morning.", "wren": ["There was a whole river. That spring is the last of it, {name}."]},
-		{"id": "ochre_lamps", "age": 2, "scene": "ochre_lamps", "name": "First shift", "desc": "The first miners went down before the suns were up. Every one of them carried a lamp, and every lamp came back.", "wren": ["They sang on the way down. The records never mentioned that."]},
-		{"id": "ochre_convoy", "age": 3, "scene": "ochre_convoy", "name": "The last convoy", "desc": "The trucks left Ochre at dusk, one behind the other. One of them had not been told.", "wren": ["He kept his lights on for them. Of course he did."]}
+		{"id": "ochre_snails", "age": 2, "scene": "ochre_snails", "name": "The first roads", "desc": "The river was gone, but great snails still crossed its bed in the cool of the morning. Wherever they had been, the ground was wet, and something grew.", "wren": ["The first roads on Ochre were wet, {name}. The flowers used them too."]},
+		{"id": "ochre_lamps", "age": 3, "scene": "ochre_lamps", "name": "First shift", "desc": "The first miners went down before the suns were up. Every one of them carried a lamp, and every lamp came back.", "wren": ["They sang on the way down. The records never mentioned that."]},
+		{"id": "ochre_tea", "age": 4, "scene": "ochre_tea", "name": "Tea by sunlight", "desc": "B shift handed the first sunbeam of the day across the yard, from mirror to mirror, until it reached the tea boiler. Whoever held the last mirror got the first cup.", "wren": ["First light of the day, and they put the kettle on with it."]},
+		{"id": "ochre_convoy", "age": 5, "scene": "ochre_convoy", "name": "The last convoy", "desc": "The trucks left Ochre at dusk, one behind the other. One of them had not been told.", "wren": ["He kept his lights on for them. Of course he did."]}
 	]
 }
