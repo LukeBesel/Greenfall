@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 16:19 UTC
+26 December 2026 · 16:20 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -198,7 +198,7 @@ G181 covers both Parts balances on the survey and the flight card in #619. X07 i
 | X09 · return-find-reader | `team/astra-return-find-reader` · [cbefdbce8](https://github.com/LukeBesel/Greenfall/commit/cbefdbce8fb9afbf083165e3240a86d70415816c) | CODE READY | [#643](https://github.com/LukeBesel/Greenfall/pull/643) | Two readers. 104 IDs, 398 stable slot indices including 66 disc positions, 536 award cases, 1,440 reveal cases modelled. GUT and proof walk updated. | Godot, import, GUT, words scripts, three walks, real load and return flight, High and Low still needed. | Apply before G208 and G209. No migration or replacement spots. |
 | G203 · rime-pipe-walk | `team/astra-rime-pipe-walk` | claimed | — | None, starting at `9effedfdd` | Rules without the world; leave after two checks and come back; load; the rack already collected; never blocks the flight | None |
 | G212 · extras-shown | `team/astra-extras-shown` | claimed | — | None, starting at `2b18a3d71` | After the story only, once per planet, also after a load | None |
-| G211 · event-clock-sign | `team/astra-event-clock-sign` | claimed | — | None, starting at `109226e00` | Width before and after in every language; no jump | None |
+| G211 · event-clock-sign | `team/astra-event-clock-sign` · [9221a8954](https://github.com/LukeBesel/Greenfall/commit/9221a89547f4c7c60d4995c85d1cfa667aa87b86) | CODE READY | [#647](https://github.com/LukeBesel/Greenfall/pull/647) | Two readers. Scanned 1,378 scripts and 473 shaders/includes. Modelled 29,428 signed clock cases with 7 locales and four sizes. Added GUT layout checks. | Godot, GUT rectangles, renderer checks, bright sky at 1280, High/Low, reload and travel pending. | Map and cost rows may grow into the map. See docs/audit/shape_signs.md. Protected code unchanged. |
 | G210 · calm-films | `team/astra-calm-films` | claimed | — | None, starting at `109226e00` | Per film: setting on and off, same length, same end state | None |
 | X10 · treasure-tab-count | `team/astra-treasure-tab-count` · [54aa79433](https://github.com/LukeBesel/Greenfall/commit/54aa79433afb7d442b2335927f596cd1444b38bc) | CODE READY | [#646](https://github.com/LukeBesel/Greenfall/pull/646) | Two readers. Checked 5,376 independent saved-order and count combinations, 36 and 40 entries. GUT added for the real tab and initial selection. | Godot import, GUT, live shelf and controller, reload, return flight, High and Low still outstanding. | Independent of the six return additions. Both catalogue sizes handled. |
 | G213 · anvil-leads | `team/astra-anvil-leads` | claimed | — | None, starting at `109226e00` | As in rime-leads-early: covered, kept, asleep, after a load, the flight unchanged | None |
