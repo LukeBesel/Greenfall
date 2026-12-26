@@ -1,0 +1,130 @@
+{
+  "Around Town": {
+    "de": "Im Ort",
+    "es": "Por el pueblo",
+    "fr": "En ville",
+    "ja": "町のあちこち",
+    "pt_BR": "Pela cidade",
+    "zh_CN": "镇上见闻"
+  },
+  "Yard Games": {
+    "de": "Hofspiele",
+    "es": "Juegos de patio",
+    "fr": "Jeux de cour",
+    "ja": "広場の遊び",
+    "pt_BR": "Jogos de quintal",
+    "zh_CN": "场地游戏"
+  },
+  "Look for a painted board on clean ground.": {
+    "de": "Such auf sauberem Boden nach einer bemalten Tafel.",
+    "es": "Busca un cartel pintado en una zona limpia.",
+    "fr": "Cherche un panneau peint sur un terrain propre.",
+    "ja": "きれいになった地面で、色をぬった看板をさがそう。",
+    "pt_BR": "Procure uma placa pintada numa área limpa.",
+    "zh_CN": "在清理过的空地上找一块彩色的牌子。"
+  },
+  "The Scoopies set up Trash Toss. They also volunteered to be the targets.": {
+    "de": "Die Scoopies haben das Müllwerfen organisiert. Als Ziele haben sie sich gleich selbst gemeldet.",
+    "es": "Los Scoopies organizaron el Tiro de basura. También se ofrecieron a hacer de blancos.",
+    "fr": "Les Scoopies ont organisé le Lancer de déchets. Ils se sont aussi portés volontaires pour servir de cibles.",
+    "ja": "ごみ投げを始めたのはScoopieたち。自分たちで的になると言い出した。",
+    "pt_BR": "Os Scoopies organizaram o Arremesso de Lixo. Também se ofereceram para servir de alvo.",
+    "zh_CN": "Scoopie 们办了一场扔垃圾比赛，还主动报名当了靶子。"
+  },
+  "Races": {
+    "de": "Rennen",
+    "es": "Carreras",
+    "fr": "Courses",
+    "ja": "レース",
+    "pt_BR": "Corridas",
+    "zh_CN": "比赛"
+  },
+  "Come close to a starting line.": {
+    "de": "Geh zu einer Startlinie.",
+    "es": "Acércate a una línea de salida.",
+    "fr": "Approche d’une ligne de départ.",
+    "ja": "スタートラインに近づこう。",
+    "pt_BR": "Chegue perto de uma linha de largada.",
+    "zh_CN": "靠近一条起跑线。"
+  },
+  "Race a robot through the gates. In a flag hunt, take the flags in any order and get back to the start before time runs out.": {
+    "de": "Fahr mit einem Roboter um die Wette durch die Tore. Bei der Fahnenjagd zählt die Reihenfolge nicht. Hol alle Fahnen und sei rechtzeitig zurück am Start.",
+    "es": "Compite con un robot pasando por las puertas. En la caza de banderas, recógelas en el orden que quieras y vuelve a la salida antes de que se acabe el tiempo.",
+    "fr": "Fais la course avec un robot en passant les portes. À la chasse aux drapeaux, prends-les dans l’ordre que tu veux et reviens au départ avant la fin du temps imparti.",
+    "ja": "ロボットとゲートを抜けて競走だ。旗あつめでは取る順番は自由。全部集めて、時間内にスタートに戻ろう。",
+    "pt_BR": "Dispute uma corrida com um robô passando pelos portões. Na caça às bandeiras, pegue todas na ordem que quiser e volte à largada antes que o tempo acabe.",
+    "zh_CN": "和机器人比赛穿过一道道门。夺旗赛中，先拿哪面旗都行。集齐后，记得在时间用完前回到起点。"
+  },
+  "Changing Weather": {
+    "de": "Wetterwechsel",
+    "es": "Cambios de tiempo",
+    "fr": "Le temps change",
+    "ja": "変わる天気",
+    "pt_BR": "Mudanças no tempo",
+    "zh_CN": "天气变化"
+  },
+  "Watch what the wind brings.": {
+    "de": "Schau, was der Wind heranträgt.",
+    "es": "Fíjate en lo que trae el viento.",
+    "fr": "Regarde ce que le vent apporte.",
+    "ja": "風が運んでくるものを見てみよう。",
+    "pt_BR": "Veja o que o vento traz.",
+    "zh_CN": "看看风带来了什么。"
+  },
+  "As Verdance turns green, the wind carries fewer scraps. Some days it brings seeds.": {
+    "de": "Je grüner Verdance wird, desto weniger Müll weht durch die Luft. An manchen Tagen trägt der Wind Samen herbei.",
+    "es": "A medida que Verdance se vuelve verde, el viento arrastra menos basura. Hay días en que trae semillas.",
+    "fr": "Plus Verdance reverdit, moins le vent emporte de déchets. Certains jours, il apporte des graines.",
+    "ja": "Verdanceに緑が戻ると、風に舞うごみが減っていく。種が飛んでくる日もある。",
+    "pt_BR": "Quanto mais verde fica Verdance, menos lixo o vento carrega. Tem dia que ele traz sementes.",
+    "zh_CN": "Verdance 越来越绿，风里飘的垃圾也越来越少。有时风还会带来种子。"
+  },
+  "Town Evenings": {
+    "de": "Abende im Ort",
+    "es": "Tardes en el pueblo",
+    "fr": "Soirées en ville",
+    "ja": "町の夕べ",
+    "pt_BR": "Noites na cidade",
+    "zh_CN": "小镇之夜"
+  },
+  "Visit the crew after a good clean-up.": {
+    "de": "Schau nach dem Großreinemachen bei der Crew vorbei.",
+    "es": "Visita al equipo después de una buena limpieza.",
+    "fr": "Passe voir l’équipe après un grand nettoyage.",
+    "ja": "ひとしきりそうじしたら、仲間に会いに行こう。",
+    "pt_BR": "Visite a equipe depois de uma boa faxina.",
+    "zh_CN": "大扫除后，去看看大伙儿。"
+  },
+  "The crew puts up bunting and waits for Lumi. After the party, the photo stays up. So does the bunting.": {
+    "de": "Die Crew hängt Wimpelketten auf und wartet auf Lumi. Nach der Feier bleibt das Foto hängen. Die Wimpelketten auch.",
+    "es": "El equipo cuelga banderines y espera a Lumi. Después de la fiesta, la foto se queda colgada. Los banderines también.",
+    "fr": "L’équipe accroche des fanions et attend Lumi. Après la fête, la photo reste accrochée. Les fanions aussi.",
+    "ja": "仲間が旗をかざってLumiを待っている。お祭りのあとも写真はかざったまま。旗もそのまま。",
+    "pt_BR": "A equipe pendura bandeirinhas e espera pelo Lumi. Depois da festa, a foto continua pendurada. As bandeirinhas também.",
+    "zh_CN": "大伙儿挂起彩旗，等着 Lumi。晚会结束后，照片一直挂着。彩旗也是。"
+  },
+  "Small Favours": {
+    "de": "Kleine Gefallen",
+    "es": "Pequeños favores",
+    "fr": "Coups de main",
+    "ja": "小さな頼みごと",
+    "pt_BR": "Pequenos favores",
+    "zh_CN": "帮个小忙"
+  },
+  "See who could use a hand.": {
+    "de": "Schau, wer Hilfe braucht.",
+    "es": "Mira quién necesita ayuda.",
+    "fr": "Regarde qui a besoin d’aide.",
+    "ja": "手を貸せる相手をさがそう。",
+    "pt_BR": "Veja quem precisa de ajuda.",
+    "zh_CN": "看看谁需要帮忙。"
+  },
+  "The crew has a few small jobs for Lumi. Start one and leave it half done if you like. It can wait.": {
+    "de": "Die Crew hat ein paar kleine Aufgaben für Lumi. Du kannst mittendrin aufhören und später weitermachen. Das hat Zeit.",
+    "es": "El equipo tiene unos encargos para Lumi. Si quieres, puedes dejarlos a medias y volver luego. No hay prisa.",
+    "fr": "L’équipe a quelques petits services à demander à Lumi. Tu peux t’arrêter en plein milieu et revenir plus tard. Ça peut attendre.",
+    "ja": "仲間からLumiに小さな頼みごと。途中で手を止めても、また続きから始められる。急ぐことはない。",
+    "pt_BR": "A equipe tem uns pedidos para o Lumi. Se quiser, pare no meio e volte depois. Não tem pressa.",
+    "zh_CN": "大伙儿想请 Lumi 帮几个小忙。做到一半也可以先放下，回头再接着做。不急。"
+  }
+}
