@@ -2635,12 +2635,18 @@ var _stat_tick: bool = false
 func _stat(type_id: String, stat_id: String, tier: int) -> float:
 	if not _stat_tick:
 		return Economy.robot_stat(type_id, stat_id, tier)
-	var row: Dictionary = _stat_memo.get_or_add(stat_id, {})
-	var key: Variant = [type_id, tier]
-	var v: Variant = row.get(key)
+	# Robots of one tier share the lookup tables. A cache hit needs no
+	# temporary [type, tier] key or empty default dictionary.
+	if not _stat_memo.has(tier):
+		_stat_memo[tier] = {}
+	var stats: Dictionary = _stat_memo[tier]
+	if not stats.has(stat_id):
+		stats[stat_id] = {}
+	var row: Dictionary = stats[stat_id]
+	var v: Variant = row.get(type_id)
 	if v == null:
 		v = Economy.robot_stat(type_id, stat_id, tier)
-		row[key] = v
+		row[type_id] = v
 	return v
 
 
@@ -2685,21 +2691,19 @@ func _tick(delta: float) -> void:
 		_assign_zones()
 	_refresh_swarm_obstacles(delta)
 	_far_turn(delta)
-	for c: int in _restack.keys():
-		if _t >= float(_restack[c]):
-			_restack.erase(c)
-			if junk_view != null:
-				junk_view.call("refresh_hex", c)
-			break
-	# A robot waiting for Lumi's help does nothing but come into view and leave it.
-	for w: Dictionary in [rescue, hiccup]:
-		if w.is_empty():
-			continue
-		var with_body: bool = w["bot"] != null
-		if not with_body and _focus_dist(unit_dir(w)) < PROMOTE_M and near_count() < max_near:
-			_promote(w)
-		elif with_body and _focus_dist(unit_dir(w)) > DEMOTE_M:
-			_demote(w)
+	if not _restack.is_empty():
+		_refresh_one_pile()
+	# Keep the pair snapshot when either job is active.
+	if not rescue.is_empty() or not hiccup.is_empty():
+		# A robot waiting for Lumi's help does nothing but come into view and leave it.
+		for w: Dictionary in [rescue, hiccup]:
+			if w.is_empty():
+				continue
+			var with_body: bool = w["bot"] != null
+			if not with_body and _focus_dist(unit_dir(w)) < PROMOTE_M and near_count() < max_near:
+				_promote(w)
+			elif with_body and _focus_dist(unit_dir(w)) > DEMOTE_M:
+				_demote(w)
 	# Near robots, in roster order. A frame only touches them and the far group whose turn it
 	# is: walking the whole roster every frame cost 2.6 ms with 3,000 robots.
 	for u: Dictionary in _near_list.duplicate():
@@ -2735,6 +2739,20 @@ func _tick(delta: float) -> void:
 	_enforce_budget()
 	if visuals and is_inside_tree():
 		_yard_drive.update(self)
+
+
+## One pile per frame, in the order it was requested. Finish iterating
+## before erasing the cell or letting the view queue more work.
+func _refresh_one_pile() -> void:
+	var due := -1
+	for cell: int in _restack:
+		if _t >= float(_restack[cell]):
+			due = cell
+			break
+	if due >= 0:
+		_restack.erase(due)
+		if junk_view != null:
+			junk_view.call("refresh_hex", due)
 
 
 ## [X005] Which far groups step this frame: _far_due groups from _far_first (0: none). A round of
@@ -2795,7 +2813,12 @@ var _coming: Dictionary = {}
 ## So one robot a frame gets its body; the others go on as far ones until their turn.
 func _next_body() -> void:
 	while not _coming.is_empty():
-		var key: Variant = _coming.keys()[0]
+		# A stale queue may drain in one frame. Copying all remaining
+		# keys for each discarded slot made that case quadratic.
+		var key: Variant = null
+		for slot: Variant in _coming:
+			key = slot
+			break
 		var u: Dictionary = _coming[key]
 		_coming.erase(key)
 		if u["bot"] == null and near_count() < max_near and _focus_dist(unit_dir(u)) < PROMOTE_M and _in_roster(u):
