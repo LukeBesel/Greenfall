@@ -185,5 +185,7 @@ G181 covers both Parts balances on the survey and the flight card in #619. X07 i
 | G199 · camera-boards | `team/astra-camera-boards` | claimed | — | None, starting at `f80f017f9` | By site and builder line: height, width, does Lumi walk under it | None |
 | X08 · bin-after-flight | `team/astra-bin-after-flight` | claimed | — | None, starting at `0972f5e15` | Loose vs Baler, arriving with a carried bale, suppression when already served. Preserve bindings. | None |
 | G173 · tidewell-two-calls | `team/astra-tidewell-two-calls` | claimed | — | None, starting at `0972f5e15` | Test in seconds, after a load and after a flight | None |
+| G197 · rime-small-jobs | `team/astra-rime-small-jobs` | claimed | — | None, starting at `0ff507b8e` | Rules tested without the world; can be left and picked up again; survives a load; optional, never blocks a base | None |
+| G161 · papers-read | `team/astra-papers-read` | claimed | — | None, starting at `0ff507b8e` | Same ids, same length or shorter | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
