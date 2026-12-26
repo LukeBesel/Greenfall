@@ -9868,6 +9868,18 @@ msgstr "J'entends ton équipe depuis l'orbite, Lumi. La balance de la cour vient
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Tu te souviens du premier brin d'herbe, Lumi ? Regarde ta carte maintenant [%s]."
 
+#: story/wren_news.gd:30
+msgid "The crew at %s cleared the most hexes, Lumi."
+msgstr "C’est l’équipe de %s qui a nettoyé le plus d’hexagones, Lumi."
+
+#: story/wren_news.gd:32
+msgid "Lumi, your crew cleared one more hex."
+msgstr "Lumi, ton équipe a nettoyé un hexagone de plus."
+
+#: story/wren_news.gd:33
+msgid "Your crew cleared %d more hexes, Lumi."
+msgstr "Ton équipe a nettoyé %d hexagones de plus, Lumi."
+
 #: story/finish/look_back.gd:17
 msgid "The day you landed"
 msgstr "Le jour de ton arrivée"

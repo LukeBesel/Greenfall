@@ -9865,6 +9865,18 @@ msgstr "[Î çàñ ĥéàŕ ýôûŕ çŕéŵ ƒŕôm ôŕbîţ, Ļûmî. Ţĥé
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "[Ŕémémbéŕ ţĥàţ ƒîŕšţ bļàðé ôƒ ĝŕàšš, Ļûmî? Ļôôķ àţ ýôûŕ màþ ñôŵ [%s]. ~~~~~~~~~~~~~~~~~~~~~]"
 
+#: story/wren_news.gd:30
+msgid "The crew at %s cleared the most hexes, Lumi."
+msgstr "[Ţĥé çŕéŵ àţ %s çļéàŕéð ţĥé môšţ ĥéxéš, Ļûmî. ~~~~~~~~~~~~]"
+
+#: story/wren_news.gd:32
+msgid "Lumi, your crew cleared one more hex."
+msgstr "[Ļûmî, ýôûŕ çŕéŵ çļéàŕéð ôñé môŕé ĥéx. ~~~~~~~~~~]"
+
+#: story/wren_news.gd:33
+msgid "Your crew cleared %d more hexes, Lumi."
+msgstr "[Ýôûŕ çŕéŵ çļéàŕéð %d môŕé ĥéxéš, Ļûmî. ~~~~~~~~~~]"
+
 #: story/finish/look_back.gd:17
 msgid "The day you landed"
 msgstr "[Ţĥé ðàý ýôû ļàñðéð ~~~]"

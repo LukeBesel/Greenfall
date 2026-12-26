@@ -9859,6 +9859,18 @@ msgstr "軌道上までクルーの音が届いたよ、Lumi。今、ヤード�
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Lumi、最初の草の芽を覚えてる？今のマップを見てみて[%s]。"
 
+#: story/wren_news.gd:30
+msgid "The crew at %s cleared the most hexes, Lumi."
+msgstr "いちばん多くのヘックスを片づけたのは%sのクルーだよ、Lumi。"
+
+#: story/wren_news.gd:32
+msgid "Lumi, your crew cleared one more hex."
+msgstr "Lumi、クルーがもう1ヘックス片づけたよ。"
+
+#: story/wren_news.gd:33
+msgid "Your crew cleared %d more hexes, Lumi."
+msgstr "クルーがさらに%dヘックス片づけたよ、Lumi。"
+
 #: story/finish/look_back.gd:17
 msgid "The day you landed"
 msgstr "到着した日"

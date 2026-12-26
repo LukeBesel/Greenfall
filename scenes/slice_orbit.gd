@@ -1715,6 +1715,7 @@ func restore_world() -> void:
 		# only disabled under the loader and a later wording would name the next planet and money.
 		var arrival_line := RemoteProgress.arrival_text(remote)
 		SceneCue.after(self, 2.5, func() -> void: EventBus.toast.emit(arrival_line, "story"), w)
+	WrenNews.offer(w, remote, g.site_manager)
 	if not remote.is_empty() and HomewardDirector.of(w) != null:  # [away] the cleaned cells go into the stored planet % now
 		HomewardDirector.of(w).check_soon()
 	if DevHooks.has("clock-check") or DevHooks.has("work-watch"):
