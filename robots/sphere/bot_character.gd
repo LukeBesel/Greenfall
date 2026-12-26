@@ -197,8 +197,29 @@ func _look_round(dt: float) -> float:
 	return LOOK_EVERY_S
 
 
+## The crew keeps working during films and dialogue. Its bubbles and little acts give way together.
+static func story_busy(lumi: Node3D) -> bool:
+	if Subtitles.film_holds_toasts or Subtitles.chat_up or Subtitles.scene_up():
+		return true
+	var bar := Subtitles.current
+	if is_instance_valid(bar) and (bar.is_busy() or bar.is_busy("toast:story")):
+		return true
+	if is_instance_valid(lumi) and lumi is Patch:
+		var pilot := lumi as Patch
+		return pilot.cine_hold or StoryScene.busy(pilot.world)
+	return false
+
+
+func _held_for_story() -> bool:
+	return is_instance_valid(crew) and story_busy(crew.focus)
+
+
 ## What the robot is at, by the crew's own words for it.
 func stage(bot: SphereBot) -> int:
+	return OFF if _held_for_story() else _job_stage(bot)
+
+
+func _job_stage(bot: SphereBot) -> int:
 	if not is_instance_valid(crew) or Loader.active or crew.waits(unit) or not (unit["carry"] as Array).is_empty() \
 			or (is_instance_valid(crew.world) and crew.world.get("launching") == true):
 		return OFF
@@ -260,6 +281,8 @@ func play(id: String, still: bool = false) -> bool:
 	var act: Dictionary = BotCharacterBook.act(id, planet)
 	if rv == null or rv._head == null or act.is_empty() or not _act.is_empty():
 		return false
+	if _held_for_story():
+		return false
 	# On the Bay's deck the Bay lifts the drawn body off the floor; a planter or a waterer has its spray to aim.
 	_whole = not still and not Settings.reduced_motion and Vector2(rv.position.x, rv.position.z).length_squared() < 0.0001 \
 		and rv.position.y < rv._floor_up + 0.005 and not (str(unit["mode"]) == "work" and str(unit["role"]) in CrewTending.ROLES)
@@ -304,8 +327,9 @@ func _play() -> void:
 	if rv == null or rv._head == null:
 		_leave_stage()
 		return
+	var cut: bool = _held_for_story()
 	var dt: float = clampf(rv._t - _seen_t, 0.0, 0.2)
-	if dt <= 0.0:
+	if dt <= 0.0 and not cut:
 		return  # out of view it moves only every few frames
 	_seen_t = rv._t
 	rv._qk_still = 0.0  # its body's own idle quirk waits for another time
@@ -314,7 +338,15 @@ func _play() -> void:
 		_home = true
 		_off = Vector3.ZERO
 		_carry_along(bot, _off)
-	var now: int = stage(bot)
+	if cut:  # Skip the normal fade. It would still fire sounds, props and replies.
+		for i: int in _cue:
+			var cue: Array = _act["cues"][i]
+			if cue[1] == "face" and PlanetRobots.expression(rv) == cue[2]:
+				rv.set_meta("face_lock", 0.0)  # the robot's own face takes over again
+				break
+		_finish(bot, rv)
+		return
+	var now: int = _job_stage(bot)
 	var free: bool = now != OFF and not rv._is_far and (now == PARKED or not bool(_act["follow"]))
 	if not free:
 		_home = true
