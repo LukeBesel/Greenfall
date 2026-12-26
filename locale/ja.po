@@ -6859,71 +6859,71 @@ msgstr "殻に包まれたままの、古くて乾いた種。ゴミの中には
 msgid "Lumi is back in the yard."
 msgstr "Lumiは基地に戻った。"
 
-#: player/patch.gd:761
+#: player/patch.gd:765
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumiは泳げない。作業台のホバージェットがあれば湖の上を浮いて進める。"
 
-#: player/patch.gd:988
+#: player/patch.gd:992
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "まずは種の缶を取ろう：光の柱をたどって温室へ。"
 
-#: player/patch.gd:989
+#: player/patch.gd:993
 msgid "No seeds yet. Keep cleaning."
 msgstr "まだ種がない。片づけを続けよう。"
 
-#: player/patch.gd:1036 player/patch.gd:1064
+#: player/patch.gd:1040 player/patch.gd:1068
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "種がなくなった。咲いた植物がまた落としてくれる。"
 
-#: player/patch.gd:1043
+#: player/patch.gd:1047
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "まず植えよう：{tool_plant}  で種を持つ"
 
-#: player/patch.gd:1047
+#: player/patch.gd:1051
 msgid "Watering can is empty. Refill at the base."
 msgstr "じょうろが空っぽ。基地で補給しよう。"
 
-#: player/patch.gd:1066
+#: player/patch.gd:1070
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "まずこのヘックスをきれいにしよう。種にはきれいな地面が必要だよ。"
 
-#: player/patch.gd:1068
+#: player/patch.gd:1072
 msgid "Something is growing here already. Try a free spot."
 msgstr "ここにはもう何か育っているよ。空いている場所を探そう。"
 
-#: player/patch.gd:1069
+#: player/patch.gd:1073
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "種は土に植えよう。道路や着陸パッドはだめ。温室の苗床で試してみて。"
 
-#: player/patch.gd:1070
+#: player/patch.gd:1074
 msgid "Seeds need soil, not road or the pad."
 msgstr "種は土に植えよう。道路や着陸パッドはだめ。"
 
-#: player/patch.gd:1452
+#: player/patch.gd:1456
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "収納が空っぽ。まずゴミを拾おう。"
 
-#: player/patch.gd:1515 ui/objective_card.gd:874
+#: player/patch.gd:1519 ui/objective_card.gd:874
 msgid "PERFECT BALE  %s"
 msgstr "パーフェクトベール  %s"
 
-#: player/patch.gd:1517
+#: player/patch.gd:1521
 msgid "OVERSTUFFED  %s"
 msgstr "詰め込みすぎ  %s"
 
-#: player/patch.gd:1519
+#: player/patch.gd:1523
 msgid "PURE  %s"
 msgstr "ピュア  %s"
 
-#: player/patch.gd:1523 ui/event_hud.gd:246 ui/event_hud.gd:423
+#: player/patch.gd:1527 ui/event_hud.gd:246 ui/event_hud.gd:423
 msgid "STREAK"
 msgstr "コンボ"
 
-#: player/patch.gd:1524 ui/lens_overlay.gd:72
+#: player/patch.gd:1528 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "ベール完成"
 
-#: player/patch.gd:1763
+#: player/patch.gd:1767
 msgid "Found: %s"
 msgstr "見つけた：%s"
 
@@ -7806,15 +7806,15 @@ msgstr "そこまで行ける空きロボットがいない。もっと近くの
 msgid "Robots heading there or working: %d"
 msgstr "移動中・作業中のロボット：%d台"
 
-#: robots/sphere/sphere_crew.gd:2577
+#: robots/sphere/sphere_crew.gd:2582
 msgid "%s is free! Back to work."
 msgstr "%sが動けるようになったよ！作業に戻るね。"
 
-#: robots/sphere/sphere_crew.gd:2599
+#: robots/sphere/sphere_crew.gd:2604
 msgid "%s is stuck in sand! Press {open_juno}, choose Robots and walk to Help."
 msgstr "%sが砂にはまったよ！{open_juno}で「ロボット」を選んで「救助」まで歩こう。"
 
-#: robots/sphere/sphere_crew.gd:2599
+#: robots/sphere/sphere_crew.gd:2604
 msgid "%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help."
 msgstr "%sが泥にはまったよ！{open_juno}で「ロボット」を選んで「救助」まで歩こう。"
 

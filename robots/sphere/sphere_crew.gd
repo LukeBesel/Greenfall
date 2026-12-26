@@ -197,6 +197,11 @@ func setup(p_grid: SphereGrid, p_cells: SphereCells, p_field: SphereField, p_sur
 	active = self  # [v3qa]
 	planet_id = p_planet
 	rings = SphereWork.rings_for(p_grid, p_planet)
+	if get_node_or_null("BotSolids") == null:
+		var solids := BotSolids.new()
+		solids.name = "BotSolids"
+		solids.crew = self
+		add_child(solids)
 	if visuals and bale_view == null:
 		bale_view = SphereBales.new()
 		bale_view.name = "Bales"
@@ -2828,6 +2833,8 @@ func _promote(u: Dictionary) -> void:
 		b.add_visual(str(u["type"]), str(Economy.robot_tiers[clampi(int(u["tier"]), 0, Economy.robot_tiers.size() - 1)].get("look", "salvage")) if not Economy.robot_tiers.is_empty() else "salvage")
 	SphereRobotKinds.apply(b, str(u["type"]), int(u["tier"]))
 	dress(b, str(u["type"]), int(u["tier"]))
+	b.kind = str(u["type"])
+	b.hull = BotHull.size_of(b.kind)
 	b.swarm = swarm
 	if swarm:
 		swarm.add(b)
@@ -2979,7 +2986,7 @@ func _think(u: Dictionary, dt: float) -> void:
 						b.goal = b.path.pop_front()  # waypoints are cell centres: pass near, a bot may sit on one
 						u["wp_best"] = INF
 						u["wp_t"] = 0.0
-				if b != null and b.path.is_empty() and b.distance_to_goal() < ARRIVE_M:
+				if b != null and b.path.is_empty() and b.distance_to_goal() < ARRIVE_M + (0.0 if b.held_t < 0.25 else HELD_REACH_M):
 					_stop(u)
 				else:
 					_check_stall(u, dt)
@@ -3366,6 +3373,7 @@ func _far_work_wait(u: Dictionary, c: int) -> void:
 ## animates while `working`) and takes it whole, at the same CrewRate.unit_rate as everywhere else
 ## (work time accrues while it drives, as in the flat game's rate: travel + pick).
 const REACH_M: float = 1.1
+const HELD_REACH_M: float = 2.6
 const PIECE_GIVEUP_S: float = 6.0
 
 
@@ -3415,7 +3423,8 @@ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
 	u["acc"] = minf(float(u.get("acc", 0.0)) + _unit_rate(u) * dt, units * 2.0)
 	u["piece_t"] = float(u.get("piece_t", 0.0)) + dt
 	var at: Vector3 = u.get("reach_at", field.piece_pos[pid])
-	var near: bool = b.global_position.distance_to(at) <= REACH_M + 0.4
+	# A robot that a heap or a crate holds back reaches over it.
+	var near: bool = b.global_position.distance_to(at) <= REACH_M + (0.4 if b.held_t < 0.25 else HELD_REACH_M)
 	# [g11] One steady crawl along the lane: as fast as gets it to the next piece when the scoop is
 	# ready for it (it used to dash to each piece at full speed and stand there waiting).
 	if not u.has("spd0"):

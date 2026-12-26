@@ -6861,71 +6861,71 @@ msgstr "Una semilla vieja y seca, aún sellada en su cáscara. La basura esconde
 msgid "Lumi is back in the yard."
 msgstr "Lumi está de vuelta en el patio."
 
-#: player/patch.gd:761
+#: player/patch.gd:765
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi no sabe nadar. Con los Jets de flotación del banco de trabajo flota sobre los lagos."
 
-#: player/patch.gd:988
+#: player/patch.gd:992
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "Primero recoge la lata de semillas: sigue el rayo hasta el invernadero."
 
-#: player/patch.gd:989
+#: player/patch.gd:993
 msgid "No seeds yet. Keep cleaning."
 msgstr "Aún no hay semillas. Sigue limpiando."
 
-#: player/patch.gd:1036 player/patch.gd:1064
+#: player/patch.gd:1040 player/patch.gd:1068
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "Sin semillas. Las plantas en flor dan más."
 
-#: player/patch.gd:1043
+#: player/patch.gd:1047
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "Planta primero: pulsa  {tool_plant}  para sacar la semilla"
 
-#: player/patch.gd:1047
+#: player/patch.gd:1051
 msgid "Watering can is empty. Refill at the base."
 msgstr "Regadera vacía. Rellénala en la base."
 
-#: player/patch.gd:1066
+#: player/patch.gd:1070
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "Limpia primero este hexágono. Las semillas necesitan suelo limpio."
 
-#: player/patch.gd:1068
+#: player/patch.gd:1072
 msgid "Something is growing here already. Try a free spot."
 msgstr "Aquí ya está creciendo algo. Prueba en un sitio libre."
 
-#: player/patch.gd:1069
+#: player/patch.gd:1073
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "Las semillas necesitan tierra, no carretera ni plataforma. Prueba en los bancales del invernadero."
 
-#: player/patch.gd:1070
+#: player/patch.gd:1074
 msgid "Seeds need soil, not road or the pad."
 msgstr "Las semillas necesitan tierra, no carretera ni plataforma."
 
-#: player/patch.gd:1452
+#: player/patch.gd:1456
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Tu cofre está vacío. Recoge antes algo de basura."
 
-#: player/patch.gd:1515 ui/objective_card.gd:874
+#: player/patch.gd:1519 ui/objective_card.gd:874
 msgid "PERFECT BALE  %s"
 msgstr "PACA PERFECTA  %s"
 
-#: player/patch.gd:1517
+#: player/patch.gd:1521
 msgid "OVERSTUFFED  %s"
 msgstr "REPLETA  %s"
 
-#: player/patch.gd:1519
+#: player/patch.gd:1523
 msgid "PURE  %s"
 msgstr "PURA  %s"
 
-#: player/patch.gd:1523 ui/event_hud.gd:246 ui/event_hud.gd:423
+#: player/patch.gd:1527 ui/event_hud.gd:246 ui/event_hud.gd:423
 msgid "STREAK"
 msgstr "RACHA"
 
-#: player/patch.gd:1524 ui/lens_overlay.gd:72
+#: player/patch.gd:1528 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "PACA LISTA"
 
-#: player/patch.gd:1763
+#: player/patch.gd:1767
 msgid "Found: %s"
 msgstr "Encontrado: %s"
 
@@ -7815,15 +7815,15 @@ msgstr "Ningún robot libre puede llegar ahí. Prueba con un hexágono más cerc
 msgid "Robots heading there or working: %d"
 msgstr "Robots en camino o trabajando allí: %d"
 
-#: robots/sphere/sphere_crew.gd:2577
+#: robots/sphere/sphere_crew.gd:2582
 msgid "%s is free! Back to work."
 msgstr "¡%s está libre! A trabajar."
 
-#: robots/sphere/sphere_crew.gd:2599
+#: robots/sphere/sphere_crew.gd:2604
 msgid "%s is stuck in sand! Press {open_juno}, choose Robots and walk to Help."
 msgstr "¡%s se ha atascado en la arena! Pulsa {open_juno}, elige Robots y ve a Ayuda."
 
-#: robots/sphere/sphere_crew.gd:2599
+#: robots/sphere/sphere_crew.gd:2604
 msgid "%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help."
 msgstr "¡%s se ha atascado en el barro! Pulsa {open_juno}, elige Robots y ve a Ayuda."
 

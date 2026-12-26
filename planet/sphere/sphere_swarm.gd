@@ -8,6 +8,14 @@ var surface: SphereSurface
 var bots: Array[SphereBot] = []
 ## Static obstacles: [[unit dir, radius_m], ...] (rocks, buildings, Lumi).
 var obstacles: Array = []
+## Lumi as the robots meet him, [unit dir, radius_m]: empty while he is away (in a film, a rocket). `lumi_at` is
+## where he is in any case. `ground`: bodies that are floor, no wall (BotSolids fills all three).
+var lumi: Array = []
+var lumi_at := Vector3.ZERO
+var lumi_pos := Vector3.ZERO
+var ground: Array[RID] = []
+## The trash heaps round Lumi, as obstacles are ([dir, radius_m]). A new list each time one changes.
+var heaps: Array = []
 var bucket_m: float = 16.0
 var _buckets: Dictionary = {}
 var _frame: int = -1

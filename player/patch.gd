@@ -95,7 +95,7 @@ var _water_t: float = 0.0
 func _ready() -> void:
 	add_to_group("patch")
 	collision_layer = 2
-	collision_mask = 1 | 4 | PhysLayers.PROP  # [world2] props are solid
+	collision_mask = 1 | 4 | PhysLayers.PROP | PhysLayers.ROBOT  # [world2] props are solid; robots: BotSolids
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
 	box.size = Vector3(1.1, 1.2, 1.0)
@@ -552,6 +552,10 @@ func _tick(delta: float) -> void:
 func can_hover_water() -> bool:
 	if stat("hover_water") >= 1.0 or (world != null and world.has_meta("hover_water")):
 		return true
+	return riding_sled()
+
+
+func riding_sled() -> bool:
 	var sled: HoverSled = get_node_or_null("HoverSled") as HoverSled
 	return sled != null and sled.mounted
 
