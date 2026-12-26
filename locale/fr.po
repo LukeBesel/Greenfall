@@ -11858,7 +11858,7 @@ msgstr "Payé"
 #: tools/audit_fabricator.gd:210 tools/audit_fabricator.gd:254 tools/walk_opening_drive.gd:1094
 #: ui/bench_lists.gd:526 ui/fabricator_panel.gd:485
 msgid "Queue"
-msgstr "Mettre en file"
+msgstr "Planifier"
 
 #: tools/audit_fabricator.gd:240 tools/title_walk.gd:98 tools/title_walk.gd:107
 #: tools/title_walk.gd:134 tools/title_walk.gd:281 tools/walk_opening_drive.gd:1108
@@ -13806,7 +13806,7 @@ msgstr "Cherche des chapeaux dans les déchets."
 
 #: ui/glim_panel.gd:617
 msgid "Baseball Cap"
-msgstr "Casquette de baseball"
+msgstr "Casquette"
 
 #: ui/glim_panel.gd:618
 msgid "Pom-Pom Beanie"
@@ -21405,7 +21405,7 @@ msgstr "Lumi ajuste l'écharpe du robot de neige. Ses vieux yeux-lampes clignote
 
 #: data/eggs.json:eggs[bottle_message].name data/songs.json:songs[message_in_a_bottle].title
 msgid "Message in a Bottle"
-msgstr "Message dans une bouteille"
+msgstr "Bouteille à la mer"
 
 #: data/eggs.json:eggs[bottle_message].prompt
 msgid "E   uncork the bottle"
@@ -30700,7 +30700,7 @@ msgstr "Le studio de jingles de la fonderie. Chaque chanson est protégée, dép
 
 #: data/songs.json:songs[greenfall_main].title
 msgid "Greenfall (Main Theme)"
-msgstr "Greenfall (Main Theme)"
+msgstr "Greenfall (Thème)"
 
 #: data/songs.json:songs[greenfall_main].sleeve
 msgid "The orchestra recorded this by the falls. Between the last two chords you can hear the water."
@@ -30916,7 +30916,7 @@ msgstr "Balayage de drones"
 
 #: data/songs.json:songs[small_robot_big_sky].title
 msgid "Small Robot, Big Sky"
-msgstr "Petit robot, grand ciel"
+msgstr "Petit bot, grand ciel"
 
 #: data/songs.json:songs[dumpster_disco].title
 msgid "Dumpster Disco"
@@ -30924,15 +30924,15 @@ msgstr "Disco poubelle"
 
 #: data/songs.json:songs[pocket_full_of_bolts].title
 msgid "Pocket Full of Bolts"
-msgstr "Plein les poches de boulons"
+msgstr "Boulons en poche"
 
 #: data/songs.json:songs[tin_can_parade].title
 msgid "Tin Can Parade"
-msgstr "La parade des boîtes de conserve"
+msgstr "Défilé de conserves"
 
 #: data/songs.json:songs[cardboard_kingdom].title
 msgid "Cardboard Kingdom"
-msgstr "Le royaume de carton"
+msgstr "Royaume en carton"
 
 #: data/songs.json:songs[rain_on_rust].title
 msgid "Rain on Rust"
@@ -30940,15 +30940,15 @@ msgstr "Pluie sur la rouille"
 
 #: data/songs.json:songs[streetlight_memory].title
 msgid "Streetlight Memory"
-msgstr "Souvenir de réverbère"
+msgstr "Réverbère d’antan"
 
 #: data/songs.json:songs[the_last_bus_stop].title
 msgid "The Last Bus Stop"
-msgstr "Le dernier arrêt de bus"
+msgstr "Dernier arrêt de bus"
 
 #: data/songs.json:songs[something_in_the_alley].title
 msgid "Something in the Alley"
-msgstr "Quelque chose dans la ruelle"
+msgstr "Ombre dans la ruelle"
 
 #: data/songs.json:songs[green_again].title
 msgid "Green Again"
@@ -30976,19 +30976,19 @@ msgstr "Sable sans fin"
 
 #: data/songs.json:songs[letters_in_the_pit].title
 msgid "Letters in the Pit"
-msgstr "Lettres dans la fosse"
+msgstr "Lettres de la fosse"
 
 #: data/songs.json:songs[sandstorm_warning].title
 msgid "Sandstorm Warning"
-msgstr "Alerte tempête de sable"
+msgstr "Vent de sable !"
 
 #: data/songs.json:songs[bones_of_the_excavator].title
 msgid "Bones of the Excavator"
-msgstr "Les os de l'excavatrice"
+msgstr "Os d’excavatrice"
 
 #: data/songs.json:songs[first_rain_on_ochre].title
 msgid "First Rain on Ochre"
-msgstr "Première pluie sur Ochre"
+msgstr "1re pluie sur Ochre"
 
 #: data/songs.json:songs[bubble_pop].title
 msgid "Bubble Pop"
@@ -30996,7 +30996,7 @@ msgstr "Bulle Pop"
 
 #: data/songs.json:songs[pier_pressure].title
 msgid "Pier Pressure"
-msgstr "Pression sur le ponton"
+msgstr "Quai sous tension"
 
 #: data/songs.json:songs[crab_shuffle].title
 msgid "Crab Shuffle"
@@ -31012,7 +31012,7 @@ msgstr "Les profondeurs"
 
 #: data/songs.json:songs[lighthouse_ghost].title
 msgid "Lighthouse Ghost"
-msgstr "Le fantôme du phare"
+msgstr "Fantôme du phare"
 
 #: data/songs.json:songs[coral_comeback].title
 msgid "Coral Comeback"
@@ -31020,15 +31020,15 @@ msgstr "Le retour du corail"
 
 #: data/songs.json:songs[penguin_bot_waddle].title
 msgid "Penguin Bot Waddle"
-msgstr "Dandinement du pingouin-bot"
+msgstr "Le pas du manchot"
 
 #: data/songs.json:songs[ice_rink_lights].title
 msgid "Ice Rink Lights"
-msgstr "Lumières de la patinoire"
+msgstr "Lumières sur glace"
 
 #: data/songs.json:songs[the_long_way_home].title
 msgid "The Long Way Home"
-msgstr "Le long chemin du retour"
+msgstr "Le long retour"
 
 #: data/songs.json:songs[whiteout].title
 msgid "Whiteout"
@@ -31040,7 +31040,7 @@ msgstr "Voix gelées"
 
 #: data/songs.json:songs[hot_spring_hangout].title
 msgid "Hot Spring Hangout"
-msgstr "Détente à la source chaude"
+msgstr "Pause aux thermes"
 
 #: data/songs.json:songs[spring_under_ice].title
 msgid "Spring Under Ice"
@@ -31052,11 +31052,11 @@ msgstr "Groove en fusion"
 
 #: data/songs.json:songs[forge_stomp].title
 msgid "Forge Stomp"
-msgstr "Martèlement de forge"
+msgstr "Marteaux de forge"
 
 #: data/songs.json:songs[lava_lamp_lounge].title
 msgid "Lava Lamp Lounge"
-msgstr "Lounge lampe à lave"
+msgstr "Lave en lumière"
 
 #: data/songs.json:songs[ember_drift].title
 msgid "Ember Drift"
@@ -31064,15 +31064,15 @@ msgstr "Dérive de braises"
 
 #: data/songs.json:songs[the_clerk_s_regret].title
 msgid "The Clerk's Regret"
-msgstr "Les regrets du gratte-papier"
+msgstr "Regret du commis"
 
 #: data/songs.json:songs[furnace_heartbeat].title
 msgid "Furnace Heartbeat"
-msgstr "Le cœur battant du fourneau"
+msgstr "Le pouls du four"
 
 #: data/songs.json:songs[shadows_in_the_smelter].title
 msgid "Shadows in the Smelter"
-msgstr "Ombres dans la fonderie"
+msgstr "Ombres de fonderie"
 
 #: data/songs.json:songs[cool_stone].title
 msgid "Cool Stone"
@@ -32825,7 +32825,7 @@ msgstr "Épaules"
 
 #: data/style_parts.json:slots[held].name
 msgid "Held item"
-msgstr "Objet tenu"
+msgstr "En main"
 
 #: data/style_parts.json:slots[companion].name
 msgid "Companion"
@@ -32969,7 +32969,7 @@ msgstr "Épaulières"
 
 #: data/style_parts.json:options.held[gear].name
 msgid "Spare gear"
-msgstr "Engrenage de rechange"
+msgstr "Pignon de secours"
 
 #: data/style_parts.json:options.held[medkit].name
 msgid "Med kit"

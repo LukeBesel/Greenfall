@@ -30700,7 +30700,7 @@ msgstr "Das hauseigene Jingle-Studio der Gießerei. Jeder Song ist urheberrechtl
 
 #: data/songs.json:songs[greenfall_main].title
 msgid "Greenfall (Main Theme)"
-msgstr "Greenfall (Main Theme)"
+msgstr "Greenfall (Thema)"
 
 #: data/songs.json:songs[greenfall_main].sleeve
 msgid "The orchestra recorded this by the falls. Between the last two chords you can hear the water."
@@ -30908,7 +30908,7 @@ msgstr "Signal gefunden"
 
 #: data/songs.json:songs[what_was_taken].title
 msgid "What Was Taken"
-msgstr "Was genommen wurde"
+msgstr "Was man uns nahm"
 
 #: data/songs.json:songs[drone_sweep].title
 msgid "Drone Sweep"
@@ -30916,7 +30916,7 @@ msgstr "Drohnenpatrouille"
 
 #: data/songs.json:songs[small_robot_big_sky].title
 msgid "Small Robot, Big Sky"
-msgstr "Kleiner Roboter, großer Himmel"
+msgstr "Kleiner Bot im Blau"
 
 #: data/songs.json:songs[dumpster_disco].title
 msgid "Dumpster Disco"
@@ -30924,7 +30924,7 @@ msgstr "Müllcontainer-Disco"
 
 #: data/songs.json:songs[pocket_full_of_bolts].title
 msgid "Pocket Full of Bolts"
-msgstr "Die Taschen voller Bolzen"
+msgstr "Tasche voll Bolzen"
 
 #: data/songs.json:songs[tin_can_parade].title
 msgid "Tin Can Parade"
@@ -30932,7 +30932,7 @@ msgstr "Blechdosen-Parade"
 
 #: data/songs.json:songs[cardboard_kingdom].title
 msgid "Cardboard Kingdom"
-msgstr "Pappkarton-Königreich"
+msgstr "Reich aus Pappe"
 
 #: data/songs.json:songs[rain_on_rust].title
 msgid "Rain on Rust"
@@ -30940,11 +30940,11 @@ msgstr "Regen auf Rost"
 
 #: data/songs.json:songs[streetlight_memory].title
 msgid "Streetlight Memory"
-msgstr "Laternenerinnerung"
+msgstr "Laterne von einst"
 
 #: data/songs.json:songs[the_last_bus_stop].title
 msgid "The Last Bus Stop"
-msgstr "Die letzte Haltestelle"
+msgstr "Letzte Haltestelle"
 
 #: data/songs.json:songs[something_in_the_alley].title
 msgid "Something in the Alley"
@@ -30968,7 +30968,7 @@ msgstr "Hitzewellen-Hektik"
 
 #: data/songs.json:songs[mirage_market].title
 msgid "Mirage Market"
-msgstr "Fata-Morgana-Markt"
+msgstr "Markt im Flimmern"
 
 #: data/songs.json:songs[endless_sand].title
 msgid "Endless Sand"
@@ -30984,11 +30984,11 @@ msgstr "Sandsturmwarnung"
 
 #: data/songs.json:songs[bones_of_the_excavator].title
 msgid "Bones of the Excavator"
-msgstr "Die Knochen des Baggers"
+msgstr "Baggerskelett"
 
 #: data/songs.json:songs[first_rain_on_ochre].title
 msgid "First Rain on Ochre"
-msgstr "Erster Regen auf Ochre"
+msgstr "Ochre, erster Regen"
 
 #: data/songs.json:songs[bubble_pop].title
 msgid "Bubble Pop"
@@ -31012,15 +31012,15 @@ msgstr "Die Tiefe da unten"
 
 #: data/songs.json:songs[lighthouse_ghost].title
 msgid "Lighthouse Ghost"
-msgstr "Der Leuchtturmgeist"
+msgstr "Leuchtturmgeist"
 
 #: data/songs.json:songs[coral_comeback].title
 msgid "Coral Comeback"
-msgstr "Comeback der Korallen"
+msgstr "Korallen-Comeback"
 
 #: data/songs.json:songs[penguin_bot_waddle].title
 msgid "Penguin Bot Waddle"
-msgstr "Pinguinbot-Watscheln"
+msgstr "Pinguinbot wackelt"
 
 #: data/songs.json:songs[ice_rink_lights].title
 msgid "Ice Rink Lights"
@@ -31028,7 +31028,7 @@ msgstr "Eisbahnlichter"
 
 #: data/songs.json:songs[the_long_way_home].title
 msgid "The Long Way Home"
-msgstr "Der lange Weg nach Hause"
+msgstr "Der lange Heimweg"
 
 #: data/songs.json:songs[whiteout].title
 msgid "Whiteout"
@@ -31040,15 +31040,15 @@ msgstr "Gefrorene Stimmen"
 
 #: data/songs.json:songs[hot_spring_hangout].title
 msgid "Hot Spring Hangout"
-msgstr "Thermalquellen-Treff"
+msgstr "Treff an der Therme"
 
 #: data/songs.json:songs[spring_under_ice].title
 msgid "Spring Under Ice"
-msgstr "Quelle unter dem Eis"
+msgstr "Quelle unterm Eis"
 
 #: data/songs.json:songs[molten_groove].title
 msgid "Molten Groove"
-msgstr "Geschmolzener Groove"
+msgstr "Glut und Groove"
 
 #: data/songs.json:songs[forge_stomp].title
 msgid "Forge Stomp"
@@ -31056,7 +31056,7 @@ msgstr "Schmiede-Stampfer"
 
 #: data/songs.json:songs[lava_lamp_lounge].title
 msgid "Lava Lamp Lounge"
-msgstr "Lavalampen-Lounge"
+msgstr "Lavalampen-Bar"
 
 #: data/songs.json:songs[ember_drift].title
 msgid "Ember Drift"
@@ -31064,15 +31064,15 @@ msgstr "Glutdrift"
 
 #: data/songs.json:songs[the_clerk_s_regret].title
 msgid "The Clerk's Regret"
-msgstr "Die Reue des Sachbearbeiters"
+msgstr "Reue im Kontor"
 
 #: data/songs.json:songs[furnace_heartbeat].title
 msgid "Furnace Heartbeat"
-msgstr "Herzschlag des Ofens"
+msgstr "Der Puls des Ofens"
 
 #: data/songs.json:songs[shadows_in_the_smelter].title
 msgid "Shadows in the Smelter"
-msgstr "Schatten in der Schmelze"
+msgstr "Schatten beim Guss"
 
 #: data/songs.json:songs[cool_stone].title
 msgid "Cool Stone"
@@ -32825,7 +32825,7 @@ msgstr "Schultern"
 
 #: data/style_parts.json:slots[held].name
 msgid "Held item"
-msgstr "In der Hand"
+msgstr "Hand"
 
 #: data/style_parts.json:slots[companion].name
 msgid "Companion"

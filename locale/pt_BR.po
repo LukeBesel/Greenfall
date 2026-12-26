@@ -21405,7 +21405,7 @@ msgstr "Lumi ajeita o cachecol do robô de neve. Os velhos olhos de lâmpada pis
 
 #: data/eggs.json:eggs[bottle_message].name data/songs.json:songs[message_in_a_bottle].title
 msgid "Message in a Bottle"
-msgstr "Mensagem numa garrafa"
+msgstr "Bilhete na garrafa"
 
 #: data/eggs.json:eggs[bottle_message].prompt
 msgid "E   uncork the bottle"
@@ -29232,7 +29232,7 @@ msgstr "Uma base em Rime no nível 5"
 
 #: data/radio.json:songs[anvil_foundry].name data/songs.json:songs[foundry_heart].title
 msgid "Foundry Heart"
-msgstr "Coração da fundição"
+msgstr "Pulso da fundição"
 
 #: data/radio.json:songs[anvil_foundry].desc
 msgid "A dark, groovy beat that ends up hopeful."
@@ -30700,7 +30700,7 @@ msgstr "O estúdio de jingles da própria fundição. Cada música tem copyright
 
 #: data/songs.json:songs[greenfall_main].title
 msgid "Greenfall (Main Theme)"
-msgstr "Greenfall (Main Theme)"
+msgstr "Greenfall (Tema)"
 
 #: data/songs.json:songs[greenfall_main].sleeve
 msgid "The orchestra recorded this by the falls. Between the last two chords you can hear the water."
@@ -30912,19 +30912,19 @@ msgstr "O que foi levado"
 
 #: data/songs.json:songs[drone_sweep].title
 msgid "Drone Sweep"
-msgstr "Varredura de drones"
+msgstr "Drones em ronda"
 
 #: data/songs.json:songs[small_robot_big_sky].title
 msgid "Small Robot, Big Sky"
-msgstr "Robô pequeno, céu grande"
+msgstr "Robô, céu sem fim"
 
 #: data/songs.json:songs[dumpster_disco].title
 msgid "Dumpster Disco"
-msgstr "Discoteca da caçamba"
+msgstr "Disco na caçamba"
 
 #: data/songs.json:songs[pocket_full_of_bolts].title
 msgid "Pocket Full of Bolts"
-msgstr "Bolso cheio de parafusos"
+msgstr "Parafusos no bolso"
 
 #: data/songs.json:songs[tin_can_parade].title
 msgid "Tin Can Parade"
@@ -30940,11 +30940,11 @@ msgstr "Chuva na ferrugem"
 
 #: data/songs.json:songs[streetlight_memory].title
 msgid "Streetlight Memory"
-msgstr "Memórias de um poste"
+msgstr "Memória do poste"
 
 #: data/songs.json:songs[the_last_bus_stop].title
 msgid "The Last Bus Stop"
-msgstr "O último ponto de ônibus"
+msgstr "Último ponto"
 
 #: data/songs.json:songs[something_in_the_alley].title
 msgid "Something in the Alley"
@@ -30964,11 +30964,11 @@ msgstr "Cactus Cowbot"
 
 #: data/songs.json:songs[heatwave_hustle].title
 msgid "Heatwave Hustle"
-msgstr "Correria na onda de calor"
+msgstr "Correria no calor"
 
 #: data/songs.json:songs[mirage_market].title
 msgid "Mirage Market"
-msgstr "Mercado da miragem"
+msgstr "Feira da miragem"
 
 #: data/songs.json:songs[endless_sand].title
 msgid "Endless Sand"
@@ -30980,15 +30980,15 @@ msgstr "Cartas da mina"
 
 #: data/songs.json:songs[sandstorm_warning].title
 msgid "Sandstorm Warning"
-msgstr "Alerta de tempestade de areia"
+msgstr "Vendaval de areia!"
 
 #: data/songs.json:songs[bones_of_the_excavator].title
 msgid "Bones of the Excavator"
-msgstr "Os ossos da escavadeira"
+msgstr "Escavadeira fóssil"
 
 #: data/songs.json:songs[first_rain_on_ochre].title
 msgid "First Rain on Ochre"
-msgstr "Primeira chuva em Ochre"
+msgstr "1ª chuva em Ochre"
 
 #: data/songs.json:songs[bubble_pop].title
 msgid "Bubble Pop"
@@ -31000,7 +31000,7 @@ msgstr "Pressão no píer"
 
 #: data/songs.json:songs[crab_shuffle].title
 msgid "Crab Shuffle"
-msgstr "O shuffle do caranguejo"
+msgstr "Caranguejo dança"
 
 #: data/songs.json:songs[drifting_raft].title
 msgid "Drifting Raft"
@@ -31020,15 +31020,15 @@ msgstr "A volta dos corais"
 
 #: data/songs.json:songs[penguin_bot_waddle].title
 msgid "Penguin Bot Waddle"
-msgstr "Gingado do robô pinguim"
+msgstr "Ginga do pinguim"
 
 #: data/songs.json:songs[ice_rink_lights].title
 msgid "Ice Rink Lights"
-msgstr "Luzes da pista de gelo"
+msgstr "Luzes no gelo"
 
 #: data/songs.json:songs[the_long_way_home].title
 msgid "The Long Way Home"
-msgstr "O longo caminho para casa"
+msgstr "A longa volta"
 
 #: data/songs.json:songs[whiteout].title
 msgid "Whiteout"
@@ -31056,7 +31056,7 @@ msgstr "Pisada de forja"
 
 #: data/songs.json:songs[lava_lamp_lounge].title
 msgid "Lava Lamp Lounge"
-msgstr "Lounge da lâmpada de lava"
+msgstr "Lounge à luz de lava"
 
 #: data/songs.json:songs[ember_drift].title
 msgid "Ember Drift"
@@ -31064,7 +31064,7 @@ msgstr "Deriva de brasas"
 
 #: data/songs.json:songs[the_clerk_s_regret].title
 msgid "The Clerk's Regret"
-msgstr "O arrependimento do escriturário"
+msgstr "O pesar do escrivão"
 
 #: data/songs.json:songs[furnace_heartbeat].title
 msgid "Furnace Heartbeat"
@@ -31072,7 +31072,7 @@ msgstr "Coração da fornalha"
 
 #: data/songs.json:songs[shadows_in_the_smelter].title
 msgid "Shadows in the Smelter"
-msgstr "Sombras na fundição"
+msgstr "Sombra na fundição"
 
 #: data/songs.json:songs[cool_stone].title
 msgid "Cool Stone"
@@ -32825,7 +32825,7 @@ msgstr "Ombros"
 
 #: data/style_parts.json:slots[held].name
 msgid "Held item"
-msgstr "Na mão"
+msgstr "Mão"
 
 #: data/style_parts.json:slots[companion].name
 msgid "Companion"
@@ -32853,7 +32853,7 @@ msgstr "Faixas de alerta"
 
 #: data/style_parts.json:options.pattern[moss].name
 msgid "Moss patches"
-msgstr "Manchas de musgo"
+msgstr "Pintas de musgo"
 
 #: data/style_parts.json:options.eye_shape[crescent].name
 msgid "Crescent"
