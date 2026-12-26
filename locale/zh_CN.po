@@ -8567,7 +8567,7 @@ msgstr "谢谢你，{name}。我们到家了。"
 
 #: story/bloom_finale.gd:239
 msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. See the progress on the map ({open_globe})."
-msgstr "Cradle号到家了。种子方舟已开启：Verdance 上的每一朵花都计入下一波。进度可在地图上查看（{open_globe}）。"
+msgstr "Cradle号回家了。种子方舟已开启。Verdance 上每开一朵花，离下一轮播种就近一步。在地图上查看进度（{open_globe}）。"
 
 #: story/chapters.gd:129
 msgid "Chapter %d · %s"
@@ -8933,7 +8933,7 @@ msgstr "也可以先在%s组建队伍。火箭能到那里。"
 
 #: story/free_play.gd:33
 msgid "Or keep cleaning. It counts once you have %s from %s."
-msgstr "也可以继续清理。得到%s（%s）后就会计入。"
+msgstr "也可以继续清理。拿到%s（来自 %s）后，进度就会补上。"
 
 #: story/free_play.gd:34
 msgid "All clean here. Next, get %s on %s."
@@ -8949,7 +8949,7 @@ msgstr "也可以继续清理。你的队伍会去还有垃圾的地方。"
 
 #: story/free_play.gd:62 tools/ui_audit_run.gd:542
 msgid "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later."
-msgstr "%s 目前最多算 %d%% 干净。剩下的要靠%s（来自 %s）。你清掉的垃圾以后照样算数。"
+msgstr "%s 的清理进度暂时停在 %d%%。拿到%s（来自 %s）后，现在清理的部分也会计入进度。"
 
 #: story/goals.gd:116 story/objectives.gd:594
 msgid "Clean Verdance to %d%%"
@@ -9438,7 +9438,7 @@ msgstr "风力水泵里有备用升力线圈。这里的工作可以交给队伍
 
 #: story/objectives.gd:3820
 msgid "The way on opens at %d%% clean (%d%% now) and chapter %d of the story."
-msgstr "清理到 %d%%（现在 %d%%），并且故事进行到第 %d 章，前进的路就会打开。"
+msgstr "清理进度达到 %d%%（当前 %d%%）、剧情推进到第 %d 章后，即可继续前进。"
 
 #: story/objectives.gd:3892
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
@@ -9929,7 +9929,7 @@ msgstr "Verdance 绽放 %d / %d  ·  下一个：%s"
 
 #: systems/bloom.gd:213
 msgid "Seed Ark wave %d  ·  %d / %d blooms planet-wide"
-msgstr "种子方舟第 %d 波  ·  全星球 %d / %d 朵花"
+msgstr "种子方舟第 %d 轮播种  ·  全星球开花 %d / %d 朵"
 
 #: systems/bloom.gd:256
 msgid "Wilderness: %s."
@@ -9937,11 +9937,11 @@ msgstr "荒野：%s。"
 
 #: systems/bloom.gd:326
 msgid "Seed Ark wave %d planted. When enough flowers bloom, the Cradle sends down more seeds and a gift. The map ({open_globe}) counts the next wave."
-msgstr "种子方舟第 %d 波已种下。开的花够多时，Cradle号会送来更多种子和一份礼物。地图（{open_globe}）会记录下一波的进度。"
+msgstr "种子方舟第 %d 轮播种完成。等花开够了，Cradle号会再送来种子和一份礼物。打开地图（{open_globe}）查看下一轮的进度。"
 
 #: systems/bloom.gd:329
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
-msgstr "种子方舟第 %d 波已在 Verdance 各地种下。Cradle号投下了一份礼物。下一波：%d 朵花。"
+msgstr "种子方舟已在 Verdance 各地完成第 %d 轮播种。Cradle号投下了一份礼物。下一轮需要 %d 朵花。"
 
 #: systems/bloom.gd:338 ui/bench_bots.gd:538 ui/globe_view.gd:241
 #: data/homeward.json:planets[verdance].name data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
@@ -10855,11 +10855,11 @@ msgstr "画质已设为%s，以保持流畅。你可以在设置中更改。"
 
 #: systems/remote_progress.gd:722
 msgid "Your robots kept working on %s while we were away. %s."
-msgstr "我们离开期间，你的机器人一直在 %s 上工作。%s。"
+msgstr "我们离开后，你的机器人一直在 %s 干活。%s。"
 
 #: systems/remote_progress.gd:724
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
-msgstr "我们离开期间，你的机器人清理了 %s%% 的 %s。%s。"
+msgstr "我们离开后，机器人又清理了 %s%%（%s），收入 %s。"
 
 #: systems/remote_progress.gd:747 systems/remote_progress.gd:753
 msgid "No world in view."
@@ -11543,7 +11543,7 @@ msgstr "你的制造机已就绪。去机器人舱启动它吧。"
 
 #: systems/glim/glim_guide.gd:202
 msgid "Some robots have nothing left to do. Switch on the free Crew shuttle at the Bot Bay. It takes them where there is work."
-msgstr "有些机器人已经没活儿可干了。去机器人舱打开免费的班车吧。它会把它们送到有活儿的地方。"
+msgstr "有些机器人已经闲下来了。在机器人舱开启免费班车，把它们送到需要帮忙的地方吧。"
 
 #: systems/glim/glim_guide.gd:218
 msgid "Press %s and choose Scan. I'll light up what's left. My upgrades are there too."
@@ -11957,7 +11957,7 @@ msgstr "画面"
 
 #: tools/ui_audit_run.gd:1469 ui/main_menu.gd:113
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
-msgstr "画质目前为“{now}”，对这台电脑来说负担较重。“{low}”会更流畅。你可以在设置中更改。"
+msgstr "这台电脑运行“{now}”画质较吃力。改用“{low}”会更流畅。可在设置中调整。"
 
 #: tools/ui_audit_run.gd:1470 ui/main_menu.gd:114
 msgid "Keep {preset}"
@@ -12051,7 +12051,7 @@ msgstr "后台静音"
 
 #: ui/access_rows.gd:39
 msgid "Silent while another window is in front."
-msgstr "其他窗口在前面时不发出声音。"
+msgstr "切换到其他窗口时静音。"
 
 #: ui/access_rows.gd:43
 msgid "Swap sticks"
@@ -12096,7 +12096,7 @@ msgstr "标准"
 
 #: ui/access_rows.gd:50
 msgid "Off: the view only turns when you turn it."
-msgstr "关：只有你转动时，视角才会转动。"
+msgstr "关闭后，镜头只随手动操作转动。"
 
 #: ui/access_rows.gd:51
 msgid "Camera moves back on boost"
@@ -12136,7 +12136,7 @@ msgstr "不用按住按键也能跳到最高。"
 
 #: ui/access_rows.gd:60
 msgid "Middle click walks, right click uses, wheel up jumps, wheel down opens a bar with everything else."
-msgstr "中键行走，右键使用，滚轮向上跳跃，滚轮向下打开包含其他操作的操作栏。"
+msgstr "中键行走，右键使用。向上滚动跳跃，向下滚动打开操作栏。"
 
 #: ui/access_rows.gd:64
 msgid "When you are stuck"
@@ -12208,7 +12208,7 @@ msgstr "颜色之外也用形状"
 
 #: ui/access_rows.gd:84
 msgid "Robots, scans and the map also show what they mean by shape. Always on with a colour-blind mode."
-msgstr "机器人、扫描和地图也会用形状表示含义。开启色盲模式时始终启用。"
+msgstr "用形状区分机器人、扫描结果和地图标记。色盲模式下始终开启。"
 
 #: ui/access_rows.gd:88
 msgid "Less flashing"
@@ -12260,7 +12260,7 @@ msgstr "+%d，来自%s"
 
 #: ui/ark_bridge.gd:121
 msgid "Earn more from Seed Ark waves and restoration"
-msgstr "通过种子方舟波次和恢复星球赚取更多"
+msgstr "种子方舟播种、修复星球都能提升恢复度"
 
 #: ui/ark_bridge.gd:137
 msgid "WORLDS"
@@ -12285,7 +12285,7 @@ msgstr "尚未造访"
 
 #: ui/ark_bridge.gd:230
 msgid "%s  ·  %d hexes  ·  %d ark waves  ·  %d curiosities"
-msgstr "%s  ·  %d 个六角格  ·  %d 波种子方舟  ·  %d 件奇物"
+msgstr "%s  ·  %d 个六角格  ·  %d 轮播种  ·  %d 件奇物"
 
 #: ui/ark_bridge.gd:232 ui/world_picker.gd:119
 msgid "restored"
@@ -12433,7 +12433,7 @@ msgstr "水箱"
 
 #: ui/bench_bots.gd:420
 msgid "The trash here is tougher, so it cleans at %d%% speed. The %s is built for it and works at full speed."
-msgstr "这里的垃圾更难清理，所以它只有 %d%% 的清理速度。%s 专为这里打造，能全速工作。"
+msgstr "这里的垃圾更难清理，清理速度只有平时的 %d%%。%s 专为此设计，能全速工作。"
 
 #: ui/bench_bots.gd:422
 msgid "The trash left here lies deeper, so every robot works slower now."
@@ -12853,7 +12853,7 @@ msgstr[0] "已将 %d 个零件装到%s队伍。"
 
 #: ui/builder_panel.gd:609
 msgid "Nothing to fit: the crew already has these parts, or you have too few."
-msgstr "没有可装的：队伍已经装上了这些零件，或者你的零件不够。"
+msgstr "无法安装。队伍已装上这些零件，或零件数量不足。"
 
 #: ui/builder_panel.gd:624
 msgid "Retire? +%d Parts"
@@ -13020,7 +13020,7 @@ msgstr "提示：完成 %d 个委托（工作台的“委托”页签）。"
 
 #: ui/codex_screen.gd:1010
 msgid "Hint: Curio Capsules, on the Requests reward track at the workbench."
-msgstr "提示：奇物胶囊在工作台委托的奖励进度里。"
+msgstr "提示：完成工作台委托可获得奇物胶囊。"
 
 #: ui/codex_screen.gd:1011
 msgid "Hint: keep scooping without stopping until the streak meter is full."
@@ -13382,7 +13382,7 @@ msgstr "所有植物都在喝水"
 
 #: ui/event_hud.gd:425
 msgid "BALE"
-msgstr "本捆"
+msgstr "捆包"
 
 #: ui/event_hud.gd:425
 msgid "NEXT"
@@ -13454,7 +13454,7 @@ msgstr "日常音乐"
 
 #: ui/extras_cd_list.gd:156
 msgid "Your CDs come on now and then while you work, with quiet in between. Pick one here, or Shuffle, to play them back to back."
-msgstr "你工作时，CD 会时不时地播放，中间有安静的间隙。在这里选一张或选择随机播放，就能连续播放。"
+msgstr "工作时，CD 会隔一阵播一张。想连续播放，选一张 CD 或点“随机播放”。"
 
 #: ui/extras_cd_list.gd:160
 msgid "Press %s anywhere for the radio."
@@ -13494,7 +13494,7 @@ msgstr "基地"
 
 #: ui/extras_panel.gd:308
 msgid "Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."
-msgstr "Lumi 到达每座基地时会拍一张照片，基地变干净后还会拍“之后”的照片。"
+msgstr "Lumi 抵达基地时会拍照，清理过程中还会再拍，方便前后对比。"
 
 #: ui/extras_panel.gd:312
 msgid "Before only"
@@ -13543,7 +13543,7 @@ msgstr "还没拍"
 
 #: ui/extras_panel.gd:408
 msgid "The \"after\" picture comes when the land round the base is half clean."
-msgstr "基地周围的土地清理过半时会拍下“之后”的照片。"
+msgstr "基地周围清理到一半时，Lumi 会再拍一张。"
 
 #: ui/extras_panel.gd:425
 msgid "RETIRE A ROBOT"
@@ -13639,7 +13639,7 @@ msgstr "请在机器人制造机中启动生产线。"
 
 #: ui/fabricator_panel.gd:462
 msgid "Queue one ahead of the mix. Pay when work starts. Its yard may change."
-msgstr "在配比之前优先组装一台。开始组装时扣款，派往的场地可能会变。"
+msgstr "优先组装一台，再按比例生产。开工时扣款，派往的基地可能会变。"
 
 #: ui/fabricator_panel.gd:499
 msgid "One order at a time. Cancel the other one first."
@@ -14638,7 +14638,7 @@ msgstr "正在同行"
 
 #: ui/locker_cats.gd:268
 msgid "Look about %d m from Landing Yard along the Garden Row road. Give a treat to make friends."
-msgstr "沿花园街的路，在距降落场约 %d 米处寻找。喂点零食交个朋友。"
+msgstr "沿花园街走，在离降落场约 %d 米处找找。喂点零食就能交朋友。"
 
 #: ui/locker_cats.gd:270
 msgid "Follow the cyan flag to %s. Get close and give a treat."
@@ -14646,7 +14646,7 @@ msgstr "跟着青色旗帜找到%s。靠近后喂点零食。"
 
 #: ui/locker_cats.gd:272
 msgid "Return to Verdance and look along the Garden Row road."
-msgstr "返回 Verdance，沿花园街的路寻找。"
+msgstr "回到 Verdance，沿花园街找找。"
 
 #: ui/locker_editors.gd:14 ui/photo_mode.gd:375 ui/photo_mode.gd:416
 msgid "Look"
@@ -15236,7 +15236,7 @@ msgstr "此档案的进度将被清除。此操作无法撤销。"
 
 #: ui/profile_picker.gd:408
 msgid "These saves are on this computer but not in this profile's planets. Nothing is added until you choose one."
-msgstr "这些存档在这台电脑上，但不在当前档案的星球列表里。在你选择之前，不会添加任何内容。"
+msgstr "这些存档保存在本机，尚未列入当前档案的星球列表。只有你选中的存档才会加入列表。"
 
 #: ui/profile_picker.gd:415
 msgid "%s · saved %s · played %s"
@@ -15278,7 +15278,7 @@ msgstr "方向键"
 #: ui/prompt_glyph.gd:93
 msgctxt "key"
 msgid "double-tap %s"
-msgstr "双击 %s"
+msgstr "%s ×2"
 
 #: ui/record_controls.gd:40
 msgid "Previous track"
@@ -15311,7 +15311,7 @@ msgstr "%s  ·  %s"
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: ui/research_panel.gd:42
 msgid "Research costs %s and takes time. It keeps going while you play."
-msgstr "研究要花%s，也要花时间。你玩的时候它会继续。"
+msgstr "研究花费 %s，游戏过程中会持续推进。"
 
 #: ui/research_panel.gd:61
 msgid "RESEARCHING"
@@ -15347,11 +15347,11 @@ msgstr "按下加入队列"
 
 #: ui/robot_card.gd:84
 msgid "Crew spots: how many robots of this kind can work at this base."
-msgstr "队伍名额：这座基地能容纳多少台这种机器人工作。"
+msgstr "队伍名额：本基地可容纳的同类机器人数量。"
 
 #: ui/robot_card.gd:98
 msgid "Tier: a higher tier makes every robot of this kind work faster."
-msgstr "等阶：等阶越高，这种机器人干活就越快。"
+msgstr "等阶越高，这类机器人工作得越快。"
 
 #: ui/robot_card.gd:134
 msgid "Robot upgrades"
@@ -15452,7 +15452,7 @@ msgstr "尚未建造"
 
 #: ui/rockets_panel.gd:116
 msgid "Rockets to the rest of Verdance are in the full game. The demo stays in the first district."
-msgstr "飞往 Verdance 其他地方的火箭在完整版中。试玩版只在第一个区域。"
+msgstr "试玩版限第一个区域。完整版可乘火箭前往 Verdance 的其他地区。"
 
 #: ui/rockets_panel.gd:128
 msgid "NEARBY BASES"
@@ -15720,7 +15720,7 @@ msgstr "垂直同步"
 
 #: ui/settings_panel.gd:597
 msgid "Stops the picture from tearing when you look around."
-msgstr "防止转动视角时画面错位。"
+msgstr "转动视角时防止画面撕裂。"
 
 #: ui/settings_panel.gd:600
 msgid "Start the test"
@@ -15857,7 +15857,7 @@ msgstr "中键"
 
 #: ui/settings_panel.gd:854
 msgid "Press the controller button for %s. Wait to keep the old one."
-msgstr "请按下用于“%s”的手柄按钮。等待片刻则保留原来的。"
+msgstr "为“%s”按下手柄按钮。稍等即可保留原设置。"
 
 #: ui/settings_panel.gd:854
 msgid "Hold %s to cancel."
@@ -15865,7 +15865,7 @@ msgstr "按住 %s 取消。"
 
 #: ui/settings_panel.gd:855
 msgid "Press the key for %s. Esc keeps the old one."
-msgstr "请按下用于“%s”的按键。按 Esc 保留原来的。"
+msgstr "按下要分配给“%s”的键。按 Esc 保留原设置。"
 
 #: ui/settings_panel.gd:865
 msgid "Nothing changed."
@@ -15873,11 +15873,11 @@ msgstr "没有更改。"
 
 #: ui/settings_panel.gd:989
 msgid "%s is already %s there. Choose another one."
-msgstr "%s 在那里已用于“%s”。请另选一个。"
+msgstr "%s 已用于“%s”。请选择其他按键。"
 
 #: ui/settings_panel.gd:991
 msgid "%s would be left without a button. Give it another one first."
-msgstr "“%s”会没有按键可用。请先给它设置另一个。"
+msgstr "“%s”将没有可用按钮。请先另设一个。"
 
 #: ui/settings_panel.gd:995
 msgid "%s: now on %s."
@@ -15942,7 +15942,7 @@ msgstr "阅读"
 
 #: ui/settings_panel.gd:1038
 msgid "Notices for the engine, fonts, models and textures."
-msgstr "引擎、字体、模型和贴图的声明。"
+msgstr "引擎、字体、模型和贴图的许可。"
 
 #: ui/settings_panel.gd:1061
 msgid "Text"
@@ -16341,7 +16341,7 @@ msgstr ""
 
 #: ui/telescope_view.gd:398
 msgid "Pick a world you've visited to watch its crew. The one you stand on can't see itself."
-msgstr "选择一个你造访过的世界，观看那里的队伍。你脚下的世界看不到它自己。"
+msgstr "选一颗去过的星球，看看那里的队伍。无法观测当前所在的星球。"
 
 #: ui/telescope_view.gd:398
 msgid "No other world visited yet. Visit another world, then come back to watch its crew."
@@ -16429,7 +16429,7 @@ msgstr "右摇杆：旋转和缩放。"
 
 #: ui/telescope_view.gd:651
 msgid "Keep an animal in the circle to log it."
-msgstr "把动物保持在圆圈里即可记录。"
+msgstr "让动物留在取景圈内即可记录。"
 
 #: ui/telescope_view.gd:714
 msgid ""
@@ -16677,11 +16677,11 @@ msgstr "打开备份"
 
 #: ui/version_choice.gd:17
 msgid "This profile was played on two computers. Which version do you want to play? The other one stays as a backup under Profiles."
-msgstr "这个档案在两台电脑上都玩过。你想玩哪个版本？另一个会作为备份留在“个人档案”里。"
+msgstr "你在两台电脑上使用过此档案。要从哪个版本继续？另一个版本会备份到“个人档案”。"
 
 #: ui/version_choice.gd:18
 msgid "Nothing is lost: the version you don't play stays as a backup here."
-msgstr "什么都不会丢失：你没玩的版本会作为备份留在这里。"
+msgstr "未选中的版本会备份在这里，两个版本都会保留。"
 
 #: ui/version_choice.gd:19
 msgid "Two versions of %s"
@@ -17257,7 +17257,7 @@ msgstr "种子方舟"
 
 #: data/achievements.json:achievements[ark_1].desc
 msgid "Complete a Seed Ark wave."
-msgstr "完成一波种子方舟。"
+msgstr "完成种子方舟的第一轮播种。"
 
 #: data/achievements.json:achievements[ark_10].name
 msgid "Tender of Worlds"
@@ -17265,7 +17265,7 @@ msgstr "世界的守护者"
 
 #: data/achievements.json:achievements[ark_10].desc
 msgid "Complete 10 Seed Ark waves."
-msgstr "完成 10 波种子方舟。"
+msgstr "完成种子方舟的 10 轮播种。"
 
 #: data/achievements.json:achievements[outpost_1].name
 msgid "Frontier Scale"
@@ -27906,7 +27906,7 @@ msgstr "把废弃渔网从珊瑚上揭开：%d / %d"
 
 #: data/planets.json:tidewell.hubs[coral_reach].chain[nets].clear_text
 msgid "Clear the marked hex to reach the next net."
-msgstr "清理标记的六角格，才能够到下一张渔网。"
+msgstr "清理标记的六角格，就能走到下一张渔网旁。"
 
 #: data/planets.json:tidewell.hubs[coral_reach].chain[nets].prompt
 msgid "lift the net off the coral"
@@ -27942,7 +27942,7 @@ msgstr "点亮岸边的系泊灯：%d / %d"
 
 #: data/planets.json:tidewell.hubs[bell_moorings].chain[lamps].clear_text
 msgid "Clear the marked hex to reach the next lamp."
-msgstr "清理标记的六角格，才能够到下一盏灯。"
+msgstr "清理标记的六角格，就能走到下一盏灯旁。"
 
 #: data/planets.json:tidewell.hubs[bell_moorings].chain[lamps].prompt
 msgid "light the mooring lamp"
@@ -29286,7 +29286,7 @@ msgstr "铲取光束"
 
 #: data/research.json:nodes[scoop_beam].desc
 msgid "A soft blue guide beam on the scoop. Lumi reaches a little further."
-msgstr "铲子上一道柔和的蓝色引导光束。Lumi 能够得更远一点。"
+msgstr "铲子上多了一道柔和的蓝色引导光束。Lumi 能再往远处铲一点。"
 
 #: data/research.json:nodes[wide_beam].name
 msgid "Wide Beam"
@@ -32061,7 +32061,7 @@ msgstr "Anvil。整间办公室只有一盏灯亮着。还有谁也一直在守�
 
 #: data/story_arc.json:planets.anvil.leave
 msgid "That light is the Cradle, Lumi. You can see home from here. Finish first. I can wait."
-msgstr "那道光就是Cradle号，Lumi。从这里看得见家。先把事做完吧，我等得起。"
+msgstr "Lumi，那点亮光就是Cradle号。从这里就看得见家了。先忙完吧，我等你。"
 
 #: data/story_arc.json:planets.anvil.steps.rocket_tier_2.why
 msgid "Fit Mk II Glide at the workbench to supply Tipple Junction."
@@ -34212,7 +34212,7 @@ msgstr "那些全是自己长出来的。没有人种过。"
 
 #: data/wren_lines.json:vision_ferns
 msgid "A forest can come back. It has done it before."
-msgstr "森林能够回来。它以前就做到过。"
+msgstr "森林还会再长出来的。以前就长回来过。"
 
 #: data/wren_lines.json:vision_birds
 msgid "That is the Wend. Before it had a name."
@@ -34440,7 +34440,7 @@ msgstr "那辆车停一天，就有人罚它一天。我算了算总数。我们
 
 #: data/wren_lines.json:egg_parking
 msgid "That car is not going anywhere. It would make a good planter."
-msgstr "那辆车哪儿也去不了了。它可以做个好花盆。"
+msgstr "那辆车开不走了。用来种花倒不错。"
 
 #: data/wren_lines.json:egg_cairn
 msgid "Stones, stacked. A path."
@@ -42831,7 +42831,7 @@ msgstr "我没有雨量计，就用一只靴子。是左脚的。雨并不介意
 
 #: data/planets/tidewell/marks.json:marks[tw_rain_boot].call
 msgid "WREN measures the rain at the Ore Barge now. With a boot."
-msgstr "WREN 现在在矿石驳船上量雨水。用一只靴子。"
+msgstr "WREN 如今在矿石驳船上量雨水。用的是一只靴子。"
 
 #: data/planets/tidewell/marks.json:marks[tw_boot_slide].lumi
 msgid "Where does the sea take a left boot? I painted three and let them go."
@@ -43223,7 +43223,7 @@ msgstr "Tidewell 到 2%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].lines
 msgid "The first islands are coming clean. You can see the shallows going green from the barge."
-msgstr "最先的几座岛正在变干净。从驳船上能看到浅滩正在变绿。"
+msgstr "前几座岛渐渐干净了。从驳船上望去，浅滩已泛起绿意。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_boat].text
 msgid "Get the old mail boat going"
@@ -46025,7 +46025,7 @@ msgstr "Lumi 亲手贴上的。"
 
 #: data/planets/anvil/fun/awards.json:words.moved.text
 msgid "Works at %s now."
-msgstr "现在在%s工作。"
+msgstr "如今在%s工作。"
 
 #: data/planets/anvil/fun/awards.json:words.gone.text
 msgid "Not on the crew list any more. The sheet stays up."

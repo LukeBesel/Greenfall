@@ -8567,7 +8567,7 @@ msgstr "ありがとう、{name}。ここがわたしたちの家だよ。"
 
 #: story/bloom_finale.gd:239
 msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. See the progress on the map ({open_globe})."
-msgstr "Cradle号が帰還した。シードアークが開いた。Verdanceで咲く花は、すべて次の波の力になる。進み具合はマップ（{open_globe}）で見られる。"
+msgstr "Cradle号が帰ってきた。シードアークが開いたよ。Verdanceで花が咲くたびに、次の種まきが近づく。進み具合はマップ（{open_globe}）で見られるよ。"
 
 #: story/chapters.gd:129
 msgid "Chapter %d · %s"
@@ -8639,7 +8639,7 @@ msgstr "CRADLE：着陸不可。生命反応のある星は一つだけ。"
 
 #: story/cradle_answers.gd:17
 msgid "The charter says all five must live before the Settlers wake."
-msgstr "憲章では、入植者を起こすには五つの星すべてに命がなくてはいけない。"
+msgstr "憲章では、入植者を起こせるのは五つの星すべてに命が戻ってからだ。"
 
 #: story/cradle_answers.gd:18
 msgid "The miners left us five scrap heaps. Look what grew here."
@@ -8933,7 +8933,7 @@ msgstr "先に%sでクルーを集めてもいい。ロケットで行ける。"
 
 #: story/free_play.gd:33
 msgid "Or keep cleaning. It counts once you have %s from %s."
-msgstr "掃除を続けてもいい。ここから先の分は、%s（%s）を手に入れると数に入る。"
+msgstr "このまま掃除を続けてもいいよ。%sを%sで手に入れれば、今の分も清掃率に加わる。"
 
 #: story/free_play.gd:34
 msgid "All clean here. Next, get %s on %s."
@@ -8949,7 +8949,7 @@ msgstr "掃除を続けてもいい。クルーはゴミの残る場所へ向か
 
 #: story/free_play.gd:62 tools/ui_audit_run.gd:542
 msgid "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later."
-msgstr "%sの清掃率は、今のところ%d%%が上限。残りには%sが必要（%s）。今片づけたゴミも、あとで数に入る。"
+msgstr "%sの清掃率はひとまず%d%%まで。%sを%sで手に入れれば、今片づけた分も反映されるよ。"
 
 #: story/goals.gd:116 story/objectives.gd:594
 msgid "Clean Verdance to %d%%"
@@ -9929,7 +9929,7 @@ msgstr "Verdanceブルーム %d / %d  ·  次：%s"
 
 #: systems/bloom.gd:213
 msgid "Seed Ark wave %d  ·  %d / %d blooms planet-wide"
-msgstr "シードアーク第%d波  ·  星全体で%d / %dの花"
+msgstr "シードアークの種まき 第%d回  ·  星全体で%d / %d輪"
 
 #: systems/bloom.gd:256
 msgid "Wilderness: %s."
@@ -9937,11 +9937,11 @@ msgstr "荒野：%s。"
 
 #: systems/bloom.gd:326
 msgid "Seed Ark wave %d planted. When enough flowers bloom, the Cradle sends down more seeds and a gift. The map ({open_globe}) counts the next wave."
-msgstr "シードアーク第%d波が植えられた。花が十分に咲くと、Cradle号が新しい種と贈り物を送ってくれる。次の波はマップ（{open_globe}）で数えられる。"
+msgstr "シードアークが第%d回の種まきを終えたよ。花が十分に咲くと、Cradle号から種と贈り物が届く。マップ（{open_globe}）で次の種まきまでの開花数を確認しよう。"
 
 #: systems/bloom.gd:329
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
-msgstr "シードアーク第%d波がVerdanceじゅうに植えられた。Cradle号から贈り物が落ちてくる。次の波：花%d輪。"
+msgstr "シードアークがVerdance全体で第%d回の種まきを終えたよ。Cradle号から贈り物が届く。次の種まきには%d輪の花が必要だ。"
 
 #: systems/bloom.gd:338 ui/bench_bots.gd:538 ui/globe_view.gd:241
 #: data/homeward.json:planets[verdance].name data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
@@ -10859,7 +10859,7 @@ msgstr "わたしたちが留守の間も、ロボットたちは%sで働き続�
 
 #: systems/remote_progress.gd:724
 msgid "Your robots cleaned %s%% of %s while we were away. %s."
-msgstr "わたしたちの留守に、ロボットたちが%s%%ぶん、%sをきれいにしたよ。%s。"
+msgstr "留守の間、ロボットたちがさらに%s%%を片づけたよ。%sでの収入は%s。"
 
 #: systems/remote_progress.gd:747 systems/remote_progress.gd:753
 msgid "No world in view."
@@ -12100,7 +12100,7 @@ msgstr "オフ：自分で動かしたときだけ視点が回ります。"
 
 #: ui/access_rows.gd:51
 msgid "Camera moves back on boost"
-msgstr "加速でカメラが下がる"
+msgstr "加速時にカメラが引く"
 
 #: ui/access_rows.gd:51
 msgid "A little"
@@ -12136,7 +12136,7 @@ msgstr "ボタンを長押ししなくても、いちばん高く跳べます。
 
 #: ui/access_rows.gd:60
 msgid "Middle click walks, right click uses, wheel up jumps, wheel down opens a bar with everything else."
-msgstr "中クリックで歩く、右クリックで使う、ホイール上でジャンプ、ホイール下でほかの操作のバーを開きます。"
+msgstr "中クリックで歩き、右クリックで使います。ホイールを上に回すとジャンプ、下に回すとほかの操作を表示。"
 
 #: ui/access_rows.gd:64
 msgid "When you are stuck"
@@ -12208,7 +12208,7 @@ msgstr "色に加えて形でも表示"
 
 #: ui/access_rows.gd:84
 msgid "Robots, scans and the map also show what they mean by shape. Always on with a colour-blind mode."
-msgstr "ロボット、スキャン、マップの意味を形でも表示します。色覚モードでは常にオンです。"
+msgstr "ロボットやスキャン、マップの表示を形でも区別します。色覚モードでは常にオンです。"
 
 #: ui/access_rows.gd:88
 msgid "Less flashing"
@@ -12260,7 +12260,7 @@ msgstr "+%d（%sで獲得）"
 
 #: ui/ark_bridge.gd:121
 msgid "Earn more from Seed Ark waves and restoration"
-msgstr "シードアークの波や再生でもっと手に入る"
+msgstr "シードアークの種まきや復興でさらに獲得"
 
 #: ui/ark_bridge.gd:137
 msgid "WORLDS"
@@ -12285,7 +12285,7 @@ msgstr "まだ訪れていない"
 
 #: ui/ark_bridge.gd:230
 msgid "%s  ·  %d hexes  ·  %d ark waves  ·  %d curiosities"
-msgstr "%s  ·  ヘックス %d  ·  シードアークの波 %d  ·  珍品 %d"
+msgstr "%s  ·  ヘックス%d個  ·  種まき%d回  ·  珍品%d個"
 
 #: ui/ark_bridge.gd:232 ui/world_picker.gd:119
 msgid "restored"
@@ -12409,7 +12409,7 @@ msgstr "%sの準備ができたよ。"
 
 #: ui/bench_bots.gd:369
 msgid "Crew full · Refund order"
-msgstr "クルー満員 · 返却する"
+msgstr "クルー満員 · 返金する"
 
 #: ui/bench_bots.gd:410
 msgid "Finders"
@@ -12662,11 +12662,11 @@ msgstr "予約%d番目"
 
 #: ui/bench_lists.gd:502 ui/bench_lists.gd:503 ui/currency_cluster.gd:243
 msgid "Refund"
-msgstr "返却"
+msgstr "返金"
 
 #: ui/bench_lists.gd:504
 msgid "Cancel (refund)"
-msgstr "キャンセル（返却）"
+msgstr "キャンセル（返金）"
 
 #: ui/bench_lists.gd:545
 msgid "PROJECTS KNOWN  %d / %d"
@@ -12853,7 +12853,7 @@ msgstr[0] "%d個のパーツを%sクルーに装着した。"
 
 #: ui/builder_panel.gd:609
 msgid "Nothing to fit: the crew already has these parts, or you have too few."
-msgstr "装着できるものがない：クルーがすでに装着済みか、パーツが足りない。"
+msgstr "装着できません。すでに全員が装着済みか、パーツが足りません。"
 
 #: ui/builder_panel.gd:624
 msgid "Retire? +%d Parts"
@@ -13020,7 +13020,7 @@ msgstr "ヒント：依頼を%d件こなそう（作業台の依頼タブ）。"
 
 #: ui/codex_screen.gd:1010
 msgid "Hint: Curio Capsules, on the Requests reward track at the workbench."
-msgstr "ヒント：珍品カプセルは、作業台の依頼の報酬トラックにある。"
+msgstr "ヒント：作業台の依頼報酬で珍品カプセルが手に入る。"
 
 #: ui/codex_screen.gd:1011
 msgid "Hint: keep scooping without stopping until the streak meter is full."
@@ -13321,7 +13321,7 @@ msgstr "送る"
 #. {name} is a research; {money} the planet's money by name: Cubes, Glass, Salt, Ice or Ingots.
 #: ui/currency_cluster.gd:250 ui/research_panel.gd:220
 msgid "{name} cancelled. {money} refunded."
-msgstr "{name}を中止。{money}を返却。"
+msgstr "{name}を中止。{money}を返金。"
 
 #: ui/currency_cluster.gd:365
 msgid "Bale bonus"
@@ -13394,7 +13394,7 @@ msgstr "着陸ヤードのゴミから最初のCDを探そう。"
 
 #: ui/extras_cd_list.gd:34
 msgid "Use the CD player at base or fit Juno’s Music upgrade."
-msgstr "基地のCDプレーヤーを使うか、Junoの「ミュージック」を強化しよう。"
+msgstr "基地のCDプレーヤーを使うか、Junoに「ミュージック」を付けよう。"
 
 #: ui/extras_cd_list.gd:45
 msgid "Hidden under the trash in %s"
@@ -13494,7 +13494,7 @@ msgstr "基地"
 
 #: ui/extras_panel.gd:308
 msgid "Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."
-msgstr "Lumiは到着した基地を一枚撮り、きれいになっていくと「アフター」写真も撮る。"
+msgstr "Lumiは基地に着くと写真を撮り、掃除が進むたびに同じ場所を撮り直す。"
 
 #: ui/extras_panel.gd:312
 msgid "Before only"
@@ -13543,7 +13543,7 @@ msgstr "まだ"
 
 #: ui/extras_panel.gd:408
 msgid "The \"after\" picture comes when the land round the base is half clean."
-msgstr "基地のまわりの土地が半分きれいになると「アフター」写真が撮れる。"
+msgstr "基地の周りが半分きれいになると、最初の比較写真が届く。"
 
 #: ui/extras_panel.gd:425
 msgid "RETIRE A ROBOT"
@@ -14638,7 +14638,7 @@ msgstr "一緒に散歩中"
 
 #: ui/locker_cats.gd:268
 msgid "Look about %d m from Landing Yard along the Garden Row road. Give a treat to make friends."
-msgstr "着陸ヤードから約%d m、ガーデン通りの道沿いを探そう。おやつをあげると友だちになれる。"
+msgstr "着陸ヤードからガーデン通りを約%d m進んで探そう。おやつをあげると仲良くなれるよ。"
 
 #: ui/locker_cats.gd:270
 msgid "Follow the cyan flag to %s. Get close and give a treat."
@@ -14646,7 +14646,7 @@ msgstr "水色の旗をたどって%sのところへ。近づいておやつを�
 
 #: ui/locker_cats.gd:272
 msgid "Return to Verdance and look along the Garden Row road."
-msgstr "Verdanceに戻って、ガーデン通りの道沿いを探そう。"
+msgstr "Verdanceに戻ってガーデン通りを探そう。"
 
 #: ui/locker_editors.gd:14 ui/photo_mode.gd:375 ui/photo_mode.gd:416
 msgid "Look"
@@ -15067,7 +15067,7 @@ msgstr "コントラスト"
 
 #: ui/photo_mode.gd:379
 msgid "Warmth"
-msgstr "暖かさ"
+msgstr "色温度"
 
 #: ui/photo_mode.gd:380
 msgid "Vignette"
@@ -15236,7 +15236,7 @@ msgstr "このプロフィールの進行状況は消去されます。元に戻
 
 #: ui/profile_picker.gd:408
 msgid "These saves are on this computer but not in this profile's planets. Nothing is added until you choose one."
-msgstr "これらのセーブデータはこのパソコンにありますが、このプロフィールの惑星には入っていません。選ぶまで何も追加されません。"
+msgstr "このパソコンにあるセーブデータのうち、このプロフィールの惑星一覧にないものです。選んだものだけが追加されます。"
 
 #: ui/profile_picker.gd:415
 msgid "%s · saved %s · played %s"
@@ -15278,7 +15278,7 @@ msgstr "矢印キー"
 #: ui/prompt_glyph.gd:93
 msgctxt "key"
 msgid "double-tap %s"
-msgstr "%s2回"
+msgstr "%s ×2"
 
 #: ui/record_controls.gd:40
 msgid "Previous track"
@@ -15335,7 +15335,7 @@ msgstr "予約：なし（%d枠）"
 
 #: ui/research_panel.gd:203 ui/research_panel.gd:206
 msgid "Press again to cancel (refund)"
-msgstr "もう一度押すとキャンセル（返却）"
+msgstr "もう一度押すとキャンセル（返金）"
 
 #: ui/research_panel.gd:210
 msgid "Press to research"
@@ -15347,11 +15347,11 @@ msgstr "押して予約"
 
 #: ui/robot_card.gd:84
 msgid "Crew spots: how many robots of this kind can work at this base."
-msgstr "クルー枠：この基地で働けるこの種類のロボットの数。"
+msgstr "クルー枠：同種のロボットがこの基地で働ける台数。"
 
 #: ui/robot_card.gd:98
 msgid "Tier: a higher tier makes every robot of this kind work faster."
-msgstr "ランク：ランクが上がると、この種類のロボットがみんな速く働く。"
+msgstr "ランクを上げると、同じ種類のロボットがすべて速く働く。"
 
 #: ui/robot_card.gd:134
 msgid "Robot upgrades"
@@ -15873,7 +15873,7 @@ msgstr "変更はありません。"
 
 #: ui/settings_panel.gd:989
 msgid "%s is already %s there. Choose another one."
-msgstr "%sはそこですでに「%s」に使われています。別のものを選んでください。"
+msgstr "%sは「%s」に割り当て済みです。別のものを選んでください。"
 
 #: ui/settings_panel.gd:991
 msgid "%s would be left without a button. Give it another one first."
@@ -15942,7 +15942,7 @@ msgstr "読む"
 
 #: ui/settings_panel.gd:1038
 msgid "Notices for the engine, fonts, models and textures."
-msgstr "エンジン、フォント、モデル、テクスチャの表示です。"
+msgstr "エンジン、フォント、モデル、テクスチャの利用許諾。"
 
 #: ui/settings_panel.gd:1061
 msgid "Text"
@@ -16677,7 +16677,7 @@ msgstr "バックアップを開く"
 
 #: ui/version_choice.gd:17
 msgid "This profile was played on two computers. Which version do you want to play? The other one stays as a backup under Profiles."
-msgstr "このプロフィールは2台のパソコンでプレイされています。どちらのバージョンで遊びますか？もう一方は「プロフィール」にバックアップとして残ります。"
+msgstr "このプロフィールは2台のパソコンで使われました。どちらのデータで続けますか？もう一方は「プロフィール」にバックアップとして残ります。"
 
 #: ui/version_choice.gd:18
 msgid "Nothing is lost: the version you don't play stays as a backup here."
@@ -17257,7 +17257,7 @@ msgstr "シードアーク"
 
 #: data/achievements.json:achievements[ark_1].desc
 msgid "Complete a Seed Ark wave."
-msgstr "シードアークの波を1回完了する。"
+msgstr "シードアークの種まきを1回終える。"
 
 #: data/achievements.json:achievements[ark_10].name
 msgid "Tender of Worlds"
@@ -17265,7 +17265,7 @@ msgstr "世界の世話人"
 
 #: data/achievements.json:achievements[ark_10].desc
 msgid "Complete 10 Seed Ark waves."
-msgstr "シードアークの波を10回完了する。"
+msgstr "シードアークの種まきを10回終える。"
 
 #: data/achievements.json:achievements[outpost_1].name
 msgid "Frontier Scale"
@@ -31098,7 +31098,7 @@ msgstr "家まで：燃料 {fuel}/{fuel_need}、電力 {power}/{power_need}"
 
 #: data/story_arc.json:home.home_line
 msgid "To go home we need {fuel_need} fuel and {power_need} power. We have {fuel} fuel and {power} power."
-msgstr "家に帰るには燃料が{fuel_need}、電力が{power_need}いる。いまは燃料{fuel}、電力{power}だよ。"
+msgstr "帰るには燃料{fuel_need}と電力{power_need}が必要だ。今あるのは燃料{fuel}と電力{power}だよ。"
 
 #: data/story_arc.json:home.next
 msgid "{planet} is next. {reason}"
@@ -34212,7 +34212,7 @@ msgstr "全部ひとりでに育った。誰も植えていない。"
 
 #: data/wren_lines.json:vision_ferns
 msgid "A forest can come back. It has done it before."
-msgstr "森は戻ってこられる。前にもそうした。"
+msgstr "森はまた育つよ。前にもそうやって戻ってきたんだ。"
 
 #: data/wren_lines.json:vision_birds
 msgid "That is the Wend. Before it had a name."
@@ -39143,7 +39143,7 @@ msgstr "Ochreを80%に"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_80].why
 msgid "Past 75%, Ochre needs the Tide Pump. It is found on Tidewell."
-msgstr "75%から先へ進むには、タイドポンプがいる。Tidewellで見つかる。"
+msgstr "Ochreで清掃率75%を超えるには、Tidewellのタイドポンプが必要だよ。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_80].lines
 msgid "The mirrors caught the sun again. Give me a moment to dim my camera."
@@ -39195,7 +39195,7 @@ msgstr "Ochreを95%に"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_95].why
 msgid "Past 90%, Ochre needs the Heat Core. It is found on Anvil."
-msgstr "90%から先へ進むには、ヒートコアがいる。Anvilで見つかる。"
+msgstr "Ochreで清掃率90%を超えるには、Anvilのヒートコアが必要だよ。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_100].text
 msgid "Clean all of Ochre"
@@ -41835,7 +41835,7 @@ msgstr "Rimeを90%に"
 
 #: data/planets/rime/route.json:goals[rime_pct90].why
 msgid "Past 80%, Rime needs the Heat Core. It is found on Anvil."
-msgstr "80%から先へ進むには、ヒートコアがいる。Anvilで見つかる。"
+msgstr "Rimeで清掃率80%を超えるには、Anvilのヒートコアが必要だよ。"
 
 #: data/planets/rime/route.json:goals[rime_pct90].lines
 msgid "A whole bench facing the loudspeaker. One cushion. Who got it?"

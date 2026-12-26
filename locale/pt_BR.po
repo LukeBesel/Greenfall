@@ -8942,7 +8942,7 @@ msgstr "Ou monte antes uma equipe em %s. O foguete vai até lá."
 
 #: story/free_play.gd:33
 msgid "Or keep cleaning. It counts once you have %s from %s."
-msgstr "Ou continue limpando. Vai contar quando você tiver %s de %s."
+msgstr "Ou continue limpando. Seu progresso vai contar quando conseguir %s em %s."
 
 #: story/free_play.gd:34
 msgid "All clean here. Next, get %s on %s."
@@ -8958,7 +8958,7 @@ msgstr "Ou continue limpando. Suas equipes vão para onde ainda há lixo."
 
 #: story/free_play.gd:62 tools/ui_audit_run.gd:542
 msgid "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later."
-msgstr "Por enquanto, %s conta como %d%% limpo. O resto precisa de %s de %s. O lixo que você limpar ainda vai contar depois."
+msgstr "Por ora, o limite de limpeza em %s é %d%%. Quando conseguir %s em %s, o que limpar agora também vai contar."
 
 #: story/goals.gd:116 story/objectives.gd:594
 msgid "Clean Verdance to %d%%"
@@ -9447,7 +9447,7 @@ msgstr "A bomba de vento tem uma bobina de elevação reserva. Sua equipe pode c
 
 #: story/objectives.gd:3820
 msgid "The way on opens at %d%% clean (%d%% now) and chapter %d of the story."
-msgstr "O caminho adiante abre com %d%% limpo (%d%% agora) e no capítulo %d da história."
+msgstr "Para avançar, chegue a %d%% de limpeza (agora em %d%%) e ao capítulo %d da história."
 
 #: story/objectives.gd:3892
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
@@ -9946,11 +9946,11 @@ msgstr "Natureza selvagem: %s."
 
 #: systems/bloom.gd:326
 msgid "Seed Ark wave %d planted. When enough flowers bloom, the Cradle sends down more seeds and a gift. The map ({open_globe}) counts the next wave."
-msgstr "Onda %d da Arca de Sementes plantada. Quando flores suficientes desabrocham, a Cradle envia mais sementes e um presente. O mapa ({open_globe}) conta a próxima onda."
+msgstr "A Arca de Sementes concluiu o plantio da onda %d. Com flores suficientes, a Cradle envia sementes e um presente. Veja o progresso da próxima onda no mapa ({open_globe})."
 
 #: systems/bloom.gd:329
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
-msgstr "Onda %d da Arca de Sementes plantada em todo Verdance. A Cradle manda um presente. Próxima onda: %d flores."
+msgstr "A Arca de Sementes concluiu a onda %d de plantio em todo o planeta Verdance. A Cradle enviou um presente. Próxima onda: %d flores."
 
 #: systems/bloom.gd:338 ui/bench_bots.gd:538 ui/globe_view.gd:241
 #: data/homeward.json:planets[verdance].name data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
@@ -11609,7 +11609,7 @@ msgstr "Até termos um Haul Bug, aperte [%s] ao lado do fardo e leve-o até a ba
 
 #: systems/glim/glim_guide.gd:544
 msgid "Press [%s] to pick up Scoopie's bale. Take it to the scale to reach %d burned!"
-msgstr "Aperte [%s] para pegar o fardo do Scoopie. Leve-o à balança para chegar a %d queimados!"
+msgstr "Aperte [%s] para pegar o fardo do Scoopie. Leve-o à balança para completar %d fardos queimados!"
 
 #: systems/glim/glim_guide.gd:546
 msgid "Scoopie made a bale! Press [%s] beside it and take it to the scale."
@@ -11983,7 +11983,7 @@ msgstr "Gráficos"
 
 #: tools/ui_audit_run.gd:1469 ui/main_menu.gd:113
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
-msgstr "Os gráficos estão em \"{now}\", o que é pesado para este computador. \"{low}\" roda melhor. Você pode mudar isso nas configurações."
+msgstr "A qualidade {now} exige muito deste computador. Para rodar melhor, escolha {low} em Configurações."
 
 #: tools/ui_audit_run.gd:1470 ui/main_menu.gd:114
 msgid "Keep {preset}"
@@ -12162,7 +12162,7 @@ msgstr "Não é preciso segurar o botão para o pulo mais alto."
 
 #: ui/access_rows.gd:60
 msgid "Middle click walks, right click uses, wheel up jumps, wheel down opens a bar with everything else."
-msgstr "O clique do meio anda, o clique direito usa, a roda para cima pula e a roda para baixo abre uma barra com todo o resto."
+msgstr "Botão do meio para andar, direito para usar. Role para cima para pular ou para baixo para ver mais ações."
 
 #: ui/access_rows.gd:64
 msgid "When you are stuck"
@@ -12178,7 +12178,7 @@ msgstr "Forte"
 
 #: ui/access_rows.gd:66
 msgid "Strong keeps the way to the next goal in view and speaks up sooner when you are lost."
-msgstr "Forte mantém à vista o caminho até o próximo objetivo e avisa mais cedo quando você se perde."
+msgstr "No modo Forte, o caminho até o objetivo fica visível e a ajuda chega antes se você se perder."
 
 #: ui/access_rows.gd:67
 msgid "Puzzles"
@@ -12234,7 +12234,7 @@ msgstr "Formas além de cores"
 
 #: ui/access_rows.gd:84
 msgid "Robots, scans and the map also show what they mean by shape. Always on with a colour-blind mode."
-msgstr "Os robôs, as varreduras e o mapa também mostram com formas o que indicam. Sempre ligado com um modo daltônico."
+msgstr "As formas ajudam a identificar robôs, varreduras e símbolos do mapa. Sempre ativo no Modo daltônico."
 
 #: ui/access_rows.gd:88
 msgid "Less flashing"
@@ -12459,7 +12459,7 @@ msgstr "Tanques"
 
 #: ui/bench_bots.gd:420
 msgid "The trash here is tougher, so it cleans at %d%% speed. The %s is built for it and works at full speed."
-msgstr "O lixo daqui é mais resistente, então ele limpa a %d%% da velocidade. O %s foi feito para isso e trabalha em velocidade máxima."
+msgstr "O lixo daqui é mais difícil de remover. Este robô trabalha a %d%% da velocidade normal. O %s mantém o ritmo máximo."
 
 #: ui/bench_bots.gd:422
 msgid "The trash left here lies deeper, so every robot works slower now."
@@ -12513,7 +12513,7 @@ msgstr "Inicie as encomendas automáticas em qualquer Baia de robôs de Verdance
 
 #: ui/bench_bots.gd:674
 msgid "Check every %ds for a spare robot to move for free. Paid work ends first. New orders wait."
-msgstr "A cada %ds, procura um robô livre para transferir de graça. O trabalho pago termina primeiro. Novas encomendas esperam."
+msgstr "A cada %d s, procura um robô livre para transferir sem custo. Conclui as encomendas já pagas e pausa as novas."
 
 #: ui/bench_bots.gd:711 ui/bench_lists.gd:99 ui/bench_lists.gd:100
 #: ui/bench_lists.gd:114 ui/bench_lists.gd:123 ui/fabricator_panel.gd:318
@@ -12881,7 +12881,7 @@ msgstr[1] "%d peças instaladas na equipe %s."
 
 #: ui/builder_panel.gd:609
 msgid "Nothing to fit: the crew already has these parts, or you have too few."
-msgstr "Nada para instalar: a equipe já tem essas peças, ou você tem poucas delas."
+msgstr "A equipe já usa essas peças ou faltam peças para equipá-la."
 
 #: ui/builder_panel.gd:624
 msgid "Retire? +%d Parts"
@@ -13214,11 +13214,11 @@ msgstr "Tritanopia (azul)"
 
 #: ui/contracts_panel.gd:27
 msgid "Requests start on their own. Do the work, then claim the reward here."
-msgstr "Os pedidos começam sozinhos. Faça o trabalho e receba a recompensa aqui."
+msgstr "Os pedidos começam automaticamente. Conclua a tarefa e receba aqui."
 
 #: ui/contracts_panel.gd:90
 msgid "With an empty chest, press {open_juno} and choose Scan. Face a metal diamond up close and press {cube}."
-msgstr "Com o baú vazio, aperte {open_juno} e escolha Varredura. Mire de perto num losango de metal e aperte {cube}."
+msgstr "Esvazie o baú, aperte {open_juno} e escolha Varredura. Mire de perto no metal com losango e aperte {cube}."
 
 #: ui/contracts_panel.gd:99
 msgid "%d done"
@@ -13484,7 +13484,7 @@ msgstr "A música do dia"
 
 #: ui/extras_cd_list.gd:156
 msgid "Your CDs come on now and then while you work, with quiet in between. Pick one here, or Shuffle, to play them back to back."
-msgstr "Seus CDs tocam de vez em quando enquanto você trabalha, com silêncio entre eles. Escolha um aqui, ou Aleatório, para ouvi-los em sequência."
+msgstr "Durante o trabalho, há pausas entre os CDs. Para ouvir sem parar, escolha um CD aqui ou use a opção Aleatório."
 
 #: ui/extras_cd_list.gd:160
 msgid "Press %s anywhere for the radio."
@@ -13492,7 +13492,7 @@ msgstr "Aperte %s em qualquer lugar para o rádio."
 
 #: ui/extras_cd_list.gd:162
 msgid "The music comes from the CD player, so it's softer far away from it."
-msgstr "A música vem do CD player, então longe dele ela fica mais baixa."
+msgstr "Quanto mais longe do CD player, mais baixo fica o som."
 
 #: ui/extras_cd_list.gd:163 ui/tunes_picker.gd:516
 msgid "You find new CDs under the trash as you clean."
@@ -13524,7 +13524,7 @@ msgstr "Bases"
 
 #: ui/extras_panel.gd:308
 msgid "Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."
-msgstr "Lumi tira uma foto de cada base ao chegar, e fotos de \"depois\" conforme ela fica limpa."
+msgstr "Lumi fotografa cada base ao chegar e tira novas fotos à medida que a limpeza avança."
 
 #: ui/extras_panel.gd:312
 msgid "Before only"
@@ -13573,7 +13573,7 @@ msgstr "ainda não"
 
 #: ui/extras_panel.gd:408
 msgid "The \"after\" picture comes when the land round the base is half clean."
-msgstr "A foto de \"depois\" vem quando metade da terra em volta da base estiver limpa."
+msgstr "Lumi tira a segunda foto quando metade da área ao redor da base está limpa."
 
 #: ui/extras_panel.gd:425
 msgid "RETIRE A ROBOT"
@@ -14671,7 +14671,7 @@ msgstr "Passeando juntos"
 
 #: ui/locker_cats.gd:268
 msgid "Look about %d m from Landing Yard along the Garden Row road. Give a treat to make friends."
-msgstr "Procure a uns %d m do Pátio de pouso, pela estrada da Rua dos Jardins. Dê um petisco para fazer amizade."
+msgstr "Siga pela Rua dos Jardins e procure a uns %d m do Pátio de pouso. Dê um petisco para fazer amizade."
 
 #: ui/locker_cats.gd:270
 msgid "Follow the cyan flag to %s. Get close and give a treat."
@@ -14679,7 +14679,7 @@ msgstr "Siga a bandeira ciano até %s. Chegue perto e dê um petisco."
 
 #: ui/locker_cats.gd:272
 msgid "Return to Verdance and look along the Garden Row road."
-msgstr "Volte a Verdance e procure pela estrada da Rua dos Jardins."
+msgstr "Volte a Verdance e procure ao longo da Rua dos Jardins."
 
 #: ui/locker_editors.gd:14 ui/photo_mode.gd:375 ui/photo_mode.gd:416
 msgid "Look"
@@ -15100,7 +15100,7 @@ msgstr "Contraste"
 
 #: ui/photo_mode.gd:379
 msgid "Warmth"
-msgstr "Calor"
+msgstr "Temperatura"
 
 #: ui/photo_mode.gd:380
 msgid "Vignette"
@@ -15270,7 +15270,7 @@ msgstr "O progresso deste perfil será apagado. Isso não pode ser desfeito."
 
 #: ui/profile_picker.gd:408
 msgid "These saves are on this computer but not in this profile's planets. Nothing is added until you choose one."
-msgstr "Estes jogos salvos estão neste computador, mas não entre os planetas deste perfil. Nada é adicionado até você escolher um."
+msgstr "Estes jogos salvos no computador não estão na lista de planetas do perfil. Só entram os que você escolher."
 
 #: ui/profile_picker.gd:415
 msgid "%s · saved %s · played %s"
@@ -15286,7 +15286,7 @@ msgstr "Recuperar %s?"
 
 #: ui/profile_picker.gd:421
 msgid "This adds that save back to your planets as it was. No items, Parts or Heirlooms are added. Your current planet does not change."
-msgstr "Isto devolve o jogo salvo aos seus planetas, como estava. Nenhum item, peça ou relíquia é adicionado. Seu planeta atual não muda."
+msgstr "O planeta volta à lista como estava no jogo salvo. Você não recebe itens, peças ou relíquias extras. Seu planeta atual não muda."
 
 #: ui/profile_picker.gd:422
 msgid "Recover"
@@ -15345,7 +15345,7 @@ msgstr "%s  ·  %s"
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: ui/research_panel.gd:42
 msgid "Research costs %s and takes time. It keeps going while you play."
-msgstr "Pesquisar custa %s e leva tempo. Continua enquanto você joga."
+msgstr "A pesquisa custa %s e leva tempo. Avança enquanto você joga."
 
 #: ui/research_panel.gd:61
 msgid "RESEARCHING"
@@ -15385,7 +15385,7 @@ msgstr "Vagas da equipe: quantos robôs deste tipo podem trabalhar nesta base."
 
 #: ui/robot_card.gd:98
 msgid "Tier: a higher tier makes every robot of this kind work faster."
-msgstr "Categoria: uma categoria mais alta faz cada robô deste tipo trabalhar mais rápido."
+msgstr "Quanto maior a categoria, mais rápido trabalham os robôs deste tipo."
 
 #: ui/robot_card.gd:134
 msgid "Robot upgrades"
@@ -15410,7 +15410,7 @@ msgstr "Desbloqueie pesquisando: %s"
 
 #: ui/robot_card.gd:237
 msgid "%d built  ·  full: a higher base level gives more spots"
-msgstr "%d construídos  ·  cheio: um nível de base mais alto dá mais vagas"
+msgstr "%d construídos  ·  Sem vagas. Melhore a base para abrir mais."
 
 #: ui/robot_card.gd:237
 msgid "%d built  ·  %d free"
@@ -15462,7 +15462,7 @@ msgstr "Nenhuma outra base encontrada ainda."
 
 #: ui/rocket_picker.gd:311
 msgid "An idle robot you bring will work at the new base."
-msgstr "O robô que você levar vai trabalhar na nova base."
+msgstr "Leve um robô livre para trabalhar na nova base."
 
 #: ui/rocket_picker.gd:320
 msgid "Fly with %s"
@@ -15486,7 +15486,7 @@ msgstr "Ainda não construído"
 
 #: ui/rockets_panel.gd:116
 msgid "Rockets to the rest of Verdance are in the full game. The demo stays in the first district."
-msgstr "Foguetes para o resto de Verdance estão no jogo completo. A demo fica no primeiro distrito."
+msgstr "A demo só inclui o primeiro distrito. No jogo completo, explore Verdance de foguete."
 
 #: ui/rockets_panel.gd:128
 msgid "NEARBY BASES"
@@ -15742,7 +15742,7 @@ msgstr "Escala de renderização"
 
 #: ui/settings_panel.gd:590
 msgid "Lower runs faster but blurs the 3D view. Menus stay sharp."
-msgstr "Menor roda mais rápido, mas borra o 3D. Os menus continuam nítidos."
+msgstr "Reduzir a escala melhora o desempenho. Só o 3D perde nitidez."
 
 #: ui/settings_panel.gd:591
 msgid "Display"
@@ -15754,7 +15754,7 @@ msgstr "V-Sync"
 
 #: ui/settings_panel.gd:597
 msgid "Stops the picture from tearing when you look around."
-msgstr "Evita que a imagem apareça cortada quando você olha em volta."
+msgstr "Evita rasgos na imagem ao girar a câmera."
 
 #: ui/settings_panel.gd:600
 msgid "Start the test"
@@ -15790,15 +15790,15 @@ msgstr "Redefinir teclas e botões"
 
 #: ui/settings_panel.gd:637
 msgid "Every key and button is back to normal."
-msgstr "Todas as teclas e botões voltaram ao normal."
+msgstr "Teclas e botões restaurados."
 
 #: ui/settings_panel.gd:639
 msgid "Start again"
-msgstr "Começar de novo"
+msgstr "Restaurar padrões"
 
 #: ui/settings_panel.gd:639
 msgid "Puts every key and button back to normal."
-msgstr "Faz todas as teclas e botões voltarem ao normal."
+msgstr "Restaura todas as teclas e botões originais."
 
 #: ui/settings_panel.gd:641
 msgid "Button prompts"
@@ -15891,7 +15891,7 @@ msgstr "Clique do meio"
 
 #: ui/settings_panel.gd:854
 msgid "Press the controller button for %s. Wait to keep the old one."
-msgstr "Aperte o botão do controle para: %s. Espere para manter o antigo."
+msgstr "Aperte o botão do controle para %s. Aguarde para manter o atual."
 
 #: ui/settings_panel.gd:854
 msgid "Hold %s to cancel."
@@ -15899,7 +15899,7 @@ msgstr "Segure %s para cancelar."
 
 #: ui/settings_panel.gd:855
 msgid "Press the key for %s. Esc keeps the old one."
-msgstr "Aperte a tecla para: %s. Esc mantém a antiga."
+msgstr "Aperte a tecla para %s. Esc mantém a atual."
 
 #: ui/settings_panel.gd:865
 msgid "Nothing changed."
@@ -15907,7 +15907,7 @@ msgstr "Nada mudou."
 
 #: ui/settings_panel.gd:989
 msgid "%s is already %s there. Choose another one."
-msgstr "%s já é usado ali para %s. Escolha outro."
+msgstr "%s já está atribuído a %s. Escolha outro."
 
 #: ui/settings_panel.gd:991
 msgid "%s would be left without a button. Give it another one first."
@@ -15976,7 +15976,7 @@ msgstr "Ler"
 
 #: ui/settings_panel.gd:1038
 msgid "Notices for the engine, fonts, models and textures."
-msgstr "Avisos sobre o motor, as fontes, os modelos e as texturas."
+msgstr "Licenças do motor, fontes, modelos e texturas."
 
 #: ui/settings_panel.gd:1061
 msgid "Text"
@@ -16375,7 +16375,7 @@ msgstr ""
 
 #: ui/telescope_view.gd:398
 msgid "Pick a world you've visited to watch its crew. The one you stand on can't see itself."
-msgstr "Escolha um mundo que você visitou para ver a equipe dele. O mundo em que você está não vê a si mesmo."
+msgstr "Escolha um mundo já visitado para ver a equipe de lá. O telescópio não mostra o mundo onde você está."
 
 #: ui/telescope_view.gd:398
 msgid "No other world visited yet. Visit another world, then come back to watch its crew."
@@ -16711,11 +16711,11 @@ msgstr "Abrir a cópia"
 
 #: ui/version_choice.gd:17
 msgid "This profile was played on two computers. Which version do you want to play? The other one stays as a backup under Profiles."
-msgstr "Este perfil foi jogado em dois computadores. Com qual versão você quer jogar? A outra fica como cópia em Perfis."
+msgstr "Este perfil foi usado em dois computadores. Qual versão prefere? A outra fica como cópia de segurança em Perfis."
 
 #: ui/version_choice.gd:18
 msgid "Nothing is lost: the version you don't play stays as a backup here."
-msgstr "Nada se perde: a versão que você não jogar fica aqui como cópia."
+msgstr "A versão não escolhida fica aqui como cópia de segurança."
 
 #: ui/version_choice.gd:19
 msgid "Two versions of %s"
@@ -16767,7 +16767,7 @@ msgstr "%d hexágonos"
 
 #: ui/yard_builds_panel.gd:21
 msgid "Nothing new to build yet. More opens as the base grows."
-msgstr "Nada novo para construir ainda. Mais coisas abrem conforme a base cresce."
+msgstr "Ainda não há novas construções. Melhore a base para liberar outras opções."
 
 #: ui/yard_builds_panel.gd:59
 msgid "Built:  %s"
@@ -20739,7 +20739,7 @@ msgstr "E   dar um tapa na jukebox"
 
 #: data/eggs.json:eggs[jukebox].lore
 msgid "The diner's jukebox only plays when it hears work being done. The cook said it was 'motivational'."
-msgstr "A jukebox da lanchonete só toca quando ouve trabalho sendo feito. O cozinheiro dizia que era \"motivacional\"."
+msgstr "A jukebox da lanchonete só toca ao ouvir gente trabalhando. O cozinheiro dizia que era “motivacional”."
 
 #: data/eggs.json:eggs[jukebox].toast
 msgid "The jukebox wakes up and plays a music-box waltz for the workers."
@@ -21517,7 +21517,7 @@ msgstr "Amarelinha"
 
 #: data/eggs.json:eggs[hopscotch].hint
 msgid "Chalk squares on the pavement, still faintly there. Try Garden Row or Signal Heights."
-msgstr "Quadrados de giz na calçada, ainda dá para ver. Tente a Rua dos Jardins ou os Altos do Sinal."
+msgstr "Ainda dá para ver os quadrados de giz na calçada. Procure na Rua dos Jardins ou nos Altos do Sinal."
 
 #: data/eggs.json:eggs[hopscotch].lore
 msgid "A chalk hopscotch grid, drawn so many times on the same spot that it soaked into the stone. A pebble still sits on square seven."
@@ -22495,7 +22495,7 @@ msgstr "Arraia-manta"
 
 #: data/glim.json:designs[manta].desc
 msgid "Swept fins ripple as Juno banks into a turn."
-msgstr "As nadadeiras curvadas para trás ondulam quando o Juno se inclina nas curvas."
+msgstr "As nadadeiras voltadas para trás ondulam quando o Juno se inclina nas curvas."
 
 #: data/glim.json:designs[sunbird].name
 msgid "Sunbird"
@@ -32095,7 +32095,7 @@ msgstr "Anvil. Uma só luz em todo o escritório. Mais alguém ficou de vigília
 
 #: data/story_arc.json:planets.anvil.leave
 msgid "That light is the Cradle, Lumi. You can see home from here. Finish first. I can wait."
-msgstr "Aquela luz é a Cradle, Lumi. Daqui dá para ver nossa casa. Termine primeiro. Eu espero."
+msgstr "Aquela luz é a Cradle, Lumi. Daqui dá para ver nossa casa. Termine o trabalho. Eu espero."
 
 #: data/story_arc.json:planets.anvil.steps.rocket_tier_2.why
 msgid "Fit Mk II Glide at the workbench to supply Tipple Junction."
@@ -34246,7 +34246,7 @@ msgstr "Tudo isso cresceu sozinho. Ninguém plantou."
 
 #: data/wren_lines.json:vision_ferns
 msgid "A forest can come back. It has done it before."
-msgstr "Uma floresta pode voltar. Ela já fez isso antes."
+msgstr "A floresta pode crescer de novo. Já aconteceu antes."
 
 #: data/wren_lines.json:vision_birds
 msgid "That is the Wend. Before it had a name."
@@ -43257,7 +43257,7 @@ msgstr "Tidewell até 2%"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct10].lines
 msgid "The first islands are coming clean. You can see the shallows going green from the barge."
-msgstr "As primeiras ilhas estão ficando limpas. Da barcaça dá para ver as águas rasas ficando verdes."
+msgstr "As primeiras ilhas já estão mais limpas. Da barcaça dá para ver o verde voltando às águas rasas."
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_boat].text
 msgid "Get the old mail boat going"
