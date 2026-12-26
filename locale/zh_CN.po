@@ -6759,31 +6759,31 @@ msgstr "种子要种在泥土里，不能种在路上或平台上。试试温室
 msgid "Seeds need soil, not road or the pad."
 msgstr "种子要种在泥土里，不能种在路上或平台上。"
 
-#: player/patch.gd:1447
+#: player/patch.gd:1450
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "你的胸舱是空的。先去捡些垃圾。"
 
-#: player/patch.gd:1510 ui/objective_card.gd:874
+#: player/patch.gd:1513 ui/objective_card.gd:874
 msgid "PERFECT BALE  %s"
 msgstr "完美捆包  %s"
 
-#: player/patch.gd:1512
+#: player/patch.gd:1515
 msgid "OVERSTUFFED  %s"
 msgstr "塞爆了  %s"
 
-#: player/patch.gd:1514
+#: player/patch.gd:1517
 msgid "PURE  %s"
 msgstr "纯净  %s"
 
-#: player/patch.gd:1518 ui/event_hud.gd:246 ui/event_hud.gd:423
+#: player/patch.gd:1521 ui/event_hud.gd:246 ui/event_hud.gd:423
 msgid "STREAK"
 msgstr "连击"
 
-#: player/patch.gd:1519 ui/lens_overlay.gd:72
+#: player/patch.gd:1522 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "捆包就绪"
 
-#: player/patch.gd:1758
+#: player/patch.gd:1761
 msgid "Found: %s"
 msgstr "找到：%s"
 

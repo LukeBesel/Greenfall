@@ -215,6 +215,8 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/minigames-toss` 6781c1145, `team/minigames-cans` 10c71713 (PRs 446, 468) | Trash Toss and Can Alley |
 | `team/first-cd-dune` ec932d6bc (PR 477) | Dune Caravan is the first CD |
 | `team/bot-square` 4282c654e (PR 480) | the light under a robot no longer shows its square in thick air or on a picture |
+| `team/lumi-squeeze` 7d3d646af (PR 459, second part) | Lumi no longer jumps when the bale pops out; the face Lucas picked; four small sounds (Lucas has not heard them yet) |
+| `team/currency-planets` 03f2d89df (PR 482) | new pictures for Glass, Salt, Ice and Ingots |
 | (here) | every later planet starts from nothing: no money, Parts or robots. Planets landed on from now on have Parts of their own (`own_parts`); older saves keep the shared purse |
 | (here) | Juno mentions the Parts Finder once, when it can first be built (`robots/sphere/finder_tip.gd`) |
 | (here) | no patches that stand out in the ground: Anvil's heaps and sand (`KitMesh.own_dirt`), Ochre's paving, pools and Bench Cut's wall, Rime's snow heaps (`RimeHubSite.bank_snow`), Tidewell's ore holds, and a ragged edge between clean and dirty hexes |

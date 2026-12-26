@@ -2074,6 +2074,7 @@ func open_hatch(t: float) -> void:
 
 ## Pressing a bale (player/lumi_squeeze.gd), last of all, on top of the pose and the face.
 var bale_act := LumiSqueeze.new()
+var _act_z: float = 0.0
 const HOVER_LIGHT_AT := Vector3(0, 0.12, -0.3)
 func _apply_squeeze(delta: float, calm: bool) -> void:
 	var busy := maxf(maxf(clampf(_speed_ratio * 1.5, 0.0, 1.0), _scoop_amt), maxf(maxf(_carry, _hold), 1.0 if air else 0.0))
@@ -2084,12 +2085,16 @@ func _apply_squeeze(delta: float, calm: bool) -> void:
 	_face_mat.set_shader_parameter("sigh", bale_act.sigh * awake)
 	if calm or not bale_act.active():
 		_idl_hover.position = HOVER_LIGHT_AT
+		_float.position.z -= _act_z
+		_act_z = 0.0
 		return
-	var p := bale_act.pose()
+	var p := bale_act.now
 	# Hunkered down, the lamp under him would sink into the road and leave it dark: hold it up.
 	_idl_hover.position = HOVER_LIGHT_AT + Vector3(0, maxf(0.0, -_bob - float(p["y"])), 0)
 	_float.position.y += p["y"]
-	_float.position.z += p["z"]
+	# Nothing else writes his z each frame: take last frame's part out before adding this one's.
+	_float.position.z += float(p["z"]) - _act_z
+	_act_z = p["z"]
 	_float.rotation += Vector3(p["pitch"], p["yaw"], p["roll"])
 	_head.rotation += Vector3(p["head_pitch"], p["head_yaw"], p["head_roll"])
 	_arm_r.rotation.z += p["arms"]

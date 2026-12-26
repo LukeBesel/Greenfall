@@ -1414,6 +1414,9 @@ func _handle_cubing(delta: float) -> void:
 		model.open_hatch(clampf((t - 0.5) / 0.15, 0.0, 1.0) if t < 0.8 else clampf(1.0 - (t - 0.8) / 0.2, 0.0, 1.0))
 		if not _cube_spawned:
 			model.bale_act.hold(t)
+		var voice: String = model.bale_act.cue()
+		if voice != "":
+			Audio.play(voice, 1.0, -4.0, 0.03)
 		if t > 0.3 and not _crunched:
 			_crunched = true
 			Audio.play("crunch", 0.85, -3.0)
