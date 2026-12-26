@@ -47,6 +47,7 @@ static var world: World
 static var globe: OrbitPlanet
 static var between: Node3D  # what stands between the bases
 static var ways: Array = []
+static var ways_seed: int = 0
 
 var _was: Dictionary
 
@@ -91,6 +92,7 @@ func before_all() -> void:
 	between.set_process(false)
 	globe.field.pile_block = Callable(between, "is_track_cell")
 	var file: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(COURSES))
+	ways_seed = int(file["seed"])
 	for id: String in file["courses"]:
 		var pts := PackedVector3Array()
 		for a: Array in file["courses"][id]["way"]:
@@ -220,7 +222,9 @@ func test_every_text_is_there_in_every_language() -> void:
 
 func test_the_models_stand_on_the_ground_and_are_cheap() -> void:
 	for kind: String in NEW:
+		var t0: int = Time.get_ticks_usec()
 		var n: Node3D = TreasureProps.build(kind)
+		var ms: float = (Time.get_ticks_usec() - t0) / 1000.0  # its base is built in one frame with it, the first time
 		assert_true(n.has_meta("made"), "%s has a model of its own" % kind)
 		var meshes: Array[Node] = n.find_children("*", "MeshInstance3D", true, false)
 		var tris: int = 0
@@ -229,7 +233,7 @@ func test_the_models_stand_on_the_ground_and_are_cheap() -> void:
 			for s: int in mi.mesh.get_surface_count():
 				tris += AutoLod.triangles(mi.mesh.surface_get_arrays(s))
 		var box: AABB = TreasureShelf.bounds(n)
-		gut.p("%s: %d meshes, %d triangles, %.2f x %.2f x %.2f m" % [kind, meshes.size(), tris, box.size.x, box.size.y, box.size.z])
+		gut.p("%s: %d meshes, %d triangles, %.2f x %.2f x %.2f m, made in %.0f ms" % [kind, meshes.size(), tris, box.size.x, box.size.y, box.size.z, ms])
 		assert_between(meshes.size(), 1, 14, "%s: few things to draw" % kind)
 		assert_between(tris, 200, 20000, "%s: not too fine" % kind)
 		assert_almost_eq(box.position.y, 0.0, 0.005, "%s stands on the ground" % kind)
@@ -246,6 +250,7 @@ func test_the_models_stand_on_the_ground_and_are_cheap() -> void:
 func test_each_lies_dry_and_can_be_walked_to() -> void:
 	assert_eq(globe.sites.size(), 12)
 	assert_eq(ways.size(), 3, "the races are asked too")
+	assert_eq(ways_seed, globe.seed_value, "and they are laid out on this globe")
 	for hub: int in range(4, globe.sites.size()):
 		var finds: Here = _lay(hub)
 		_check_base(finds, true)
