@@ -701,7 +701,7 @@
       },
       {
         "id": "Course blocked. Hexes left to clean: %d",
-        "now": "コースのゴミを片づけよう。あと%dマス"
+        "now": "コースのゴミを片づけよう。あと%dヘックス"
       },
       {
         "id": "Board the mail boat to race here.",
@@ -827,7 +827,7 @@
       },
       {
         "id": "Course blocked. Hexes left to clean: %d",
-        "now": "赛道被堵住了，还要清理 %d 格"
+        "now": "赛道被堵住了，还要清理 %d 个六角格"
       },
       {
         "id": "Board the mail boat to race here.",
