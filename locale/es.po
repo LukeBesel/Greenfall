@@ -36209,12 +36209,12 @@ msgid "Hit the moving Scoopies"
 msgstr "Dale a los Scoopies en marcha"
 
 #: data/yard_games.json:games[toss].unlock
-msgid "Throwing trash anywhere"
-msgstr "Lanzar basura en cualquier sitio"
+msgid "Throw trash from your chest"
+msgstr "Lanza basura de tu cofre"
 
 #: data/yard_games.json:games[toss].told
-msgid "Unlocked: hold {drop} to aim and throw trash from your chest, wherever you are. The trash bin takes it too."
-msgstr "Desbloqueado: mantén {drop} para apuntar y lanzar basura de tu cofre, estés donde estés. El contenedor también la acepta."
+msgid "With empty hands, hold {drop} to aim. Let go to throw trash from your chest."
+msgstr "Con las manos libres, mantén {drop} para apuntar. Suelta para lanzar basura de tu cofre."
 
 #: data/yard_games.json:games[cans].name
 msgid "Can Alley"
@@ -36225,12 +36225,12 @@ msgid "Knock the tins off the crates"
 msgstr "Tira las latas de las cajas"
 
 #: data/yard_games.json:games[cans].unlock
-msgid "Strong arm: throws go farther"
-msgstr "Brazo fuerte: lanzas más lejos"
+msgid "Throw farther after Trash Toss"
+msgstr "Más alcance tras Tiro de basura"
 
 #: data/yard_games.json:games[cans].told
-msgid "Unlocked: a strong arm. Your throws go almost half as far again."
-msgstr "Desbloqueado: un brazo fuerte. Tus lanzamientos llegan casi un 50 % más lejos."
+msgid "Once you've won Trash Toss, you can throw trash farther from your chest."
+msgstr "Si ya ganaste en Tiro de basura, ahora puedes lanzar más lejos la basura de tu cofre."
 
 #: data/yard_games.json:games[bop].name
 msgid "Beetle Bop"
@@ -36241,12 +36241,12 @@ msgid "Bump the beetles, not the ducks"
 msgstr "Dale a los escarabajos, no a los patos"
 
 #: data/yard_games.json:games[bop].unlock
-msgid "Gliding after a hop"
-msgstr "Planear tras un salto"
+msgid "Hold Jump again to glide"
+msgstr "Mantén Saltar de nuevo para planear"
 
 #: data/yard_games.json:games[bop].told
-msgid "Unlocked: gliding. Hop, then press {jump} again in the air and hold it."
-msgstr "Desbloqueado: planear. Salta, pulsa {jump} otra vez en el aire y mantenlo."
+msgid "Jump, then press {jump} again in the air and hold it to glide."
+msgstr "Salta y, ya en el aire, vuelve a pulsar {jump} y mantenlo para planear."
 
 #: data/planets/anvil/base_lines.json:1.bin
 msgid "They rolled their steel up like cinnamon buns. Trash bin first."
@@ -48749,6 +48749,24 @@ msgstr "Creo que esa flor acaba de mirarte."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Entonces me pondré bien derecho."
+
+#~ msgid "Throwing trash anywhere"
+#~ msgstr "Lanzar basura en cualquier sitio"
+
+#~ msgid "Unlocked: hold {drop} to aim and throw trash from your chest, wherever you are. The trash bin takes it too."
+#~ msgstr "Desbloqueado: mantén {drop} para apuntar y lanzar basura de tu cofre, estés donde estés. El contenedor también la acepta."
+
+#~ msgid "Strong arm: throws go farther"
+#~ msgstr "Brazo fuerte: lanzas más lejos"
+
+#~ msgid "Unlocked: a strong arm. Your throws go almost half as far again."
+#~ msgstr "Desbloqueado: un brazo fuerte. Tus lanzamientos llegan casi un 50 % más lejos."
+
+#~ msgid "Gliding after a hop"
+#~ msgstr "Planear tras un salto"
+
+#~ msgid "Unlocked: gliding. Hop, then press {jump} again in the air and hold it."
+#~ msgstr "Desbloqueado: planear. Salta, pulsa {jump} otra vez en el aire y mantenlo."
 
 #~ msgid "A slightly scruffier cousin. It grows in clumps, and small beetles like to live between them."
 #~ msgstr "Una prima algo más despeinada. Crece en matas, y a los escarabajos pequeños les gusta vivir entre ellas."

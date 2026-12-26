@@ -35398,11 +35398,11 @@ msgid "Hit the moving Scoopies"
 msgstr ""
 
 #: data/yard_games.json:games[toss].unlock
-msgid "Throwing trash anywhere"
+msgid "Throw trash from your chest"
 msgstr ""
 
 #: data/yard_games.json:games[toss].told
-msgid "Unlocked: hold {drop} to aim and throw trash from your chest, wherever you are. The trash bin takes it too."
+msgid "With empty hands, hold {drop} to aim. Let go to throw trash from your chest."
 msgstr ""
 
 #: data/yard_games.json:games[cans].name
@@ -35414,11 +35414,11 @@ msgid "Knock the tins off the crates"
 msgstr ""
 
 #: data/yard_games.json:games[cans].unlock
-msgid "Strong arm: throws go farther"
+msgid "Throw farther after Trash Toss"
 msgstr ""
 
 #: data/yard_games.json:games[cans].told
-msgid "Unlocked: a strong arm. Your throws go almost half as far again."
+msgid "Once you've won Trash Toss, you can throw trash farther from your chest."
 msgstr ""
 
 #: data/yard_games.json:games[bop].name
@@ -35430,11 +35430,11 @@ msgid "Bump the beetles, not the ducks"
 msgstr ""
 
 #: data/yard_games.json:games[bop].unlock
-msgid "Gliding after a hop"
+msgid "Hold Jump again to glide"
 msgstr ""
 
 #: data/yard_games.json:games[bop].told
-msgid "Unlocked: gliding. Hop, then press {jump} again in the air and hold it."
+msgid "Jump, then press {jump} again in the air and hold it to glide."
 msgstr ""
 
 #: data/planets/anvil/base_lines.json:1.bin

@@ -36175,12 +36175,12 @@ msgid "Hit the moving Scoopies"
 msgstr "击中移动的 Scoopie"
 
 #: data/yard_games.json:games[toss].unlock
-msgid "Throwing trash anywhere"
-msgstr "随处扔垃圾"
+msgid "Throw trash from your chest"
+msgstr "扔出胸舱里的垃圾"
 
 #: data/yard_games.json:games[toss].told
-msgid "Unlocked: hold {drop} to aim and throw trash from your chest, wherever you are. The trash bin takes it too."
-msgstr "已解锁：按住 {drop} 瞄准，随处都能扔出胸舱里的垃圾。垃圾桶也照收。"
+msgid "With empty hands, hold {drop} to aim. Let go to throw trash from your chest."
+msgstr "空出双手，按住 {drop} 瞄准，松开就能扔出胸舱里的垃圾。"
 
 #: data/yard_games.json:games[cans].name
 msgid "Can Alley"
@@ -36191,12 +36191,12 @@ msgid "Knock the tins off the crates"
 msgstr "把罐子从木箱上打下来"
 
 #: data/yard_games.json:games[cans].unlock
-msgid "Strong arm: throws go farther"
-msgstr "强壮手臂：扔得更远"
+msgid "Throw farther after Trash Toss"
+msgstr "赢得“扔垃圾”后扔得更远"
 
 #: data/yard_games.json:games[cans].told
-msgid "Unlocked: a strong arm. Your throws go almost half as far again."
-msgstr "已解锁：强壮手臂。你能扔得比以前远将近一半。"
+msgid "Once you've won Trash Toss, you can throw trash farther from your chest."
+msgstr "赢得“扔垃圾”后，你就能把胸舱里的垃圾扔得更远。"
 
 #: data/yard_games.json:games[bop].name
 msgid "Beetle Bop"
@@ -36207,12 +36207,12 @@ msgid "Bump the beetles, not the ducks"
 msgstr "撞甲虫，别撞鸭子"
 
 #: data/yard_games.json:games[bop].unlock
-msgid "Gliding after a hop"
-msgstr "跳起后滑翔"
+msgid "Hold Jump again to glide"
+msgstr "再次按住跳跃即可滑翔"
 
 #: data/yard_games.json:games[bop].told
-msgid "Unlocked: gliding. Hop, then press {jump} again in the air and hold it."
-msgstr "已解锁：滑翔。跳起后在空中再按一次 {jump} 并按住。"
+msgid "Jump, then press {jump} again in the air and hold it to glide."
+msgstr "跳起后，在空中再次按住 {jump} 就能滑翔。"
 
 #: data/planets/anvil/base_lines.json:1.bin
 msgid "They rolled their steel up like cinnamon buns. Trash bin first."
@@ -48715,6 +48715,24 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "Throwing trash anywhere"
+#~ msgstr "随处扔垃圾"
+
+#~ msgid "Unlocked: hold {drop} to aim and throw trash from your chest, wherever you are. The trash bin takes it too."
+#~ msgstr "已解锁：按住 {drop} 瞄准，随处都能扔出胸舱里的垃圾。垃圾桶也照收。"
+
+#~ msgid "Strong arm: throws go farther"
+#~ msgstr "强壮手臂：扔得更远"
+
+#~ msgid "Unlocked: a strong arm. Your throws go almost half as far again."
+#~ msgstr "已解锁：强壮手臂。你能扔得比以前远将近一半。"
+
+#~ msgid "Gliding after a hop"
+#~ msgstr "跳起后滑翔"
+
+#~ msgid "Unlocked: gliding. Hop, then press {jump} again in the air and hold it."
+#~ msgstr "已解锁：滑翔。跳起后在空中再按一次 {jump} 并按住。"
 
 #~ msgid "A slightly scruffier cousin. It grows in clumps, and small beetles like to live between them."
 #~ msgstr "一位稍微乱糟糟的表亲。它成丛生长，小甲虫喜欢住在草丛之间。"

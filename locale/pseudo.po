@@ -36206,12 +36206,12 @@ msgid "Hit the moving Scoopies"
 msgstr "[Ĥîţ ţĥé môvîñĝ Šçôôþîéš ~~~~~]"
 
 #: data/yard_games.json:games[toss].unlock
-msgid "Throwing trash anywhere"
-msgstr "[Ţĥŕôŵîñĝ ţŕàšĥ àñýŵĥéŕé ~~~~~]"
+msgid "Throw trash from your chest"
+msgstr "[Ţĥŕôŵ ţŕàšĥ ƒŕôm ýôûŕ çĥéšţ ~~~~~~]"
 
 #: data/yard_games.json:games[toss].told
-msgid "Unlocked: hold {drop} to aim and throw trash from your chest, wherever you are. The trash bin takes it too."
-msgstr "[Ûñļôçķéð: ĥôļð {drop} ţô àîm àñð ţĥŕôŵ ţŕàšĥ ƒŕôm ýôûŕ çĥéšţ, ŵĥéŕévéŕ ýôû àŕé. Ţĥé ţŕàšĥ bîñ ţàķéš îţ ţôô. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "With empty hands, hold {drop} to aim. Let go to throw trash from your chest."
+msgstr "[Ŵîţĥ émþţý ĥàñðš, ĥôļð {drop} ţô àîm. Ļéţ ĝô ţô ţĥŕôŵ ţŕàšĥ ƒŕôm ýôûŕ çĥéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/yard_games.json:games[cans].name
 msgid "Can Alley"
@@ -36222,12 +36222,12 @@ msgid "Knock the tins off the crates"
 msgstr "[Ķñôçķ ţĥé ţîñš ôƒƒ ţĥé çŕàţéš ~~~~~~~]"
 
 #: data/yard_games.json:games[cans].unlock
-msgid "Strong arm: throws go farther"
-msgstr "[Šţŕôñĝ àŕm: ţĥŕôŵš ĝô ƒàŕţĥéŕ ~~~~~~~]"
+msgid "Throw farther after Trash Toss"
+msgstr "[Ţĥŕôŵ ƒàŕţĥéŕ àƒţéŕ Ţŕàšĥ Ţôšš ~~~~~~~]"
 
 #: data/yard_games.json:games[cans].told
-msgid "Unlocked: a strong arm. Your throws go almost half as far again."
-msgstr "[Ûñļôçķéð: à šţŕôñĝ àŕm. Ýôûŕ ţĥŕôŵš ĝô àļmôšţ ĥàļƒ àš ƒàŕ àĝàîñ. ~~~~~~~~~~~~~~~~~~~]"
+msgid "Once you've won Trash Toss, you can throw trash farther from your chest."
+msgstr "[Ôñçé ýôû'vé ŵôñ Ţŕàšĥ Ţôšš, ýôû çàñ ţĥŕôŵ ţŕàšĥ ƒàŕţĥéŕ ƒŕôm ýôûŕ çĥéšţ. ~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/yard_games.json:games[bop].name
 msgid "Beetle Bop"
@@ -36238,12 +36238,12 @@ msgid "Bump the beetles, not the ducks"
 msgstr "[Bûmþ ţĥé bééţļéš, ñôţ ţĥé ðûçķš ~~~~~~~~]"
 
 #: data/yard_games.json:games[bop].unlock
-msgid "Gliding after a hop"
-msgstr "[Ĝļîðîñĝ àƒţéŕ à ĥôþ ~~~~]"
+msgid "Hold Jump again to glide"
+msgstr "[Ĥôļð Ĵûmþ àĝàîñ ţô ĝļîðé ~~~~~]"
 
 #: data/yard_games.json:games[bop].told
-msgid "Unlocked: gliding. Hop, then press {jump} again in the air and hold it."
-msgstr "[Ûñļôçķéð: ĝļîðîñĝ. Ĥôþ, ţĥéñ þŕéšš {jump} àĝàîñ îñ ţĥé àîŕ àñð ĥôļð îţ. ~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Jump, then press {jump} again in the air and hold it to glide."
+msgstr "[Ĵûmþ, ţĥéñ þŕéšš {jump} àĝàîñ îñ ţĥé àîŕ àñð ĥôļð îţ ţô ĝļîðé. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/anvil/base_lines.json:1.bin
 msgid "They rolled their steel up like cinnamon buns. Trash bin first."
