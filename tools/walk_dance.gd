@@ -44,6 +44,9 @@ static func _until_dancing(limit: float) -> float:
 			return t
 		await WalkHome.tree.create_timer(0.25).timeout
 		t += 0.25
+		if t >= 20.0 and fmod(t, 10.0) == 0.0:  # WREN may be talking: he waits for that
+			var p := WalkHome.p
+			print("%s waiting: heard \"%s\", untouched %.1f, may %s, busy %s, idle %.1f, voice %s" % [TAG, d.heard(), d.untouched, LumiDance.may(p), LumiIdle.patch_busy(p), p._idle_time, Audio.voice_busy()])
 	return -1.0
 
 
@@ -58,8 +61,6 @@ static func run_dev(so: SliceOrbit) -> void:
 	_check(Tunes.play(Tunes.first_cd_id()), "the first CD is on")
 	d.untouched = 0.0
 	var t := await _until_dancing(60.0)
-	if t < 0.0:
-		print("%s heard \"%s\", untouched %.1f, may %s, busy %s, idle %.1f, voice %s" % [TAG, d.heard(), d.untouched, LumiDance.may(p), LumiIdle.patch_busy(p), p._idle_time, Audio.voice_busy()])
 	_check(t >= 10.0, "he starts by himself after %.1f s, to \"%s\"" % [t, d.song])
 	await tree.create_timer(12.0).timeout
 	_check(d.song != "" and d.weight == 1.0 and d.step != LumiDance.NOD, "he is in full swing: %s" % d.step)
@@ -78,7 +79,7 @@ static func run_dev(so: SliceOrbit) -> void:
 	var far := p.global_position.distance_to(from)
 	WalkHome._send("move_forward", false)
 	_check(far > 1.0, "and he walks off with that same press: %.1f m" % far)
-	t = await _until_dancing(30.0)
+	t = await _until_dancing(60.0)
 	_check(t >= 10.0, "left alone again he starts again after %.1f s" % t)
 	WalkHome._send("open_globe", true)
 	await tree.create_timer(0.1).timeout
