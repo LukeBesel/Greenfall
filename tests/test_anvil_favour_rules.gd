@@ -66,3 +66,13 @@ func test_barges_need_their_ropes_and_the_right_order() -> void:
 	assert_eq(Rules.advance(Rules.CUT, p, 1), p)
 	assert_false(Rules.solved(Rules.CUT, [1, 2, 3, 0]))
 	assert_true(Rules.solved(Rules.CUT, Rules.advance(Rules.CUT, [1, 2, 3, 0], 1)))
+
+
+func test_broken_work_does_not_become_an_index_or_a_mesh_count() -> void:
+	for work: Array in [[4], [null], [-1], [1.5], ["two"], [0, 1]]:
+		assert_eq(Rules.read(Rules.SMELT, {"work": work}), Rules.start(Rules.SMELT))
+	assert_eq(Rules.read(Rules.CUT, {"work": [2, 2, 3, 0]}), Rules.start(Rules.CUT))
+	assert_eq(Rules.read(Rules.QUARRY, {"work": [9999999]}), Rules.start(Rules.QUARRY))
+	assert_eq(Rules.read(Rules.FLUES, {"work": [3, 2, 0]}), Rules.start(Rules.FLUES))
+	assert_eq(Rules.read(Rules.STACK, {"work": [48]}), Rules.start(Rules.STACK))
+	assert_eq(Rules.read(Rules.RAIN, {"work": [2, 4]}), Rules.start(Rules.RAIN))

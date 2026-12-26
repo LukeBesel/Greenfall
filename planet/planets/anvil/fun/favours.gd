@@ -82,6 +82,10 @@ func _find(i: int) -> void:
 		var v: Array = taken[key]
 		_build(i, Vector3(v[0], v[1], v[2]))
 		return
+	# A running search took its list of occupied spots before yielding.
+	# Let it reserve its result before trying any fresh spot here.
+	if fun._finding:
+		return
 	var land: SphereField = fun.field()
 	var pad: Vector3 = fun.pad(i)
 	var up: Vector3 = pad.normalized()
@@ -114,10 +118,13 @@ func _find(i: int) -> void:
 		if c < 0 or skip.has(c) or land.is_water(c) or land.hex_hub[c] != 0 or fun.purpose.sm.cells.has_flag(c, SphereCells.F_HUB):
 			continue
 		var at: Vector3 = land.terrain.ground(d)
-		if _fits(at, pad, reach, used):
+		if not _fits(at, pad, reach, used):
+			continue
+		# One full path search per poll, even in a dead end.
+		if reach.reach(AnvilFun.stand(at, pad) * Vector3(0, 0, 1.7)) == "":
 			taken[key] = [at.x, at.y, at.z, c]
 			_build(i, at)
-			return
+		return
 
 
 func _fits(at: Vector3, pad: Vector3, reach: TargetReach, used: Array[Vector3]) -> bool:
@@ -137,7 +144,7 @@ func _fits(at: Vector3, pad: Vector3, reach: TargetReach, used: Array[Vector3]) 
 			var floor_at: Vector3 = fun.field().terrain.ground(p.normalized())
 			if absf(floor_at.length() - at.length()) > (0.24 if z == 0.0 else 0.55):
 				return false
-	return reach.reach(frame * Vector3(0, 0, 1.7)) == ""
+	return true
 
 
 func _build(i: int, at: Vector3) -> void:

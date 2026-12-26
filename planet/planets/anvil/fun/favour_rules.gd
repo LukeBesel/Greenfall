@@ -27,10 +27,26 @@ static func start(i: int) -> Array:
 static func read(i: int, saved: Dictionary) -> Array:
 	var p: Array = start(i)
 	var old: Variant = saved.get("work")
-	if old is Array and old.size() == p.size():
-		for j: int in p.size():
-			p[j] = int(old[j])
-	return p
+	if not old is Array or old.size() != p.size():
+		return p
+	# A damaged work array must never become a mesh count or an index.
+	for j: int in p.size():
+		var n: Variant = old[j]
+		if not (n is float or n is int) or not is_finite(float(n)) or n < 0 or n > 47 or floorf(float(n)) != n:
+			return start(i)
+		p[j] = int(n)
+	match i:
+		QUARRY: return p if p[0] <= 10 else start(i)
+		CUT:
+			if p == [1, 2, 3, 1]:
+				return p
+			if p[3] == 0 and 1 in p and 2 in p and 3 in p:
+				return p
+		SMELT: return p if p[0] <= 3 else start(i)
+		STACK: return p
+		RAIN: return p if p[0] <= 5 and p[1] <= 3 else start(i)
+		FLUES: return p if p[0] + p[1] <= 4 and p[2] <= 1 else start(i)
+	return start(i)
 
 
 static func solved(i: int, p: Array) -> bool:
