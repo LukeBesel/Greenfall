@@ -28548,7 +28548,7 @@ msgstr "天文台の光学系"
 msgid "Lenses from an old planetarium. Build a Telescope before base level 4 and watch your crews on other worlds."
 msgstr "古いプラネタリウムのレンズ。基地がレベル4になる前でも望遠鏡を建てられ、ほかの惑星のクルーを見守れる。"
 
-#: data/research.json:nodes[dune_charts].name
+#: data/research.json:nodes[dune_charts].name data/planets/ochre/route.json:goals[ochre_g_charts].short
 msgid "Dune Charts"
 msgstr "砂丘の海図"
 
@@ -28588,7 +28588,7 @@ msgstr "寒さに強い植物"
 msgid "Optional study of ferns and mosses that survive frost."
 msgstr "霜に耐えるシダやコケを調べる任意の研究。"
 
-#: data/research.json:nodes[dew_condensers].name
+#: data/research.json:nodes[dew_condensers].name data/planets/ochre/route.json:goals[ochre_g_dew].short
 msgid "Dew Catchers"
 msgstr "つゆ集め"
 
@@ -35095,7 +35095,7 @@ msgstr "固めたゴミは、ばらのゴミより多くのインゴットにな
 msgid "Press a perfect bale"
 msgstr "パーフェクトベールを作る"
 
-#: data/planets/anvil/route.json:goals[anvil_g_sell10].why data/planets/anvil/route.json:goals[anvil_g_sell50].why data/planets/anvil/route.json:goals[anvil_g_sell200].why
+#: data/planets/anvil/route.json:goals[anvil_g_sell10].why
 msgid "The scale weighs your bale. The fire melts it into Ingots."
 msgstr "はかりでベールの重さを量り、火で溶かしてインゴットにする。"
 
@@ -35103,7 +35103,7 @@ msgstr "はかりでベールの重さを量り、火で溶かしてインゴッ
 msgid "Earn 10,000 Ingots"
 msgstr "10,000インゴット稼ぐ"
 
-#: data/planets/anvil/route.json:goals[anvil_g_earn10k].why data/planets/anvil/route.json:goals[anvil_g_earn50k].why
+#: data/planets/anvil/route.json:goals[anvil_g_earn10k].why
 msgid "Everything on Anvil is built from Ingots."
 msgstr "Anvilでは、何もかもインゴットで作る。"
 
@@ -35115,17 +35115,49 @@ msgstr "エアコンを取り付ける"
 msgid "Anvil's ground is hot. An Air Conditioner keeps your casing cool."
 msgstr "Anvilの地面は熱い。エアコンがあれば、体が熱くならない。"
 
+#: data/planets/anvil/route.json:goals[anvil_g_hex5].why
+msgid "Start by the pad. There is a path in there somewhere."
+msgstr "着陸場のそばから始めよう。この下のどこかに道がある。"
+
+#: data/planets/anvil/route.json:goals[anvil_g_upgrades5].why
+msgid "Try the workbench. Heavy scrap calls for a stronger lift."
+msgstr "作業台を見てみよう。重い鉄くずにはもっとリフト力がいる。"
+
+#: data/planets/anvil/route.json:goals[anvil_g_bots20].why
+msgid "A Scrap Cutter presses a bale right where it finds the metal."
+msgstr "Scrap Cutterは金属を見つけたその場でベールにする。"
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex20].why
+msgid "Clear a stretch beside the rails. See what grows between the sleepers."
+msgstr "線路の横を片づけよう。まくら木の間に何が生えるかな。"
+
+#: data/planets/anvil/route.json:goals[anvil_g_research1].why
+msgid "Start a project at the workbench. You can leave it running."
+msgstr "作業台で研究を始めよう。離れても研究は進むよ。"
+
 #: data/planets/anvil/route.json:goals[anvil_g_sell50].text
 msgid "Burn 50 bales"
 msgstr "ベールを50個燃やす"
+
+#: data/planets/anvil/route.json:goals[anvil_g_sell50].why
+msgid "Take bales to the scale. There is room on the fire for one more."
+msgstr "ベールをはかりに運ぼう。火にはもう一つ入りそうだ。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_earn50k].text
 msgid "Earn 50,000 Ingots"
 msgstr "50,000インゴット稼ぐ"
 
+#: data/planets/anvil/route.json:goals[anvil_g_earn50k].why
+msgid "The crew earns Ingots too. Look for a Haul Bug on the way home."
+msgstr "クルーもインゴットを稼ぐ。帰り道のHaul Bugを探してみよう。"
+
 #: data/planets/anvil/route.json:goals[anvil_g_hex40].text
 msgid "Clean 40 hexes"
 msgstr "ヘックスを40個片づける"
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex40].why
+msgid "Clear the ground by a lamp. The moths will find it."
+msgstr "ランプのそばをきれいにしよう。ガが見つけてくれるよ。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_built3].text
 msgid "Build 3 robots on Anvil"
@@ -35134,6 +35166,10 @@ msgstr "Anvilでロボットを3台作る"
 #: data/planets/anvil/route.json:goals[anvil_g_built3].short
 msgid "Build 3 robots"
 msgstr "ロボットを3台作る"
+
+#: data/planets/anvil/route.json:goals[anvil_g_built3].why
+msgid "At the Bot Bay, give the cutters a Haul Bug to carry their bales."
+msgstr "ボットベイで、ベールを運ぶHaul Bugを作ってあげよう。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_mk].text
 msgid "Upgrade the Scrap Cutter to Mk II"
@@ -35159,11 +35195,19 @@ msgstr "ロボットを6台作る"
 msgid "Every base needs hands of its own."
 msgstr "どの基地にも、そこで働くロボットが必要だ。"
 
+#: data/planets/anvil/route.json:goals[anvil_g_bots100].why
+msgid "A Scrap Cutter takes a very short lunch break. One drop of oil."
+msgstr "Scrap Cutterのお昼休みは短い。オイルを一滴。それだけ。"
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex80].why
+msgid "Clean a strip along the pipes. Give the grass a way in."
+msgstr "パイプに沿って一列片づけよう。草の通り道になる。"
+
 #: data/planets/anvil/route.json:goals[anvil_g_earn250k].text
 msgid "Earn 250,000 Ingots"
 msgstr "250,000インゴット稼ぐ"
 
-#: data/planets/anvil/route.json:goals[anvil_g_earn250k].why data/planets/anvil/route.json:goals[anvil_g_earn1m].why
+#: data/planets/anvil/route.json:goals[anvil_g_earn250k].why
 msgid "Big machines are built from a great many Ingots."
 msgstr "大きな機械を作るには、たくさんのインゴットがいる。"
 
@@ -35171,17 +35215,33 @@ msgstr "大きな機械を作るには、たくさんのインゴットがいる
 msgid "Buy 15 upgrades"
 msgstr "アップグレードを15個買う"
 
+#: data/planets/anvil/route.json:goals[anvil_g_upgrades15].why
+msgid "Buy upgrades at the workbench. Each level you buy here counts."
+msgstr "作業台で強化しよう。ここで上げたレベルが一つずつ数に入る。"
+
 #: data/planets/anvil/route.json:goals[anvil_g_research5].text
 msgid "Finish 5 research projects"
 msgstr "研究を5件完了する"
+
+#: data/planets/anvil/route.json:goals[anvil_g_research5].why
+msgid "At the workbench, queue the next project while the first is running."
+msgstr "研究が進む間に、作業台で次の研究を予約しよう。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex120].text
 msgid "Clean 120 hexes"
 msgstr "ヘックスを120個片づける"
 
+#: data/planets/anvil/route.json:goals[anvil_g_hex120].why
+msgid "Give the jackdaws some clear ground below their girders."
+msgstr "鉄骨の下に、コクマルガラスのためにきれいな地面を残そう。"
+
 #: data/planets/anvil/route.json:goals[anvil_g_sell200].text
 msgid "Burn 200 bales"
 msgstr "ベールを200個燃やす"
+
+#: data/planets/anvil/route.json:goals[anvil_g_sell200].why
+msgid "Bring your own bales to the scale. The crew keeps a separate tally."
+msgstr "自分のベールをはかりへ。クルーの分は別に数える。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_built10].text
 msgid "Build 10 robots on Anvil"
@@ -35190,6 +35250,10 @@ msgstr "Anvilでロボットを10台作る"
 #: data/planets/anvil/route.json:goals[anvil_g_built10].short
 msgid "Build 10 robots"
 msgstr "ロボットを10台作る"
+
+#: data/planets/anvil/route.json:goals[anvil_g_built10].why
+msgid "A new base can build its own crew. Start with the Bot Bay."
+msgstr "新しい基地でもクルーを作れる。まずはボットベイから。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct25].text
 msgid "Clean Anvil to 25%"
@@ -35203,13 +35267,25 @@ msgstr "25%になれば、Anvilの炉の熱でVerdanceをよみがえらせる�
 msgid "Robots press 500 bales"
 msgstr "ロボットがベールを500個作る"
 
+#: data/planets/anvil/route.json:goals[anvil_g_bots500].why
+msgid "The cutters are still pressing bales. Somebody has to keep count."
+msgstr "まだベールを作っている。誰かが数えないとね。"
+
 #: data/planets/anvil/route.json:goals[anvil_g_hex200].text
 msgid "Clean 200 hexes"
 msgstr "ヘックスを200個片づける"
 
+#: data/planets/anvil/route.json:goals[anvil_g_hex200].why
+msgid "Clear the ground beside the ponds. Listen for toads after dark."
+msgstr "池のそばを片づけよう。暗くなったらヒキガエルの声に耳をすませて。"
+
 #: data/planets/anvil/route.json:goals[anvil_g_earn1m].text
 msgid "Earn 1,000,000 Ingots"
 msgstr "1,000,000インゴット稼ぐ"
+
+#: data/planets/anvil/route.json:goals[anvil_g_earn1m].why
+msgid "A million Ingots. The counting robot wants that in writing."
+msgstr "インゴット100万個。計数ロボットが書面でほしいって。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct35].text
 msgid "Clean Anvil to 35%"
@@ -35227,9 +35303,17 @@ msgstr "クルーをロボット20台に増やす"
 msgid "20 robots"
 msgstr "ロボット20台"
 
+#: data/planets/anvil/route.json:goals[anvil_g_crew20].why
+msgid "Build at more than one Bot Bay. The whole crew counts."
+msgstr "いくつかのボットベイで作ろう。クルー全員が数に入る。"
+
 #: data/planets/anvil/route.json:goals[anvil_g_hex300].text
 msgid "Clean 300 hexes"
 msgstr "ヘックスを300個片づける"
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex300].why
+msgid "Trace the old rails through the scrap. Where do they lead?"
+msgstr "鉄くずの中の古い線路をたどろう。どこに続くのかな。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct50].text
 msgid "Clean Anvil to 50%"
@@ -35239,6 +35323,18 @@ msgstr "Anvilを50%まできれいにする"
 msgid "Half of Anvil. The counting robot has put his tally down."
 msgstr "Anvilの半分。計数ロボットは、もう集計表を置いた。"
 
+#: data/planets/anvil/route.json:goals[anvil_g_lost].text
+msgid "Find four things the workers left"
+msgstr "作業員が残した物を4つ見つける"
+
+#: data/planets/anvil/route.json:goals[anvil_g_lost].short
+msgid "Four lost things"
+msgstr "落とし物を4つ"
+
+#: data/planets/anvil/route.json:goals[anvil_g_lost].why
+msgid "One at each base from Tipple Junction on. Edwin's three are separate."
+msgstr "荷下ろし分岐駅から先は各基地に一つずつ。エドウィンの三つは別だよ。"
+
 #: data/planets/anvil/route.json:goals[anvil_g_pct65].text
 msgid "Clean Anvil to 65%"
 msgstr "Anvilを65%まできれいにする"
@@ -35247,9 +35343,25 @@ msgstr "Anvilを65%まできれいにする"
 msgid "The gardens are joining up along the pipes and the canal."
 msgstr "管と運河に沿って、庭と庭がつながり始めている。"
 
+#: data/planets/anvil/route.json:goals[anvil_g_mk3].text
+msgid "Upgrade the Scrap Cutter to Mk III"
+msgstr "Scrap CutterをMk IIIにアップグレードする"
+
+#: data/planets/anvil/route.json:goals[anvil_g_mk3].short
+msgid "Scrap Cutter to Mk III"
+msgstr "Scrap CutterをMk IIIに"
+
+#: data/planets/anvil/route.json:goals[anvil_g_mk3].why
+msgid "Choose Models at the Bot Bay. All the cutters share one set of plans."
+msgstr "ボットベイの「モデル」を選ぼう。カッターはみんな同じ図面でできている。"
+
 #: data/planets/anvil/route.json:goals[anvil_g_hex400].text
 msgid "Clean 400 hexes"
 msgstr "ヘックスを400個片づける"
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex400].why
+msgid "The slag goats like a green hillside. They prefer it steep."
+msgstr "スラグヤギは緑の坂が好き。急なほどいい。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct80].text
 msgid "Clean Anvil to 80%"
@@ -35259,6 +35371,18 @@ msgstr "Anvilを80%まできれいにする"
 msgid "The rust is nearly gone. Grass grows between the rails."
 msgstr "サビはもうほとんどない。線路のあいだに草が生えている。"
 
+#: data/planets/anvil/route.json:goals[anvil_g_garden].text
+msgid "Place three kinds of decoration"
+msgstr "飾りを3種類置く"
+
+#: data/planets/anvil/route.json:goals[anvil_g_garden].short
+msgid "Three kinds of decor"
+msgstr "飾りを3種類"
+
+#: data/planets/anvil/route.json:goals[anvil_g_garden].why
+msgid "In Garden Mode, try a bench, a lamp and a flower bed. Call it garden 216."
+msgstr "ガーデンモードでベンチ、ランプ、花だんを置いてみよう。216番目の庭だ。"
+
 #: data/planets/anvil/route.json:goals[anvil_g_pct90].text
 msgid "Clean Anvil to 90%"
 msgstr "Anvilを90%まできれいにする"
@@ -35266,6 +35390,18 @@ msgstr "Anvilを90%まできれいにする"
 #: data/planets/anvil/route.json:goals[anvil_g_pct90].why
 msgid "What is left lies between the gardens. Follow the marker."
 msgstr "残りは庭と庭のあいだにある。マーカーをたどろう。"
+
+#: data/planets/anvil/route.json:goals[anvil_g_wildlife].text data/planets/rime/route.json:goals[rime_g_photo].text
+msgid "Photograph three kinds of animals"
+msgstr "3種類の動物を撮影する"
+
+#: data/planets/anvil/route.json:goals[anvil_g_wildlife].short data/planets/rime/route.json:goals[rime_g_photo].short
+msgid "Three animal photos"
+msgstr "動物の写真 3種類"
+
+#: data/planets/anvil/route.json:goals[anvil_g_wildlife].why
+msgid "Open Photo Mode with Juno. Try the lamps for moths and the grass for goats."
+msgstr "Junoからフォトモードを開こう。ガはランプのそば、ヤギは草の上を探してみて。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct100].text
 msgid "Finish cleaning Anvil"
@@ -37179,6 +37315,18 @@ msgstr "Ochreを30%に"
 msgid "The dust is thinner now. You can see the far rim of the pit."
 msgstr "砂ぼこりが薄くなった。採掘場の向こう側のふちが見える。"
 
+#: data/planets/ochre/route.json:goals[ochre_g_drum].text
+msgid "Upgrade the Sand Sifter to Mk II"
+msgstr "Sand SifterをMk IIにアップグレードする"
+
+#: data/planets/ochre/route.json:goals[ochre_g_drum].short
+msgid "Sand Sifter to Mk II"
+msgstr "Sand SifterをMk IIに"
+
+#: data/planets/ochre/route.json:goals[ochre_g_drum].why
+msgid "Bot Bay, Models. One upgrade speeds up every Sand Sifter in the pit."
+msgstr "ボットベイの「モデル」。一度の強化で、鉱山のSand Sifterがみんな速くなる。"
+
 #: data/planets/ochre/route.json:goals[ochre_side_organ].why
 msgid "At Bench Cut. Put up the pipes, then play back what you hear."
 msgstr "ベンチカットで。パイプを立てて、聞こえた通りに鳴らそう。"
@@ -37210,6 +37358,14 @@ msgstr "Ochreを40%に"
 #: data/planets/ochre/route.json:goals[ochre_pct_40].why
 msgid "Eight crews at work. Ochre has not been this busy since the mine."
 msgstr "八つのクルーが働いている。Ochreがこんなににぎやかなのは、鉱山のころ以来だ。"
+
+#: data/planets/ochre/route.json:goals[ochre_g_charts].text
+msgid "Study Dune Charts"
+msgstr "「砂丘の海図」を研究する"
+
+#: data/planets/ochre/route.json:goals[ochre_g_charts].why
+msgid "At the workbench, after Rocket Cargo. Which way did that dune go?"
+msgstr "作業台で「ロケット貨物」の次に。あの砂丘、どっちへ行ったのかな。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_45].text
 msgid "Clean 45% of Ochre"
@@ -37255,6 +37411,18 @@ msgstr "Ochreを55%に"
 msgid "More green than dust now. The lizards are out on the warm stones."
 msgstr "もう砂ぼこりより緑のほうが多い。温かい石の上にトカゲたちが出てきた。"
 
+#: data/planets/ochre/route.json:goals[ochre_g_path].text
+msgid "Place five garden decorations"
+msgstr "庭に飾りを5つ置く"
+
+#: data/planets/ochre/route.json:goals[ochre_g_path].short
+msgid "Five decorations"
+msgstr "庭の飾りを5つ"
+
+#: data/planets/ochre/route.json:goals[ochre_g_path].why
+msgid "Try five path stones in Garden Mode. A good long walk for a lizard."
+msgstr "ガーデンモードで小道の石を5つ並べてみよう。トカゲには長い散歩道だ。"
+
 #: data/planets/ochre/route.json:goals[ochre_pct_60].text
 msgid "Clean 60% of Ochre"
 msgstr "Ochreの60%をきれいにする"
@@ -37278,6 +37446,18 @@ msgstr "Ochreを65%に"
 #: data/planets/ochre/route.json:goals[ochre_pct_65].why
 msgid "The ramps are clear, top to bottom. You can walk the whole pit."
 msgstr "坂道は上から下まで片づいた。採掘場をすみずみまで歩けるよ。"
+
+#: data/planets/ochre/route.json:goals[ochre_g_flag].text
+msgid "Fit a part to a robot"
+msgstr "ロボットにパーツをつける"
+
+#: data/planets/ochre/route.json:goals[ochre_g_flag].short
+msgid "Fit a robot part"
+msgstr "パーツをつける"
+
+#: data/planets/ochre/route.json:goals[ochre_g_flag].why
+msgid "Try the Crew Flag in the Locker. Much easier to spot a Sifter in the sand."
+msgstr "ロッカーで「クルーの旗」を試そう。砂の中でもSand Sifterがよく見える。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_70].text
 msgid "Clean 70% of Ochre"
@@ -37314,6 +37494,14 @@ msgstr "Ochreを80%に"
 #: data/planets/ochre/route.json:goals[ochre_pct_80].why
 msgid "Past 75%, Ochre needs the Tide Pump. It is found on Tidewell."
 msgstr "75%から先へ進むには、タイドポンプがいる。Tidewellで見つかる。"
+
+#: data/planets/ochre/route.json:goals[ochre_g_dew].text
+msgid "Study Dew Catchers"
+msgstr "「つゆ集め」を研究する"
+
+#: data/planets/ochre/route.json:goals[ochre_g_dew].why
+msgid "At the workbench, after Clear Springs. Catch the dew before the suns get up."
+msgstr "作業台で「澄んだ泉」の次に。二つの太陽が昇る前につゆを集めよう。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_85].text
 msgid "Clean 85% of Ochre"
@@ -39742,14 +39930,6 @@ msgstr "Rimeを20%に"
 #: data/planets/rime/route.json:goals[rime_pct20].why
 msgid "A fifth of the moon. The old heat pipes tick again when the sun comes up."
 msgstr "月の5分の1。日がのぼると、古い熱のパイプがまたコチコチ鳴る。"
-
-#: data/planets/rime/route.json:goals[rime_g_photo].text
-msgid "Photograph three kinds of animals"
-msgstr "3種類の動物を撮影する"
-
-#: data/planets/rime/route.json:goals[rime_g_photo].short
-msgid "Three animal photos"
-msgstr "動物の写真 3種類"
 
 #: data/planets/rime/route.json:goals[rime_g_photo].why
 msgid "Hares, foxes and penguins come to green ground. Photo Mode is with Juno."
