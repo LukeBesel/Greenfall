@@ -370,12 +370,16 @@ func test_a_listed_whale_call_without_takes_does_not_start_a_player() -> void:
 	assert_null(song._far)
 
 
+class Skiff extends Node3D:
+	var lumi: Node3D
+
+
 class DelayedLane extends "res://planet/planets/tidewell/mail_lane.gd":
 	signal ready_to_land
 
-	func find(_a: int, _b: int, _tree: SceneTree) -> PackedInt32Array:
+	func find(a: int, b: int, _tree: SceneTree) -> PackedInt32Array:
 		await ready_to_land
-		return PackedInt32Array([0, 1])
+		return PackedInt32Array([a, b])
 
 
 class Guide extends "res://planet/planets/tidewell/sea_guide.gd":
@@ -392,15 +396,26 @@ func test_cleared_boat_guide_discards_the_pending_line() -> void:
 	var grid := SphereGrid.for_freq(4, GlobeSpec.HEX_M)
 	pending_lane.setup(grid, SphereCells.new(grid.cell_count()), grid.radius_m)
 	mail.lane = pending_lane
+	var boat := Skiff.new()
+	mail.boat = boat
+	mail.add_child(boat)
+	boat.lumi = Node3D.new()
+	boat.add_child(boat.lumi)
+	boat.lumi.global_position = grid.centers[0] * grid.radius_m
 	var guide := Guide.new()
 	guide.mail = mail
 	mail.add_child(guide)
-	guide._look(1, grid.centers[0])
+	guide.lead(grid.centers[1])
 	guide.clear()
 	pending_lane.ready_to_land.emit()
 	assert_eq(guide.lays, 0)
+	guide.lead(grid.centers[1])
+	guide.clear()
+	guide.lead(grid.centers[2])
+	pending_lane.ready_to_land.emit()
+	assert_eq(guide.lays, 0, "the guide is visible again but its destination has changed")
 	assert_false(guide._looking)
-	guide.visible = true
-	guide._look(1, grid.centers[0])
+	guide.lead(grid.centers[2])
 	pending_lane.ready_to_land.emit()
 	assert_eq(guide.lays, 1)
+	assert_eq(guide._to, 2)
