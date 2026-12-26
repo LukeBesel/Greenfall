@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 04:51 UTC
+26 December 2026 · 04:54 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -12,7 +12,7 @@
 | A1 · Base walk at Lumi’s height and ranked art issues | `team/astra-base-walk` | blocked | — | Mapped all 66 hubs to site indices. Anvil corrections received. | Waiting for a shell and live images to rank 40 places. | None |
 | A2 · ochre-bases-a | `team/astra-ochre-bases-a` | blocked | — | Read kit, source and archived plates only. No edits. | Waiting for game access per new orders. | None |
 | A7 · rime-bases-a | `team/astra-rime-bases-a` | blocked | — | Read kit, source and archived plates only. No edits. | Waiting for game access per new orders. | None |
-| G6 · wakes-ochre | `team/astra-wakes-ochre` | claimed | — | None, starting at `2ce3a69e4` | `tests/test_wakes_bases.gd` passes; each act seen drawn | None |
+| G6 · wakes-ochre | `team/astra-wakes-ochre` · [91e726e37](https://github.com/LukeBesel/Greenfall/commit/91e726e37dc6699f983414d6330ab33f85760650) | UNFINISHED | [#453](https://github.com/LukeBesel/Greenfall/pull/453) | 7 IDs, 7 act scripts and 84 translations checked, including glyphs. Main agent read all lines. | Second helper reading next. Run shared suites, Python localization and in-game checks with 9d09f69cb. | None |
 | G7 · wakes-tidewell | `team/astra-wakes-tidewell` | claimed | — | None, starting at `2ce3a69e4` | `tests/test_wakes_bases.gd` passes; each act seen drawn | None |
 | G8 · wakes-rime | `team/astra-wakes-rime` | claimed | — | None, starting at `2ce3a69e4` | `tests/test_wakes_bases.gd` passes; each act seen drawn | None |
 | G9 · wakes-anvil | `team/astra-wakes-anvil` · [b25b962ec](https://github.com/LukeBesel/Greenfall/commit/b25b962ec0b0d446795e75c7e18a396c683b02c4) | UNFINISHED | [#452](https://github.com/LukeBesel/Greenfall/pull/452) | 19 sites matched to 19 existing shows. Words only. Checked 38 texts and 228 translations including both CJK font tables. | Second reader pending. Shared wake suites, localization pipeline and in-game checks not run. | Shared wake player 9d09f69cb missing at 2ce3a69e4. Please integrate once for G6–G9. |
