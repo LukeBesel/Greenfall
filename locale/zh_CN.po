@@ -6375,7 +6375,7 @@ msgstr "未解锁 · 研究 %s"
 
 #: robots/fleet.gd:162 robots/fabricator/bot_fabricator.gd:1018 robots/fabricator/bot_fabricator.gd:1048
 #: robots/fabricator/bot_fabricator.gd:1087 robots/fabricator/bot_fabricator.gd:1125 robots/fabricator/bot_fabricator.gd:1136
-#: robots/sphere/sphere_fleet.gd:134 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
+#: robots/sphere/sphere_fleet.gd:135 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
 #: ui/bench_bots.gd:681 ui/bench_bots.gd:732 ui/fabricator_panel.gd:270
 #: ui/fabricator_panel.gd:441
 msgid "No room for more robots."
@@ -7024,6 +7024,14 @@ msgid "Your robots here cleaned %d hex and earned %s."
 msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "这里的机器人清理了 %d 个六角格，赚了 %s。"
 
+#: robots/sphere/finder_tip.gd:29 robots/sphere/finder_tip.gd:37
+msgid "The Bot Bay can build a Parts Finder. It looks for Parts in the trash while you clean."
+msgstr "机器人舱能造零件搜寻机器人了。你清理的时候，它会在垃圾里找零件。"
+
+#: robots/sphere/finder_tip.gd:38
+msgid "And I've been picking them up one by one."
+msgstr "我还一个一个地捡呢。"
+
 #: robots/sphere/sphere_command.gd:68
 msgid "Out of signal. Move closer or upgrade the Signal Tower."
 msgstr "超出信号范围。靠近一点或升级信号塔。"
@@ -7100,31 +7108,31 @@ msgstr "%s陷进沙里了！按 {open_juno}，选择“机器人”，走到“�
 msgid "%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help."
 msgstr "%s陷进泥里了！按 {open_juno}，选择“机器人”，走到“救援”标记处。"
 
-#: robots/sphere/sphere_fleet.gd:137
+#: robots/sphere/sphere_fleet.gd:138
 msgid "Your Parts Finder is already on duty."
 msgstr "你的零件搜寻机器人已经在工作了。"
 
-#: robots/sphere/sphere_fleet.gd:140
+#: robots/sphere/sphere_fleet.gd:141
 msgid "A Parts Finder is already on order."
 msgstr "你已经订购了零件搜寻机器人。"
 
-#: robots/sphere/sphere_fleet.gd:168
+#: robots/sphere/sphere_fleet.gd:169
 msgid "Ready in 1 min. Keep cleaning while you wait."
 msgstr "1 分钟后就绪。等待时可以继续清理。"
 
-#: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1783
+#: robots/sphere/sphere_fleet.gd:181 story/objectives.gd:1783
 msgid "%s ready! Release it at the Bot Bay."
 msgstr "%s 已就绪！在机器人舱放它出来。"
 
-#: robots/sphere/sphere_fleet.gd:311 systems/camp/machine_reveal.gd:53
+#: robots/sphere/sphere_fleet.gd:317 systems/camp/machine_reveal.gd:53
 msgid "%s built."
 msgstr "%s 建好了。"
 
-#: robots/sphere/sphere_fleet.gd:314
+#: robots/sphere/sphere_fleet.gd:320
 msgid "Meet %s! Your first Scoopie is on cleanup duty."
 msgstr "认识一下 %s！你的第一台 Scoopie 开始清理啦。"
 
-#: robots/sphere/sphere_fleet.gd:316
+#: robots/sphere/sphere_fleet.gd:322
 msgid "%s %s is built. It starts cleaning."
 msgstr "%s %s 造好了，开始清理了。"
 

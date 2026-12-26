@@ -6375,7 +6375,7 @@ msgstr "ロック中 · 研究 %s"
 
 #: robots/fleet.gd:162 robots/fabricator/bot_fabricator.gd:1018 robots/fabricator/bot_fabricator.gd:1048
 #: robots/fabricator/bot_fabricator.gd:1087 robots/fabricator/bot_fabricator.gd:1125 robots/fabricator/bot_fabricator.gd:1136
-#: robots/sphere/sphere_fleet.gd:134 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
+#: robots/sphere/sphere_fleet.gd:135 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
 #: ui/bench_bots.gd:681 ui/bench_bots.gd:732 ui/fabricator_panel.gd:270
 #: ui/fabricator_panel.gd:441
 msgid "No room for more robots."
@@ -7024,6 +7024,14 @@ msgid "Your robots here cleaned %d hex and earned %s."
 msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "ここのロボットが%dヘックスを片づけ、%sをかせいだ。"
 
+#: robots/sphere/finder_tip.gd:29 robots/sphere/finder_tip.gd:37
+msgid "The Bot Bay can build a Parts Finder. It looks for Parts in the trash while you clean."
+msgstr "ボットベイでパーツ探査機を作れるよ。君が掃除してる間に、ゴミの中からパーツを探してくれる。"
+
+#: robots/sphere/finder_tip.gd:38
+msgid "And I've been picking them up one by one."
+msgstr "こっちは一個ずつ拾ってたのに。"
+
 #: robots/sphere/sphere_command.gd:68
 msgid "Out of signal. Move closer or upgrade the Signal Tower."
 msgstr "圏外。近づくか、信号塔を強化しよう。"
@@ -7100,31 +7108,31 @@ msgstr "%sが砂にはまったよ！{open_juno}で「ロボット」を選ん�
 msgid "%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help."
 msgstr "%sが泥にはまったよ！{open_juno}で「ロボット」を選んで「救助」まで歩こう。"
 
-#: robots/sphere/sphere_fleet.gd:137
+#: robots/sphere/sphere_fleet.gd:138
 msgid "Your Parts Finder is already on duty."
 msgstr "パーツ探査機はもう作業中。"
 
-#: robots/sphere/sphere_fleet.gd:140
+#: robots/sphere/sphere_fleet.gd:141
 msgid "A Parts Finder is already on order."
 msgstr "パーツ探査機は注文済み。"
 
-#: robots/sphere/sphere_fleet.gd:168
+#: robots/sphere/sphere_fleet.gd:169
 msgid "Ready in 1 min. Keep cleaning while you wait."
 msgstr "あと1分で完成。待つあいだも片づけを続けよう。"
 
-#: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1783
+#: robots/sphere/sphere_fleet.gd:181 story/objectives.gd:1783
 msgid "%s ready! Release it at the Bot Bay."
 msgstr "%sが完成！ボットベイで出発させよう。"
 
-#: robots/sphere/sphere_fleet.gd:311 systems/camp/machine_reveal.gd:53
+#: robots/sphere/sphere_fleet.gd:317 systems/camp/machine_reveal.gd:53
 msgid "%s built."
 msgstr "%sを建てた。"
 
-#: robots/sphere/sphere_fleet.gd:314
+#: robots/sphere/sphere_fleet.gd:320
 msgid "Meet %s! Your first Scoopie is on cleanup duty."
 msgstr "こちらは%s！最初のScoopieがお掃除を始めるよ。"
 
-#: robots/sphere/sphere_fleet.gd:316
+#: robots/sphere/sphere_fleet.gd:322
 msgid "%s %s is built. It starts cleaning."
 msgstr "%s %sができた。そうじを始める。"
 

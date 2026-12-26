@@ -6377,7 +6377,7 @@ msgstr "Bloqueado · investigación %s"
 
 #: robots/fleet.gd:162 robots/fabricator/bot_fabricator.gd:1018 robots/fabricator/bot_fabricator.gd:1048
 #: robots/fabricator/bot_fabricator.gd:1087 robots/fabricator/bot_fabricator.gd:1125 robots/fabricator/bot_fabricator.gd:1136
-#: robots/sphere/sphere_fleet.gd:134 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
+#: robots/sphere/sphere_fleet.gd:135 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
 #: ui/bench_bots.gd:681 ui/bench_bots.gd:732 ui/fabricator_panel.gd:270
 #: ui/fabricator_panel.gd:441
 msgid "No room for more robots."
@@ -7033,6 +7033,14 @@ msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "Tus robots de aquí han limpiado %d hexágono y ganado %s."
 msgstr[1] "Tus robots de aquí han limpiado %d hexágonos y ganado %s."
 
+#: robots/sphere/finder_tip.gd:29 robots/sphere/finder_tip.gd:37
+msgid "The Bot Bay can build a Parts Finder. It looks for Parts in the trash while you clean."
+msgstr "La Bahía de robots puede construir un Buscapiezas. Busca Piezas en la basura mientras tú limpias."
+
+#: robots/sphere/finder_tip.gd:38
+msgid "And I've been picking them up one by one."
+msgstr "Y yo recogiéndolas una a una."
+
 #: robots/sphere/sphere_command.gd:68
 msgid "Out of signal. Move closer or upgrade the Signal Tower."
 msgstr "Sin señal. Acércate o mejora la torre de señal."
@@ -7109,31 +7117,31 @@ msgstr "¡%s se ha atascado en la arena! Pulsa {open_juno}, elige Robots y ve a 
 msgid "%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help."
 msgstr "¡%s se ha atascado en el barro! Pulsa {open_juno}, elige Robots y ve a Ayuda."
 
-#: robots/sphere/sphere_fleet.gd:137
+#: robots/sphere/sphere_fleet.gd:138
 msgid "Your Parts Finder is already on duty."
 msgstr "Tu Buscapiezas ya está trabajando."
 
-#: robots/sphere/sphere_fleet.gd:140
+#: robots/sphere/sphere_fleet.gd:141
 msgid "A Parts Finder is already on order."
 msgstr "Ya has pedido un Buscapiezas."
 
-#: robots/sphere/sphere_fleet.gd:168
+#: robots/sphere/sphere_fleet.gd:169
 msgid "Ready in 1 min. Keep cleaning while you wait."
 msgstr "Listo en 1 min. Sigue limpiando mientras esperas."
 
-#: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1783
+#: robots/sphere/sphere_fleet.gd:181 story/objectives.gd:1783
 msgid "%s ready! Release it at the Bot Bay."
 msgstr "¡%s listo! Ponlo en marcha en la Bahía de robots."
 
-#: robots/sphere/sphere_fleet.gd:311 systems/camp/machine_reveal.gd:53
+#: robots/sphere/sphere_fleet.gd:317 systems/camp/machine_reveal.gd:53
 msgid "%s built."
 msgstr "%s construido."
 
-#: robots/sphere/sphere_fleet.gd:314
+#: robots/sphere/sphere_fleet.gd:320
 msgid "Meet %s! Your first Scoopie is on cleanup duty."
 msgstr "¡Te presento a %s! Tu primer Scoopie ya está limpiando."
 
-#: robots/sphere/sphere_fleet.gd:316
+#: robots/sphere/sphere_fleet.gd:322
 msgid "%s %s is built. It starts cleaning."
 msgstr "%s %s está listo y empieza a limpiar."
 
