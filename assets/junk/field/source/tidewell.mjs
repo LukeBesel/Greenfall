@@ -165,7 +165,7 @@ function hullPort(m) {
     if(m.mid) {
       m.box([s*251,59,0],[38,15,471],steel,0,[0,s*4,0]);
       for(let i=0;i<5;i++) {
-        if(m.near && i===2) continue;
+        if(m.near && (i===2 || (s>0 && i===3))) continue;
         const z=-204+i*102;
         m.stamp([s*(251+z*.07),68,z],23,23,ink.bolt,zinc,top);
       }
@@ -181,7 +181,8 @@ function hullPort(m) {
   // The proud dog hinges sit outside the retaining ring.
   m.turn(center,[[0,176],[12,187],[26,184],[29,153],[61,153],[72,134],[72,121],[52,109]],
     m.near?15:12,[iron,green,bronze,iron,bronze,zinc,dark],[],bottle);
-  for(const [x,z] of ring(12,(x,z)=>[168*x-55,168*z])){
+  for(const [i,[x,z]] of ring(12,(x,z)=>[168*x-55,168*z]).entries()){
+    if(i===0 || i===5 || i===7)continue; // Behind the hinge or hasp
     m.stamp([x,83,z],18,18,ink.bolt,steel,top);
   }
   for(const s of pair){
@@ -472,8 +473,8 @@ function bowSection(m) {
     [-241,351,16],[-256,356,-27],[-327,352,-32]],14,5,rope,true);
   for(const s of pair) {
     m.stamp([-156,335,124*s],21,21,ink.bolt,iron,top);
-    m.box([-12,284,s*211],[173,36,47],rail,0,[0,-s*21,0]);
-    m.stamp([-12,303,s*211],139,31,ink.caution,rail,[-90,-s*21,0]);
+    const spread=s===1?218:-221;
+    m.stamp([-12,327,spread],139,31,ink.caution,rail,[-90,-s*21,0]);
     for (const x of [61,126]) {
       const z=208*s;
       m.drum([x,250-z*.07,z],9,25,6,steel,[4,0,0],iron);
