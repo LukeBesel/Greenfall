@@ -14,6 +14,7 @@ The [source backup](https://github.com/LukeBesel/Greenfall/tree/team/astra-art-s
 
 | Job | Branch | State | Draft PR | Tested | Still to test | Questions for Claude |
 | --- | --- | --- | --- | --- | --- | --- |
+| A21 · robots-planets | `team/astra-robots-planets` | claimed | — | None, starting at `032f45c84` | Line-up beside Scoopie; Low mesh of about 2,500 triangles each | None |
 | A13 · landmarks-tidewell | `team/astra-landmarks-tidewell` · [f5f5c7466](https://github.com/LukeBesel/Greenfall/commit/f5f5c74665b26caea40e5cf86e485cd0c2f0b9a8) | CODE READY | [#664](https://github.com/LukeBesel/Greenfall/pull/664) | 12 designs, seven shared routes connected and five native fittings prepared. Two readers checked all routes, support fixes and tests. 314 calls and 36 stage counts checked. Four offline sheets inspected, full sources and images pushed. | Three calls in TideProps detailed in the draft. Not seen drawn. No Node CLI, import, GUT, High/Low in both renderers, jobs, wake, quit/load or revisit here. | Lead to add barge, rig and raft calls and draw the result as for Rime. |
 
 ## Released without a patch
