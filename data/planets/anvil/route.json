@@ -71,7 +71,7 @@
     {"id": "anvil_g_bale1", "text": "Press a bale on Anvil", "short": "Press a bale", "type": "stat", "key": "cubes_made", "target": 1, "pay_least": 20, "reward": {"cubes": 200}, "why": "Pressed trash melts down into more Ingots than loose trash."},
     {"id": "anvil_g_perfect", "text": "Press a perfect bale", "type": "stat", "key": "perfect_cubes", "target": 1, "pay_least": 40, "reward": {"cubes": 400}, "why": "A perfect bale has no gaps, so nothing is lost."},
     {"id": "anvil_g_sell10", "text": "Burn 10 bales", "type": "stat", "key": "cubes_cashed", "target": 10, "pay_least": 80, "reward": {"cubes": 800, "parts": 10}, "why": "The scale weighs your bale. The fire melts it into Ingots."},
-    {"id": "anvil_g_earn10k", "text": "Earn 10,000 Ingots", "type": "earned", "target": 10000, "pay_least": 100, "reward": {"cubes": 1000}, "why": "Everything on Anvil is built from Ingots."},
+    {"id": "anvil_g_earn10k", "text": "Earn 30,000 Ingots", "type": "earned", "target": 30000, "pay_least": 100, "reward": {"cubes": 1000}, "why": "Everything on Anvil is built from Ingots."},
     {"id": "anvil_g_cool", "text": "Fit an Air Conditioner", "type": "upgrade", "key": "air_conditioner", "target": 1, "pay_least": 150, "reward": {"cubes": 1500}, "why": "Anvil's ground is hot. An Air Conditioner keeps your casing cool."},
     {"id": "anvil_g_hex5", "text": "Clean 5 hexes", "type": "stat", "key": "hexes_cleaned", "target": 5, "pay_least": 100, "reward": {"cubes": 1000}, "why": "Start by the pad. There is a path in there somewhere."},
     {"id": "anvil_g_upgrades5", "text": "Buy 5 upgrades", "type": "stat", "key": "upgrades_bought", "target": 5, "pay_least": 150, "reward": {"cubes": 1500}, "why": "Try the workbench. Heavy scrap calls for a stronger lift."},

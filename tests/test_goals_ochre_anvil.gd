@@ -150,6 +150,20 @@ func test_no_payment_on_arrival(pid: String = use_parameters(["ochre", "anvil"])
 			assert_lt(_goals.value_of(i), _goals.target_of(i), str(d["id"]))
 
 
+func test_anvils_first_income_goal_requires_work_after_arrival() -> void:
+	_land("anvil")
+	var i: int = _goals.chain.find_custom(func(d: Dictionary) -> bool: return d["id"] == "anvil_g_earn10k")
+	assert_gte(i, 0)
+	if i < 0:
+		return
+	assert_lt(_goals.value_of(i), _goals.target_of(i), "the landing alone cannot earn the goal")
+	# An old profile could already show 25,500 including the two starting heirlooms.
+	GameState.stats["cubes_earned_total"] = BigNum.from_float(25500.0).serialize()
+	assert_lt(_goals.value_of(i), _goals.target_of(i))
+	GameState.stats["cubes_earned_total"] = BigNum.from_float(30000.0).serialize()
+	assert_gte(_goals.value_of(i), _goals.target_of(i))
+
+
 func test_the_new_jobs_go_beyond_the_story(pid: String = use_parameters(["ochre", "anvil"])) -> void:
 	_land(pid)
 	var most := {}
