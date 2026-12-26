@@ -162,9 +162,17 @@ func test_the_late_goals_of_rime_and_anvil_grow() -> void:
 		var last: float = 0.0
 		var n: int = 0
 		for d: Dictionary in (JSON.parse_string(FileAccess.get_file_as_string("res://data/planets/%s/route.json" % id)) as Dictionary)["goals"]:
+			assert_eq(d.has("pay_least"), (d["reward"] as Dictionary).has("cubes"), str(d["id"]))
 			if d.has("pay_least"):
+				var cap := float(d["reward"]["cubes"])
+				assert_gt(float(d["pay_least"]), 0.0, str(d["id"]))
+				assert_gt(cap, float(d["pay_least"]), str(d["id"]))
+				# Anvil's small jobs can still pay during the story. Only its seven
+				# cleanup milestones follow the late price curve.
+				if id == "anvil" and d["type"] != "planet_pct":
+					assert_lte(cap, 80000.0, str(d["id"]))
+					continue
 				n += 1
-				assert_gt(float(d["reward"]["cubes"]), last, str(d["id"]))
-				assert_gt(float(d["reward"]["cubes"]), float(d["pay_least"]), str(d["id"]))
-				last = float(d["reward"]["cubes"])
+				assert_gt(cap, last, str(d["id"]))
+				last = cap
 		assert_eq(n, 15 if id == "rime" else 7, id)
