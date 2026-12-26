@@ -28,6 +28,7 @@ class Marks extends CleanMarks:
 	var at := Vector3.ZERO
 	var calm: bool = true
 	var built: bool = true
+	var fog: bool = false
 	var said: Array = []
 	func world_up() -> bool:
 		return true
@@ -41,6 +42,8 @@ class Marks extends CleanMarks:
 		return calm
 	func can_stand(_m: CleanMark) -> bool:
 		return built
+	func foggy() -> bool:
+		return fog
 	func _can_say(_m: CleanMark) -> bool:
 		return true
 	func _say(m: CleanMark) -> void:
@@ -188,6 +191,40 @@ func test_nothing_plays_without_quiet() -> void:
 	m.calm = true
 	_look(m, 3.0)
 	assert_eq(m.said, ["quick"])
+
+
+func test_a_moment_waits_until_the_fog_is_over() -> void:
+	var m := _new([_row("quick", 0.1)])
+	_look(m, 30.0)
+	m.fog = true
+	m.part = 0.12
+	_look(m, 120.0)
+	assert_eq(_n("quick", "plays"), 0, "thick fog would hide it")
+	m.fog = false
+	_look(m, 2.0)
+	assert_eq(_n("quick", "plays"), 1, "played in clear air")
+	var n := _new([_row("low", 0.1)], 0.0, "rime")
+	_look(n, 30.0)
+	n.fog = true
+	n.part = 0.12
+	_look(n, CleanMarks.FOG_WAIT_S + 10.0)
+	assert_eq(_n("low", "plays"), 1, "fog after fog does not hold it back for ever")
+
+
+func test_which_weather_is_thick_fog() -> void:
+	var w := PlanetWeather.new()
+	autofree(w)
+	for id: String in ["rime", "tidewell"]:
+		w._spells.clear()
+		for s: Dictionary in PlanetWeather.load_cfg(id)["spells"]:
+			w._spells[str(s["id"])] = s
+		w.clean = 0.1
+		w.spell = ""
+		assert_eq(w.thickness(), 1.0, "%s: no spell" % id)
+		w.spell = "ice_fog" if id == "rime" else "sea_fog"
+		assert_gt(w.thickness(), CleanMarks.FOG, "%s: %s" % [id, w.spell])
+		w.spell = "diamond_dust" if id == "rime" else "sea_breeze"
+		assert_lt(w.thickness(), CleanMarks.FOG, "%s: %s" % [id, w.spell])
 
 
 func test_an_old_save_finds_them_standing() -> void:

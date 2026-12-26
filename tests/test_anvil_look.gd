@@ -76,3 +76,12 @@ func test_shader_has_the_look_uniforms() -> void:
 		names.append(str(u["name"]))
 	for want: String in ["site_inv", "site_zone", "works_r", "site_shift", "soot_col", "ash_col", "rim_r", "rim_col"]:
 		assert_has(names, want)
+
+
+## A picture the kit forgets to hand over comes out white, without a word.
+func test_the_ground_gets_every_picture_it_asks_for() -> void:
+	var kit: AnvilEnv = _kit_at(Transform3D())
+	for u: Dictionary in kit.terrain_mat.shader.get_shader_uniform_list():
+		if int(u["type"]) == TYPE_OBJECT:
+			assert_not_null(kit.terrain_mat.get_shader_parameter(str(u["name"])), str(u["name"]))
+			assert_not_null(kit.slag_mat.get_shader_parameter(str(u["name"])), str(u["name"]) + " on the slag")

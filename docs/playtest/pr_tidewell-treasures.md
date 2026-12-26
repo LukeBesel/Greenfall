@@ -36,7 +36,11 @@ Why `by` and not `near`: the shared planner does not know the slope of a beach, 
 field has not, and it only looks 26 m around for a way out. On Tidewell a thing could hang over the sand, or lie on
 an islet of its own.
 
-Merge Ochre's branch first, or both together. If Ochre's changes in review, merge it again here.
+Both branches are in `team/update-one` (this one as 059c47c94). What came after that, on top of it:
+
+- The painted pictures of the eight shapes take less work: fewer points and shorter sums, and what repeats is painted once.
+  A base is built in one frame with its finds, so the time counts there. They should look the same.
+- The test also asks whether the race courses belong to this globe, and prints how long each shape takes to make.
 
 ## Own files
 
@@ -55,7 +59,7 @@ Asked for, no result yet: `test_tidewell_treasures`, `test_treasures`, `test_fin
 
 ## UNTESTED
 
-- None of this has run yet: no test has a result, and the game was not started with it.
+- This laptop has no test result yet, and the game was not started with it. How long the shapes take to make is not measured.
 - Nobody has seen the eight models, on the ground, on the shelf or in the Museum.
 - The test knows the ground and the outskirts, not the finished decks with their ramps, nor what the islands' own jobs
   put down while they run.

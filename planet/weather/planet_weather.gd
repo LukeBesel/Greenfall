@@ -362,6 +362,14 @@ func eased(key: String, rest: float) -> float:
 	return lerpf(rest, float(_spells[spell][key]), level())
 
 
+## How many times thicker than usual the present spell makes the air (its "fog_mult", with the planet's health
+## in it). It counts from the spell's first seconds to its last ones: 1.0 without a spell.
+func thickness() -> float:
+	var air: Dictionary = says("air", {})
+	var dirty: float = float(air.get("fog_mult", 1.0))
+	return lerpf(dirty, float(air.get("fog_mult_clean", dirty)), clean)
+
+
 ## Anything else the present spell says ("leaves", "lovely"), or `fallback`.
 func says(key: String, fallback: Variant = null) -> Variant:
 	return (_spells[spell] as Dictionary).get(key, fallback) if spell != "" else fallback

@@ -60,3 +60,23 @@ func test_he_is_shown_all_round() -> void:
 					for i: int in 90:
 						cam.update_camera(1.0 / 60.0)
 					assert_false(cam.hides_target(), "derailed %s, %.1f along, side %d, turned %d: he is shown" % [off, x, int(side), k * 45])
+
+
+## Two wagons coupled as on the sidings, 9.4 m from middle to middle: no way in between their bodies.
+func test_he_cannot_slip_in_between_two() -> void:
+	_wagon(false, Vector3(100, 0, 0))
+	_wagon(false, Vector3(109.4, 0, 0))
+	var here := Node3D.new()
+	add_child_autofree(here)
+	await wait_physics_frames(3)
+	var ball := SphereShape3D.new()
+	ball.radius = 0.35
+	for side: float in [-1.0, 1.0]:
+		for x: float in [104.2, 104.7, 105.2]:
+			var q := PhysicsShapeQueryParameters3D.new()
+			q.shape = ball
+			q.collision_mask = 1
+			q.transform = Transform3D(Basis(), Vector3(x, R + 0.7, side * 6.0))
+			q.motion = Vector3(0, 0, -side * 6.0)
+			var far: float = here.get_world_3d().direct_space_state.cast_motion(q)[0]
+			assert_gt(6.0 * (1.0 - far), 1.6, "side %d, %.1f: he stays outside the rails" % [int(side), x])

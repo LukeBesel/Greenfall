@@ -10,7 +10,7 @@ and a race can be tried again at once.
   needs the mail boat; the Grand Regatta also needs the Stone Arch Run won.
 - **Prizes:** five hats in the Locker (`player/lumi_hats.gd`), two CDs (`"secret"` in `data/songs.json`) or
   Parts. Who has the CD already gets `owned_parts` instead.
-- **Achievement:** "Local Champion", for every race on one planet. The game now shows 100, Steam's limit.
+- **Achievement:** "Local Champion", for every race on one planet. Steam's list has 100 with it, the limit.
 - **Saved:** `GameState.flags["races"][id]` (best time, won, tries), stats `races_won` and `race_<id>`.
 
 ## How hard they are

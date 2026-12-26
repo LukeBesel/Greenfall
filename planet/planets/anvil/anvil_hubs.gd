@@ -1015,7 +1015,7 @@ static func wagon(b: KitMesh.Builder, t: Transform3D, loaded: bool, off: bool, k
 		var pipe := func(from: Vector3, to: Vector3) -> void:
 			b.rod("dark_steel", tt * from, tt * to, 0.059, 4)
 		for y: float in ([-0.2, 0.3, 0.8] if raised else [0.45, 0.85]):
-			pipe.call(Vector3(-3.9, y, sz3 * out), Vector3(3.9, y, sz3 * out))
+			pipe.call(Vector3(-4.65, y, sz3 * out), Vector3(4.65, y, sz3 * out))  # past the ends: he slipped in between two wagons
 		for k2: int in 4:
 			var px: float = -3.6 + k2 * 2.4
 			pipe.call(Vector3(px, -0.2 if raised else 0.4, sz3 * (out - 0.06)), Vector3(px, 0.9, sz3 * (out - 0.06)))

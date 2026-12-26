@@ -173,7 +173,7 @@ func _logo(root: Control, width: float, anchor: Vector2, centered: bool) -> void
 func _icons() -> void:
 	var dir: String = _out.path_join("achievement_icons")
 	DirAccess.make_dir_recursive_absolute(dir)
-	for a: Dictionary in Achievements.defs():
+	for a: Dictionary in Achievements.defs().filter(Achievements.on_steam):
 		for locked: bool in [false, true]:
 			var vp := SubViewport.new()
 			vp.size = Vector2i(256, 256)

@@ -3,7 +3,22 @@ extends GutTest
 ## bases: where the lamps stand, how they wake, what is saved and what the card is told. The real
 ## roads and the switch's film are run by tools/ochre_switch_preview.gd.
 
-var world: Node3D
+## Lumi as far as a film asks for him.
+class Walker extends Node3D:
+	var sphere_motor := SphereMotor.new()
+
+
+class World extends Node3D:
+	var patch: Walker
+
+
+## The switch on the step that asks for it.
+class Switch extends OchreLampSwitch:
+	func open() -> bool:
+		return true
+
+
+var world: World
 var land: OchreHinter
 var line: OchreLampLine
 var lumi: Node3D
@@ -14,7 +29,7 @@ func before_each() -> void:
 	_old = [GameState.flags, GameState.stats]
 	GameState.flags = {}
 	GameState.stats = {}
-	world = Node3D.new()
+	world = World.new()
 	add_child_autofree(world)
 	lumi = Node3D.new()
 	world.add_child(lumi)
@@ -118,6 +133,21 @@ func test_the_light_runs_out_from_the_depot() -> void:
 		assert_between(line.base_wave(site), 200.0, 2500.0)
 	var first: int = line.roads[0]["from"]
 	assert_lt(line._wave[first], line._wave[first + int(line.roads[0]["n"]) - 1], "the first road leaves the depot")
+
+
+## Without his controls he only brakes: from the boost he slid on, away from the tower, behind the film.
+func test_lumi_stands_still_when_the_switch_is_thrown() -> void:
+	world.patch = Walker.new()
+	world.add_child(world.patch)
+	world.patch.sphere_motor.hv = Vector3(18.4, 0.0, 0.0)
+	var switch_ := Switch.new()
+	switch_.line = line
+	line.add_child(switch_)
+	switch_.set_process(false)
+	switch_.throw_switch()
+	assert_true(StoryScene.busy(world), "the film is on")
+	assert_eq(world.patch.sphere_motor.hv, Vector3.ZERO)
+	switch_.free()  # and the film with it
 
 
 func test_a_half_lit_road_goes_on_from_its_dark_end() -> void:

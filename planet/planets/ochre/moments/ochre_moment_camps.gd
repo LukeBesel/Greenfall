@@ -568,11 +568,13 @@ func _ready() -> void:
 	set_process(false)
 
 
-## Only while he carries wood: it rides on his head.
+## Only while he carries wood: it rides on his head. On the way into the rocket and out of it only his
+## model moves (HubHop._board_pose), his body stands beside the ship: the wood stayed there in the air.
 func _process(_delta: float) -> void:
 	for c: Dictionary in camps:
 		if c["kind"] == "kettle" and _carry >= 0 and c.has("root") and is_instance_valid(all.land.focus):
-			var f: Transform3D = all.land.focus.global_transform.orthonormalized()
+			var model: Node3D = all.land.focus.get("model") as Node3D
+			var f: Transform3D = (model if model != null else all.land.focus).global_transform.orthonormalized()
 			var log_: Node3D = c["n"]["wood%d" % _carry]
 			log_.global_transform = f * Transform3D(Basis(Vector3.UP, PI * 0.5).scaled(Vector3.ONE * 0.8), CARRY_AT)
 			log_.visible = all.land.focus.is_visible_in_tree()  # aboard the rocket he is hidden, what he carries too

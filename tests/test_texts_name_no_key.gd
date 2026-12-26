@@ -38,12 +38,13 @@ func _texts(v: Variant, out: Array) -> void:
 
 
 func _key_letter() -> RegEx:
-	return RegEx.create_from_string("\\b([Pp]ress|[Hh]old|[Tt]ap|[Hh]it|down with) \\[?([A-Z]|Shift|Space|Tab|Esc|Ctrl|Enter|F\\d+)\\]?(?![\\w'])|\\b[A-Z] key\\b|WASD")
+	return RegEx.create_from_string("\\b([Pp]ress|[Pp]ress of|[Hh]old|[Tt]ap|[Hh]it|down with) \\[?([A-Z]|Shift|Space|Tab|Esc|Ctrl|Enter|F\\d+)\\]?(?![\\w'])|\\b[A-Z] key\\b|WASD")
 
 
 func test_no_sentence_in_the_data_names_a_key_by_its_letter() -> void:
 	var re := _key_letter()
-	assert_not_null(re.search("Stand at the pool's edge and press E."), "the search finds one")
+	for bad: String in ["Stand at the pool's edge and press E.", "Each press of E turns one.", "Put it down with E, or bring it.", "or hold [E]."]:
+		assert_not_null(re.search(bad), "the search finds: %s" % bad)
 	assert_null(re.search("Robots press Neat bales. Hold {interact}. Tap it."), "and nothing else")
 	var files: Array = _files("res://data")
 	assert_gt(files.size(), 20)
@@ -59,7 +60,8 @@ func test_no_sentence_in_the_data_names_a_key_by_its_letter() -> void:
 
 
 func test_the_parcel_cards_show_the_players_own_key() -> void:
-	var want: Array = [["anvil_ice", "push_why"], ["rime_moss", "free_why"], ["tidewell_lens", "cloudy_why"], ["tidewell_lens", "turn_why"]]
+	var want: Array = [["anvil_ice", "push_why"], ["rime_moss", "turn_why"], ["rime_moss", "free_why"],
+		["tidewell_lens", "cloudy_why"], ["tidewell_lens", "turn_why"]]
 	for row: Array in want:
 		var def: Dictionary = WorldParcels.all().filter(func(d: Dictionary) -> bool: return str(d["id"]) == row[0])[0]
 		var why: String = str(def[row[1]])

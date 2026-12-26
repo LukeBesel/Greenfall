@@ -133,6 +133,13 @@ var _first_jobs := {}
 ## that hub. One deadline per job type. A clear yard also keeps its exact
 ## land IDs until the next sweep, so only local changes wake the island check.
 var _empty_work: Dictionary = {}
+## Far robots that found nothing several times in a row: hub -> {slot: unit}. They look less and less
+## often, and at once when something near their base becomes work (_wake). Late in a planet hundreds of
+## them looked every second, which was half of a slow computer's time.
+var _waiting: Dictionary = {}
+const LOOK_REST_S: float = 16.0  # the longest a robot or a base goes without a look
+const LOOK_REST_HAUL_S: float = 4.0  # bales are given back in many ways, so a driver looks more often
+const NO_WORK: Array[String] = ["zone clean", "nothing to plant", "nothing to water", "no lake junk", "no bales"]
 var _skim_hint: Dictionary = {}  # hub -> last floating pickup in a hiring preview
 var _home_blocks: Dictionary = {}
 var _home_retry := 0.0
@@ -199,6 +206,7 @@ func setup(p_grid: SphereGrid, p_cells: SphereCells, p_field: SphereField, p_sur
 	if cells != null and cells.cell_changed.is_connected(_work_changed):
 		cells.cell_changed.disconnect(_work_changed)
 	_empty_work.clear()
+	_waiting.clear()
 	_inside.clear()  # yard discs belong to one grid
 	_skim_hint.clear()
 	_surveys.clear()
@@ -218,6 +226,7 @@ func setup(p_grid: SphereGrid, p_cells: SphereCells, p_field: SphereField, p_sur
 ## Only inland Bellford has the two-bank assignment. Saved older layouts keep their region.
 func set_banks(shore_version: int, town: Bellford) -> void:
 	_empty_work.erase(hub_cell)
+	_wake(hub_cell)
 	_home_blocks.clear()
 	_home_retry = 0.0
 	if shore_version >= 5 and town != null and town.bridge != null:
@@ -1347,6 +1356,7 @@ func _survey_for(hub: int) -> Dictionary:
 		_surveys[hub] = survey
 		# A crew may have exhausted the smaller search just before waking.
 		_empty_work.erase(hub)
+		_wake(hub)
 		_islands.erase(hub)
 	return _surveys[hub]
 
@@ -1358,9 +1368,9 @@ func _local_cell(hub: int, c: int, lim: float, survey: Dictionary) -> bool:
 ## A new target or a released claim wakes the right yard immediately. A
 ## cleaner still working its hex cannot offer that hex to another robot.
 func _work_changed(c: int) -> void:
-	if _empty_work.is_empty() or _claimed.has(c):
+	if (_empty_work.is_empty() and _waiting.is_empty()) or _claimed.has(c):
 		return
-	var role := "clean" if cells.is_dirty(c) else ("skim" if water_dirty(c) else "")
+	var role := "clean" if cells.is_dirty(c) else ("skim" if water_dirty(c) else tending.may_want(c))
 	if role == "":
 		return
 	for hub: int in _empty_work:
@@ -1372,12 +1382,43 @@ func _work_changed(c: int) -> void:
 		var survey: Dictionary = _surveys.get(hub, {}) if role == "clean" else {}
 		if yard.has(role) and _local_cell(hub, c, float(yard["radius"]), survey):
 			yard.erase(role)
+			yard.erase(role + "_n")
+	for hub: int in _waiting.keys():
+		if _local_cell(hub, c, region_m(), _surveys.get(hub, {})):
+			_wake(hub)
+
+
+## Nothing to do again. A robot in sight looks once a second as ever, a far one after its third try in
+## vain waits longer each time.
+func _look_later(u: Dictionary) -> void:
+	u["rescan"] = 0.6 + randf() * 0.4
+	var tries: int = int(u.get("tries", 0)) + 1
+	u["tries"] = tries
+	if u["bot"] != null or tries <= 3 or not str(u["idle"]) in NO_WORK:
+		return
+	var most: float = LOOK_REST_HAUL_S if str(u["role"]) == "haul" else LOOK_REST_S
+	u["rescan"] = minf(pow(2.0, mini(tries, 8) - 3), most) * (0.8 + randf() * 0.4)
+	(_waiting.get_or_add(int(u["hub"]), {}) as Dictionary)[u.get("slot", 0)] = u
+
+
+## Something to do near this base: who waits there looks again within a second.
+func _wake(hub: int) -> void:
+	if not _waiting.has(hub):
+		return
+	for u: Dictionary in (_waiting[hub] as Dictionary).values():
+		u["rescan"] = minf(float(u["rescan"]), randf())
+		u["tries"] = 1
+	_waiting.erase(hub)
 
 
 func _rest_search(hub: int, role: String, lim: float) -> void:
 	# Stagger fallback checks for bulk terrain changes across far ticks.
 	# A temporarily unreachable target must get its usual retry first.
-	var until := _t + 2.0 + float(maxi(0, hubs.find(hub))) * far_every
+	# Each look in vain is followed by a longer rest: _work_changed ends it when something turns up.
+	var tries: int = int((_empty_work.get(hub, {}) as Dictionary).get(role + "_n", 0))
+	if role in CrewTending.ROLES and tending.unsure():
+		tries = 0
+	var until := _t + minf(2.0 * pow(2.0, mini(tries, 6)), LOOK_REST_S) + float(maxi(0, hubs.find(hub))) * far_every
 	for c: int in _skip.keys():
 		if float(_skip[c]) >= _t:
 			until = minf(until, float(_skip[c]))
@@ -1388,6 +1429,7 @@ func _rest_search(hub: int, role: String, lim: float) -> void:
 	if role == "clean":
 		_empty_work[hub].erase("clear_land")
 	_empty_work[hub][role] = until
+	_empty_work[hub][role + "_n"] = tries + 1
 
 
 ## At the usual retry, recheck the cells reached by the last complete
@@ -1414,6 +1456,8 @@ func _claim_in(from: int, hub: int, lim: float, role: String, who: String, zone:
 	var target := _free_target(from, hub, lim, role, zone, avoid, bank_goal, true)
 	if target >= 0 and role != "find":
 		_claimed[target] = who
+		if _empty_work.has(hub):
+			(_empty_work[hub] as Dictionary).erase(role + "_n")
 	if target >= 0 and role == "skim" and skim_band >= 0 and who != "" and zone.is_empty() and avoid.is_empty():
 		return _skim_near_base(from, hub, lim, who, target)
 	return target
@@ -1483,7 +1527,7 @@ func _free_target(from: int, hub: int, lim: float, role: String, zone: Dictionar
 	var survey := _survey_for(hub) if role == "clean" and lim == region_m() else {}
 	# Only a full, unrestricted sweep can answer for another robot.
 	# A broken bridge limits the search to the west bank.
-	var share := role in ["clean", "skim"] and zone.is_empty() and avoid.is_empty() and not bank_goal \
+	var share := (role in ["clean", "skim"] or (role in CrewTending.ROLES and tending.live())) and zone.is_empty() and avoid.is_empty() and not bank_goal \
 		and not closed and lim == region_m() and (hub == hub_cell or hubs.has(hub))
 	var repeatable := share and not home
 	var prefer_survey := assigning and share and not survey.is_empty()
@@ -2801,6 +2845,7 @@ func _promote(u: Dictionary) -> void:
 		b.add_child(ch)
 		ch.setup(self, u)
 	u["bot"] = b
+	u["rescan"] = minf(float(u["rescan"]), 1.0)  # in sight: it no longer waits long between two looks
 	_float(u, 0.0)
 	u.erase("spd0")
 	_near_n += 1
@@ -2961,9 +3006,11 @@ func _think(u: Dictionary, dt: float) -> void:
 				return
 			if b != null:
 				_finds_left -= 1
-			if not _find_job(u):
+			if _find_job(u):
+				u["tries"] = 0
+			else:
 				u["log"]["idle_s"] = float(u["log"]["idle_s"]) + dt
-				u["rescan"] = 0.6 + randf() * 0.4
+				_look_later(u)
 
 
 func _find_job(u: Dictionary) -> bool:
@@ -3755,6 +3802,7 @@ func _drop_bale(u: Dictionary) -> void:
 		at = _shore_of(drop, hub)
 	bales.append({"id": _bale_seq, "cell": grid.cell_at(at), "dir": at, "value": value, "units": units_in, "claimed": "",
 		"info": SphereBales.bale_info(units_in)})
+	_wake(int(u["hub"]))
 	u["log"]["bales"] = float(u["log"]["bales"]) + 1.0
 	_hub_log(int(u["hub"]))["bales"] = float(_hub_log(int(u["hub"]))["bales"]) + 1.0  # [v6crew]
 	GameState.inc_stat("robot_bales")  # [v6pace] the goal "Robots press 20 bales": the flat Robot wrote it, crews never did
@@ -4582,6 +4630,7 @@ func from_dict(d: Dictionary) -> void:
 	_claimed.clear()
 	_first_jobs.clear()
 	_empty_work.clear()
+	_waiting.clear()
 	_skim_hint.clear()
 	_left.clear()
 	var wl: Variant = d.get("work_left", {})

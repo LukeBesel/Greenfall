@@ -324,7 +324,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _status_text(stage: int) -> String:
-	if stage == 1 and ShaderPreheat.first_visit and not ShaderPreheat.first_time:
+	# On a flight during the very first session too: that one is for the new planet, not for the first start.
+	if stage == 1 and ShaderPreheat.first_visit and (not flight_destination.is_empty() or not ShaderPreheat.first_time):
 		return tr("First visit, takes longer")
 	if not flight_destination.is_empty():
 		match stage:
@@ -732,7 +733,7 @@ func _draw_bar() -> void:
 	var ss := flight_text_size(small_font, st, 15.0 * k, bw)
 	var sw: float = small_font.get_string_size(st, HORIZONTAL_ALIGNMENT_LEFT, -1, ss).x
 	c.draw_string(small_font, Vector2((sz.x - sw) * 0.5 + 1.5 * k, by + 31.0 * k), st, HORIZONTAL_ALIGNMENT_LEFT, -1, ss, Color(CREAM, 0.8))
-	if ShaderPreheat.first_time:
+	if ShaderPreheat.first_time and flight_destination.is_empty():
 		var first := tr("The first start takes longer. After that it is quick.")
 		var fs := flight_text_size(small_font, first, 15.0 * k, sz.x * 0.9)
 		var fw: float = small_font.get_string_size(first, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x

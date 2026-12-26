@@ -72,7 +72,8 @@ App Admin > *Stats & Achievements*:
    *Increment only*: yes).
 2. **Achievements**: one per line of `docs/steam/achievements.csv` (100, as many as Steam allows a new game). The API name must match exactly
    (`FIRST_SCOOP`, ...). Where `progress_stat` is filled, set *Progress Stat* to that stat with the given
-   min and max so Steam shows a progress bar. Rows with `hidden=yes` are easter eggs.
+   min and max so Steam shows a progress bar. Rows with `hidden=yes` are easter eggs. The planets' own
+   achievements (`"steam": false` in the data) are not in the list and are never sent.
 3. Icons: `achievement_icons/<API_NAME>.png` (unlocked) and `<API_NAME>_locked.png`, 256x256.
 4. Click **Publish**: stats and achievements are live only after the app config is published.
 

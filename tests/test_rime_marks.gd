@@ -258,6 +258,11 @@ func _the_end_of_it(m: CleanMarks) -> void:
 	assert_true((m.marks["kettle_cup"].get("_third") as Label3D).visible, "Lumi's name is on the cup")
 	assert_false((m.marks["kettle_one"].get("_kettle") as Node3D).visible, "the first kettle has left its place")
 	assert_false((_uses(m.marks["kettle_one"])[0]["node"] as Node3D).visible, "and takes no E there")
+	var parts: Array[String] = []
+	for mi: Node in m.marks["kettle_garden"].find_children("*", "MeshInstance3D", true, false):
+		for k: int in (mi as MeshInstance3D).mesh.get_surface_count():
+			parts.append(((mi as MeshInstance3D).mesh as ArrayMesh).surface_get_name(k))
+	assert_true("glasshouse" in parts and not "glass" in parts, "the bell over the flowers is clear, no lit window")
 	var last: Node3D = m.marks["kettle_last"].get("_kettle")
 	var start: Vector3 = m.marks["kettle_last"].stand_point()
 	assert_between(last.global_position.distance_to(start), 9.0, 13.0, "it lies among the rings, where it stopped")

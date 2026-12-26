@@ -1268,6 +1268,347 @@ msgstr ""
 msgid "The home light is lit."
 msgstr ""
 
+#: planet/planets/anvil/night_words.gd:20
+msgid "take the end of the cable"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:21
+msgid "pick the cable up again"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:22
+msgid "hang the cable on the pylon"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:23
+msgid "connect the cable here"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:24
+msgid "join the cable in the box"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:25
+msgid "take the cable down again"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:26
+msgid "wind the cable back onto the drum"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:27
+msgid "sit down at the board"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:28
+msgid "throw the main switch"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:29
+msgid "read the notice"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:30
+msgid "read the poster"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:31
+msgid "switch on"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:32
+msgid "switch off"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:33
+msgid "close the main breaker"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:38
+msgid "pick up the fuse marked %d"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:42
+msgid "put the %d fuse in"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:46
+msgid "look at the box marked %d"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:53
+msgid "Walk to a pylon. The cable follows."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:54
+msgid "Close enough. Hang it up here."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:55
+msgid "No more cable will slide over the ground. Hang it on a pylon."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:56
+msgid "The drum is empty. Go back to the last pylon, take the cable down and try another way."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:57
+msgid "The drum is empty. It would be enough on a straighter way."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:58
+msgid "Next: the pylon by the canteen street."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:59
+msgid "Next: the brick houses. Any pylons will do, if the cable lasts."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:60
+msgid "Next: the tall pylon with the box, behind the slag heap."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:61
+msgid "Next: back to the pylon with the box, from this side."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:62
+msgid "Pick a switch."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:63
+msgid "A motor is starting. It pulls hard, then it eases off."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:64
+msgid "Too much at once. Switch something off, then close the breaker on the right."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:65
+msgid "That is little enough. Close the breaker on the right."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:66
+msgid "Everything runs."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:71
+msgid "%d m left on the drum"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:76
+msgid "lay the cable down"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:77
+msgid "choose a switch"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:78
+msgid "stand up"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:84
+msgid "Load %d of %d."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:89
+msgid "Street lamps"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:90
+msgid "Pump"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:91
+msgid "Canteen"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:92
+msgid "Canteen street, all of it"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:93
+msgid "Well pump"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:94
+msgid "Wash house"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:95
+msgid "House lamps"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:96
+msgid "Bakery"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:97
+msgid "Main breaker"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:104
+msgid "%s. A motor: starts at %d, runs at %d."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:106
+msgid "%s. A motor: nobody wrote down how hard it starts."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:107
+msgid "%s. Takes %d."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:112
+msgid "The substation hums again."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:113
+msgid "It hangs."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:114
+msgid "The canteen street has its cable."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:115
+msgid "The brick houses have their cable."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:116
+msgid "The cable reaches the box. The other half comes from the dance hall."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:117
+msgid "Joined. The dance hall has its cable."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:118
+msgid "The canteen street runs."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:119
+msgid "The whole Row runs."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:120
+msgid "The main breaker is open. The switches stay as they are."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:121
+msgid "Furnace Row has light at night."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:126
+msgid "This box takes a %d. The fuse in your hand is a %d."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:133
+msgid "That's the one. Three fuses, three boxes. Each box has its number on the door."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:134
+msgid "Listen to that. It hums a little flat, but so do I."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:135
+msgid "One street down. The pylons do the heavy part, you only have to walk."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:136
+msgid "Lamps are easy. Motors are greedy when they start and polite afterwards."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:137
+msgid "It holds. I'll leave the main switch off until every street has its cable. Then we do it properly."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:138
+msgid "Too long, that way. No harm done. Take it down as far as you like."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:139
+msgid "You found the short one. I had my money on the other side."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:140
+msgid "The whole canteen street is on one switch now. You may have to turn it off to make room for something bigger."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:141
+msgid "Everyone at once, and nothing went dark. They never managed that when I was new."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:142
+msgid "That's half of it. There is a second drum at the dance hall. Start from there and walk back."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:143
+msgid "Two halves, one line. That was the last street."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:150
+msgid "Go on, Lumi. All the way up."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:151
+msgid "The canteen street. Somebody will want soup."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:152
+msgid "The brick houses. Every kitchen had a lamp of its own."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:153
+msgid "And the dance hall. It's Saturday somewhere."
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:154
+msgid "That window, far out. It has been lit all this time. Did it just blink at us?"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:162
+msgid "N O T I C E"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:162
+msgid "Current for Furnace Row"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:163
+msgid ""
+"To save current, the following are switched off from tonight, in this order:\n"
+"\n"
+"1. The street lamps\n"
+"2. The wash house\n"
+"3. The dance hall\n"
+"4. The houses\n"
+"\n"
+"The head office is not on this list.\n"
+"\n"
+"The night shift will please bring its own light.\n"
+"\n"
+"(Below, in pencil: We did. It was very pretty. You should have come down to look.)"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:164
+msgid "S A T U R D A Y"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:164
+msgid "Dancing at the Furnace Row hall"
+msgstr ""
+
+#: planet/planets/anvil/night_words.gd:165
+msgid ""
+"Doors at seven. The band is the day shift. The night shift may come in its boots.\n"
+"\n"
+"Ladies, gentlemen and anyone else: one coin. Children: one song.\n"
+"\n"
+"If the lights go out, keep hold of whoever you are dancing with and wait. The band knows the tune in the dark."
+msgstr ""
+
 #: planet/planets/anvil/nine_words.gd:20
 msgid "slide the shed doors open"
 msgstr ""
@@ -1669,7 +2010,7 @@ msgid ""
 "Night 1,307. Train half made up. Told to stay at my desk and count. I still roll the engine out and back, so the wheels stay round. For whoever finds this: soil, water, saplings, glass. Thank you."
 msgstr ""
 
-#: planet/planets/ochre/hubs.gd:373 data/planets/ochre/chapters.json:chapters[load_42].title
+#: planet/planets/ochre/hubs.gd:373 data/achievements.json:achievements[ochre_load_42].name data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
 msgstr ""
 
@@ -1681,7 +2022,7 @@ msgstr ""
 msgid "%s   light every road"
 msgstr ""
 
-#: planet/planets/ochre/ochre_lamp_switch.gd:79
+#: planet/planets/ochre/ochre_lamp_switch.gd:80
 msgid "Sam's lamp line is whole."
 msgstr ""
 
@@ -1717,7 +2058,7 @@ msgstr ""
 msgid "%s   plant it here"
 msgstr ""
 
-#: planet/planets/ochre/ochre_last_haul.gd:632
+#: planet/planets/ochre/ochre_last_haul.gd:634
 msgid "Load 42: delivered."
 msgstr ""
 
@@ -2124,31 +2465,31 @@ msgstr ""
 msgid "Someone asked us to keep them warm. They're more than fine."
 msgstr ""
 
-#: planet/planets/rime/fun/ice_blocks.gd:230
+#: planet/planets/rime/fun/ice_blocks.gd:232
 msgid "lean on it again"
 msgstr ""
 
-#: planet/planets/rime/fun/ice_blocks.gd:230
+#: planet/planets/rime/fun/ice_blocks.gd:232
 msgid "lean on the ice"
 msgstr ""
 
-#: planet/planets/rime/fun/ice_blocks.gd:372
+#: planet/planets/rime/fun/ice_blocks.gd:374
 msgid "All those years in the air, and it still landed on the plate."
 msgstr ""
 
-#: planet/planets/rime/fun/ice_blocks.gd:374
+#: planet/planets/rime/fun/ice_blocks.gd:376
 msgid "Somebody here was not a morning person."
 msgstr ""
 
-#: planet/planets/rime/fun/ice_blocks.gd:376
+#: planet/planets/rime/fun/ice_blocks.gd:378
 msgid "Mostly bills, I expect."
 msgstr ""
 
-#: planet/planets/rime/fun/ice_blocks.gd:378
+#: planet/planets/rime/fun/ice_blocks.gd:380
 msgid "I think he was better off before we helped."
 msgstr ""
 
-#: planet/planets/rime/fun/ice_blocks.gd:380
+#: planet/planets/rime/fun/ice_blocks.gd:382
 msgid "It held longer than most things on Rime."
 msgstr ""
 
@@ -2917,47 +3258,47 @@ msgstr ""
 msgid "That was the last bottle. The next move is yours, at %s."
 msgstr ""
 
-#: planet/planets/tidewell/fun_chess.gd:625 planet/planets/tidewell/fun_chess.gd:910
+#: planet/planets/tidewell/fun_chess.gd:629 planet/planets/tidewell/fun_chess.gd:920
 msgid "make the last move"
 msgstr ""
 
-#: planet/planets/tidewell/fun_chess.gd:627
+#: planet/planets/tidewell/fun_chess.gd:631
 msgid "read the note in the duck"
 msgstr ""
 
-#: planet/planets/tidewell/fun_chess.gd:629
+#: planet/planets/tidewell/fun_chess.gd:633
 msgid "read Hedda's note again"
 msgstr ""
 
-#: planet/planets/tidewell/fun_chess.gd:630
+#: planet/planets/tidewell/fun_chess.gd:634
 msgid "look at the chess board"
 msgstr ""
 
-#: planet/planets/tidewell/fun_chess.gd:645
+#: planet/planets/tidewell/fun_chess.gd:649
 msgid "IN THE DUCK"
 msgstr ""
 
-#: planet/planets/tidewell/fun_chess.gd:650
+#: planet/planets/tidewell/fun_chess.gd:654
 msgid "THE BOARD"
 msgstr ""
 
-#: planet/planets/tidewell/fun_chess.gd:655
+#: planet/planets/tidewell/fun_chess.gd:659
 msgid "White has won"
 msgstr ""
 
-#: planet/planets/tidewell/fun_chess.gd:656
+#: planet/planets/tidewell/fun_chess.gd:660
 msgid "White to move"
 msgstr ""
 
-#: planet/planets/tidewell/fun_chess.gd:656
+#: planet/planets/tidewell/fun_chess.gd:660
 msgid "Black to move"
 msgstr ""
 
-#: planet/planets/tidewell/fun_chess.gd:697
+#: planet/planets/tidewell/fun_chess.gd:701
 msgid "So who won?"
 msgstr ""
 
-#: planet/planets/tidewell/fun_chess.gd:697
+#: planet/planets/tidewell/fun_chess.gd:701
 msgid "Both of them, I think."
 msgstr ""
 
@@ -4509,7 +4850,7 @@ msgid "%d of %d ready"
 msgstr ""
 
 #: planet/planets/tidewell/wind_chart.gd:231 planet/planets/tidewell/wind_chart.gd:262 ui/bench_bots.gd:365
-#: ui/bench_bots.gd:368 ui/loading_screen.gd:338
+#: ui/bench_bots.gd:368 ui/loading_screen.gd:339
 msgid "Ready"
 msgstr ""
 
@@ -6295,15 +6636,15 @@ msgstr ""
 msgid "Robots heading there or working: %d"
 msgstr ""
 
-#: robots/sphere/sphere_crew.gd:2533
+#: robots/sphere/sphere_crew.gd:2577
 msgid "%s is free! Back to work."
 msgstr ""
 
-#: robots/sphere/sphere_crew.gd:2555
+#: robots/sphere/sphere_crew.gd:2599
 msgid "%s is stuck in sand! Press {open_juno}, choose Robots and walk to Help."
 msgstr ""
 
-#: robots/sphere/sphere_crew.gd:2555
+#: robots/sphere/sphere_crew.gd:2599
 msgid "%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help."
 msgstr ""
 
@@ -6368,7 +6709,7 @@ msgstr ""
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr ""
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:336
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:337
 msgid "Setting the scene"
 msgstr ""
 
@@ -7787,19 +8128,19 @@ msgstr ""
 msgid "Tonight I tried to count them, Lumi. I lost count."
 msgstr ""
 
-#: systems/achievements.gd:275
+#: systems/achievements.gd:313
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
 msgstr ""
 
-#: systems/achievements.gd:282 ui/subtitles.gd:900
+#: systems/achievements.gd:320 ui/subtitles.gd:900
 msgid "Achievement: %s. %s"
 msgstr ""
 
-#: systems/achievements.gd:289
+#: systems/achievements.gd:327
 msgid "Codex: %d new entries."
 msgstr ""
 
-#: systems/achievements.gd:292
+#: systems/achievements.gd:330
 msgid "Codex entry: %s"
 msgstr ""
 
@@ -9683,7 +10024,7 @@ msgstr ""
 msgid "E   Take a ride"
 msgstr ""
 
-#: systems/late/late_ride.gd:820
+#: systems/late/late_ride.gd:822
 msgid "{interact}  to the end"
 msgstr ""
 
@@ -12446,35 +12787,35 @@ msgstr ""
 msgid "You still need %s. %s"
 msgstr ""
 
-#: ui/loading_screen.gd:328
+#: ui/loading_screen.gd:329
 msgid "First visit, takes longer"
 msgstr ""
 
-#: ui/loading_screen.gd:331
+#: ui/loading_screen.gd:332
 msgid "Engines steady"
 msgstr ""
 
-#: ui/loading_screen.gd:332
+#: ui/loading_screen.gd:333
 msgid "In transit"
 msgstr ""
 
-#: ui/loading_screen.gd:333
+#: ui/loading_screen.gd:334
 msgid "Approaching the landing pad"
 msgstr ""
 
-#: ui/loading_screen.gd:335
+#: ui/loading_screen.gd:336
 msgid "Loading"
 msgstr ""
 
-#: ui/loading_screen.gd:337
+#: ui/loading_screen.gd:338
 msgid "Warming up"
 msgstr ""
 
-#: ui/loading_screen.gd:736
+#: ui/loading_screen.gd:737
 msgid "The first start takes longer. After that it is quick."
 msgstr ""
 
-#: ui/loading_screen.gd:765 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:766 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr ""
 
@@ -15511,6 +15852,98 @@ msgstr ""
 msgid "Win every race on one planet."
 msgstr ""
 
+#: data/achievements.json:achievements[ochre_lamp_line].name
+msgid "Leave the Lights On"
+msgstr ""
+
+#: data/achievements.json:achievements[ochre_lamp_line].desc
+msgid "Switch on Sam's lamp line on Ochre."
+msgstr ""
+
+#: data/achievements.json:achievements[ochre_load_42].desc
+msgid "Bring OH-7 his last load on Ochre: a whole garden."
+msgstr ""
+
+#: data/achievements.json:achievements[ochre_photos].name
+msgid "Where Sam Stood"
+msgstr ""
+
+#: data/achievements.json:achievements[ochre_photos].desc
+msgid "Find all six places on Ochre where Sam took his pictures."
+msgstr ""
+
+#: data/achievements.json:achievements[tidewell_whale].name
+msgid "Safe Journey"
+msgstr ""
+
+#: data/achievements.json:achievements[tidewell_whale].desc
+msgid "Bring the whale on Tidewell to deep water."
+msgstr ""
+
+#: data/achievements.json:achievements[tidewell_bell].name
+msgid "Everyone Got Home"
+msgstr ""
+
+#: data/achievements.json:achievements[tidewell_bell].desc
+msgid "Hang the Marigold's bell at the Old Ferry Dock on Tidewell."
+msgstr ""
+
+#: data/achievements.json:achievements[tidewell_storm].name
+msgid "After the Storm"
+msgstr ""
+
+#: data/achievements.json:achievements[tidewell_storm].desc
+msgid "Sit out the storm on Tidewell and hang up Ruth's lantern."
+msgstr ""
+
+#: data/achievements.json:achievements[rime_hall].name
+msgid "A Seat at the Table"
+msgstr ""
+
+#: data/achievements.json:achievements[rime_hall].desc
+msgid "Build the midwinter hall on Rime and sit down at the long table."
+msgstr ""
+
+#: data/achievements.json:achievements[rime_lake].name
+msgid "What the Lake Says"
+msgstr ""
+
+#: data/achievements.json:achievements[rime_lake].desc
+msgid "Skate the old lines on Rime, then listen to the lake."
+msgstr ""
+
+#: data/achievements.json:achievements[rime_bases].name
+msgid "Warm Windows"
+msgstr ""
+
+#: data/achievements.json:achievements[rime_bases].desc
+msgid "Wake every base on Rime."
+msgstr ""
+
+#: data/achievements.json:achievements[anvil_nine].name
+msgid "The Ninth Engine"
+msgstr ""
+
+#: data/achievements.json:achievements[anvil_nine].desc
+msgid "Drive the garden train on Anvil and read the driver's book."
+msgstr ""
+
+#: data/achievements.json:achievements[anvil_home_light].name
+msgid "The Way Home"
+msgstr ""
+
+#: data/achievements.json:achievements[anvil_home_light].desc
+msgid "Cast the five rings on Anvil and light the home light."
+msgstr ""
+
+#: data/achievements.json:achievements[anvil_bases].name
+msgid "The Whole Works"
+msgstr ""
+
+#: data/achievements.json:achievements[anvil_bases].desc
+msgid "Wake every base on Anvil."
+msgstr ""
+
 #: data/banter.json:moments[nine_lefts].beats[0].lumi
 msgid "Nine boots so far. All left."
 msgstr ""
@@ -15797,6 +16230,62 @@ msgstr ""
 
 #: data/banter.json:moments[gloves].beats[0].lumi
 msgid "Gardening gloves! Now I only need a garden. And hands."
+msgstr ""
+
+#: data/banter.json:moments[card_bed].beats[0].lumi
+msgid "A card. 'What I want to see first: my own bed.'"
+msgstr ""
+
+#: data/banter.json:moments[card_bed].beats[1].juno
+msgid "After three hundred years in bed?"
+msgstr ""
+
+#: data/banter.json:moments[card_bed].beats[2].lumi
+msgid "They hadn't slept yet when they wrote it."
+msgstr ""
+
+#: data/banter.json:moments[card_lake].beats[0].lumi
+msgid "A card. 'See first: the lake, with fish in it.'"
+msgstr ""
+
+#: data/banter.json:moments[card_lake].beats[1].juno
+msgid "There's a tyre in the lake."
+msgstr ""
+
+#: data/banter.json:moments[card_lake].beats[2].lumi
+msgid "Then the tyre goes first."
+msgstr ""
+
+#: data/banter.json:moments[card_helper].beats[0].lumi
+msgid "A card in crayon. 'See first: my robot, Helper.'"
+msgstr ""
+
+#: data/banter.json:moments[card_helper].beats[1].juno
+msgid "Do we know a Helper?"
+msgstr ""
+
+#: data/banter.json:moments[card_helper].beats[2].lumi
+msgid "Not yet. I'll keep the card."
+msgstr ""
+
+#: data/banter.json:moments[card_wheel].beats[0].juno
+msgid "A card: 'See first: the Big Wheel, with the lamps on.'"
+msgstr ""
+
+#: data/banter.json:moments[card_wheel].beats[1].lumi
+msgid "How many cards say that?"
+msgstr ""
+
+#: data/banter.json:moments[card_wheel].beats[2].juno
+msgid "This is the eleventh."
+msgstr ""
+
+#: data/banter.json:moments[card_late].beats[0].juno
+msgid "A card: 'See first: nothing before ten o'clock.'"
+msgstr ""
+
+#: data/banter.json:moments[card_late].beats[1].lumi
+msgid "I like this one."
 msgstr ""
 
 #: data/banter.json:moments[spoon].beats[0].lumi
@@ -16436,6 +16925,30 @@ msgid "Let's try for orbit over Gantry Works. I'll guide you up, Lumi."
 msgstr ""
 
 #: data/chapters.json:verdance[by_air].done
+msgid "Four bases are awake, and the rocket has a star chart."
+msgstr ""
+
+#: data/chapters.json:verdance[big_wheel].title data/planets.json:verdance.hubs[fairground].landmark.name
+msgid "Big Wheel"
+msgstr ""
+
+#: data/chapters.json:verdance[big_wheel].line
+msgid "The Settlers told me what to show them first. The Big Wheel won."
+msgstr ""
+
+#: data/chapters.json:verdance[big_wheel].done
+msgid "The Big Wheel turns again, and its lamps are on."
+msgstr ""
+
+#: data/chapters.json:verdance[tall_stack].title data/planets.json:verdance.hubs[stack_works].landmark.name
+msgid "Tall Stack"
+msgstr ""
+
+#: data/chapters.json:verdance[tall_stack].line
+msgid "One child wrote: 'The tall chimney. Then I know we are home.'"
+msgstr ""
+
+#: data/chapters.json:verdance[tall_stack].done
 msgid "All six bases are awake again."
 msgstr ""
 
@@ -17460,7 +17973,7 @@ msgid "Where: Over the green ground at Stack Works, by day."
 msgstr ""
 
 #: data/codex.json:animals.crane.desc
-msgid "White cranes circle high over the old landing field on slow wingbeats. The ark's seed vault carried their eggs; this flock is the first to fly."
+msgid "White cranes circle high over the old landing field on slow wingbeats. Nobody knows where they waited all this time. This is the first place they came back to."
 msgstr ""
 
 #: data/codex.json:animals.glasswing.name data/fauna.json:species[glasswing].name
@@ -17913,6 +18426,70 @@ msgstr ""
 
 #: data/decor.json:types[wren_kite].desc
 msgid "A kite shaped like WREN's bird, tethered to a post and always flying."
+msgstr ""
+
+#: data/decor.json:types[truck_bench].name
+msgid "Truck Door Bench"
+msgstr ""
+
+#: data/decor.json:types[truck_bench].desc
+msgid "Planks on two wheel rims, with a truck's door to lean on. The window winder still turns."
+msgstr ""
+
+#: data/decor.json:types[hubcap_flowers].name
+msgid "Hubcap Flowers"
+msgstr ""
+
+#: data/decor.json:types[hubcap_flowers].desc
+msgid "Three flowers made of hubcaps and cut tin. They never need water."
+msgstr ""
+
+#: data/decor.json:types[spoon_chime].name
+msgid "Spoon Wind Chime"
+msgstr ""
+
+#: data/decor.json:types[spoon_chime].desc
+msgid "Spoons and forks on wires between two old oars. They sway in the wind."
+msgstr ""
+
+#: data/decor.json:types[dinghy_bed].name
+msgid "Boat Flower Bed"
+msgstr ""
+
+#: data/decor.json:types[dinghy_bed].desc
+msgid "This old rowing boat has come ashore for good. Now it is full of flowers."
+msgstr ""
+
+#: data/decor.json:types[drum_lantern].name
+msgid "Washing Drum Lantern"
+msgstr ""
+
+#: data/decor.json:types[drum_lantern].desc
+msgid "The drum of a washing machine with a lamp inside. Warm light comes out of every hole."
+msgstr ""
+
+#: data/decor.json:types[kettle_house].name
+msgid "Kettle Bird House"
+msgstr ""
+
+#: data/decor.json:types[kettle_house].desc
+msgid "An enamel kettle with a round door in its side. A teaspoon is the doorstep."
+msgstr ""
+
+#: data/decor.json:types[cog_sundial].name
+msgid "Cog Sundial"
+msgstr ""
+
+#: data/decor.json:types[cog_sundial].desc
+msgid "A big cog on a piece of rail. The shadow of a rail spike moves round it with the day."
+msgstr ""
+
+#: data/decor.json:types[shovel_heron].name
+msgid "Scrap Heron"
+msgstr ""
+
+#: data/decor.json:types[shovel_heron].desc
+msgid "A heron made of shovel blades, with a spring for a neck. It stands very still."
 msgstr ""
 
 #: data/designs.json:designs[aurora].tagline
@@ -18800,7 +19377,7 @@ msgid "At Stack Works: a painted banner on two poles. The spelling took them a w
 msgstr ""
 
 #: data/eggs.json:eggs[welcome_home].lore
-msgid "A hand-painted banner by the old landing field. The ground crew's robots repainted it every spring, so it would look fresh when the ark came down. Their spelling got better."
+msgid "A hand-painted banner by the old landing field. The ground crew's robots painted it fresh every spring until their batteries ran out. The spelling got better."
 msgstr ""
 
 #: data/eggs.json:eggs[welcome_home].toast
@@ -18910,7 +19487,7 @@ msgstr ""
 msgid ""
 "Dear robot,\n"
 "\n"
-"Mum says the cleaning robots will come back when the paperwork is sorted. I don't know what paperwork is but it sounds very slow.\n"
+"Mum says the cleaning robots are only asleep, and they will come back when there is enough power. I don't know how much enough is but it sounds like a lot.\n"
 "\n"
 "When you get here, the street with the blue door is ours. The flower box is mine. It has a tomato in it (it is not a flower but it is allowed).\n"
 "\n"
@@ -22398,10 +22975,6 @@ msgstr ""
 msgid "Fairground"
 msgstr ""
 
-#: data/planets.json:verdance.hubs[fairground].landmark.name
-msgid "Big Wheel"
-msgstr ""
-
 #: data/planets.json:verdance.hubs[fairground].desc
 msgid "The Big Wheel's fuel cell can power the rocket."
 msgstr ""
@@ -22420,10 +22993,6 @@ msgstr ""
 
 #: data/planets.json:verdance.hubs[stack_works].name
 msgid "Stack Works"
-msgstr ""
-
-#: data/planets.json:verdance.hubs[stack_works].landmark.name
-msgid "Tall Stack"
 msgstr ""
 
 #: data/planets.json:verdance.hubs[stack_works].desc
@@ -22451,7 +23020,7 @@ msgid "Last Bus"
 msgstr ""
 
 #: data/planets.json:verdance.hubs[bus_depot].desc
-msgid "Relight the last bus. Its route still leads home."
+msgid "The last bus never left. Switch its lights back on."
 msgstr ""
 
 #: data/planets.json:verdance.hubs[crane_court].name
@@ -28205,7 +28774,7 @@ msgid "Where Lumi's pod fell and the first cleanup crew got to work."
 msgstr ""
 
 #: data/story_arc.json:planets.verdance.arrive
-msgid "There's your first garden, Lumi. I can see it from the window now."
+msgid "There's your first garden, Lumi. One Settler only asked to see grass again. I have ticked it off."
 msgstr ""
 
 #: data/story_arc.json:planets.verdance.leave
@@ -28741,6 +29310,34 @@ msgid "Tipple Junction next. There are wagons on the sidings."
 msgstr ""
 
 #: data/story_arc.json:planets.anvil.juno
+msgid "Three fuses, all close to the substation."
+msgstr ""
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Take the end from the drum. I'll tell you how much is left."
+msgstr ""
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Close one switch at a time and watch the needle."
+msgstr ""
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "The straight way isn't always the short one."
+msgstr ""
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Pumps first, then the small things."
+msgstr ""
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Two drums this time. The joint box is on the tall pylon."
+msgstr ""
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "The big lever, Lumi. Then turn round."
+msgstr ""
+
+#: data/story_arc.json:planets.anvil.juno
 msgid "Slagback Quarry next. Look for flower pots on the slag."
 msgstr ""
 
@@ -29005,7 +29602,7 @@ msgid "Wake the Tall Stack to fit the thrusters and fill the tanks."
 msgstr ""
 
 #: data/story_reasons.json:goal_reasons
-msgid "The more ground is clean, the more the crews can keep clean without you."
+msgid "Six bases are awake. Now their crews can show what they can do."
 msgstr ""
 
 #: data/story_reasons.json:goal_reasons
@@ -29018,6 +29615,10 @@ msgstr ""
 
 #: data/story_reasons.json:goal_reasons
 msgid "A strong second base keeps its side of Verdance clean."
+msgstr ""
+
+#: data/story_reasons.json:goal_reasons
+msgid "With more power, the second base can run a bigger crew."
 msgstr ""
 
 #: data/story_reasons.json:goal_reasons
@@ -30457,7 +31058,7 @@ msgid "Clear now. As if you were still up here in the dome."
 msgstr ""
 
 #: data/wren_lines.json:robot_built
-msgid "One of the old cleaners, working again. I had stopped hoping to see that."
+msgid "A new cleaner, built today. I had stopped hoping to see that."
 msgstr ""
 
 #: data/wren_lines.json:robot_built
@@ -30581,7 +31182,7 @@ msgid "Class 4B. They thought the robots would be done by now. We are late. We a
 msgstr ""
 
 #: data/wren_lines.json:egg_time_capsule
-msgid "They wanted gardens on every roof. Let's give them that."
+msgid "They wanted gardens on every roof. We have started with the ground."
 msgstr ""
 
 #: data/wren_lines.json:egg_arcade
@@ -30693,7 +31294,7 @@ msgid "The sky was empty until that morning. Think of that."
 msgstr ""
 
 #: data/wren_lines.json:vision_town
-msgid "That street is still there. You have driven down it."
+msgid "That street is still there. You have been down it."
 msgstr ""
 
 #: data/wren_lines.json:vision_town
@@ -30749,11 +31350,11 @@ msgid "Two of the old cleaners, stopped in the middle of lunch. Nobody told them
 msgstr ""
 
 #: data/wren_lines.json:egg_bench_bots
-msgid "When the Greenfall comes, I will try to wake them."
+msgid "You left them a flower, {name}. It was the best part of a long lunch."
 msgstr ""
 
 #: data/wren_lines.json:egg_microwave
-msgid "Three beeps."
+msgid "Three beeps. It has been trying to tell somebody for a long time."
 msgstr ""
 
 #: data/wren_lines.json:egg_microwave
@@ -30801,11 +31402,11 @@ msgid "If that tower ever falls, I will be sorry."
 msgstr ""
 
 #: data/wren_lines.json:egg_odd_sock
-msgid "One sock."
+msgid "One sock is a start."
 msgstr ""
 
 #: data/wren_lines.json:egg_odd_sock
-msgid "One sock. The Settlers never found the other one either."
+msgid "The Settlers never found the other one either. They did look."
 msgstr ""
 
 #: data/wren_lines.json:egg_odd_sock
@@ -30837,7 +31438,7 @@ msgid "The next one says 'green, everywhere'. This once, I think it is right."
 msgstr ""
 
 #: data/wren_lines.json:egg_potato
-msgid "A very large potato."
+msgid "I did not know they could grow that big."
 msgstr ""
 
 #: data/wren_lines.json:egg_potato
@@ -30861,7 +31462,7 @@ msgid "They said 'nice work'. To us. We are not alone, {name}."
 msgstr ""
 
 #: data/wren_lines.json:egg_builders_notes
-msgid "Notes. From the builders."
+msgid "Somebody wrote down how all of this was made."
 msgstr ""
 
 #: data/wren_lines.json:egg_builders_notes
@@ -30873,7 +31474,7 @@ msgid "'The snail stays.' That is the best line in the notes."
 msgstr ""
 
 #: data/wren_lines.json:egg_scarecrow
-msgid "A guard in the field."
+msgid "An old robot in a hat, still on duty."
 msgstr ""
 
 #: data/wren_lines.json:egg_scarecrow
@@ -30885,7 +31486,7 @@ msgid "No crows, and it still kept its hat on for work."
 msgstr ""
 
 #: data/wren_lines.json:egg_fishing_net
-msgid "A good catch."
+msgid "That net held on for a very long time. Now it can rest."
 msgstr ""
 
 #: data/wren_lines.json:egg_fishing_net
@@ -31345,7 +31946,7 @@ msgid "'Please don't scoop the cat.' Excellent advice. Still valid."
 msgstr ""
 
 #: data/wren_lines.json:egg_mailbox
-msgid "The blue door, the flower box, the tomato that counts as a flower. Let's find it."
+msgid "The tomato that counts as a flower. I hope somebody watered it."
 msgstr ""
 
 #: data/wren_lines.json:egg_bonsai
@@ -31445,7 +32046,7 @@ msgid "The miners took what they wanted here and left the rest. The rest is ours
 msgstr ""
 
 #: data/wren_lines.json:home_half
-msgid "...signal... old one..."
+msgid "There is an old message here, Lumi. Faint, but still there."
 msgstr ""
 
 #: data/wren_lines.json:home_half
@@ -31465,7 +32066,7 @@ msgid "The whole planet, Lumi. I went over the map for one grey hex and found no
 msgstr ""
 
 #: data/wren_lines.json:home_restored
-msgid "Another world alive. I logged it for the Cradle: 'Planet restored. Robot insufferably pleased with itself.' Accurate?"
+msgid "Another world alive. I wrote it in the log: 'Planet restored by {name}.' I read that page twice."
 msgstr ""
 
 #: data/wren_lines.json:home_rocket
@@ -31646,6 +32247,18 @@ msgstr ""
 
 #: data/planets/anvil/chapters.json:chapters[rails_meet].done
 msgid "Four bases are awake, and the rails are clear."
+msgstr ""
+
+#: data/planets/anvil/chapters.json:chapters[night_shift].title
+msgid "Night shift"
+msgstr ""
+
+#: data/planets/anvil/chapters.json:chapters[night_shift].line
+msgid "One window on Anvil has light. It is time the streets had some too."
+msgstr ""
+
+#: data/planets/anvil/chapters.json:chapters[night_shift].done
+msgid "Furnace Row has light at night again."
 msgstr ""
 
 #: data/planets/anvil/chapters.json:chapters[borrowed_heat].title
@@ -32126,6 +32739,98 @@ msgstr ""
 
 #: data/planets/anvil/route.json:objectives[anvil_hex30].lines
 msgid "The signals are green, Lumi. Let's clear the ground beside the rails."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_fuses].text
+msgid "Wake the old substation"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_fuses].short
+msgid "Wake the substation"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_fuses].desc
+msgid "It stands outside Furnace Row. Three fuses are out."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_fuses].lines
+msgid "Furnace Row is awake, but the streets behind it are dark at night. The company switched those off first."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line1].text
+msgid "Hang the first cable"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line1].desc
+msgid "Take the cable from the drum and hang it on each pylon."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line1].lines
+msgid "The lines came down years ago. There is good cable left on the drums."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_street].text
+msgid "Light the canteen street"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_street].desc
+msgid "Share the current at the board. It can't carry everything at once."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_street].lines
+msgid "The board is older than you and me, Lumi. It needs to be asked nicely."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line2].text
+msgid "Reach the brick houses"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line2].desc
+msgid "The cable is only just long enough. Choose the pylons well."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line2].lines
+msgid "Whole families lived in those houses. One drum has to be enough."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_share].text
+msgid "Share the current"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_share].desc
+msgid "Pumps pull hard when they start. Start them first."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_share].lines
+msgid "Everyone wants current at the same time. It was like that every evening at six."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line3].text
+msgid "Bring a line to the dance hall"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line3].short
+msgid "A line to the dance hall"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line3].desc
+msgid "Join two drums at the pylon with the box."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line3].lines
+msgid "One building is left, the Row's own dance hall. They danced on Saturdays, until the lights went out."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_on].text
+msgid "Throw the main switch"
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_on].desc
+msgid "It is on the front of the substation."
+msgstr ""
+
+#: data/planets/anvil/route.json:objectives[anvil_night_on].lines
+msgid "Every street has its cable. Let's do this at dusk, so we can see it."
 msgstr ""
 
 #: data/planets/anvil/route.json:objectives[anvil_hex60].text
@@ -36540,6 +37245,22 @@ msgstr ""
 msgid "Relay Ridge is still sending, Lumi. Nobody has answered it for three hundred years."
 msgstr ""
 
+#: data/planets/rime/route.json:objectives[rime_pct9].text
+msgid "Clean 9% of Rime"
+msgstr ""
+
+#: data/planets/rime/route.json:objectives[rime_pct9].short
+msgid "Rime to 9%"
+msgstr ""
+
+#: data/planets/rime/route.json:objectives[rime_pct9].desc
+msgid "Clear the marked hexes. Every one warms the domes a little."
+msgstr ""
+
+#: data/planets/rime/route.json:objectives[rime_pct9].lines
+msgid "All bases are awake, Lumi. Now the snow between them. The crew hid something there."
+msgstr ""
+
 #: data/planets/rime/route.json:objectives[rime_wish_drawings].text
 msgid "Look at the old crew's drawings"
 msgstr ""
@@ -39205,7 +39926,7 @@ msgid "Let warm water into the frozen pool"
 msgstr ""
 
 #: data/parcels/rime_moss.json:turn_why
-msgid "The pipe pieces point the wrong way. Each press of E turns one a quarter. The marker shows where the water goes wrong."
+msgid "The pipe pieces point the wrong way. Each press of {interact} turns one a quarter. The marker shows where the water goes wrong."
 msgstr ""
 
 #: data/parcels/rime_moss.json:turn_prompt
