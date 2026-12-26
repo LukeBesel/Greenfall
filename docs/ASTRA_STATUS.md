@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 11:12 UTC
+26 December 2026 · 11:17 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -111,5 +111,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G100 · evenings-verdance | `team/astra-evenings-verdance` | claimed | — | None, starting at `8801e7101` | As test_ochre_evenings.gd | None |
 | G103 · codex-new | `team/astra-codex-new` · [f9182b8ed](https://github.com/LukeBesel/Greenfall/commit/f9182b8ed01c63914242dad9beb898bc05bedea5) | CODE READY | [#558](https://github.com/LukeBesel/Greenfall/pull/558) | Five notes. 16 keys × six languages, preserved existing rows, checked hidden-page behavior and actual activities. | Pair X05. Python, import, GUT, first encounter, save, travel and High / Low screens pending. | Take with X05, the discovery writer. |
 | X05 · codex-discoveries | `team/astra-codex-discoveries` | claimed | — | None, starting at `8801e7101` | Handle absent companion data, all encounter triggers, saved records, and revisit across planets without revealing unseen pages. | None |
+| G111 · timers-paused | `team/astra-timers-paused` | claimed | — | None, starting at `1edce2621` | Test per repair | None |
+| G114 · missing-tests | `team/astra-missing-tests` | claimed | — | None, starting at `1edce2621` | Each test fails when its rule is broken by hand (say which line you changed in your head) | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
