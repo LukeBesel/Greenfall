@@ -36,8 +36,7 @@ func _check(path: String, ids: Array) -> void:
 
 ## The file of a sculpted animal's skin picture, as FaunaModels.skinned leaves it on the mesh ("" none).
 func _picture(m: Mesh, key: String) -> String:
-	var t: Texture2D = m.get_meta(key, null) as Texture2D
-	return t.resource_path if t else ""
+	return (m.get_meta(key) as Texture2D).resource_path if m.has_meta(key) else ""
 
 
 ## Equal, or apart by a rounding: another processor's sine differs in the last digit.

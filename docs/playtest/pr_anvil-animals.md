@@ -5,7 +5,7 @@ This work is in `team/update-one` already (PR 440). What is left on this branch 
 > 25 Dec, later: taken into `team/animals-anvil-looks`, where every animal here has a new sculpted body (docs/art/FAUNA.md), the marked lizard is a sculpted model instead of code (`loft()` and `LATE` are gone) and the slag terraces call their own herd of goats (`AnvilFauna.with_tip_herd`).
 
 **Looked through once more after that merge** (read, not run)
-- All of Anvil's animals use the new way of building bodies. Each model has its joints, the skins' pictures are imported like the others', and those that walk stand on the ground to within 2 mm.
+- All of Anvil's animals use the new way of building bodies. Each model has its joints, and the skins' pictures are imported like the others'. By their models, the small ones that walk stand on the ground to within 2 mm (the goats were not measured).
 - The goats move with the walk and gallop of their old skeleton at the right speeds. They have no action for lying down, so a sleeping goat still sinks into the ground up to its belly, as before.
 - New check in `tests/test_fauna_baked.gd`: the ready-made file of each planet names the same skin pictures as the models. Without them an animal would be drawn in the colours of its masks, and no test looked at that.
 
