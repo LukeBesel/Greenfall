@@ -146,7 +146,7 @@ func _update_caption() -> void:
 	# Each card has its own slot. This caption also appears on the set
 	# when there is no subtitle bar. Keep the full read, fades and gap.
 	_frame_elapsed = 0.0
-	_frame_s = maxf(FRAME_S, Subtitles.total_time(line, Subtitles.hold_now()))
+	_frame_s = maxf(FRAME_S, Subtitles.total_time(line, Settings.subtitle_hold))
 	if _caption:
 		_caption.text = line
 	if is_instance_valid(_bar):

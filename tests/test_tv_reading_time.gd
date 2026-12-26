@@ -7,9 +7,11 @@ var _hold: float
 var _enabled: bool
 var _motion: bool
 var _loading: bool
+var _said: Array[Dictionary]
 
 
 func before_each() -> void:
+	_said = SaidLately.lines.duplicate(true)
 	_locale = TranslationServer.get_locale()
 	_hold = Settings.subtitle_hold
 	_enabled = Settings.subtitles_enabled
@@ -23,6 +25,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	SaidLately.lines = _said
 	TranslationServer.set_locale(_locale)
 	Settings.subtitle_hold = _hold
 	Settings.subtitles_enabled = _enabled
@@ -62,7 +65,7 @@ func test_set_alone_gives_the_seed_swap_time_and_holds_the_last_pose() -> void:
 	Settings.subtitle_hold = 2.0
 	var tv := _start()
 	assert_true(tv._caption.visible)
-	var slot := Subtitles.total_time(tr(TvBroadcast.caption(0)))
+	var slot := Subtitles.total_time(tr(TvBroadcast.caption(0)), 2.0)
 	assert_gt(slot, TvBroadcast.FRAME_S)
 	tv._process(TvBroadcast.FRAME_S)
 	assert_eq(tv.frame, 0)
@@ -120,7 +123,7 @@ func test_reduced_motion_keeps_the_pose_and_finishes_on_static() -> void:
 		assert_eq(tv._picture_time(), pose)
 		assert_false(tv._done)
 		if i == last:
-			assert_almost_eq(tv._frame_s, 3.6, 0.0001)
+			assert_almost_eq(tv._frame_s, maxf(3.6, Subtitles.total_time(tr(TvBroadcast.caption(last)), Settings.subtitle_hold)), 0.0001)
 		tv._process(0.02)
 	assert_true(tv._done)
 	assert_eq(tv.frame, last)
