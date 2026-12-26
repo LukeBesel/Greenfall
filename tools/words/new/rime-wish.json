@@ -1,0 +1,114 @@
+{
+ "Four memos, one stamp. Rime was sold a page at a time.": {
+  "de": "Vier Mitteilungen, ein Stempel. Rime wurde Seite für Seite verkauft.",
+  "es": "Cuatro avisos, un sello. Rime se vendió página a página.",
+  "fr": "Quatre notes, un seul tampon. Rime a été vendue page après page.",
+  "ja": "通達は4つ、印はひとつ。Rimeは1ページずつ売られていった。",
+  "pt_BR": "Quatro memorandos, um carimbo. Rime foi vendida página por página.",
+  "zh_CN": "四份通知，同一个印章。Rime 就这样一页一页地被卖掉了。"
+ },
+ "Things they wished for": {
+  "de": "Was sie sich wünschten",
+  "es": "Lo que deseaban",
+  "fr": "Ce dont ils rêvaient",
+  "ja": "みんなが願ったもの",
+  "pt_BR": "O que eles desejavam",
+  "zh_CN": "他们的心愿"
+ },
+ "The memos were about heat. The crew left something else, Lumi.": {
+  "de": "In den Mitteilungen ging es um Wärme. Die Crew hat etwas anderes hinterlassen, Lumi.",
+  "es": "Los avisos hablaban de calor. La tripulación dejó otra cosa, Lumi.",
+  "fr": "Les notes parlaient de chaleur. L'équipe a laissé autre chose, Lumi.",
+  "ja": "通達は熱の話ばかり。でもクルーは別のものを残していったよ、Lumi。",
+  "pt_BR": "Os memorandos falavam de calor. A equipe deixou outra coisa, Lumi.",
+  "zh_CN": "通知里说的全是热量。船员们还留下了别的东西，Lumi。"
+ },
+ "Look at the old crew's drawings": {
+  "de": "Sieh dir die Zeichnungen der alten Crew an",
+  "es": "Mira los dibujos de la antigua tripulación",
+  "fr": "Regarde les dessins de l'ancienne équipe",
+  "ja": "昔のクルーの絵を見る",
+  "pt_BR": "Veja os desenhos da antiga equipe",
+  "zh_CN": "看看老船员的画"
+ },
+ "The crew's drawings": {
+  "de": "Die Zeichnungen der Crew",
+  "es": "Los dibujos de la tripulación",
+  "fr": "Les dessins de l'équipe",
+  "ja": "クルーの絵",
+  "pt_BR": "Os desenhos da equipe",
+  "zh_CN": "船员的画"
+ },
+ "Three boards on the pad at Drill Camp. Stand in front of each one.": {
+  "de": "Drei Tafeln auf dem Platz im Bohrlager. Stell dich vor jede einmal hin.",
+  "es": "Tres tableros en la plataforma del Campamento de perforación. Ponte delante de cada uno.",
+  "fr": "Trois panneaux sur la plateforme du Camp de forage. Arrête-toi devant chacun.",
+  "ja": "ドリルキャンプの広場に板が3枚。ひとつずつ前に立ってみよう。",
+  "pt_BR": "Três quadros na plataforma do Acampamento de perfuração. Pare na frente de cada um.",
+  "zh_CN": "钻探营地的平台上有三块画板。到每一块前面站一站。"
+ },
+ "Four memos about heat, and not one about the people. The people left drawings. Go and see.": {
+  "de": "Vier Mitteilungen über Wärme, und keine über die Leute. Die Leute haben Zeichnungen hinterlassen. Sieh sie dir an.",
+  "es": "Cuatro avisos sobre el calor y ninguno sobre la gente. La gente dejó dibujos. Ve a verlos.",
+  "fr": "Quatre notes sur la chaleur, et pas une sur les gens. Les gens, eux, ont laissé des dessins. Va voir.",
+  "ja": "熱の通達が4つ、人のことはひとつもない。その人たちは絵を残していった。見ておいで。",
+  "pt_BR": "Quatro memorandos sobre calor e nenhum sobre as pessoas. As pessoas deixaram desenhos. Vá ver.",
+  "zh_CN": "四份通知都在说热量，没有一份提到人。那些人留下了画。去看看吧。"
+ },
+ "Build the Ice Run": {
+  "de": "Bau die Bobbahn",
+  "es": "Construye la Bajada de hielo",
+  "fr": "Construis la Piste de glace",
+  "ja": "氷のコースを作る",
+  "pt_BR": "Construa a Pista de Gelo",
+  "zh_CN": "建造冰道"
+ },
+ "At its board on the pad, press {interact}. The robots' Ice pays for it.": {
+  "de": "Drück {interact} an ihrer Tafel auf dem Platz. Das Eis der Roboter bezahlt sie.",
+  "es": "Pulsa {interact} en su tablero de la plataforma. Se paga con el Hielo de los robots.",
+  "fr": "Appuie sur {interact} devant son panneau, sur la plateforme. La Glace des robots paie le tout.",
+  "ja": "広場にあるコースの板で{interact}を押す。お代はロボットたちの氷で。",
+  "pt_BR": "Aperte {interact} no quadro dela, na plataforma. O Gelo dos robôs paga a conta.",
+  "zh_CN": "在平台上它的画板前按 {interact}。用机器人赚来的冰支付。"
+ },
+ "Head Office would never have paid for this one. We can. We have more ice than plans, Lumi.": {
+  "de": "Die Zentrale hätte das nie bezahlt. Wir können es. Wir haben mehr Eis als Pläne, Lumi.",
+  "es": "La Oficina Central nunca habría pagado esto. Nosotros sí podemos. Tenemos más hielo que planes, Lumi.",
+  "fr": "Le Siège n'aurait jamais payé pour ça. Nous, on peut. On a plus de glace que de projets, Lumi.",
+  "ja": "本社なら絶対にお金を出さなかった。でも私たちは出せる。計画より氷のほうが多いからね、Lumi。",
+  "pt_BR": "A Sede nunca teria pago por isso. Nós podemos. Temos mais gelo do que planos, Lumi.",
+  "zh_CN": "总部绝不会为这个掏钱。我们可以。我们的冰比计划还多，Lumi。"
+ },
+ "Ride the Ice Run to the bottom": {
+  "de": "Fahr die Bobbahn bis ganz nach unten",
+  "es": "Baja por la Bajada de hielo hasta el final",
+  "fr": "Descends la Piste de glace jusqu'en bas",
+  "ja": "氷のコースを下まで滑る",
+  "pt_BR": "Desça a Pista de Gelo até o fim",
+  "zh_CN": "沿冰道一直滑到底"
+ },
+ "Ride the Ice Run": {
+  "de": "Fahr die Bobbahn",
+  "es": "Baja por la Bajada de hielo",
+  "fr": "Descends la Piste de glace",
+  "ja": "氷のコースを滑る",
+  "pt_BR": "Desça a Pista de Gelo",
+  "zh_CN": "滑一次冰道"
+ },
+ "The lift stands at the foot of the tower. Press {interact} there.": {
+  "de": "Der Aufzug steht am Fuß des Turms. Drück dort {interact}.",
+  "es": "El ascensor está al pie de la torre. Pulsa {interact} allí.",
+  "fr": "L'ascenseur est au pied de la tour. Appuie sur {interact} là-bas.",
+  "ja": "塔の下にリフトがある。そこで{interact}を押す。",
+  "pt_BR": "O elevador fica ao pé da torre. Aperte {interact} lá.",
+  "zh_CN": "升降机在塔脚下。在那里按 {interact}。"
+ },
+ "Somebody has to go first. I held a vote, Lumi. It is you.": {
+  "de": "Jemand muss als Erster fahren. Ich habe abstimmen lassen, Lumi. Du bist es.",
+  "es": "Alguien tiene que ser el primero. Hice una votación, Lumi. Te toca a ti.",
+  "fr": "Il faut bien que quelqu'un passe en premier. J'ai organisé un vote, Lumi. C'est toi.",
+  "ja": "誰かが最初に滑らないと。投票をしたよ、Lumi。きみに決まった。",
+  "pt_BR": "Alguém precisa ir primeiro. Fiz uma votação, Lumi. É você.",
+  "zh_CN": "总得有人第一个上。我投过票了，Lumi。就是你。"
+ }
+}

@@ -14,6 +14,7 @@ extends RefCounted
 ##   data/planets/<id>/odd_finds.json the odd things in its trash (story/odd_finds.gd)
 ##   data/planets/<id>/base_lines.json  what Juno says at each base (systems/glim/base_lines.gd)
 ##   data/planets/<id>/fauna.json     its own animals (fauna/fauna_rules.gd)
+##   data/planets/<id>/road_folk.json two old things that want a lift (planet/sites/road_folk_lifts.gd)
 ##   data/planets/<id>/preload.json   {"models": [...], "shaders": [...], "materials": [...]}: what only
 ##                                    this planet's first load needs (planet/orbit_preload.gd,
 ##                                    systems/shader_preheat.gd), as in the shared lists.

@@ -54,7 +54,7 @@ static func find_spot(world: Node, key: String) -> Variant:
 	var best: Variant = null
 	var best_d: float = INF
 	for e: Dictionary in finds.placed:
-		if (e["def"] as Dictionary).has("cd") != (key == "cds_found") or bool(e.get("taken", false)) \
+		if not leads_to(key, e["def"]) or bool(e.get("taken", false)) \
 				or not is_instance_valid(e["node"]) or Treasures.is_kept(str(e["id"])):
 			continue
 		var at: Vector3 = (e["node"] as Node3D).global_position
@@ -63,6 +63,14 @@ static func find_spot(world: Node, key: String) -> Variant:
 			best_d = d
 			best = at
 	return best
+
+
+## Whether a step that asks for `key` counts this find: "Find Sam's lunch tin" never leads to what
+## somebody else left at the same base.
+static func leads_to(key: String, def: Dictionary) -> bool:
+	if key == "cds_found" or def.has("cd"):
+		return key == "cds_found" and def.has("cd")
+	return Treasures.list(planet()).any(func(d: Dictionary) -> bool: return d["id"] == def["id"])
 
 
 ## The base where the next missing keepsake or CD of this planet lies, for a step that asks for one while

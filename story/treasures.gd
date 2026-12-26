@@ -309,6 +309,10 @@ func _plan(f: SphereField, d: Dictionary, avoid: Array[Vector3], min_r: float, k
 	var id: String = str(d["id"])
 	var defs: Dictionary = {id: {"min_spawn_dist": min_r}}
 	var seed_v: int = f.seed_value + 4421 + hub_index * 53 + k * 7
+	if d.has("by"):  # by the shore, on the heights
+		var own: Dictionary = TreasurePlaces.plan(self, f, d, frame_cells, avoid, min_r, seed_v)
+		if not own.is_empty():
+			return own
 	if str(d.get("reveal", "open")) == "clean":
 		for ring: Array in _rings(d):
 			var mid: Vector3 = ring[0]

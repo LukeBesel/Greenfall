@@ -10,6 +10,7 @@ extends Node3D
 
 const Plan := preload("res://planet/planets/tidewell/outskirts_plan.gd")
 const Meshes := preload("res://planet/planets/tidewell/outskirts_meshes.gd")
+const SeaLooks := preload("res://planet/planets/tidewell/sea_looks.gd")
 
 ## Footprints or track lanes went into the keep-out for these hexes near the focus: junk made
 ## there before they were decided moves off them (as Hinterland.keep_out_late).
@@ -26,6 +27,9 @@ const ROUND: Array[int] = [Plan.K_STACK, Plan.K_SKERRY, Plan.K_SEAMARK, Plan.K_R
 const SHADOWS: Array[int] = [Plan.K_SHACK, Plan.K_SHED, Plan.K_RIG, Plan.K_WRECK, Plan.K_WORKBOAT, Plan.K_BOAT, Plan.K_PIER, Plan.K_CAUSEWAY, Plan.K_MANGROVE, Plan.K_DOLPHIN,
 	Plan.K_STACK, Plan.K_SKERRY, Plan.K_SEAMARK, Plan.K_PONTOON, Plan.K_MARK, Plan.K_ROCKS, Plan.K_RIBS, Plan.K_FENCE, Plan.K_POTS, Plan.K_DRIFT]
 const ONE_STATE: Array[int] = [Plan.K_BUOY, Plan.K_WRECK]
+## How freely what floats rides the waves. All of its parts must wear outskirts_meshes.gd kit_shader(): a
+## work boat's lit panes do not, so it lies too heavy to move.
+const RIDES: Dictionary = {Plan.K_BUOY: 1.5, Plan.K_BOAT: 1.0, Plan.K_FLOATS: 1.0, Plan.K_PONTOON: 0.35}
 
 var plan: Plan
 var focus: Node3D
@@ -50,6 +54,7 @@ var _pending := PackedInt32Array()
 var _pending_at: int = 0
 var _view := PackedInt32Array()
 var _last_pos := Vector3.INF
+var _sea: SeaLooks               # white water and mirrored lamps round the pieces in the sea
 var _body: StaticBody3D
 var _body_pos := Vector3.INF
 var _mm: Dictionary = {}        # key -> MultiMeshInstance3D
@@ -85,6 +90,10 @@ func setup(ctx: Dictionary) -> void:
 	_body = StaticBody3D.new()
 	_body.name = "Colliders"
 	add_child(_body)
+	_sea = SeaLooks.new()
+	_sea.name = "SeaLooks"
+	add_child(_sea)
+	_sea.setup(plan)
 	_cells.cell_changed.connect(_on_cell_changed)
 	set_process(true)
 	print("[tw-sea] outskirts up: %d routes between %d bases, junk keep-out %s" % [plan.routes.size(), plan.hubs.size(), "on" if _keep_out else "off"])
@@ -307,6 +316,7 @@ func _build_mesh(key: int) -> void:
 	var kind: int = kv / 8
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_custom_data = true
 	mm.mesh = Meshes.build(kind, kv % 8, restored, far)
 	var mi := MultiMeshInstance3D.new()
 	mi.name = "%s%d_%s%s" % [Plan.NAMES[kind], kv % 8, "restored" if restored else "ruin", "_far" if far else ""]
@@ -318,6 +328,27 @@ func _build_mesh(key: int) -> void:
 	stats["meshes"] = int(stats["meshes"]) + 1
 
 
+## What is drawn while the mesh for `key` waits to be built: the same piece in its other build or its
+## other state. Without it a shack or a pier was gone for a moment as Lumi came near it, and again as
+## the ground round it came clean.
+func _stand_in(key: int) -> int:
+	for other: int in [key ^ 1, key ^ 2, key ^ 3]:
+		if _mm.has(other):
+			return other
+	return key
+
+
+## What the sea does to a piece, for outskirts_meshes.gd RIDE. On land, aground or sunk: nothing (a
+## wreck lies aslant and deep, so its own y says nothing about where the water stands on it).
+func _custom_of(e: Array, c: int) -> Color:
+	var k: int = e[0]
+	if Plan.WHERE[k] == 0 or int(e[5]) & Plan.F_WRECKED or (Plan.WHERE[k] == 2 and not plan.is_water(c)):
+		return Color(0, 0, 0, 0)
+	var free: float = float(RIDES.get(k, 0.0))
+	var beat: float = fposmod((e[1] as Transform3D).origin.dot(Vector3(0.37, 0.59, 0.73)), 1.0)
+	return Color(free, beat, 0.5 if free > 0.0 else 1.0, 1.0 if k == Plan.K_FLOATS else 0.0)
+
+
 func _fill(pos: Vector3) -> void:
 	var t0: int = Time.get_ticks_usec()
 	_dirty_in = -1.0
@@ -326,6 +357,8 @@ func _fill(pos: Vector3) -> void:
 	var small2: float = _small_m * _small_m
 	var tiny2: float = _tiny_m * _tiny_m
 	var near2: float = _near_m * _near_m
+	var sea2: float = _sea.reach_m() * _sea.reach_m()
+	var by_the_sea: Array = []
 	var n: int = 0
 	var n_res: int = 0
 	for c: int in _view:
@@ -345,21 +378,27 @@ func _fill(pos: Vector3) -> void:
 			if k == Plan.K_PIER or k == Plan.K_CAUSEWAY:
 				xf = Transform3D(xf.basis.scaled_local(Vector3(1, 1, (e[2] as Vector2).y / Plan.SIZE[k].z)), xf.origin)
 			var key: int = _key(k, int(e[3]), r, d2 > near2 * float(NEAR_X.get(k, 1.0)) * float(NEAR_X.get(k, 1.0)) and k != Plan.K_TRACK)
+			if not _mm.has(key):
+				if not key in _queue:
+					_queue.append(key)
+				key = _stand_in(key)
 			if not lists.has(key):
 				lists[key] = []
-			(lists[key] as Array).append(xf)
+			(lists[key] as Array).append([xf, _custom_of(e, c)])
 			n += 1
 			if r:
 				n_res += 1
-	for key: int in lists:
-		if not _mm.has(key) and not key in _queue:
-			_queue.append(key)
+			if d2 < sea2 and SeaLooks.matters(k):
+				# Its lamps are lit if the mesh that is drawn has them: the full build, restored (_key).
+				by_the_sea.append([e, xf, res, key & 3 == 2, Plan.WHERE[k] == 1 or (Plan.WHERE[k] == 2 and plan.is_water(c))])
 	for key: int in _mm:
 		var mm: MultiMesh = (_mm[key] as MultiMeshInstance3D).multimesh
-		var xfs: Array = lists.get(key, [])
-		mm.instance_count = xfs.size()
-		for i: int in xfs.size():
-			mm.set_instance_transform(i, xfs[i])
+		var drawn: Array = lists.get(key, [])
+		mm.instance_count = drawn.size()
+		for i: int in drawn.size():
+			mm.set_instance_transform(i, drawn[i][0])
+			mm.set_instance_custom_data(i, drawn[i][1])
+	_sea.show_round(pos, by_the_sea)
 	stats["items"] = n
 	stats["restored"] = n_res
 	stats["rebuilds"] = int(stats["rebuilds"]) + 1

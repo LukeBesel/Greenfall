@@ -32,7 +32,7 @@ extends Node3D
 enum St { IDLE, WALK, GRAZE, SIT, GROOM, SLEEP, FOLLOW, FLEE, FLY, PECK, PET, BASK, SWIM, SOAR, LEAVE, PERCH, TUCK }  # [wildlife] TUCK: a mossback in its shell
 ## [fauna2] Share of each species that likes a perch (lamp posts, roof crowns, trees) over the ground.
 const RIME := preload("res://fauna/planets/rime_life.gd")
-const PERCH_LIKE: Dictionary = {"songbird": 0.6, "sparrow": 0.3, "pigeon": 0.3, "gull": 0.25, "cormorant": 0.95, "pelican": 0.3}
+const PERCH_LIKE: Dictionary = {"songbird": 0.6, "sparrow": 0.3, "pigeon": 0.3, "gull": 0.25, "cormorant": 0.95, "pelican": 0.3, "jackdaw": 0.55}
 
 const CAT_NAMES: Array[String] = ["Biscuit", "Pixel", "Mochi", "Rivet", "Clover", "Sprocket", "Juniper", "Nimbus", "Pepper", "Tofu"]
 const UPDATE_FAR: float = 32.0
@@ -336,6 +336,8 @@ func _rp_make_plan() -> void:
 		_rp_plan = _dense_plan(_rp_ctxs, _rp_fd)
 	else:
 		_rp_plan = FaunaRules.plan(_rp_ctxs, regs, _night > 0.5, district_seed, _rp_fd, clarity(), _family_homes())
+	if _globe and "anvil_foundry" in regs:
+		_rp_plan = AnvilFauna.with_tip_herd(self, _rp_plan, _rp_ctxs)
 
 
 func _rp_apply() -> void:
@@ -531,10 +533,22 @@ func _land_y(p: Vector3) -> float:
 	return to_local((world.field as SphereField).terrain.ground(to_global(p).normalized())).y
 
 
-## The lake surface (flat: HexField.WATER_Y).
+## The lake surface as it is drawn (flat: HexField.WATER_Y).
+var _fans: Dictionary = {}  # water cell -> SphereWater.fan
+
+
 func _water_y(p: Vector3) -> float:
 	if _globe:
-		return _land_y(p) - SphereWater.BELOW_LAND
+		var h: int = _hex_at(p)
+		if h < 0 or not world.field.is_water(h):
+			return _land_y(p) - SphereWater.BELOW_LAND
+		if not _fans.has(h):
+			if _fans.size() > 64:
+				_fans.clear()
+			var f := world.field as SphereField
+			_fans[h] = SphereWater.fan(f.grid, f.terrain, h)
+		var d: Vector3 = to_global(p).normalized()
+		return to_local(d * SphereWater.fan_r(_fans[h], d)).y
 	return HexField.WATER_Y  # (it was 0.33 m over the globe's water: swimmers hung in the air)
 
 
@@ -937,6 +951,7 @@ func _ensure_space() -> void:
 	var t0: int = Time.get_ticks_usec()
 	var n: int = space.scan(world, skip)
 	RIME.add_ice(self, space)
+	AnvilFauna.add_hot(self, space)
 	_space_done = _globe  # an empty result is a result too (it rescanned on every call)
 	if DevHooks.has("fauna-debug") or DevHooks.has("fauna-report"):
 		print("[fauna] space: %d props, %d cells, %d perches, %.1f ms" % [n, space.cells.size(), space.perches.size(), (Time.get_ticks_usec() - t0) / 1000.0])
@@ -957,6 +972,7 @@ func _space_step() -> void:
 	var h: int = Hitch.t()
 	if _space_next.scan_step(1500):
 		RIME.add_ice(self, _space_next)
+		AnvilFauna.add_hot(self, _space_next)
 		var old: FaunaSpace = space
 		space = _space_next
 		_space_next = null
@@ -1105,6 +1121,7 @@ func _spawn(key: String, e: Dictionary) -> bool:
 	a.like = str(d.get("like", sid))
 	a.life = d.get("life", {})
 	a.voice = str(d.get("voice", ""))
+	a.wears = FaunaRules.look_model(sid, PlanetCfg.current_or() if _globe else "")
 	a.act_t = _rng.randf_range(2.0, 9.0)
 	a.key = key
 	a.hex = int(e["hex"])
@@ -1140,6 +1157,9 @@ func _spawn(key: String, e: Dictionary) -> bool:
 				break
 	elif a.hex == -1:
 		p = Vector3.ZERO
+	elif e.has("tip"):
+		a.set_meta("tip_only", true)
+		p = _hex_c(a.hex)  # (AnvilFauna gives it its place on the terraces, or it doesn't come)
 	elif a.kind == "bird":
 		var ak: String = "%s|%d" % [sid, a.hex]
 		var anc: Vector3 = _anchors.get(ak, Vector3.INF)
@@ -1264,6 +1284,11 @@ func _spawn(key: String, e: Dictionary) -> bool:
 			a.yaw = atan2(-to.x, -to.z)
 	elif not a.young:  # (a young one follows its mother in)
 		FaunaArrival.begin(self, a)  # [wildlife] in view or near Lumi: walks in to its spot (fauna/fauna_arrival.gd)
+	if a.sp in AnvilFauna.OWN and not AnvilFauna.begin(self, a):  # Anvil's bats, moths, kestrels ... find their chimney or lamp
+		if a.rig:
+			a.rig.queue_free()
+		_cooldown[key] = float(AnvilFauna.AGAIN_S.get(a.sp, 20.0))
+		return false
 	animals.append(a)
 	return true
 
@@ -1770,6 +1795,8 @@ func _update(a: Animal, dt: float) -> void:
 		_hold_pose(a, dt)
 		return
 	if a.sp in TIDE.OWN and TIDE.update(self, a, dt):  # Tidewell's cormorants, flamingos, pelicans, crabs
+		return
+	if a.sp in AnvilFauna.OWN and AnvilFauna.step(self, a, dt):  # Anvil's bats, moths, kestrels, jackdaws, goats
 		return
 	if a.state == St.LEAVE:
 		if not a.life.is_empty():
@@ -2321,7 +2348,7 @@ func _update_swim(a: Animal, dt: float) -> void:
 		_face(a, to, dt, 2.0)
 	elif a.t <= 0.0:
 		a.state = St.SWIM
-	a.pos.y = _water_y(a.pos) + (-0.005 if duck else -0.04)  # [orbB]
+	a.pos.y = _water_y(a.pos) + (-0.05 if duck else -0.075) * a.size  # [orbB]
 	a.phase += dt * 3.0
 	a.bob = sin(a.phase) * 0.008
 	a.head_pitch = lerpf(a.head_pitch, 1.3 if a.state == St.GRAZE else 0.0, dt * 5.0)
@@ -3126,7 +3153,7 @@ func _batch(model: String) -> MultiMeshInstance3D:
 	if is_rigged(mm.mesh):
 		var mat := ShaderMaterial.new()
 		mat.shader = preload("res://art/shaders/fauna.gdshader")
-		var sid: String = model.trim_suffix("_fly").trim_suffix("_sit").trim_suffix("_curl").trim_suffix("_stag").trim_suffix("_tuck")  # [wildlife] _tuck
+		var sid: String = model.trim_suffix("_fly").trim_suffix("_sit").trim_suffix("_curl").trim_suffix("_stag").trim_suffix("_tuck").trim_suffix("_marked")  # [wildlife] _tuck
 		var coats: Array = FaunaRules.def(sid).get("coats", ["#ffffff"])
 		var pal := PackedVector3Array()
 		for k: int in 8:
@@ -3145,7 +3172,7 @@ func _batch(model: String) -> MultiMeshInstance3D:
 			mat.set_shader_parameter("roughness_base", 0.72 if sid == "frog" else 0.5)  # [a6] damp skin, not plastic
 		FaunaModels.dress(mat, mm.mesh, model)
 		mi.material_override = mat
-	if model in ["bee", "frog", "lizard", "sparrow", "songbird", "skipper", "driftbell"]:  # [fauna2] fish shadow on the lakebed; [wildlife] skipper, driftbell
+	if model in ["bee", "frog", "lizard", "lizard_marked", "sparrow", "songbird", "skipper", "driftbell"]:  # [fauna2] fish shadow on the lakebed; [wildlife] skipper, driftbell
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
 	_batches[model] = mi
@@ -3240,6 +3267,8 @@ func _draw_pass() -> void:
 			if a.rig:
 				a.rig.visible = false
 				a.rig_dt = 0.0
+			continue
+		if a.kind == "swarm" and AnvilFauna.draw(self, a, s):
 			continue
 		match a.kind:
 			"school":
@@ -3466,6 +3495,7 @@ func _sightings() -> void:
 		var reach: float = 14.0 if a.kind in ["swarm", "school", "frog", "lizard", "rat", "drift", "skitter"] else 26.0  # [wildlife] drift, skitter
 		if a.kind in ["soarer", "surfacer"]:
 			reach = 60.0
+		reach = float(FaunaRules.def(a.sp).get("sight_m", reach))
 		if a.kind == "surfacer" and a.state != St.SWIM:
 			continue  # [wildlife] seen only while it is up
 		if a.kind == "swarm" and a.like == "firefly" and _night < 0.5:
@@ -3508,6 +3538,8 @@ func photo_subjects(cam: Camera3D) -> Array[String]:
 
 
 func _body_size(a: Animal) -> float:
+	if FaunaRules.def(a.sp).has("body_m"):
+		return float(FaunaRules.def(a.sp)["body_m"])
 	match a.kind:
 		"surfacer": return 4.0  # [wildlife]
 		"deer", "heron", "soarer": return 1.2
