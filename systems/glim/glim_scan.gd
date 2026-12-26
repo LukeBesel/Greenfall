@@ -35,6 +35,7 @@ var _reach: float = 0.0
 var last_count: int = 0
 var last_big: int = 0
 var hold_for_shot: bool = false  # --glim-scan-hold
+var asked: bool = true  # the player asked for this pulse; false: Juno's own Auto-Scan
 
 const RING_SHADER := """
 shader_type spatial;
@@ -171,6 +172,13 @@ func pulse(origin: Vector3, hexes: Array[int], metal_kind: int = -1) -> int:
 
 func active() -> bool:
 	return _t >= 0.0
+
+
+## A scan the player asked for keeps Juno's guidance quiet until its marks fade. His own Auto-Scan
+## must not: at its last tier the next pulse starts the moment the one before it ends, so he never
+## spoke or pointed anywhere in a block with junk left.
+func holds_guide() -> bool:
+	return active() and asked
 
 
 ## A precise empty-chest press can aim past scrap at the side of the scoop.

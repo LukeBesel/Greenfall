@@ -6,6 +6,7 @@ extends Node3D
 const SIZE: float = 0.17  # shell radius (Lumi is ~1.3 m tall)
 const FOLLOW_OFFSET := Vector3(0.67, 1.61, 0.22)  # clear of Lumi's shoulder and tall salvage
 const LENS_M: float = 1.4  # no nearer than this to the play camera: at 0.5 m he filled a corner of the picture
+const LEASH_M := 2.5  # as far as the camera itself may trail Lumi (SphereCam)
 const Wings := preload("res://systems/glim/glim_wings.gd")
 const HatArt := preload("res://systems/glim/glim_hats.gd")
 const Hull := preload("res://systems/glim/glim_armour.gd")
@@ -487,6 +488,9 @@ func _process(delta: float) -> void:
 			var decay := exp(-k * delta)
 			global_position = want + (drift * delta - to) * decay
 			_vel = (_vel - drift * k * delta) * decay
+			# The step trails by a fixed time, so at the hover-sled's speed he hung four to six
+			# metres back, between Lumi and the camera.
+			global_position = want + (global_position - want).limit_length(LEASH_M)
 		var su: Vector3 = _sphere_up()
 		if su != Vector3.ZERO:  # [orbE] stand on the local up, face with Lumi (yaw is then frame-local)
 			global_basis = target.global_basis.orthonormalized()

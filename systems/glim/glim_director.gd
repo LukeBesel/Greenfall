@@ -412,6 +412,13 @@ func _blocked() -> bool:
 	return bool(world.get("launching")) if world.get("launching") != null else false
 
 
+## A film, an old TV's picture, a map or a flight between bases has the screen: Juno's own pings
+## and the scan key wait. The ring ran through the picture and the whoosh played over it.
+func _picture_up() -> bool:
+	return StoryScene.busy(world) or SaveManager.in_flight() \
+			or (world.has_method("any_screen_open") and bool(world.call("any_screen_open")))
+
+
 ## The hexes a pulse covers: Lumi's own (ring 0) or the rings around it.
 static func scan_hexes(f: HexField, pos: Vector3, ring: int) -> Array[int]:
 	var hexes: Array[int] = []
@@ -423,7 +430,7 @@ static func scan_hexes(f: HexField, pos: Vector3, ring: int) -> Array[int]:
 
 
 func parts_scan_ready(ob: Objectives) -> bool:
-	if _cooldown > 0.0 or _moment or not bot or not scan or not scan.field or scan.active() or _blocked():
+	if _cooldown > 0.0 or _moment or not bot or not scan or not scan.field or scan.holds_guide() or _blocked():
 		return false
 	var metal := ob.parts_metal()
 	if metal < 0 or world.get("bot") != null:
@@ -451,8 +458,10 @@ func do_scan(manual: bool = true) -> int:
 		elif ob:
 			metal = ob.parts_metal()
 	var n: int = scan.pulse(patch.global_position, hexes, metal)
+	scan.asked = manual
 	bot.scanning = 1.0
-	_cooldown = Glim.value("scan", "cooldown", 8.0)
+	if manual:  # Auto-Scan has a timer of its own: his ping must not refuse the player's press
+		_cooldown = Glim.value("scan", "cooldown", 8.0)
 	Audio.play("whoosh", 1.9, -14.0 if manual else -20.0)
 	if DevHooks.has("glim-scan"):
 		print("[glim] scan: %d hexes, %d pieces marked (%d too big), ring %d" % [hexes.size(), n, scan.last_big, ring])
@@ -467,7 +476,7 @@ func do_scan(manual: bool = true) -> int:
 
 
 func _guide_tick(delta: float) -> void:
-	if not is_instance_valid(bot) or _moment or (panel and panel.is_open) or (scan and scan.active()):
+	if not is_instance_valid(bot) or _moment or (panel and panel.is_open) or (scan and scan.holds_guide()):
 		return
 	var line := guide.tick(delta, world)
 	if line != "":
@@ -498,7 +507,7 @@ func _process(delta: float) -> void:
 			_auto_t = 0.0
 			var f: HexField = scan.field
 			var patch: Node3D = world.get("patch") as Node3D
-			if f and patch:
+			if f and patch and not _picture_up():
 				var h: int = f.hex_at(patch.global_position)
 				if h >= 0 and not f.is_clean(h) and f.hex_hub[h] == 0:
 					do_scan(false)
@@ -524,7 +533,9 @@ func _process(delta: float) -> void:
 
 
 func _input_poll(_delta: float) -> void:
-	if world.get("bot") != null or _blocked():
+	if _hold == -1.0 and not Input.is_action_pressed("glim_scan"):
+		return  # nearly every frame: no key, nothing to look up
+	if world.get("bot") != null or _blocked() or _picture_up():
 		# A press that is still down when a menu shuts is spent: it must not scan on its release.
 		_hold = -2.0 if Input.is_action_pressed("glim_scan") else -1.0
 		return
