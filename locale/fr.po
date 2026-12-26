@@ -7421,7 +7421,7 @@ msgstr ""
 "PRESSE À COMPOST  Niv. %d\n"
 "trémie %d %%  →  graines"
 
-#: plants/garden.gd:646
+#: plants/garden.gd:846
 msgid "A hex is fully restored. Something small is already living in it."
 msgstr "Un hexagone est entièrement restauré. Quelque chose de tout petit y vit déjà."
 

@@ -7421,7 +7421,7 @@ msgstr ""
 "KOMPOSTPRESSE  Stufe %d\n"
 "Trichter %d %%  →  Samen"
 
-#: plants/garden.gd:646
+#: plants/garden.gd:846
 msgid "A hex is fully restored. Something small is already living in it."
 msgstr "Ein Hexfeld ist vollständig wiederhergestellt. Schon lebt etwas Kleines darin."
 

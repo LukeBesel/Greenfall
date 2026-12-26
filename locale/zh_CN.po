@@ -7419,7 +7419,7 @@ msgstr ""
 "堆肥压制机  %d 级\n"
 "料斗 %d%%  →  种子"
 
-#: plants/garden.gd:646
+#: plants/garden.gd:846
 msgid "A hex is fully restored. Something small is already living in it."
 msgstr "一个六角格完全恢复了。已经有小东西住在里面了。"
 
