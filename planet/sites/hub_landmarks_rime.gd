@@ -60,6 +60,8 @@ static func dress(site: RimeHubSite, fixed: KitMesh.Builder, frozen: KitMesh.Bui
 			m.origin = deck
 			m.axes = Basis(Vector3.UP, RimeBases.Y(site, PI))
 			_depot(m)
+		"hub_relay":
+			_relay(m)
 
 
 ## Camp Mast. Two directional arrays fold at their clevises in a whiteout.
@@ -307,3 +309,33 @@ static func _depot(m: Mount) -> void:
 	m.box(m.fixed, "steel", Vector3(0.7, 0.42, -3.3), Vector3(0.14, 0.34, 0.15), Vector3(24, 0, 0))
 	m.box(m.fixed, "steel", Vector3(1.16, 0.42, -3.3), Vector3(0.14, 0.34, 0.15), Vector3(24, 0, 0))
 	m.box(m.fixed, "steel", Vector3(1.62, 0.42, -3.3), Vector3(0.14, 0.34, 0.15), Vector3(24, 0, 0))
+
+
+## Relay Mast. A long-haul Yagi on a forked saddle, clear of the relay drums and the guy cables.
+static func _relay(m: Mount) -> void:
+	m.pipe(m.fixed, "steel", Vector3(0, 22.17, 0), Vector3(0, 22.75, 0), 0.53, 10)
+	m.pipe(m.fixed, "dark", Vector3(-2, 22.45, 0), Vector3(5.16, 22.45, 0), 0.14)
+	m.pipe(m.fixed, "steel", Vector3(0.01, 21.62, 0), Vector3(3.69, 22.44, 0), 0.07, 6)
+	m.pipe(m.fixed, "steel", Vector3(0, 21.52, 0), Vector3(0, 21.81, 0), 0.48, 10)
+	m.box(m.fixed, "red", Vector3(-1.44, 22.45, 0), Vector3(1.04, 0.71, 0.67))
+	m.box(m.fixed, "dark", Vector3(-1.7, 22.44, 0.35), Vector3(0.34, 0.5, 0.06))
+	m.pipe(m.fixed, "ledger", Vector3(0.83, 20.83, 0), Vector3(0.83, 24.07, 0), 0.073, 6)
+	m.box(m.fixed, "steel", Vector3(0.83, 22.45, 0), Vector3(0.23, 0.41, 0.34))
+	m.pipe(m.fixed, "cream", Vector3(1.65, 20.984, 0), Vector3(1.65, 23.916, 0), 0.073, 6)
+	m.box(m.fixed, "steel", Vector3(1.65, 22.45, 0), Vector3(0.23, 0.41, 0.34))
+	m.pipe(m.fixed, "cream", Vector3(2.47, 21.138, 0), Vector3(2.47, 23.762, 0), 0.073, 6)
+	m.box(m.fixed, "steel", Vector3(2.47, 22.45, 0), Vector3(0.23, 0.41, 0.34))
+	m.pipe(m.fixed, "cream", Vector3(3.29, 21.292, 0), Vector3(3.29, 23.608, 0), 0.073, 6)
+	m.box(m.fixed, "steel", Vector3(3.29, 22.45, 0), Vector3(0.23, 0.41, 0.34))
+	m.pipe(m.fixed, "cream", Vector3(4.11, 21.446, 0), Vector3(4.11, 23.454, 0), 0.073, 6)
+	m.box(m.fixed, "steel", Vector3(4.11, 22.45, 0), Vector3(0.23, 0.41, 0.34))
+	m.pipe(m.fixed, "cream", Vector3(4.93, 21.6, 0), Vector3(4.93, 23.3, 0), 0.073, 6)
+	m.box(m.fixed, "steel", Vector3(4.93, 22.45, 0), Vector3(0.23, 0.41, 0.34))
+	m.pipe(m.fixed, "red", Vector3(-1.99, 20.94, 0), Vector3(-1.99, 23.96, 0), 0.1)
+	m.box(m.fixed, "orange", Vector3(-2, 21, 0), Vector3(0.35, 0.2, 1.96))
+	m.pipe(m.fixed, "cream", Vector3(-2, 21, -0.87), Vector3(-2, 23.9, -0.87), 0.07, 6)
+	m.box(m.fixed, "orange", Vector3(-2, 23.9, 0), Vector3(0.35, 0.2, 1.96))
+	m.pipe(m.fixed, "cream", Vector3(-2, 21, 0.87), Vector3(-2, 23.9, 0.87), 0.07, 6)
+	m.box(m.frozen, "snow", Vector3(-1.54, 22.83, 0.017), Vector3(0.67, 0.18, 0.6))
+	m.box(m.awake, "lamp_red", Vector3(5.16, 22.45, 0), Vector3(0.22, 0.22, 0.22))
+	m.box(m.future, "cream", Vector3(-1.44, 22.45, -0.34), Vector3(1.07, 0.69, 0.12))
