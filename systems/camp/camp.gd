@@ -521,7 +521,8 @@ func build_bin(animate: bool = true) -> void:
 	if animate:  # a bin built beside a full Lumi empties his chest at once: then there is nothing to explain
 		await get_tree().create_timer(BIN_TELL_S, false).timeout
 		if is_inside_tree() and int(GameState.stats.get("junk_dumps", 0)) == 0:
-			EventBus.toast.emit(tr("Trash bin built. Walk up to it to empty your chest."), "info")
+			EventBus.toast.emit(tr("Trash bin built. Walk up to it to empty your chest.") if Pace.dump_allowed()
+				else tr("Trash bin built. Press [%s] for a bale and take it to the scale.") % Settings.bale_prompt(), "info")
 
 
 func hub_level() -> int:

@@ -593,7 +593,7 @@ msgid "Requires base level %d or research: %s."
 msgstr "Benötigt Basisstufe %d oder Forschung: %s."
 
 #: automation/telescope.gd:118 automation/trash_bin.gd:89 robots/fabricator/bot_fabricator.gd:149
-#: systems/camp/camp.gd:551 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:226
+#: systems/camp/camp.gd:552 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:226
 #: systems/camp/hub_builds.gd:236 systems/camp/hub_builds.gd:266 systems/camp/yard_builds.gd:107
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
@@ -11691,15 +11691,19 @@ msgstr "Werkbank gebaut! Drück dort %s, um Upgrades zu kaufen."
 msgid "Trash bin built. Walk up to it to empty your chest."
 msgstr "Mülltonne gebaut. Geh hin, um dein Brustfach zu leeren."
 
-#: systems/camp/camp.gd:535
+#: systems/camp/camp.gd:525
+msgid "Trash bin built. Press [%s] for a bale and take it to the scale."
+msgstr "Mülltonne gebaut. Drück [%s] für einen Ballen und bring ihn zur Waage."
+
+#: systems/camp/camp.gd:536
 msgid "E   %s (Lv %d): fully upgraded"
 msgstr "E   %s (Stufe %d): voll ausgebaut"
 
-#: systems/camp/camp.gd:541
+#: systems/camp/camp.gd:542
 msgid "E   %s (Lv %d): upgrade to %s for %s"
 msgstr "E   %s (Stufe %d): Ausbau zu %s für %s"
 
-#: systems/camp/camp.gd:547
+#: systems/camp/camp.gd:548
 msgid "Trash bin upgraded: %s. Bales are worth %d%% here."
 msgstr "Mülltonne verbessert: %s. Ballen bringen hier %d %%."
 

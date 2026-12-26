@@ -347,6 +347,7 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-scale-receipt` 07c1eaebb (PR 623) | report and test: one bale from the press to the purse on five planets; the price in a list is now rounded up like everywhere else (repair by Claude) |
 | `team/astra-weather-turn` a54b5ca8c (PR 624) | weather remarks come once per save, in a quiet moment, while that weather is in the sky |
 | `team/astra-glued-words` 6fa336795 (PR 625) | whole sentences for counts of worlds, seeds and picks, and for the soup jars on Rime |
+| `team/astra-first-minute-planets` 9171a2c9a (PR 626) | report: the first five minutes on each planet. From it, by Claude: a bin built when Lumi already has the Baler speaks of bales |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |

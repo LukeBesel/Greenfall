@@ -593,7 +593,7 @@ msgid "Requires base level %d or research: %s."
 msgstr "Nécessite la base niveau %d ou la recherche : %s."
 
 #: automation/telescope.gd:118 automation/trash_bin.gd:89 robots/fabricator/bot_fabricator.gd:149
-#: systems/camp/camp.gd:551 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:226
+#: systems/camp/camp.gd:552 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:226
 #: systems/camp/hub_builds.gd:236 systems/camp/hub_builds.gd:266 systems/camp/yard_builds.gd:107
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
@@ -11691,15 +11691,19 @@ msgstr "Établi construit ! Appuie sur %s devant pour acheter des amélioration
 msgid "Trash bin built. Walk up to it to empty your chest."
 msgstr "Poubelle construite. Approche-toi pour vider ton coffre."
 
-#: systems/camp/camp.gd:535
+#: systems/camp/camp.gd:525
+msgid "Trash bin built. Press [%s] for a bale and take it to the scale."
+msgstr "Poubelle construite. Appuie sur [%s] pour faire une balle, puis pose-la sur la balance."
+
+#: systems/camp/camp.gd:536
 msgid "E   %s (Lv %d): fully upgraded"
 msgstr "E   %s (Niv. %d) : entièrement amélioré"
 
-#: systems/camp/camp.gd:541
+#: systems/camp/camp.gd:542
 msgid "E   %s (Lv %d): upgrade to %s for %s"
 msgstr "E   %s (Niv. %d) : passer à %s pour %s"
 
-#: systems/camp/camp.gd:547
+#: systems/camp/camp.gd:548
 msgid "Trash bin upgraded: %s. Bales are worth %d%% here."
 msgstr "Poubelle améliorée : %s. Ici, les balles valent %d %%."
 

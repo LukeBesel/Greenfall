@@ -593,7 +593,7 @@ msgid "Requires base level %d or research: %s."
 msgstr "需要基地等级 %d 或研究：%s。"
 
 #: automation/telescope.gd:118 automation/trash_bin.gd:89 robots/fabricator/bot_fabricator.gd:149
-#: systems/camp/camp.gd:551 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:226
+#: systems/camp/camp.gd:552 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:226
 #: systems/camp/hub_builds.gd:236 systems/camp/hub_builds.gd:266 systems/camp/yard_builds.gd:107
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
@@ -11665,15 +11665,19 @@ msgstr "工作台建好了！在旁边按 %s 购买升级。"
 msgid "Trash bin built. Walk up to it to empty your chest."
 msgstr "垃圾桶建好了。走过去就能清空胸舱。"
 
-#: systems/camp/camp.gd:535
+#: systems/camp/camp.gd:525
+msgid "Trash bin built. Press [%s] for a bale and take it to the scale."
+msgstr "垃圾桶建好了。按 [%s] 压一个捆包，放到磅秤上。"
+
+#: systems/camp/camp.gd:536
 msgid "E   %s (Lv %d): fully upgraded"
 msgstr "E   %s（%d 级）：已满级"
 
-#: systems/camp/camp.gd:541
+#: systems/camp/camp.gd:542
 msgid "E   %s (Lv %d): upgrade to %s for %s"
 msgstr "E   %s（%d 级）：升级为 %s，需要 %s"
 
-#: systems/camp/camp.gd:547
+#: systems/camp/camp.gd:548
 msgid "Trash bin upgraded: %s. Bales are worth %d%% here."
 msgstr "垃圾桶已升级：%s。捆包在这里能换到 %d%% 的价值。"
 
