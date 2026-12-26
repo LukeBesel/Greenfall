@@ -29,7 +29,7 @@ static func bed(fa: Fauna, a: Fauna.Animal) -> Vector3:
 		var ang: float = fa._rng.randf() * TAU
 		var p := Vector3(w.x, 0, w.z) + Vector3(cos(ang), 0, sin(ang)) * (w.w + fa._rng.randf_range(0.6, 3.0))
 		p.y = fa._ground_y(p)
-		if FaunaLife._path_ok(fa, a, p):
+		if FaunaLife._path_ok(fa, a, p) and not FaunaLife.crowded(fa, a, p):
 			return p
 	return Vector3.INF
 

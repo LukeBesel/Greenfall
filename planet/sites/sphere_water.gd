@@ -209,6 +209,11 @@ func _sky_tick(delta: float) -> void:
 	sync_sky()
 
 
+## 1: this planet's lakes and seas are sheets of ice (Rime), 0: open water.
+static func ice() -> float:
+	return float((PlanetCfg.look(PlanetCfg.current_or("verdance")).get("ground", {}) as Dictionary).get("ice", 0.0))
+
+
 ## The two lower presets never request a screen or depth copy. All cells
 ## share one material, so an automatic step down also updates a settled lake.
 func _apply_quality(preset: int) -> void:
@@ -216,7 +221,7 @@ func _apply_quality(preset: int) -> void:
 	var surface: Shader = load(ShaderPreheat.lake(_quality))
 	if _mat.shader != surface:
 		_mat.shader = surface
-	_mat.set_shader_parameter("ice", float((PlanetCfg.look(PlanetCfg.current_or("verdance")).get("ground", {}) as Dictionary).get("ice", 0.0)))  # [planet-world]
+	_mat.set_shader_parameter("ice", ice())  # [planet-world]
 	_mat.set_shader_parameter("ripple_far", DevHooks.get_f("water-ripple-far", RIPPLE_FAR[_quality]))
 
 
@@ -526,6 +531,8 @@ func _on_clean(hid: int, _pos: Vector3, _bonus: BigNum) -> void:
 
 
 func _stock_fish(c: int) -> void:
+	if ice() > 0.5:
+		return  # nothing jumps through a sheet of ice
 	if _fish_mesh == null:
 		_fish_mesh = ProcMesh.capsule(0.05, 0.28)
 		_fish_mat = StandardMaterial3D.new()

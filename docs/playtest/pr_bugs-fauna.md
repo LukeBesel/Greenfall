@@ -32,7 +32,20 @@ The second review read that version too and merged `team/update-one` `b54dbc967`
 
 Asked for on the merged version, no result yet: `test_bughunt_animals` (now 15), `test_fauna`, `test_fauna_life`, `test_fauna_native`, `test_fauna_space`, `test_fauna_arrival`, `test_fauna_rime`, `test_ochre_animals`, `test_tidewell_animals`, `test_v6qa`, `test_every_test_loads`.
 
+**Follow-up (job G6, on top of `f58f42088`)**
+
+7. **Sleeping animals lay inside each other**, seen with two seals near Drill Camp. Animals were kept apart by their girth only, but a seal is 1.4 m long and 0.5 m broad. A sleeper now needs room for its whole body, measured on the model that is drawn: when it picks a bed, when it lies down there, and when a young one lies down by its mother. If there is none it stays up a little and looks again. Nobody pushes a sleeper along any more. Penguins still huddle, birds on perches and ducks on the water are as before.
+8. **The arctic fox was almost plain white by day.** Its new sculpted body (PR 437) has a painted coat with a black nose, brown eyes and darker ears, but Rime laid a thick pale colour over it. That colour is now thin (`data/planets/rime/fauna.json`, one line; no model or texture was changed). Its legs are as pale as its body, as painted: darker legs need a new skin.
+9. **Flat beige patches with sharp edges on the ice** were slicks of dirty foam: every polluted lake cell gets floating junk, also where the lake is a sheet of ice. On Rime no foam, drums, crates or bottles lie on the ice now, no reeds and lily pads grow through it and no fish jump out of it. Rocks stay where they were. Other planets are unchanged.
+
+Files: `fauna/fauna.gd`, `fauna_life.gd`, `fauna_space.gd`, `fauna_rig.gd`, `fauna/planets/rime_life.gd`, `data/planets/rime/fauna.json`, `planet/sites/sphere_water.gd`, `planet/sites/water_life.gd`.
+
+New tests: four in `test_bughunt_animals` (seals, a group of each of eight species from all five planets, a fawn, no pushing), one in `test_fauna_rime`, one in `test_sphere_water_look`. Asked for, no result yet.
+
+How to look at it (nobody has yet): start on Rime (`--orbit --orbit-planet=rime`), which begins at Drill Camp, with `--life-clean=9,5 --fauna-dense --fauna-tour=PREFIX --fauna-tour-list="arctic_fox,seal:asleep,reindeer:asleep" --fauna-tour-times=0.5,0.0`: it saves a play view and a close view of each at noon and at midnight. By hand: the clean snow round Drill Camp at noon for the fox, the shore there at night for the seals, and a still polluted lake for the ice.
+
 **UNTESTED**
+- The follow-up in the drawn game. The fox was only judged in a small drawing made outside the game from its model, its skin and the shader's rules.
 
 - The new tests on the version before the repairs (they should fail there). That run was asked for but has not taken place: `test.sh bugs-fauna --base test_bughunt_animals`.
 - The version after the review and the merge, until the tests above are through.
