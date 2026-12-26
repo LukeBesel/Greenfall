@@ -437,6 +437,58 @@ function feedBelt(m) {
   m.stamp([-187,255,13],23,79,ink.caution,lemon,[-90,0,31]);
 }
 
+function wornSheave(m) {
+  // A self-aligning return sheave ripped from its mount. The belt has
+  // snapped, leaving a wide rubber strip wedged in the groove.
+  if(m.far) {
+    m.box([0,39,0],[411,78,291],enamel);
+    m.drum([0,219,0],193,163,8,belt,front,steel);
+    m.box([0,147,0],[145,193,319],iron);
+    m.box([208,155,19],[109,296,105],rubber,0,[0,0,23]);
+    return;
+  }
+  m.box([0,27,0],[406,54,289],enamel,m.low?0:28);
+  m.box([-14,52,0],[335,21,272],iron);
+  const n=m.low?8:m.near?14:11;
+  if(m.low) {
+    m.turn([0,226,0],[[-84,170],[-65,191],[65,191],[84,170]],n,
+      [steel,rubber,steel],front,bay);
+  }else{
+    m.turn([0,228,0],[[-82,152],[-75,186],[-52,188],[-49,157],[49,157],
+      [52,189],[79,188],[86,156],[84,128]],n,[bay,cut,steel,dark,bay,cut,bay,steel],front,enamel);
+    m.drum([0,228,0],193,95,n,belt,front);
+  }
+  for(const s of pair){
+    const cheek=[[-131,42],[-58,254],[-22,289],[39,282],[122,49]];
+    m.plate([0,0,s*106],cheek,54,s===1?blue:enamel);
+    if(!m.low) {
+      m.plate([0,0,s*130],[[-74,78],[-27,189],[33,183],[70,78]],21,amber);
+      m.stamp([0,122,s*142],75,42,ink.caution,lemon,[0,s<0?180:0,0]);
+      m.drum([0,228,s*138],60,33,8,burn,front,steel);
+    }
+  }
+  m.drum([0,228,0],39,342,6,steel,front,cut);
+  m.beam([78,399,0],[215,293,0],94,33,rubber);
+  m.beam([206,305,0],[275,73,0],96,34,belt);
+  m.beam([269,84,0],[391,18,0],95,26,rubber);
+  if(!m.near)return;
+  for(const s of pair){
+    m.stamp([0,228,s*172],41,41,ink.bolt,iron,[0,s<0?180:0,0]);
+    for(const x of [-148,142]){
+      m.drum([x,68,s*95],21,32,6,oxide,[],brass);
+      m.stamp([x,85,s*95],23,23,ink.bolt,burn,top);
+    }
+  }
+  for(const k of [-1,0,1]) {
+    const x=101*k,y=k===0?342:263;
+    m.drum([x,y,-82],20,18,5,oxide,front);
+    m.stamp([x,y,-92],21,21,ink.bolt,cut,[0,180,0]);
+  }
+  m.box([248,149,0],[49,43,99],burn,0,[0,0,16]);
+  m.beam([253,151,-33],[273,95,-73],12,14,braid);
+  m.beam([259,116,31],[292,61,70],12,13,copper);
+}
+
 const parts={
   anvil_crucible: crucible,
   anvil_flask: castingFlask,
@@ -445,7 +497,8 @@ const parts={
   anvil_gear_blank: gearBlank,
   anvil_bent_rail: bentRail,
   anvil_flat_tongs: flatTongs,
-  anvil_feed_belt: feedBelt
+  anvil_feed_belt: feedBelt,
+  anvil_worn_sheave: wornSheave
 };
 
 const pack = models(parts);
