@@ -239,12 +239,57 @@ function brokenAxle(m) {
   });
 }
 
+function point(m) {
+  // Hard-faced excavator tooth. The cracked adapter still carries its pin.
+  // The chipped cutting edge exposes bright alloy through the body colour.
+  const outline=[[-239,23],[-211,0],[158,4],[258,19],[259,49],[58,131],[-206,162],[-239,143]];
+  if(m.far) {
+    m.plate([0,0,0],outline,178,paint);
+    m.drum([-112,80,0],49,211,6,steel,front);
+    m.plate([0,0,0],[[167,7],[265,21],[260,58],[149,87]],188,tin);
+    m.box([-145,155,0],[168,29,156],rust,0,[0,0,-5]);
+    return;
+  }
+  m.plate([0,0,0],outline,154,paint);
+  m.plate([0,0,0],[[-244,32],[-212,3],[-40,1],[3,136],[-205,169],[-244,146]],178,faded);
+  m.plate([0,0,0],[[158,6],[263,17],[269,36],[260,54],[172,86],[148,68]],169,tin);
+  m.box([-243,84,0],[21,95,116],iron);
+  for(const side of pair){
+    const rot=side>0?front:[-90,0,0];
+    m.turn([-123,85,side*81],m.low?[[0,55],[26,55]]:[[0,52],[15,61],[22,61],[22,39],[16,35]],
+      m.choose(5,6,9,12),m.low?iron:[rust,iron,worn,iron],rot,track);
+    m.plate([0,0,side*76],[[-38,29],[157,19],[193,64],[-12,121]],23,steel);
+    if(m.mid) {
+      m.drum([-123,85,side*99],26,19,7,steel,rot,tin);
+      m.stamp([-123,85,side*110],34,34,ink.bolt,worn,[0,side>0?0:180,0]);
+      m.plate([0,0,side*88],[[15,53],[146,27],[172,36],[31,69]],9,worn);
+      m.box([-140,153,side*57],[161,27,33],iron,0,[0,0,-7]);
+      // Strips of tungsten cladding welded lengthwise into the shovel tip.
+      m.plate([0,0,side*44],[[25,109],[183,60],[195,90],[55,139]],28,steel);
+      m.box([-242,85,side*72],[42,152,26],rust,0,[0,0,-5]);
+    }
+  }
+  if(!m.mid) return;
+  m.box([-252,85,0],[12,73,95],track);
+  m.box([-128,161,0],[123,18,82],teal,8,[0,0,-7]);
+  m.stamp([-128,172,0],90,44,ink.tag,kraft,[-90,0,-7]);
+  if(!m.near) return;
+  for(const s of pair) {
+    m.box([-36,73,101*s],[18,114,24],rust,0,[0,0,13]);
+    for(const x of [-198,-64])m.drum([x,156-(x+130)*.12,s*59],10,25,6,worn);
+    m.box([241,61,s*43],[38,12,42],worn,0,[0,0,-22]);
+  }
+  for(let i=0;i<2;i++)m.box([-257,69+i*31,0],[11,7,84],steel);
+  m.plate([0,0,4],[[21,35],[249,21],[270,39],[146,85],[33,100]],41,iron);
+}
+
 const parts={
   ochre_ore_skip: oreSkip,
   ochre_haul_reel: haulReel,
   ochre_tricone: tricone,
   ochre_pit_helmet: pitHelmet,
-  ochre_broken_axle: brokenAxle
+  ochre_broken_axle: brokenAxle,
+  ochre_digging_point: point
 };
 
 const pack = models(parts);
