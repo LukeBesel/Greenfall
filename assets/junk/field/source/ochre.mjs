@@ -329,6 +329,70 @@ function sampleSack(m) {
   }
 }
 
+function radiator(m) {
+  // Stone strike through a hauler's cooler. Three surviving fan blades,
+  // torn hose and the punched-in corner of the radiator's steel grille.
+  if(m.far) {
+    m.box([0,247,-27],[561,494,97],track);
+    for(const s of pair)m.box([s*253,251,0],[66,488,163],teal);
+    m.drum([0,249,40],180,85,7,iron,front);
+    m.drum([0,249,77],65,37,5,tin,front);
+    return;
+  }
+  m.plate([0,0,-32],[[-271,17],[262,17],[271,456],[184,486],[-255,486]],75,track);
+  for(const s of pair) {
+    m.box([s*245,247,-1],[72,480,153],teal,m.mid?14:0,[0,0,s<0?1:0]);
+    m.box([s*234,21,0],[111,42,174],iron);
+    m.box([s*247,443,0],[89,39,173],steel);
+    if(m.mid) {
+      m.box([s*247,207,76],[41,262,13],blue,0,[0,0,s*2]);
+      m.stamp([s*247,287,84],31,88,s>0?ink.tag:ink.caution,white,[0,0,s*2]);
+    }
+  }
+  const center=[-6,246,0];
+  if(m.low){
+    m.drum([-6,246,22],178,73,9,iron,front);
+    m.drum([-6,246,72],48,49,6,steel,front);
+    for(const a of [34,123,255])
+      m.box([-6+98*Math.cos(a*.01745),246+98*Math.sin(a*.01745),58],[120,48,26],tin,0,[0,0,a]);
+    return;
+  }
+  m.box([-44,476,0],[426,43,141],iron);
+  m.plate([0,0,61],[[149,459],[229,427],[264,437],[159,496]],21,steel);
+  // The same pressings read through the back on a tipped unit.
+  for(const s of pair)m.stamp([0,253,s>0?7:-71],398,381,ink.vents,iron,[0,s>0?0:180,0]);
+  m.at(center,[],()=>{
+    const ringPath=ring(m.near?16:12,(x,y,i)=>[175*x,175*y,i===3?47:62]);
+    m.tube(ringPath,19,m.near?4:3,iron,true);
+    for(const s of pair)m.box([s*173,0,28],[34,39,65],steel);
+    m.drum([0,0,41],47,89,9,steel,front);
+    m.stamp([0,0,87],55,55,ink.bolt,tin);
+    for(const [i,a] of [11,139,242].entries())m.at([0,0,51],[0,0,a],()=>{
+      m.plate([0,0,0],[[13,-26],[106,-35],[150,-14],[133,36],[88,40],[20,9]],18,
+        i===1?rust:tin,[i===2?-12:10,0,0]);
+    });
+    if(m.near) {
+      // Sheared stub and bent brace below the fan.
+      m.plate([0,0,49],[[5,20],[33,13],[65,41],[41,53],[14,44]],19,steel);
+      for(const a of [-38,63,209])m.at([0,0,0],[0,0,a],()=>{
+        m.box([113,0,16],[154,26,22],iron);
+      });
+    }
+  });
+  m.drum([-149,500,-21],40,63,7,steel);
+  m.tube([[-152,517,-19],[-194,553,-16],[-306,525,-17],[-326,446,-38],
+    [-315,329,-38],[-351,275,-33]],27,6,tire);
+  if(m.near) {
+    for(let i=0;i<6;i++){
+      const x=-162+65*i;
+      m.box([x,254,-69],[21,363,14],i<2?rust:steel,0,[0,0,i===4?5:0]);
+    }
+    m.drum([97,500,7],35,42,8,paint);
+    m.stamp([97,523,7],38,38,ink.bolt,tin,top);
+    m.tube([[-332,436,-36],[-328,400,-36]],33,6,rust);
+  }
+}
+
 const parts={
   ochre_ore_skip: oreSkip,
   ochre_haul_reel: haulReel,
@@ -336,7 +400,8 @@ const parts={
   ochre_pit_helmet: pitHelmet,
   ochre_broken_axle: brokenAxle,
   ochre_digging_point: point,
-  ochre_sample_sack: sampleSack
+  ochre_sample_sack: sampleSack,
+  ochre_radiator: radiator
 };
 
 const pack = models(parts);
