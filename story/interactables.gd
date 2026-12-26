@@ -116,8 +116,18 @@ func prompt(pos: Vector3, bill: Dictionary = {}) -> String:
 		return ""
 	if e.has("price"):
 		bill.merge(e.price.call())
+	return _entry_prompt(e)
+
+
+static func _entry_prompt(e: Dictionary) -> String:
 	var p: Variant = e["prompt"]
 	return str((p as Callable).call()) if p is Callable else str(p)
+
+
+## A job may keep its spot even when the prompt disappears or only shows a note (HUD._prompt_text).
+static func wants_e(e: Dictionary) -> bool:
+	var line := _entry_prompt(e)
+	return not line.is_empty() and not line.begins_with("~ ")
 
 
 ## Uses the nearest entry; returns true if something was used.
