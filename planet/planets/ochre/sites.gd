@@ -178,6 +178,9 @@ static func _make(id: String, root: Node3D, stage: int, restoration: float, opts
 		return null
 	if st == 2 or st == 3:
 		_clean_repaired(site)
+	var dirt := tmat.duplicate() as ShaderMaterial
+	dirt.set_shader_parameter("open_ground", true)
+	KitMesh.own_dirt(site, dirt)
 	if not lm.is_empty():
 		site.set_meta("landmark", lm)  # [planet-ochre] HubPurpose.landmark(): {pos (the wake console), top (the beacon)}
 	return site
@@ -375,6 +378,7 @@ static func mat(key: String) -> Material:
 			var oa: Color = _pal("oasis", Color(0.1, 0.55, 0.54))
 			wm.set_shader_parameter("oasis_deep", Vector3(oa.r, oa.g, oa.b) * 0.45)
 			wm.set_shader_parameter("oasis_shallow", Vector3(oa.r, oa.g, oa.b) * 1.3 + Vector3(0.1, 0.1, 0.1))
+			wm.set_shader_parameter("tex_mud", AssetLib.tex("mud_cracked_dry_03", "diff"))
 			wm.set_shader_parameter("sludge", Vector3(0.2, 0.15, 0.09))
 			wm.set_shader_parameter("salt", Vector3(0.46, 0.42, 0.34))  # as the salt floor: paler came out pure white
 			m = wm

@@ -197,3 +197,11 @@ func test_a_ball_is_taken_with_free_hands_only_and_its_roll_is_a_surprise_of_its
 func test_the_lanes_are_in_the_game() -> void:
 	assert_has(AnvilFun.PARTS, "bowling")
 	assert_does_not_have(AnvilFun.PARKED, "bowling")
+
+
+func test_the_prompt_says_how_to_aim_until_a_first_round_counts() -> void:
+	var one: Lane = await _lane_of("10", {})
+	var part: FunPart = autofree((load("res://planet/planets/anvil/fun/bowling.gd") as GDScript).new())
+	assert_string_contains(str(part.call("_go_words", one)), tr("Move to aim, step back for power"))
+	one.keep["best"] = 5
+	assert_eq(str(part.call("_go_words", one)), tr(str(one.cfg["go"]["prompt"])), "he knows by now")

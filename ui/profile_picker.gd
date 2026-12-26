@@ -194,10 +194,10 @@ func _wealth(words: String, planet: String) -> Control:
 		var gap := Control.new()
 		gap.custom_minimum_size.x = 6
 		hb.add_child(gap)
-		if i == 1 or planet == Currencies.VERDANCE:
-			var icon := CurrencyIcon.new("cubes" if i == 0 else "parts", 16.0)
-			icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			hb.add_child(icon)
+		var icon := CurrencyIcon.new("cubes" if i == 0 else "parts", 16.0)
+		icon.planet = planet
+		icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		hb.add_child(icon)
 		hb.add_child(Inst.text(parts[at + i], 15, UITheme.MUTED))
 	return hb
 

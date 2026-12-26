@@ -453,8 +453,8 @@ func test_earned_orbit_waits_for_the_pad_and_spends_its_one_welcome_there(
 	assert_eq(mark.get("_seconds"), 1.8, "reduced motion shows it complete from frame one")
 	assert_eq((title.get_child(1) as Label).text, tr("Old Haul Depot").to_upper())
 	assert_string_contains((title.get_child(2) as Label).text, WorldGen.describe(w))
-	assert_eq((title.get_child(3) as Label).text, WorldBanner.kit_text(1, true))
-	assert_eq((title.get_child(4) as Label).text, WorldBanner.crew_text())
+	assert_eq(WorldBanner.kit_text(1, true), "", "nothing is given at a landing, so nothing is said about it")
+	assert_eq((title.get_child(3) as Label).text, WorldBanner.crew_text())
 	assert_eq(Audio._turn_wait.get("sting", ""), "wake" if score == "on" else "")
 	Audio._turn_wait = {}
 	town.dismiss_title()

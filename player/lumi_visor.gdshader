@@ -10,6 +10,10 @@ uniform float happy : hint_range(0.0, 1.0) = 0.0;
 uniform float smile : hint_range(0.0, 1.0) = 0.0;
 uniform float blink : hint_range(0.0, 1.0) = 0.0;
 uniform float wink : hint_range(0.0, 1.0) = 0.0;
+// Pressing a bale (player/lumi_squeeze.gd): one eye shut, then the dreamy face and its breath out.
+uniform float strain : hint_range(0.0, 1.0) = 0.0;
+uniform float relief : hint_range(0.0, 1.0) = 0.0;
+uniform float sigh : hint_range(0.0, 1.0) = 0.0;
 uniform float half_width = 0.30;
 uniform float half_height = 0.19;
 uniform float eye_spacing = 0.71;
@@ -37,6 +41,16 @@ float stroke(vec2 p, float width, float bow, float radius) {
 	return length(p - vec2(x, bow * x * x)) - radius;
 }
 
+// A single tapered crescent, cut out towards the upper right. A rounded
+// opening leaves room for one small catchlight floating in the glass.
+float crescent(vec2 q, vec2 gap) {
+	float outer = length(q) - 1.0;
+	float inner = length(q - gap * 0.145) - ring_inner;
+	float notch = length(q - gap * 0.92) - 0.31;
+	float ease = max(0.16 - abs(inner - notch), 0.0);
+	return max(outer, -min(inner, notch) + 1.56 * ease * ease);
+}
+
 void fragment() {
 	vec2 p = screen_at - look * vec2(0.102, 0.068);
 	float side = p.x < 0.0 ? -1.0 : 1.0;
@@ -44,6 +58,8 @@ void fragment() {
 	float mood = eye_shape == 2 ? 1.0 : happy;
 	// At a change of expression the first eye closes fully before the other shape opens.
 	float opening = smoothstep(0.0, 1.0, abs(2.0 * mood - 1.0)) * (1.0 - lid);
+	float act = max(strain, relief);
+	opening = mix(opening, 1.0, step(0.5, act)) * smoothstep(0.0, 1.0, abs(2.0 * act - 1.0));
 	vec2 local = (p - vec2(side * eye_spacing, 0.025)) / max(0.01, eye_radius);
 	// A softened silhouette at play distance and enough resolution for the close-up.
 	vec2 px = clamp(fwidth(screen_at) / max(eye_radius, 0.01), vec2(0.016), vec2(0.48));
@@ -52,7 +68,22 @@ void fragment() {
 	q.y /= max(0.11, opening);
 	vec2 dot_at = vec2(-0.37, 0.43);
 	float sd;
-	if (mood > 0.5) {
+	float glint = 1.0 - step(0.5, max(mood, act));
+	if (act > 0.5 && strain >= relief) {
+		if (side < 0.0) {
+			// Bearing down: this eye pressed shut ...
+			sd = stroke(vec2(local.x, -local.y - 0.1), 0.72, 0.42 * opening, 0.15);
+		} else {
+			// ... and the other one narrowed.
+			q = vec2(local.x, local.y / max(0.11, 0.8 * opening));
+			sd = crescent(q, normalize(gap_dir));
+			dot_at = normalize(gap_dir) * 0.66;
+			glint = 1.0;
+		}
+	} else if (act > 0.5) {
+		// Dreamy: the upper lids halfway down.
+		sd = max(crescent(q, normalize(gap_dir)), q.y - 0.12);
+	} else if (mood > 0.5) {
 		// Rounded, upward arches like the smile on the concept sheet.
 		sd = stroke(local - vec2(0.0, 0.46 * opening), 0.78, -1.23 * opening, 0.197);
 	} else if (eye_shape == 1) {
@@ -64,14 +95,8 @@ void fragment() {
 		vec2 d = h - vec2(0.405, 0.375);
 		sd = h.x + h.y > 0.78 ? length(d) - 0.575 : (h.x - h.y - 0.85) * 0.7071;
 	} else {
-		// A single tapered crescent, cut out towards the upper right. A rounded
-		// opening leaves room for one small catchlight floating in the glass.
 		vec2 gap = normalize(gap_dir);
-		float outer = length(q) - 1.0;
-		float inner = length(q - gap * 0.145) - ring_inner;
-		float notch = length(q - gap * 0.92) - 0.31;
-		float ease = max(0.16 - abs(inner - notch), 0.0);
-		sd = max(outer, -min(inner, notch) + 1.56 * ease * ease);
+		sd = crescent(q, gap);
 		dot_at = gap * 0.66;
 	}
 	// The closed lid is a single line, even for heart and ring eyes.
@@ -79,10 +104,16 @@ void fragment() {
 	float eye = mix(sd, stroke(local, 0.75, 0.08, 0.075), shut);
 	float base = 1.0 - smoothstep(-aa, aa, eye);
 	float light = eye_shape == 3 ? 0.0 : 1.0 - smoothstep(0.115 - aa, 0.115 + aa, length(q - dot_at));
-	light *= smoothstep(0.36, 0.7, opening) * (1.0 - step(0.5, mood));
+	light *= smoothstep(0.36, 0.7, opening) * glint;
 	float halo = exp(-5.8 * max(eye, 0.0)) * (1.0 - base);
-	float grin = stroke(p + vec2(0.0, 0.455), 0.18, 1.89, 0.027);
-	float mouth = (1.0 - smoothstep(-aa * 0.6, aa * 0.6, grin)) * smile;
+	float grin = stroke(p + vec2(0.0, 0.455), 0.18, 1.89, mix(0.027, 0.036, relief));
+	float mouth = (1.0 - smoothstep(-aa * 0.6, aa * 0.6, grin)) * max(smile * (1.0 - strain), 1.5 * relief) * (1.0 - sigh);
+	// A crooked line while he strains, a small round "phew" as the air goes out.
+	vec2 lips = p + vec2(0.0, 0.43);
+	float crooked = stroke(lips - vec2(0.0, 0.32 * lips.x), 0.15, 0.0, 0.036);
+	float phew = abs(length(lips * vec2(1.0, 0.85)) - 0.085) - 0.032;
+	mouth += (1.0 - smoothstep(-aa * 0.6, aa * 0.6, crooked)) * strain * (1.0 - sigh) * 1.5;
+	mouth += (1.0 - smoothstep(-aa * 0.6, aa * 0.6, phew)) * sigh * 1.6;
 	vec3 tint = eye_color.rgb;
 	vec3 centre = mix(tint, vec3(1.0), 0.17 * smoothstep(0.0, 0.18, -eye));
 	vec3 display = centre * base * 0.257 + tint * (halo * 0.066 + mouth * 0.136);

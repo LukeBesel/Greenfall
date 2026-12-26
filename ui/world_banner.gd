@@ -120,7 +120,7 @@ static func crew_text() -> String:
 
 
 ## [planets] The kit Lumi lands with: a campaign planet's arrival kit (data/homeward.json "arrival":
-## the planet's own money, Parts, the robots waiting, research known), else the Seed Mission's
+## the planet's own money, Parts, research known), else the Seed Mission's
 ## Heirloom kit.
 static func kit_text(k: int, compact: bool = false) -> String:
 	if k <= 0:
@@ -131,10 +131,7 @@ static func kit_text(k: int, compact: bool = false) -> String:
 		bits.append(L10nFmt.amount("cubes", float(a["cubes"]), false, str(Homeward.planet_def(k).get("id", ""))))
 	if float(a.get("parts", 0)) > 0.0:
 		bits.append(L10nFmt.amount("parts", float(a["parts"])))
-	var bots: Array = a.get("robots", [])
-	if not bots.is_empty():
-		bits.append(TranslationServer.translate("robots waiting: %d") % bots.size())
-	if compact and not bits.is_empty():
+	if compact:
 		return "   ·   ".join(bits)
 	if int(a.get("research_tier", 0)) > 0:
 		bits.append(TranslationServer.translate("research tier %d known") % int(a["research_tier"]))

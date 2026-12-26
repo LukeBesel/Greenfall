@@ -1,0 +1,105 @@
+{
+  "_doc": "Rime wakes in route order (docs/WAKES.md). The two snowcats stand on the ramp and the road plinth, away from their marker masts.",
+  "thaw_springs": {
+    "line": "Warm water runs from {base} to camp again.",
+    "acts": [{"do": "spray", "when": 0.6, "first": "sock", "turn": -25, "far": 4.9}],
+    "look": {"side": -32, "back": 14, "up": 4.2, "aim": 0.19, "hold": 5.4},
+    "chat": [{"juno": "Who takes a bath in one sock?"}]
+  },
+  "derrick_nine": {
+    "line": "The {landmark} can lift ice again.",
+    "acts": [{"do": "crate", "when": 0.4, "inside": "armchair", "spot": [-8.1, -15.6]}],
+    "look": {"side": 36, "back": 20, "up": 6.1, "aim": 0.19, "hold": 5.8},
+    "chat": [{"juno": "I bet the night shift fought over that armchair."}]
+  },
+  "lantern_lake": {
+    "line": "The {landmark} lights the fishing huts again.",
+    "acts": [{"do": "beam", "when": 0.4, "round_s": 6.4}],
+    "look": {"side": 42, "back": 21, "up": 5.5, "aim": 0.56, "hold": 5.5},
+    "chat": [{"juno": "I keep expecting someone to wave from a window."}]
+  },
+  "melt_works": {
+    "line": "The shift whistle blows again at {base}.",
+    "acts": [{"do": "horn", "when": 0.5, "coughs": 2, "beats": [0.34, 0.34, 0.8], "pitch": 0.88, "wide": 0.78}],
+    "look": {"side": -27, "back": 23, "up": 8, "aim": 0.73, "hold": 6.1},
+    "chat": [{"juno": "Even the hills remember the tune."}]
+  },
+  "the_borehole": {
+    "line": "The lamps around the {landmark} come on.",
+    "acts": [{"do": "lamps", "when": 0, "lanterns": 4, "run": 2.9}],
+    "look": {"side": -46, "back": 19, "up": 9, "aim": 0.25, "hold": 5.5},
+    "chat": [{"juno": "Now the little lamp down there has company."}]
+  },
+  "glasshouse_ridge": {
+    "line": "The robots plant a garden by the {landmark}.",
+    "acts": [{"do": "sprout", "when": 0.5, "wide": 3.6, "count": 95, "boot": false}],
+    "look": {"side": 42, "back": 11, "up": 4.5, "aim": 0.1, "hold": 5.2},
+    "chat": [{"juno": "We'll need a bigger coat this time."}]
+  },
+  "weather_hut": {
+    "line": "The wind catches the flags on the {landmark}.",
+    "acts": [{"do": "bunting", "when": 0.9, "wear": "signal", "lines": 2, "wind": 1.3, "run_s": 2.7}],
+    "look": {"side": -28, "up": 7, "aim": 0.56, "hold": 4.6},
+    "chat": [{"juno": "I think they want to go with the balloon."}]
+  },
+  "ferry_cut": {
+    "line": "The {landmark} marks the open channel.",
+    "acts": [
+      {"do": "lamps", "when": 0, "run": 1.7, "late": false},
+      {"do": "beam", "when": 2.2, "round_s": 5.6, "spread": 5}
+    ],
+    "look": {"side": 21, "back": 21, "up": 7, "aim": 0.4, "hold": 6.6},
+    "chat": [{"juno": "I'd buy a ticket just to hear the water."}]
+  },
+  "pipe_bend": {
+    "line": "Laundry hangs above the warm pipes at {base}.",
+    "acts": [
+      {"do": "bunting", "when": 0.6, "wear": "laundry", "lines": 2, "wind": 0.65},
+      {"do": "robots", "when": 3.3, "most": 4, "gap": 0.45}
+    ],
+    "look": {"side": 31, "back": 23, "aim": 0.42, "hold": 5.6},
+    "chat": [{"juno": "That's where I'd hang a wet sock."}]
+  },
+  "relay_ridge": {
+    "line": "The loudspeakers at {base} are back on.",
+    "acts": [{"do": "radio", "when": 0.5, "horns": 2, "says": []}],
+    "look": {"side": -29, "back": 16, "up": 5.2, "aim": 0.29, "hold": 5.9},
+    "chat": [{"juno": "To whoever left the tea, thank you."}]
+  },
+  "snowcat_depot": {
+    "line": "The {landmark} starts up on the ramp.",
+    "acts": [{"do": "wagon", "when": 0.35, "stands": [16.5, 1.58, 4.5], "yaw": 180, "paint": "#f5b324", "ducks": 6}],
+    "look": {"side": 31, "back": 12, "up": 4.2, "aim": 0.12, "hold": 6.8},
+    "chat": [{"juno": "I thought it was the door that squeaked."}]
+  },
+  "cold_store": {
+    "line": "The loading bell rings at the {base}.",
+    "acts": [{"do": "bell", "when": 0.5, "rings": [0.7, 1.65, 4.2], "pitch": 1.12, "reach": 17}],
+    "look": {"side": 26, "back": 13, "up": 4, "aim": 0.15, "hold": 4.6},
+    "chat": [{"juno": "How many mice ordered all that cheese?"}]
+  },
+  "mess_hall": {
+    "line": "The {landmark} sends hot water to the kitchen.",
+    "acts": [{"do": "birds", "when": 0.65, "kind": "gull", "count": 7, "away": 0.3}],
+    "look": {"side": 34, "back": 19, "up": 6, "aim": 0.63, "hold": 6.4},
+    "chat": [{"juno": "Let's hope the gulls like herring soup."}]
+  },
+  "ice_road": {
+    "line": "The {landmark} is back on duty.",
+    "acts": [
+      {"do": "lamps", "when": 0, "run": 1.4, "late": false},
+      {"do": "wagon", "when": 1.8, "stands": [15, 2.56, -16.4], "yaw": 90, "ducks": 3}
+    ],
+    "look": {"side": 28, "back": 15.5, "up": 5, "aim": 0.14, "hold": 8.1},
+    "chat": [{"juno": "I think those three want a lift to the baths."}]
+  },
+  "north_shaft": {
+    "line": "The lights come on for the night shift at {base}.",
+    "acts": [
+      {"do": "lamps", "when": 0, "run": 2.3, "late": false, "lanterns": 3},
+      {"do": "robots", "when": 2.5, "lumi": false, "most": 5, "gap": 0.42, "miss": false}
+    ],
+    "look": {"side": 37, "back": 17, "up": 5, "aim": 0.26, "hold": 5.9},
+    "chat": [{"juno": "Shall we sit on their bench for a bit?"}]
+  }
+}
