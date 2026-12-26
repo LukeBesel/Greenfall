@@ -9137,7 +9137,7 @@ msgstr ""
 msgid "%.1f km"
 msgstr ""
 
-#: story/planet_steps.gd:148
+#: story/planet_steps.gd:193
 msgid "Wake base %d of %d"
 msgstr ""
 
