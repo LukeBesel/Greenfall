@@ -1403,6 +1403,7 @@ func _site_camp() -> void:
 		p.y = ground_y(p.x, p.z) + 0.05
 		TideProps.box(ruin, p, Basis(), Vector3.ZERO, Vector3(_rng.randf_range(1.0, 2.2), 0.06, _rng.randf_range(0.6, 1.3)), TideProps.m(self, ["red", "steel", "orange"][k % 3]), Vector3(_rng.randf_range(-10, 10), _rng.randf() * 360.0, _rng.randf_range(-10, 10)), 0.02)
 		bank_snow("always", _lumpy(k % 4, 0.35, 1.6), _lxf(p + Vector3(0.4, -0.1, 0.2), Vector3(0, _rng.randf() * 360.0, 0), Vector3(1.2, 0.35, 0.8)))
+	(load("res://planet/sites/hub_landmarks_rime.gd") as GDScript).call("dress", self, a, ruin, grn, fut)
 	TideProps.flush(self, a, "always")
 	TideProps.flush(self, ruin, "ruin")
 	TideProps.flush(self, grn, "green")

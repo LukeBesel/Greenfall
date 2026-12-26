@@ -175,6 +175,7 @@ static func build(s: RimeHubSite, later: Variant = null) -> void:
 			(load(MORE_PATH) as GDScript).call("build", s, a, r, g, f)
 			s.layout_plain = false
 	_yard(s, a, r, g, f)
+	(load("res://planet/sites/hub_landmarks_rime.gd") as GDScript).call("dress", s, a, r, g, f)
 	for part: Array in [[a, "always"], [r, "ruin"], [g, "green"], [f, "future"]]:
 		var lay: Callable = TideProps.flush.bind(s, part[0], part[1])
 		if later is Array:
