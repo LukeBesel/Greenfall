@@ -847,7 +847,7 @@ msgstr "一起绽放"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:324 planet/sites/orbit_sites.gd:516 robots/sphere/command_overlay.gd:292
+#: planet/orbit_layers.gd:324 planet/sites/orbit_sites.gd:520 robots/sphere/command_overlay.gd:292
 #: robots/sphere/command_overlay.gd:373 story/treasures.gd:270 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -2775,7 +2775,7 @@ msgstr "也是午饭"
 msgid "START"
 msgstr "上工"
 
-#: planet/planets/ochre/marks/two_lunches.gd:142 planet/sites/orbit_sites.gd:439
+#: planet/planets/ochre/marks/two_lunches.gd:142 planet/sites/orbit_sites.gd:443
 msgid "HOME"
 msgstr "家"
 
@@ -7289,35 +7289,35 @@ msgstr "%s · 基地周边 · 已清理 %s%%"
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:255
+#: planet/sites/orbit_sites.gd:259
 msgid "The rocket is in flight."
 msgstr "火箭正在飞行。"
 
-#: planet/sites/orbit_sites.gd:287 tools/walk_opening_garden.gd:830
+#: planet/sites/orbit_sites.gd:291 tools/walk_opening_garden.gd:830
 msgid "Bases awake: %d of %d"
 msgstr "已醒来的基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:290
+#: planet/sites/orbit_sites.gd:294
 msgid "You can fly even if you can't pay the full price."
 msgstr "付不起全价也可以起飞。"
 
-#: planet/sites/orbit_sites.gd:346
+#: planet/sites/orbit_sites.gd:350
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr "火箭：已损毁。唤醒%s来修好它。"
 
-#: planet/sites/orbit_sites.gd:351
+#: planet/sites/orbit_sites.gd:355
 msgid "E   Rocket: choose where to fly"
 msgstr "E   火箭：选择飞往哪里"
 
-#: planet/sites/orbit_sites.gd:439 planet/sites/orbit_sites.gd:495 story/survey_route.gd:322
+#: planet/sites/orbit_sites.gd:443 planet/sites/orbit_sites.gd:499 story/survey_route.gd:322
 msgid "NEXT STOP"
 msgstr "下一站"
 
-#: planet/sites/orbit_sites.gd:441 story/objectives.gd:1807
+#: planet/sites/orbit_sites.gd:445 story/objectives.gd:1807
 msgid "Upgrade the rocket first"
 msgstr "先升级火箭"
 
-#: planet/sites/orbit_sites.gd:515 ui/globe_view.gd:620 ui/rockets_panel.gd:136
+#: planet/sites/orbit_sites.gd:519 ui/globe_view.gd:620 ui/rockets_panel.gd:136
 msgid "%s site"
 msgstr "%s地点"
 
@@ -7455,75 +7455,75 @@ msgstr "+1 种子"
 msgid "A dry old seed, still sealed in its husk. Trash hides some of these."
 msgstr "一颗干燥的老种子，还好好地封在壳里。垃圾里藏着一些这样的种子。"
 
-#: player/patch.gd:538
+#: player/patch.gd:541
 msgid "Lumi is back in the yard."
 msgstr "Lumi 回到了院子里。"
 
-#: player/patch.gd:765
+#: player/patch.gd:768
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi 不会游泳。在工作台装上悬浮喷口，他就能飘过湖面。"
 
-#: player/patch.gd:992
+#: player/patch.gd:995
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "先去拿种子罐：跟着光束走到温室。"
 
-#: player/patch.gd:993
+#: player/patch.gd:996
 msgid "No seeds yet. Keep cleaning."
 msgstr "还没有种子。继续清理吧。"
 
-#: player/patch.gd:1040 player/patch.gd:1068
+#: player/patch.gd:1043 player/patch.gd:1071
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "种子用完了。开花的植物会掉落更多。"
 
-#: player/patch.gd:1047
+#: player/patch.gd:1050
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "先播种：按  {tool_plant}  拿出种子"
 
-#: player/patch.gd:1051
+#: player/patch.gd:1054
 msgid "Watering can is empty. Refill at the base."
 msgstr "洒水壶空了。回基地加水。"
 
-#: player/patch.gd:1070
+#: player/patch.gd:1073
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "先把这个六角格清理干净。种子需要干净的土地。"
 
-#: player/patch.gd:1072
+#: player/patch.gd:1075
 msgid "Something is growing here already. Try a free spot."
 msgstr "这里已经长着东西了。换个空位试试。"
 
-#: player/patch.gd:1073
+#: player/patch.gd:1076
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "种子要种在泥土里，不能种在路上或平台上。试试温室的苗床。"
 
-#: player/patch.gd:1074
+#: player/patch.gd:1077
 msgid "Seeds need soil, not road or the pad."
 msgstr "种子要种在泥土里，不能种在路上或平台上。"
 
-#: player/patch.gd:1456
+#: player/patch.gd:1459
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "你的胸舱是空的。先去捡些垃圾。"
 
-#: player/patch.gd:1519 ui/objective_card.gd:874
+#: player/patch.gd:1522 ui/objective_card.gd:874
 msgid "PERFECT BALE  %s"
 msgstr "完美捆包  %s"
 
-#: player/patch.gd:1521
+#: player/patch.gd:1524
 msgid "OVERSTUFFED  %s"
 msgstr "塞爆了  %s"
 
-#: player/patch.gd:1523
+#: player/patch.gd:1526
 msgid "PURE  %s"
 msgstr "纯净  %s"
 
-#: player/patch.gd:1527 ui/event_hud.gd:246 ui/event_hud.gd:423
+#: player/patch.gd:1530 ui/event_hud.gd:246 ui/event_hud.gd:423
 msgid "STREAK"
 msgstr "连击"
 
-#: player/patch.gd:1528 ui/lens_overlay.gd:72
+#: player/patch.gd:1531 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "捆包就绪"
 
-#: player/patch.gd:1767
+#: player/patch.gd:1770
 msgid "Found: %s"
 msgstr "找到：%s"
 
@@ -11521,7 +11521,7 @@ msgstr "这里没有剩下的了。"
 msgid "Only big pieces left."
 msgstr "只剩大件了。"
 
-#: systems/glim/glim_director.gd:517
+#: systems/glim/glim_director.gd:521
 msgid "Juno is still scanning. Try again in a moment."
 msgstr "Juno 还在扫描。稍后再试。"
 

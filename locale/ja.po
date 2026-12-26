@@ -847,7 +847,7 @@ msgstr "いっしょに咲こう"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  いのち"
 
-#: planet/orbit_layers.gd:324 planet/sites/orbit_sites.gd:516 robots/sphere/command_overlay.gd:292
+#: planet/orbit_layers.gd:324 planet/sites/orbit_sites.gd:520 robots/sphere/command_overlay.gd:292
 #: robots/sphere/command_overlay.gd:373 story/treasures.gd:270 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -2775,7 +2775,7 @@ msgstr "ここも昼ごはん"
 msgid "START"
 msgstr "はじめ"
 
-#: planet/planets/ochre/marks/two_lunches.gd:142 planet/sites/orbit_sites.gd:439
+#: planet/planets/ochre/marks/two_lunches.gd:142 planet/sites/orbit_sites.gd:443
 msgid "HOME"
 msgstr "ホーム"
 
@@ -7289,35 +7289,35 @@ msgstr "%s · 基地周辺 · 清掃率 %s%%"
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:255
+#: planet/sites/orbit_sites.gd:259
 msgid "The rocket is in flight."
 msgstr "ロケットは飛行中。"
 
-#: planet/sites/orbit_sites.gd:287 tools/walk_opening_garden.gd:830
+#: planet/sites/orbit_sites.gd:291 tools/walk_opening_garden.gd:830
 msgid "Bases awake: %d of %d"
 msgstr "目を覚ました基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:290
+#: planet/sites/orbit_sites.gd:294
 msgid "You can fly even if you can't pay the full price."
 msgstr "全額払えなくても飛べる。"
 
-#: planet/sites/orbit_sites.gd:346
+#: planet/sites/orbit_sites.gd:350
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr "ロケット：大破。%sを起こして直そう。"
 
-#: planet/sites/orbit_sites.gd:351
+#: planet/sites/orbit_sites.gd:355
 msgid "E   Rocket: choose where to fly"
 msgstr "E   ロケット：行き先を選ぶ"
 
-#: planet/sites/orbit_sites.gd:439 planet/sites/orbit_sites.gd:495 story/survey_route.gd:322
+#: planet/sites/orbit_sites.gd:443 planet/sites/orbit_sites.gd:499 story/survey_route.gd:322
 msgid "NEXT STOP"
 msgstr "次の目的地"
 
-#: planet/sites/orbit_sites.gd:441 story/objectives.gd:1807
+#: planet/sites/orbit_sites.gd:445 story/objectives.gd:1807
 msgid "Upgrade the rocket first"
 msgstr "先にロケットを強化"
 
-#: planet/sites/orbit_sites.gd:515 ui/globe_view.gd:620 ui/rockets_panel.gd:136
+#: planet/sites/orbit_sites.gd:519 ui/globe_view.gd:620 ui/rockets_panel.gd:136
 msgid "%s site"
 msgstr "%sの地点"
 
@@ -7455,75 +7455,75 @@ msgstr "種 +1"
 msgid "A dry old seed, still sealed in its husk. Trash hides some of these."
 msgstr "殻に包まれたままの、古くて乾いた種。ゴミの中には、こんな種も隠れている。"
 
-#: player/patch.gd:538
+#: player/patch.gd:541
 msgid "Lumi is back in the yard."
 msgstr "Lumiは基地に戻った。"
 
-#: player/patch.gd:765
+#: player/patch.gd:768
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumiは泳げない。作業台のホバージェットがあれば湖の上を浮いて進める。"
 
-#: player/patch.gd:992
+#: player/patch.gd:995
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "まずは種の缶を取ろう：光の柱をたどって温室へ。"
 
-#: player/patch.gd:993
+#: player/patch.gd:996
 msgid "No seeds yet. Keep cleaning."
 msgstr "まだ種がない。片づけを続けよう。"
 
-#: player/patch.gd:1040 player/patch.gd:1068
+#: player/patch.gd:1043 player/patch.gd:1071
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "種がなくなった。咲いた植物がまた落としてくれる。"
 
-#: player/patch.gd:1047
+#: player/patch.gd:1050
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "まず植えよう：{tool_plant}  で種を持つ"
 
-#: player/patch.gd:1051
+#: player/patch.gd:1054
 msgid "Watering can is empty. Refill at the base."
 msgstr "じょうろが空っぽ。基地で補給しよう。"
 
-#: player/patch.gd:1070
+#: player/patch.gd:1073
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "まずこのヘックスをきれいにしよう。種にはきれいな地面が必要だよ。"
 
-#: player/patch.gd:1072
+#: player/patch.gd:1075
 msgid "Something is growing here already. Try a free spot."
 msgstr "ここにはもう何か育っているよ。空いている場所を探そう。"
 
-#: player/patch.gd:1073
+#: player/patch.gd:1076
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "種は土に植えよう。道路や着陸パッドはだめ。温室の苗床で試してみて。"
 
-#: player/patch.gd:1074
+#: player/patch.gd:1077
 msgid "Seeds need soil, not road or the pad."
 msgstr "種は土に植えよう。道路や着陸パッドはだめ。"
 
-#: player/patch.gd:1456
+#: player/patch.gd:1459
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "収納が空っぽ。まずゴミを拾おう。"
 
-#: player/patch.gd:1519 ui/objective_card.gd:874
+#: player/patch.gd:1522 ui/objective_card.gd:874
 msgid "PERFECT BALE  %s"
 msgstr "パーフェクトベール  %s"
 
-#: player/patch.gd:1521
+#: player/patch.gd:1524
 msgid "OVERSTUFFED  %s"
 msgstr "詰め込みすぎ  %s"
 
-#: player/patch.gd:1523
+#: player/patch.gd:1526
 msgid "PURE  %s"
 msgstr "ピュア  %s"
 
-#: player/patch.gd:1527 ui/event_hud.gd:246 ui/event_hud.gd:423
+#: player/patch.gd:1530 ui/event_hud.gd:246 ui/event_hud.gd:423
 msgid "STREAK"
 msgstr "コンボ"
 
-#: player/patch.gd:1528 ui/lens_overlay.gd:72
+#: player/patch.gd:1531 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "ベール完成"
 
-#: player/patch.gd:1767
+#: player/patch.gd:1770
 msgid "Found: %s"
 msgstr "見つけた：%s"
 
@@ -11521,7 +11521,7 @@ msgstr "ここにはもう何もない。"
 msgid "Only big pieces left."
 msgstr "大きいものしか残っていない。"
 
-#: systems/glim/glim_director.gd:517
+#: systems/glim/glim_director.gd:521
 msgid "Juno is still scanning. Try again in a moment."
 msgstr "Junoはまだスキャン中。少し待ってからもう一度。"
 

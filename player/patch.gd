@@ -51,6 +51,8 @@ var _moving: bool = false
 var _idle_time: float = 0.0
 ## [idle] Settle, attention, fidgets, drowse and waking while he stands still (player/lumi_idle.gd).
 var idle_life := LumiIdle.new()
+## Left alone with a song playing, he dances to it (player/lumi_dance.gd).
+var dance := LumiDance.new()
 ## [v9intro] A cinematic is acting with Lumi (story/intro.gd): no idle fidgets, no dozing off, and
 ## the model's eyes and gaze are left to the film (they were overridden every frame).
 var cine_hold: bool = false
@@ -107,6 +109,7 @@ func _ready() -> void:
 	model = PatchModel.new()
 	model.name = "Model"
 	add_child(model)
+	add_child(dance)
 	EventBus.upgrade_bought.connect(_refresh_chest_size)
 	EventBus.upgrade_bought.connect(func(_id: String, _level: int) -> void: _forget_stats())
 	pickup_fx = PickupFx.new()
@@ -2156,6 +2159,7 @@ func _update_hints(delta: float, keep: bool = false) -> void:
 	if model.holding:  # [v10ui] the map in his hands: the player is turning it, not away (a snore's "z" floated over the globe)
 		_idle_time = 0.0
 	_idle_time = idle_life.tick_patch(self, delta, _idle_time)  # [idle] the clock stops while he is busy
+	_idle_time = dance.tick_patch(self, delta, _idle_time)
 	model.sleeping = _idle_time > 45.0
 	if idle_life.started != "" and idle_life.fidget_count == 1 and _idle_time < 20.0:  # [v4calm] item 50: one soft beep per idle stretch
 		Audio.play("beep", 0.9, -20.0)

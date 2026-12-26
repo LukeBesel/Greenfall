@@ -372,6 +372,21 @@ func on_air() -> bool:
 	return radio == "" or moment != "" or scratch != "" or _radio_falloff() > 0.001
 
 
+## The song Lumi can really hear now: on, not paused or fading out, and with at least `share` of a far
+## CD player's loudness left. "" = none.
+func reaches(share: float) -> String:
+	if paused or listening_paused or not on_air() or float(_slot[_main]["gain"]) < 0.3:
+		return ""
+	if radio != "" and moment == "" and scratch == "" and _radio_falloff() < share:
+		return ""
+	return current()
+
+
+## Where the recording itself is (s). position() counts the game's own time and can drift from it.
+func sounding_at() -> float:
+	return _p[_main].get_playback_position() + AudioServer.get_time_since_last_mix()
+
+
 func track_length() -> float:
 	return float(_slot[_main]["len"]) if current() != "" else 0.0
 

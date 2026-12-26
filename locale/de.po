@@ -847,7 +847,7 @@ msgstr "ZUSAMMEN BLÜHEN WIR AUF"
 msgid "LIGHT  WATER  LIFE"
 msgstr "LICHT  WASSER  LEBEN"
 
-#: planet/orbit_layers.gd:324 planet/sites/orbit_sites.gd:516 robots/sphere/command_overlay.gd:292
+#: planet/orbit_layers.gd:324 planet/sites/orbit_sites.gd:520 robots/sphere/command_overlay.gd:292
 #: robots/sphere/command_overlay.gd:373 story/treasures.gd:270 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -2775,7 +2775,7 @@ msgstr "auch Mittag"
 msgid "START"
 msgstr "BEGINN"
 
-#: planet/planets/ochre/marks/two_lunches.gd:142 planet/sites/orbit_sites.gd:439
+#: planet/planets/ochre/marks/two_lunches.gd:142 planet/sites/orbit_sites.gd:443
 msgid "HOME"
 msgstr "ZUHAUSE"
 
@@ -7291,35 +7291,35 @@ msgstr "%s · Basisgebiete · %s %% sauber"
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:255
+#: planet/sites/orbit_sites.gd:259
 msgid "The rocket is in flight."
 msgstr "Die Rakete ist unterwegs."
 
-#: planet/sites/orbit_sites.gd:287 tools/walk_opening_garden.gd:830
+#: planet/sites/orbit_sites.gd:291 tools/walk_opening_garden.gd:830
 msgid "Bases awake: %d of %d"
 msgstr "Wache Basen: %d von %d"
 
-#: planet/sites/orbit_sites.gd:290
+#: planet/sites/orbit_sites.gd:294
 msgid "You can fly even if you can't pay the full price."
 msgstr "Du kannst auch fliegen, wenn dein Geld nicht ganz reicht."
 
-#: planet/sites/orbit_sites.gd:346
+#: planet/sites/orbit_sites.gd:350
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr "Rakete: kaputt. Zum Reparieren wecken: %s"
 
-#: planet/sites/orbit_sites.gd:351
+#: planet/sites/orbit_sites.gd:355
 msgid "E   Rocket: choose where to fly"
 msgstr "E   Rakete: Flugziel wählen"
 
-#: planet/sites/orbit_sites.gd:439 planet/sites/orbit_sites.gd:495 story/survey_route.gd:322
+#: planet/sites/orbit_sites.gd:443 planet/sites/orbit_sites.gd:499 story/survey_route.gd:322
 msgid "NEXT STOP"
 msgstr "NÄCHSTER HALT"
 
-#: planet/sites/orbit_sites.gd:441 story/objectives.gd:1807
+#: planet/sites/orbit_sites.gd:445 story/objectives.gd:1807
 msgid "Upgrade the rocket first"
 msgstr "Erst die Rakete aufrüsten"
 
-#: planet/sites/orbit_sites.gd:515 ui/globe_view.gd:620 ui/rockets_panel.gd:136
+#: planet/sites/orbit_sites.gd:519 ui/globe_view.gd:620 ui/rockets_panel.gd:136
 msgid "%s site"
 msgstr "Ort: %s"
 
@@ -7457,75 +7457,75 @@ msgstr "+1 SAMEN"
 msgid "A dry old seed, still sealed in its husk. Trash hides some of these."
 msgstr "Ein alter, trockener Samen, noch fest in seiner Hülse. Im Müll stecken noch ein paar davon."
 
-#: player/patch.gd:538
+#: player/patch.gd:541
 msgid "Lumi is back in the yard."
 msgstr "Lumi ist zurück auf dem Hof."
 
-#: player/patch.gd:765
+#: player/patch.gd:768
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi kann nicht schwimmen. Mit Schwebedüsen von der Werkbank schwebt er über Seen."
 
-#: player/patch.gd:992
+#: player/patch.gd:995
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "Hol zuerst die Samendose: Folge dem Strahl zum Gewächshaus."
 
-#: player/patch.gd:993
+#: player/patch.gd:996
 msgid "No seeds yet. Keep cleaning."
 msgstr "Noch keine Samen. Weiter aufräumen."
 
-#: player/patch.gd:1040 player/patch.gd:1068
+#: player/patch.gd:1043 player/patch.gd:1071
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "Keine Samen mehr. Blühende Pflanzen geben neue."
 
-#: player/patch.gd:1047
+#: player/patch.gd:1050
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "Erst pflanzen: Drück  {tool_plant}  für den Samen"
 
-#: player/patch.gd:1051
+#: player/patch.gd:1054
 msgid "Watering can is empty. Refill at the base."
 msgstr "Gießkanne leer. An der Basis nachfüllen."
 
-#: player/patch.gd:1070
+#: player/patch.gd:1073
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "Mach dieses Hexfeld zuerst sauber. Samen brauchen sauberen Boden."
 
-#: player/patch.gd:1072
+#: player/patch.gd:1075
 msgid "Something is growing here already. Try a free spot."
 msgstr "Hier wächst schon etwas. Such dir einen freien Platz."
 
-#: player/patch.gd:1073
+#: player/patch.gd:1076
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "Samen brauchen Erde, keine Straße und keine Plattform. Versuch es in den Gewächshausbeeten."
 
-#: player/patch.gd:1074
+#: player/patch.gd:1077
 msgid "Seeds need soil, not road or the pad."
 msgstr "Samen brauchen Erde, keine Straße und keine Plattform."
 
-#: player/patch.gd:1456
+#: player/patch.gd:1459
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Dein Brustfach ist leer. Sammle zuerst etwas Müll auf."
 
-#: player/patch.gd:1519 ui/objective_card.gd:874
+#: player/patch.gd:1522 ui/objective_card.gd:874
 msgid "PERFECT BALE  %s"
 msgstr "PERFEKTER BALLEN  %s"
 
-#: player/patch.gd:1521
+#: player/patch.gd:1524
 msgid "OVERSTUFFED  %s"
 msgstr "ÜBERSTOPFT  %s"
 
-#: player/patch.gd:1523
+#: player/patch.gd:1526
 msgid "PURE  %s"
 msgstr "REIN  %s"
 
-#: player/patch.gd:1527 ui/event_hud.gd:246 ui/event_hud.gd:423
+#: player/patch.gd:1530 ui/event_hud.gd:246 ui/event_hud.gd:423
 msgid "STREAK"
 msgstr "SERIE"
 
-#: player/patch.gd:1528 ui/lens_overlay.gd:72
+#: player/patch.gd:1531 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "BALLEN FERTIG"
 
-#: player/patch.gd:1767
+#: player/patch.gd:1770
 msgid "Found: %s"
 msgstr "Gefunden: %s"
 
@@ -11547,7 +11547,7 @@ msgstr "Hier ist nichts mehr."
 msgid "Only big pieces left."
 msgstr "Nur noch große Brocken."
 
-#: systems/glim/glim_director.gd:517
+#: systems/glim/glim_director.gd:521
 msgid "Juno is still scanning. Try again in a moment."
 msgstr "Juno scannt noch. Versuch es gleich noch mal."
 

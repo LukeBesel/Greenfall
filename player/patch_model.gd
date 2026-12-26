@@ -205,6 +205,7 @@ func set_variant(v: String) -> void:
 	for c: Node in get_children():
 		c.free()
 	_claws.clear()
+	_dance_props = null
 	_idle_t = 0.0
 	_prop_amt = 0.0
 	_build()
@@ -725,7 +726,7 @@ func _wing_mat(glow: Color) -> StandardMaterial3D:
 
 ## Idle-only props and the companion: Nova's holo screen, Patch's case, Pixel's butterfly.
 func _update_accessories(delta: float) -> void:
-	var busy: bool = _scoop_amt > 0.05 or _beam_target != null or holding or sleeping
+	var busy: bool = _scoop_amt > 0.05 or _beam_target != null or holding or sleeping or _dance_w > 0.0
 	_idle_t = 0.0 if busy else _idle_t + delta
 	if _sprout:
 		_sprout.rotation = Vector3(sin(_t * 1.3) * 0.05 - _lean.x * 0.6, 0.0, sin(_t * 1.7 + 0.5) * 0.07 - _lean.y * 0.6)
@@ -941,7 +942,7 @@ func _process(delta: float) -> void:
 	# Hover bob (smaller under way) on the body spring, and ring pulse.
 	var calm := Settings.reduced_motion or sleeping
 	var lift_wave := 0.0 if calm else sin(_t * 2.4) * lerpf(0.022, 0.01, clampf(_speed_ratio, 0.0, 1.0))
-	_float.position.y = 0.04 + lift_wave + _bob - _dip - _crouch_amt * 0.05
+	_float.position = Vector3(0, 0.04 + lift_wave + _bob - _dip - _crouch_amt * 0.05, 0)  # the acts below add to all three
 	var singing := _seed_song(delta, calm) if _song_time >= 0.0 else 0.0
 	_float.position.y += singing
 	_dip = maxf(0.0, _dip - delta * 0.4)
@@ -1080,6 +1081,7 @@ func _process(delta: float) -> void:
 	_face_mat.set_shader_parameter("energy", lerpf(maxf(4.0 * core_glow, EYE_MIN_ENERGY) + _flash * 2.0 + _eye_flash * 3.0, 1.2 * minf(core_glow, 1.0), sleep_e))
 	_apply_idle(delta)  # [idle] idle life on top of the pose above (player/lumi_idle.gd)
 	_apply_squeeze(delta, calm)
+	_apply_dance(delta, calm)
 	_clear_street()
 
 
@@ -2074,7 +2076,6 @@ func open_hatch(t: float) -> void:
 
 ## Pressing a bale (player/lumi_squeeze.gd), last of all, on top of the pose and the face.
 var bale_act := LumiSqueeze.new()
-var _act_z: float = 0.0
 const HOVER_LIGHT_AT := Vector3(0, 0.12, -0.3)
 func _apply_squeeze(delta: float, calm: bool) -> void:
 	var busy := maxf(maxf(clampf(_speed_ratio * 1.5, 0.0, 1.0), _scoop_amt), maxf(maxf(_carry, _hold), 1.0 if air else 0.0))
@@ -2085,22 +2086,89 @@ func _apply_squeeze(delta: float, calm: bool) -> void:
 	_face_mat.set_shader_parameter("sigh", bale_act.sigh * awake)
 	if calm or not bale_act.active():
 		_idl_hover.position = HOVER_LIGHT_AT
-		_float.position.z -= _act_z
-		_act_z = 0.0
 		return
 	var p := bale_act.now
 	# Hunkered down, the lamp under him would sink into the road and leave it dark: hold it up.
 	_idl_hover.position = HOVER_LIGHT_AT + Vector3(0, maxf(0.0, -_bob - float(p["y"])), 0)
 	_float.position.y += p["y"]
-	# Nothing else writes his z each frame: take last frame's part out before adding this one's.
-	_float.position.z += float(p["z"]) - _act_z
-	_act_z = p["z"]
+	_float.position.z += p["z"]  # it starts at 0 every frame
 	_float.rotation += Vector3(p["pitch"], p["yaw"], p["roll"])
 	_head.rotation += Vector3(p["head_pitch"], p["head_yaw"], p["head_roll"])
 	_arm_r.rotation.z += p["arms"]
 	_arm_l.rotation.z -= p["arms"]
 	var sq: float = p["squash"]
 	_root.scale *= Vector3(1.0 - sq * 0.5, 1.0 + sq, 1.0 - sq * 0.5)
+
+
+## Dancing (player/lumi_dance.gd), over everything else: LumiMoves' channels, the yaw he dances at and
+## how much of it shows. Nobody asks for a while (a film took over): it fades out by itself.
+var _dance := PackedFloat32Array()
+var _dance_face: float = 0.0
+var _dance_w: float = 0.0
+var _dance_age: float = 9.0
+var _dance_props: LumiProps
+func dance_pose(pose: PackedFloat32Array, face: float, weight: float) -> void:
+	_dance = pose
+	_dance_face = face
+	_dance_w = weight
+	_dance_age = 0.0
+
+
+## What he holds for this step (LumiMoves.STEPS; "" = nothing).
+func dance_prop(kind: String) -> void:
+	if _dance_props == null:
+		if kind == "":
+			return
+		_dance_props = LumiProps.new()
+		_float.add_child(_dance_props)
+	_dance_props.ask(kind)
+
+
+## A claw's palm in the world, its fingers along -Z.
+func grip(right: bool) -> Transform3D:
+	var wrist: Node3D = (_arm_r if right else _arm_l).get_meta("wrist")
+	return wrist.global_transform.orthonormalized() * Transform3D(Basis.IDENTITY, Vector3(0, 0, -0.05))
+
+
+func _apply_dance(delta: float, calm: bool) -> void:
+	_dance_age += delta
+	if _dance_age > 0.1:
+		_dance_w = move_toward(_dance_w, 0.0, delta * 5.0)
+		dance_prop("")
+	var w := 0.0 if calm else _dance_w
+	if w > 0.0:
+		var d := _dance
+		var yaw := wrapf(_dance_face + d[LumiMoves.YAW], -PI, PI) * w
+		_float.position += Basis(Vector3.UP, yaw) * Vector3(d[LumiMoves.X], 0, d[LumiMoves.Z]) * w + Vector3(0, d[LumiMoves.Y] * w, 0)
+		_float.rotation += Vector3(d[LumiMoves.PITCH] * w, yaw, d[LumiMoves.ROLL] * w)
+		_head.rotation = _head.rotation.lerp(Vector3(d[LumiMoves.H_PITCH], d[LumiMoves.H_YAW], d[LumiMoves.H_ROLL]), w)
+		var sq := d[LumiMoves.SQUASH] * w
+		_root.scale *= Vector3(1.0 - sq * 0.5, 1.0 + sq, 1.0 - sq * 0.5)
+		_idl_hover.position = HOVER_LIGHT_AT + Vector3(0, maxf(0.0, -d[LumiMoves.Y] * w), 0)
+		_dance_arm(_arm_r, LumiMoves.R0, 1.0, w)
+		_dance_arm(_arm_l, LumiMoves.L0, -1.0, w)
+		for f: Node3D in _claws:
+			var dir: Vector2 = f.get_meta("dir")
+			var open := d[LumiMoves.CLAW_R if float(f.get_meta("side", 1.0)) > 0.0 else LumiMoves.CLAW_L]
+			f.rotation = f.rotation.lerp(Vector3(-dir.y, dir.x, 0) * open * 0.6, w)
+		var smile := smoothstep(0.3, 0.7, w)
+		_dance_face_key("relief", d[LumiMoves.SHUT] * smile)
+		_dance_face_key("strain", d[LumiMoves.EFFORT] * smile)
+		_dance_face_key("happy", d[LumiMoves.HAPPY] * smile)
+		_dance_face_key("smile", smile)
+		_face_mat.set_shader_parameter("look", _look * (1.0 - w))
+	if _dance_props and (w > 0.0 or not _dance_props.empty()):
+		_dance_props.tick(delta, self)
+
+
+func _dance_face_key(key: String, v: float) -> void:
+	_face_mat.set_shader_parameter(key, maxf(float(_face_mat.get_shader_parameter(key)), v))
+
+
+func _dance_arm(arm: Node3D, at: int, side: float, w: float) -> void:
+	arm.rotation = arm.rotation.lerp(Vector3(_dance[at], _dance[at + 1] * side, _dance[at + 2] * side), w)
+	var elbow: Node3D = arm.get_meta("elbow")
+	elbow.rotation.x = lerpf(elbow.rotation.x, _dance[at + 3], w)
 
 
 # --- [idle] Idle life ---------------------------------------------------------------------------
@@ -2217,7 +2285,7 @@ func _apply_idle(delta: float) -> void:
 			_idl_wake_t = -1.0
 	_idle_pool(delta)
 	var n: PackedFloat32Array = _idl_now
-	var g: float = minf(_idl_gate, n[Idl.GATE])
+	var g: float = minf(_idl_gate, n[Idl.GATE]) * (1.0 - _dance_w)
 	if g <= 0.0 and w <= 0.0:
 		return
 	g = g * g * (3.0 - 2.0 * g)
