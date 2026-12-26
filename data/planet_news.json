@@ -22,11 +22,11 @@
       {"id": "news_tidewell_2", "from": "verdance", "text": "Fog on Verdance. Only the top of your tower shows."},
       {"id": "news_tidewell_3", "from": "rime", "text": "I heard the ice shift on Rime. A low note, almost a hum."},
       {"id": "news_tidewell_4", "from": "ochre", "text": "Tiny tracks cross the sand on Ochre. They stop at a warm rock."},
-      {"id": "news_tidewell_5", "from": "anvil", "text": "Night on Anvil. The canal is full of stars."},
+      {"id": "news_tidewell_5", "from": "anvil", "text": "Night on Anvil. A line of stars above the old canal."},
       {"id": "news_tidewell_6", "from": "verdance", "text": "A gap in the clouds on Verdance let the sun into your garden."}
     ],
     "rime": [
-      {"id": "news_rime_1", "from": "tidewell", "text": "A longback came up for air on Tidewell. I saw the ripples."},
+      {"id": "news_rime_1", "from": "tidewell", "text": "Something surfaced on Tidewell. I saw the ripples spread."},
       {"id": "news_rime_2", "from": "ochre", "text": "A gust swept a mirror clean on Ochre. The flash reached me here."},
       {"id": "news_rime_3", "from": "verdance", "text": "I found the first picture of Verdance, Lumi. You were so small."},
       {"id": "news_rime_4", "from": "anvil", "text": "I picked up a low whistle from Anvil. Wind in the furnace pipes."},

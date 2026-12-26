@@ -127,13 +127,13 @@
     "pt_BR": "Pegadas miúdas cruzam a areia de Ochre. Param junto a uma pedra morna.",
     "zh_CN": "一串小脚印穿过Ochre的沙地，到一块温热的石头旁就停了。"
   },
-  "Night on Anvil. The canal is full of stars.": {
-    "de": "Nacht auf Anvil. Der Kanal ist voller Sterne.",
-    "es": "Es de noche en Anvil. El canal está lleno de estrellas.",
-    "fr": "Il fait nuit sur Anvil. Le canal est plein d’étoiles.",
-    "ja": "Anvilは夜だ。運河が星でいっぱいだよ。",
-    "pt_BR": "É noite em Anvil. O canal está cheio de estrelas.",
-    "zh_CN": "Anvil入夜了。运河里满是星星。"
+  "Night on Anvil. A line of stars above the old canal.": {
+    "de": "Nacht auf Anvil. Eine Reihe Sterne über dem alten Kanal.",
+    "es": "Es de noche en Anvil. Una hilera de estrellas sobre el viejo canal.",
+    "fr": "C’est la nuit sur Anvil. Une rangée d’étoiles au-dessus du vieux canal.",
+    "ja": "Anvilは夜だ。古い運河の上に星が一列に並んでる。",
+    "pt_BR": "É noite em Anvil. Uma fileira de estrelas sobre o velho canal.",
+    "zh_CN": "Anvil入夜了。老运河上方，星星排成了一行。"
   },
   "A gap in the clouds on Verdance let the sun into your garden.": {
     "de": "Auf Verdance fiel Sonne durch eine Wolkenlücke in deinen Garten.",
@@ -143,13 +143,13 @@
     "pt_BR": "Em Verdance, uma brecha nas nuvens deixou o sol entrar no seu jardim.",
     "zh_CN": "Verdance的云开了一道缝，阳光照进了你的花园。"
   },
-  "A longback came up for air on Tidewell. I saw the ripples.": {
-    "de": "Ein Langrücken holte auf Tidewell Luft. Ich sah die Kreise im Wasser.",
-    "es": "Un lomo largo salió a respirar en Tidewell. Vi las ondas en el agua.",
-    "fr": "Un long-dos est remonté respirer sur Tidewell. J’ai vu les rides sur l’eau.",
-    "ja": "Tidewellでナガセナカが息をしに上がってきた。波紋が見えたよ。",
-    "pt_BR": "Um dorso-longo subiu pra respirar em Tidewell. Vi os círculos na água.",
-    "zh_CN": "Tidewell有头长背兽浮上来换气。我看到了水面上的波纹。"
+  "Something surfaced on Tidewell. I saw the ripples spread.": {
+    "de": "Auf Tidewell tauchte etwas auf. Ich sah die Kreise im Wasser wachsen.",
+    "es": "Algo salió a la superficie en Tidewell. Vi crecer las ondas.",
+    "fr": "Quelque chose a émergé sur Tidewell. J’ai vu les cercles s’agrandir.",
+    "ja": "Tidewellで何かが水面に顔を出した。波紋が広がるのが見えたよ。",
+    "pt_BR": "Algo veio à tona em Tidewell. Vi os círculos se abrindo na água.",
+    "zh_CN": "Tidewell有什么浮出了水面。我看着波纹一圈圈散开。"
   },
   "A gust swept a mirror clean on Ochre. The flash reached me here.": {
     "de": "Auf Ochre fegte eine Böe einen Spiegel frei. Der Blitz kam bis zu mir.",
