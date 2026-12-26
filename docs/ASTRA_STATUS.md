@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 12:24 UTC
+26 December 2026 · 12:29 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -124,7 +124,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G112 · teardown-leaks | `team/astra-teardown-leaks` · [e36849eab](https://github.com/LukeBesel/Greenfall/commit/e36849eab1629629ad5bfbbed422a6c6aecb4d47) | DONE | [#572](https://github.com/LukeBesel/Greenfall/pull/572) | Claude reports merged and passing Godot tests. 924-script survey. Checked 480 request interleavings, 300 hull sets, 48 call contracts and the Godot loader source. Second read complete. | Astra had no runner. Lead replaced the static frame wait on exit after an engine crash. | None |
 | G113 · random-same | `team/astra-random-same` · [d60144732](https://github.com/LukeBesel/Greenfall/commit/d60144732f7e34fd4c8818443e6295b2a902d6c9) | DONE | [#573](https://github.com/LukeBesel/Greenfall/pull/573) | Claude reports merged and passing Godot tests. Static API and second read. Modeled 3,000 worker seeds, 10,242 cell choices, 10,240 forecast draws and JSON precision. | Astra had no runner. | None |
 | G126 · goal-order-late | `team/astra-goal-order-late` · [d38cd3aeb](https://github.com/LukeBesel/Greenfall/commit/d38cd3aeb8f5ddd7f1260361ece3bc4ebdf8584a) | DONE | [#574](https://github.com/LukeBesel/Greenfall/pull/574) | Claude reports merged and passing Godot tests. All 112 rows audited. Recomputed 40 marks, 34 intervening tasks, 15 consecutive cleanup steps and each maximum at 704c57109. Checked thresholds and linked code. | Astra had no runner. Lead made all seven Anvil rewards Parts only. | None |
-| G109 · focus-order | `team/astra-focus-order` | claimed | — | None, starting at `375a65ce9` | A table with file and line; tests for each repair | None |
+| G109 · focus-order | `team/astra-focus-order` · [ec5cc8d18](https://github.com/LukeBesel/Greenfall/commit/ec5cc8d18728c00aad029afb97fbbe826d4b4b3b) | CODE READY | [#579](https://github.com/LukeBesel/Greenfall/pull/579) | Reviewed screen table and three repairs. Verified Ark selection against sorted targets for 18434 combinations. Read parent callbacks, deferred order and tests. | Godot/GUT, physical controller flow, real focus indicators and both quality levels. Continue and travel. | Juno upgrades explicitly prefer the first affordable row after buying. Left reserved screens with the lead. |
 | G127 · one-hand | `team/astra-one-hand` | claimed | — | None, starting at `375a65ce9` | Test per repair | None |
 | G124 · radio-hidden-words | `team/astra-radio-hidden-words` | claimed | — | None, starting at `375a65ce9` | Each line with its source and what shows instead | None |
 | G139 · evenings-others | `team/astra-evenings-others` | claimed | — | None, starting at `375a65ce9` | As tests/test_verdance_evenings.gd | None |
