@@ -1,0 +1,91 @@
+{
+  "_doc": "Lumi's own foundry games (planet/planets/anvil/fun/bowling.gd): bale bowling at Switchback Yard (site 10) and slag curling at Blackglass Cut (site 16). A round is three throws; the best is kept. lanes.<site>: size and physics of the lane in metres, metres per second and m/s2 (x across, y along it from the launching rail); pull: standing this near / far behind the rail gives slow / fast; turn: walking walk_deg round the rail turns it aim_deg. old: the old shifts' scores, beaten with `need` points; parts are paid once each. Nothing else pays.",
+  "open_clean": 0.3,
+  "lanes": {
+    "10": {
+      "id": "drums",
+      "sign": {"name": "NIGHT SHIFT LANE"},
+      "throws": 3,
+      "score_max": 30,
+      "pull": {"near": 1.1, "far": 3.3, "slow": 4.2, "fast": 8.6},
+      "turn": {"walk_deg": 50, "aim_deg": 9.5},
+      "sim": {
+        "half": 1.6, "gutter_x": 1.83, "side": 2.05, "end": 12.6, "longest_s": 9.0, "bounce": 0.42,
+        "ball": {"r": 0.34, "mass": 3.6, "drag": 0.35},
+        "drum": {"r": 0.27, "mass": 1.0, "tall": 0.82, "drag": 3.4, "drag_roll": 1.3, "tip_ms": 1.5}
+      },
+      "first": 9.0, "gap": 0.86,
+      "first_strike": {"parts": 6, "line": "All ten in one roll. The arm found %s Parts behind the last drum."},
+      "old": [
+        {"id": "blue", "name": "Blue shift", "score": 11, "need": 12, "parts": 5, "line": "Blue shift's score is beaten. Taped to the back of the board: %s Parts."},
+        {"id": "red", "name": "Red shift", "score": 23, "need": 24, "parts": 8, "line": "Red shift's score is beaten. They left %s Parts for whoever managed it."},
+        {"id": "both", "name": "Both shifts", "score": 30, "need": 30, "parts": 15, "line": "Thirty. Nobody can do better than that. There were %s Parts under the chalk box."}
+      ],
+      "take": {"prompt": "take a slag ball"},
+      "set": {"prompt": "set the ball on the rail"},
+      "go": {"prompt": "let it roll"},
+      "told": {
+        "past": {"line": "Lumi, a lamp has come on out past the %s. There is a long wooden lane under it."},
+        "across": {"line": "Lumi, a lamp has come on across the yard from the %s. There is a long wooden lane under it."}
+      },
+      "found": [{"juno": "Ten empty drums in a triangle. Somebody planned that."}, {"lumi": "And a rack of round slag. And a scoreboard. This was not for work."}],
+      "miss": [
+        [{"lumi": "The drums did not notice."}],
+        [{"lumi": "The gutter is ten out of ten."}, {"juno": "Nicely rolled, though."}],
+        [{"juno": "That one was for the wind, I think."}],
+        [{"lumi": "Straight was more to the left. Or right."}]
+      ],
+      "all": [
+        [{"lumi": "Loud. Good."}],
+        [{"juno": "All of them, Lumi."}],
+        [{"lumi": "Ten drums, one ball. That is efficient."}]
+      ],
+      "one": [
+        [{"lumi": "One left. It is looking at me."}],
+        [{"juno": "That last one has made up its mind."}]
+      ],
+      "touched": [[{"lumi": "I was standing in it. That one does not count."}]],
+      "best": [[{"juno": "That is your best yet. It is on the board."}]]
+    },
+    "16": {
+      "id": "pucks",
+      "sign": {"name": "THE LONG SLIDE"},
+      "throws": 3,
+      "score_max": 15,
+      "pull": {"near": 1.1, "far": 3.6, "short": 4.6, "long": 13.4},
+      "turn": {"walk_deg": 55, "aim_deg": 8.0},
+      "sim": {
+        "half": 1.75, "gutter_x": 1.93, "side": 2.05, "end": 12.6, "longest_s": 9.5, "bounce": 0.75,
+        "puck": {"r": 0.3, "mass": 3.0, "drag": 0.85}
+      },
+      "middle": 9.6,
+      "rings": [[0.55, 5], [1.05, 3], [1.6, 1]],
+      "first_strike": {"parts": 6, "line": "Right in the middle. The arm set down %s Parts next to it."},
+      "old": [
+        {"id": "blue", "name": "Blue shift", "score": 5, "need": 6, "parts": 5, "line": "Blue shift's score is beaten. Taped to the back of the board: %s Parts."},
+        {"id": "red", "name": "Red shift", "score": 10, "need": 11, "parts": 8, "line": "Red shift's score is beaten. They left %s Parts for whoever managed it."},
+        {"id": "both", "name": "Both shifts", "score": 15, "need": 15, "parts": 15, "line": "Fifteen. All three in the middle. There were %s Parts under the chalk box."}
+      ],
+      "take": {"prompt": "take a slag puck"},
+      "set": {"prompt": "set the puck on the rail"},
+      "go": {"prompt": "let it slide"},
+      "told": {
+        "past": {"line": "Lumi, a lamp has come on out past the %s. There is a long strip of black glass under it."},
+        "across": {"line": "Lumi, a lamp has come on across the yard from the %s. There is a long strip of black glass under it."}
+      },
+      "found": [{"juno": "Rings, painted on the glass. A target?"}, {"lumi": "The glass is swept. Nobody sweeps glass for work."}],
+      "miss": [
+        [{"lumi": "It is still going, in spirit."}],
+        [{"juno": "Very smooth. Very much elsewhere."}],
+        [{"lumi": "The rings did not move. I checked."}]
+      ],
+      "all": [
+        [{"lumi": "Middle."}],
+        [{"juno": "It stopped as if it lived there."}]
+      ],
+      "one": [],
+      "touched": [[{"lumi": "I was standing in it. That one does not count."}]],
+      "best": [[{"juno": "That is your best yet. It is on the board."}]]
+    }
+  }
+}
