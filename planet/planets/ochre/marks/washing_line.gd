@@ -3,7 +3,7 @@ extends CleanMark
 ## socks, a tablecloth, one boot and a spanner. It hangs there for good and moves in the wind.
 
 const P := preload("res://planet/planets/ochre/marks/marks_early_props.gd")
-const SPOT := Vector2(-8.0, 30.5)
+const SPOT := Vector2(-8.0, 32.0)
 const HALF: float = 5.2
 const LINE_Y: float = 2.75
 const SAG: float = 0.42

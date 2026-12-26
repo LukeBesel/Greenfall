@@ -3,7 +3,7 @@ extends CleanMark
 ## says who worked here. It never goes quite cold: by night it is the warm light of the base.
 
 const P := preload("res://planet/planets/ochre/marks/marks_early_props.gd")
-const SPOT := Vector2(20.5, -2.0)
+const SPOT := Vector2(18.0, -1.0)
 const LEAN: float = 24.0              # how far the mould leans up to be read, degrees
 const LETTER_M: float = 1.25
 const LADLE_AT := Vector3(-3.55, 2.05, 0.35)

@@ -21,7 +21,7 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	P.clear_ground(self, "foot", _foot(), Vector2(2.6, 3.4))
+	P.clear_ground(self, "foot", _foot(), Vector2(2.6, 2.6))
 
 
 func _foot() -> Transform3D:

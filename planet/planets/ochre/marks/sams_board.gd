@@ -8,7 +8,7 @@ const H: float = 3.85
 const FOOT: float = 0.62       # the board's lower edge above the ground
 const ROW: float = 0.262
 const TOP: float = H * 0.5 - 0.47
-const SPOT := Vector2(9.0, 20.5)
+const SPOT := Vector2(20.0, 15.0)
 
 var _board: Node3D
 var _ticks: Array[MeshInstance3D] = []

@@ -177,6 +177,7 @@ func test_2_nothing_else_stands_on_their_ground() -> void:
 					_check_boarding_place(m)
 				for g: Array in _ground(m):
 					_check_ground("%s (%s) at level %d" % [m.id, g[0], lv[0]], g[1], g[2], kept)
+		assert_true(await _until(func() -> bool: return _sites._late_q.is_empty(), 30.0), "what lay there moves off, a few hexes a frame")
 		assert_eq(_sites.keep_out_junk(120.0), 0, "base %d: no trash on ground that is kept free" % site)
 	_marks_apart()
 

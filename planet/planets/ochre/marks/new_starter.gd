@@ -3,7 +3,7 @@ extends CleanMark
 ## stands somebody made of an oil drum, two lamps and spanners. It is Lumi, more or less, with a broom.
 
 const P := preload("res://planet/planets/ochre/marks/marks_early_props.gd")
-const SPOT := Vector2(0.0, 22.5)
+const SPOT := Vector2(-2.0, 23.0)
 
 var _root: Node3D
 
