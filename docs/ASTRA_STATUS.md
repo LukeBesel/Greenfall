@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 15:40 UTC
+26 December 2026 · 15:41 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -184,7 +184,7 @@ G181 covers both Parts balances on the survey and the flight card in #619. X07 i
 | G193 · tv-reading-time | `team/astra-tv-reading-time` · [72cf0eaa6](https://github.com/LukeBesel/Greenfall/commit/72cf0eaa602f895638805e33c47f4f3ea93a77fb) | DONE | [#628](https://github.com/LukeBesel/Greenfall/pull/628) | Claude marked this merged. Two readers. Reproduced 26 early cuts. 2,268 source-model timing runs passed, including seven languages, three speeds, slow draws and Reduced motion. Four GUT tests written. | Astra had no runner. | None |
 | G199 · camera-boards | `team/astra-camera-boards` · [01b80c87f](https://github.com/LukeBesel/Greenfall/commit/01b80c87f12026c9ce8f84c7b07b3276d7da9181) | CODE READY | [#634](https://github.com/LukeBesel/Greenfall/pull/634) | Two readers. Traced 66 sites and 77 measured cases in nine tables. Rechecked clearance and slope math, including 2.665 m on the Warm House climb. | Source audit only. Live camera in both directions before/after repairs and both quality levels still needed. | Test Warm House stair at X 13.75, Z 4.15 first. |
 | X08 · bin-after-flight | `team/astra-bin-after-flight` · [6d08be646](https://github.com/LukeBesel/Greenfall/commit/6d08be646f727c0566e5c1a96148e63c5896d2d9) | CODE READY | [#632](https://github.com/LukeBesel/Greenfall/pull/632) | Two readers. 2,048 modeled reminder states. Checked both glyph paths and six translations. Four GUT cases written. | Import, words tools, GUT, timed reveal with both bindings, High/Low, reload and return flight. No runner. | Separate from G206's idle lines. Keep the local scale count here. |
-| G173 · tidewell-two-calls | `team/astra-tidewell-two-calls` | claimed | — | None, starting at `0ff507b8e` | Test in seconds, after a load and after a flight | None |
+| G173 · tidewell-two-calls | `team/astra-tidewell-two-calls` · [f331d29b5](https://github.com/LukeBesel/Greenfall/commit/f331d29b5d0e2f0c7091debf2fb3a3903ccdcf42) | CODE READY | [#635](https://github.com/LukeBesel/Greenfall/pull/635) | Two readers. Checked 65 calls, 72 modeled timings, minimum gap 120.0667 s. Six GUT tests written including JSON remount and flight state. | Import, new tests and radio, works and favour suites. Live loading, return flights, listening and High/Low screens. No runner. | None |
 | G197 · rime-small-jobs | `team/astra-rime-small-jobs` | DONE | — | Superseded by G203 per 15:31 orders. All seven requested sites already have jobs, confirmed in #629. | No changes on this branch. | Pipe Bend on the follow-up branch. |
 | G161 · papers-read | `team/astra-papers-read` | claimed | — | None, starting at `34a280147` | Same ids, same length or shorter | None |
 | G201 · rime-leads-early | `team/astra-rime-leads-early` | claimed | — | None, starting at `34a280147` | Test: already kept, not yet uncovered, chapter running, after a load; the flight is offered at the same moment as before | None |
