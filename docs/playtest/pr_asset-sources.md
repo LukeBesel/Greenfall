@@ -17,7 +17,7 @@ READY. Reviewed by a second helper. Job F4: where does every file in the game co
 2. **Two sounds on Rime have no known maker or licence:** `audio/planets/rime/wind.ogg` (Freesound 117136) and `tread.ogg` (842553). ab64a7377 put them in place of two listed recordings and says "sources logged", but the list kept the old two. No commit names their makers. Somebody has to read both pages. If one is not CC0, the mixes from before (commit d31d17c10) are in git, made of two recordings that were listed as CC0.
 3. **Three shaders name Inigo Quilez (a heart, a noise, mountains), without a page or licence:** `art/shaders/lumi_eyes.gdshader` (e643ce61c), `bot_face.gdshader` (3d4c79c8a), `planet_lib.gdshaderinc` (9e1221344). The commit messages say nothing about it.
 4. **13 pictures in `art/kit/decals` are lettered in DejaVu Sans Bold** (acebaad53). That font's licence is not in the repository. Lettering them again in Barlow, which we have, would settle it.
-5. **92 shaders share three small random-number formulas** (constants 0.1031, 0.3183099, 43758.5453). No file says where they were copied from.
+5. **93 shaders share three small random-number formulas** (constants 0.1031, 0.3183099, 43758.5453). No file says where they were copied from.
 6. Not in the game, but in this public repository: the goal pictures in `art/concept` and `docs/reference`, and the website's logos. Who made them is not written.
 
 Eleven songs of our own are marked "own work, not yet re-rendered to confirm" in `docs/steam/music_rights.json`.
@@ -32,14 +32,14 @@ The draft of the AI notice in `docs/steam/STORE_TEXT.md` names the music and the
 **How it was tested**
 
 - `node tools/asset_sources.js --self-test`: 23 checks passed. It plants each kind of fault in a small made-up repository and looks whether it is found.
-- `node tools/asset_sources.js` on this branch with the newest `team/update-one` (f58f42088): 0 files without an entry, 0 entries without a file, 0 names missing, 2 recordings without an entry, "MISSING: 7 things to settle". Two of the 7 are the sounds of point 2, which stand in both lists.
+- `node tools/asset_sources.js` on this branch with the newest `team/update-one` (80a694ee8): 0 files without an entry, 0 entries without a file, 0 names missing, 2 recordings without an entry, "MISSING: 7 things to settle". Two of the 7 are the sounds of point 2, which stand in both lists.
 
 **What the review did**
 
 - Listed, for every picture, model, song and font called "own", the commit that brought it in, and read those messages (all folders, more than the 40 asked for). Searched the build scripts for outside pictures, models and fonts. Found no file wrongly called "own". For the models of the art workspace there is only its own word ("no outside sources"), no script.
 - The animals sculpted today had no rows: 252 files (249 bodies and skins, Anvil's goat and kid, `built_anvil.res`). They have them now. All are made by our own scripts. The rocket paints, the robots' small things, Tidewell's sea, Bellford's windows and the new visions brought no pictures, models or sounds, only code; their 19 new shaders name nobody.
 - Looked for the makers of the two Rime sounds in all commit messages and in the history of the papers on sounds and credits: nothing there. Found the old mixes to fall back on.
-- The tool now finds three copied formulas instead of one, so 92 shaders and not 48.
+- The tool now finds three copied formulas instead of one, so 93 shaders and not 48.
 - Repaired `tools/fetch_assets.py`.
 
 **UNTESTED**
