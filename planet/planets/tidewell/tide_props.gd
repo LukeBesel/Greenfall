@@ -419,6 +419,9 @@ static func barge(env: Node, p: Vector3, yaw: float) -> void:
 	box(fut, o, bs, Vector3(0, wy + 5.76, wz + 0.4), Vector3(11.32, 0.15, 5.32), m(env, "white"))
 	for sd: float in [-1.0, 1.0]:
 		box(fut, o, bs, Vector3(sd * W * 0.51, D + 0.32, -6.0), Vector3(0.05, 0.05, 36.0), m(env, "lamp_cool"), Vector3.ZERO, 0.01)
+	if env is TideSite:
+		(load("res://planet/sites/hub_landmarks_tidewell.gd") as GDScript).call("native_fit",
+				str((env as TideSite).hub.get("id", "")), Transform3D(bs, o + bs * Vector3(0, wy, fz)), a, ruin, grn, fut)
 	flush(env, a, "always")
 	flush(env, ruin, "ruin")
 	flush(env, grn, "green")
@@ -596,6 +599,9 @@ static func rig(env: Node, p: Vector3, yaw: float, number: int = 7) -> void:
 		box(fut, o, bs, Vector3(-1.0 + (k % 2) * 6.4, top + 5.3, 8.6 + (k / 2) * 0.1), Vector3(5.6, 0.08, 2.2), m(env, "solar"), Vector3(-8, 0, 0))
 	# Ruin: drifting debris under the legs, a toppled container on the deck.
 	container(ruin, o, bs, Vector3(-9.0, top + 1.0, 6.0), Vector3(6.0, 2.5, 2.4), m(env, "teal"), Vector3(0, 40, 86), 0.3)
+	if env is TideSite:
+		(load("res://planet/sites/hub_landmarks_tidewell.gd") as GDScript).call("native_fit",
+				str((env as TideSite).hub.get("id", "")), Transform3D(bs, o + bs * cc), a, ruin, grn, fut)
 	flush(env, a, "always")
 	flush(env, grn, "green")
 	flush(env, fut, "future")
@@ -957,6 +963,9 @@ static func raft(env: Node) -> void:
 		tops.append(foot + Vector3(0, 6.9 if k == 0 else 5.9, 0))
 		pipe(fut, o, bs, foot, tops[k], 0.1, m(env, "white"), 12)
 	shade_sail(fut, o, bs, tops)
+	if env is TideSite:
+		(load("res://planet/sites/hub_landmarks_tidewell.gd") as GDScript).call("native_fit",
+				str((env as TideSite).hub.get("id", "")), Transform3D(bs, o + bs * cc), a, ruin, grn, fut)
 	flush(env, a, "always")
 	flush(env, ruin, "ruin")
 	flush(env, grn, "green")
