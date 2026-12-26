@@ -413,15 +413,14 @@ Lucas, 23 Dec: finish the game soon. So these stayed out. What the first update 
 
 ## Left over from the Windows laptop (the Dell)
 
-Compared branch by branch on 26 Dec. 103 of its 193 branches are in whole, most others through a newer version. **Of its small repairs from 23 Dec (24 sets, `team/playtest-w-*`), written for a much older state, none was taken in until 26 Dec.** Each is compared with today's code first: some faults were repaired another way since.
+Compared branch by branch on 26 Dec. 103 of its 193 branches are in whole, most others through a newer version. **Its small repairs from 23 Dec (24 sets, `team/playtest-w-*`) were written for a much older state and overlooked until 26 Dec.** Each was compared with today's code first.
 
 | Branch `team/playtest-` | What | State |
 |---|---|---|
-| w-hints-all, w-yard, w-hud, w-juno, w-move, w-pad-all, w-camp | clues and prompts, house yards, display, Juno, bales and window focus, controllers, telescope | in `team/update-next` |
-| w-story-all, w-sound, w-landing | story films, sounds, first lessons | read: nearly all repaired another way. Small rests open |
-| w-window | windows, minimizing | needs a check on Windows. Touches `ui/loading_screen.gd` |
-| w-map, w-lang, menus, w-extras-all | map, words after a change of language, Codex counts | next |
-| w-goals, w-extras, w-nature, w-robots, w-saves, w-settings-all, w-bench-all, w-memory, w-windows-all, hitches | counts, plants, robots, saves, settings, workbench, memory | open |
+| w-hints-all, w-yard, w-hud, w-juno, w-move, w-pad-all, w-camp, w-map, w-lang, w-goals, w-nature, w-robots, w-bench-all, w-memory, w-windows-all, hitches | clues and prompts, yards, display, Juno, bales and window focus, controllers, telescope, map, language, counts over the whole journey, plants beside houses, robots' bodies, workbench, memory, Windows mouse and key names | in `team/update-next`. Where today's code already did the same, today's was kept |
+| w-extras-all, w-settings-all, w-saves | | only what was missing: no Robot Nursery where no robot can retire; the title's fog after a change of quality; a kept damaged save is only erased after a yes |
+| w-extras, menus, w-story-all, w-sound, w-landing | Codex and curiosity counts, screens, films, sounds, first lessons | read: repaired another way since, nothing taken |
+| w-window | windows, minimizing | open: needs a check on Windows. Touches `ui/loading_screen.gd` |
 | fps-*, w-gpu, load, map | speed on slow computers | open, measured on the old state only |
 | visions-rime 76adf14a9 | two more old-TV films on Rime | next after the repairs |
 | roads-ochre f96c7ef6e | surprises along Ochre's lamp roads | after that |
